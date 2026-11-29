@@ -1,0 +1,32 @@
+{
+  "categories": [
+    {
+      "id": "concepts",
+      "title": "Cloud Concepts",
+      "subtitle": "24% of the exam",
+      "icon": "cloud",
+      "endorsement": false
+    },
+    {
+      "id": "security",
+      "title": "Security & Compliance",
+      "subtitle": "30% of the exam",
+      "icon": "shield",
+      "endorsement": false
+    },
+    {
+      "id": "services",
+      "title": "Technology & Services",
+      "subtitle": "34% of the exam",
+      "icon": "dns",
+      "endorsement": false
+    },
+    {
+      "id": "billing",
+      "title": "Billing, Pricing & Support",
+      "subtitle": "12% of the exam",
+      "icon": "payments",
+      "endorsement": false
+    }
+  ]
+}

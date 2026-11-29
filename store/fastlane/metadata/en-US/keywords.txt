@@ -1,0 +1,1 @@
+aws,cloud practitioner,clf-c02,practice test,ec2,s3,iam,cloud computing,certification,exam
