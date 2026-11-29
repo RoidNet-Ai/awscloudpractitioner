@@ -1,42 +1,565 @@
-{"category": "services", "questions": [
-{"id": "aw-v-001", "q": "What is Amazon EC2?", "choices": ["Object storage", "Virtual servers (instances) you size and run in the cloud", "A DNS service", "A message queue"], "answer": 1, "explanation": "EC2 provides resizable compute capacity: pick an AMI, instance type, storage and network, and pay per second/second-model pricing.", "source": "AWS EC2 documentation; CLF-C02 Domain 3"},
-{"id": "aw-v-002", "q": "Which storage service is object storage with buckets and virtually unlimited scale?", "choices": ["EBS", "Amazon S3", "EFS", "Instance store"], "answer": 1, "explanation": "S3 stores objects in buckets with 11 nines durability design, storage classes from Standard to Glacier Deep Archive.", "source": "AWS S3 documentation"},
-{"id": "aw-v-003", "q": "What is the difference between EBS and instance store?", "choices": ["None", "EBS is persistent network block storage surviving stop/start; instance store is ephemeral local disks lost on stop", "Instance store is cheaper for archives", "EBS is object storage"], "answer": 1, "explanation": "Use EBS for durable volumes; instance store only for scratch data you can lose.", "source": "AWS EC2 storage documentation"},
-{"id": "aw-v-004", "q": "Which service is a managed relational database supporting MySQL, PostgreSQL, Oracle, SQL Server and Aurora?", "choices": ["DynamoDB", "Amazon RDS", "ElastiCache", "Redshift"], "answer": 1, "explanation": "RDS automates provisioning, patching, backups and Multi-AZ failover for relational engines.", "source": "AWS RDS documentation"},
-{"id": "aw-v-005", "q": "What is Amazon DynamoDB?", "choices": ["A relational DB", "A fully managed NoSQL key-value/document database with single-digit-ms latency at any scale", "A cache only", "A data warehouse"], "answer": 1, "explanation": "DynamoDB is serverless NoSQL with on-demand or provisioned capacity and global tables for multi-region.", "source": "AWS DynamoDB documentation"},
-{"id": "aw-v-006", "q": "What is AWS Lambda?", "choices": ["A VM service", "Serverless functions that run code in response to events, billed per request and duration", "A container registry", "A VPN"], "answer": 1, "explanation": "Upload code, set a trigger (S3 event, API call, schedule), and Lambda runs it without servers to manage.", "source": "AWS Lambda documentation"},
-{"id": "aw-v-007", "q": "Which service distributes content globally with low latency using edge locations?", "choices": ["Route 53", "Amazon CloudFront", "Direct Connect", "Global Accelerator only"], "answer": 1, "explanation": "CloudFront is the CDN: it caches content at edge locations close to users and integrates with WAF/Shield.", "source": "AWS CloudFront documentation"},
-{"id": "aw-v-008", "q": "What does Amazon Route 53 provide?", "choices": ["Load balancing", "DNS domain registration and routing (including health checks and routing policies)", "Email", "Caching"], "answer": 1, "explanation": "Route 53 is the highly available DNS service with simple, weighted, latency-based, geolocation and failover routing.", "source": "AWS Route 53 documentation"},
-{"id": "aw-v-009", "q": "Which service decouples components with message queues?", "choices": ["SNS", "Amazon SQS", "EventBridge only", "Kinesis"], "answer": 1, "explanation": "SQS is managed message queuing (standard and FIFO); SNS is pub/sub notifications; EventBridge is an event bus.", "source": "AWS SQS documentation"},
-{"id": "aw-v-010", "q": "What is Amazon SNS?", "choices": ["A queue", "A pub/sub notification service that pushes messages to subscribers (SMS, email, Lambda, HTTP)", "A database", "A firewall"], "answer": 1, "explanation": "SNS fans messages out to many subscribers on topics; SQS consumers pull from queues.", "source": "AWS SNS documentation"},
-{"id": "aw-v-011", "q": "Which services run containers without managing servers directly?", "choices": ["EC2 only", "Amazon ECS/EKS on AWS Fargate", "S3", "CloudFormation"], "answer": 1, "explanation": "Fargate is serverless compute for containers; ECS is AWS's orchestrator, EKS is managed Kubernetes.", "source": "AWS ECS/EKS/Fargate documentation"},
-{"id": "aw-v-012", "q": "What does Elastic Load Balancing do?", "choices": ["Stores backups", "Distributes incoming traffic across targets (ALB for HTTP/S, NLB for TCP/UDP high performance, GLB for appliances)", "Registers domains", "Runs code"], "answer": 1, "explanation": "ELB health-checks targets and spreads load across AZs; ALB routes on content, NLB on connections.", "source": "AWS ELB documentation"},
-{"id": "aw-v-013", "q": "What is Amazon Aurora?", "choices": ["A cache", "AWS's MySQL/PostgreSQL-compatible relational database with high performance and availability", "A data warehouse", "A queue"], "answer": 1, "explanation": "Aurora offers up to 5x MySQL/3x PostgreSQL throughput claims, storage auto-scaling and up to 15 read replicas.", "source": "AWS Aurora documentation"},
-{"id": "aw-v-014", "q": "Which service is a petabyte-scale data warehouse for analytics?", "choices": ["RDS", "Amazon Redshift", "ElastiCache", "Neptune"], "answer": 1, "explanation": "Redshift runs SQL analytics over large datasets (and Redshift Serverless removes cluster management).", "source": "AWS Redshift documentation"},
-{"id": "aw-v-015", "q": "What does Amazon ElastiCache provide?", "choices": ["Block storage", "Managed in-memory caching (Redis/Memcached) to speed reads and offload databases", "ETL jobs", "Email delivery"], "answer": 1, "explanation": "ElastiCache puts hot data in memory for microsecond reads - sessions, leaderboards, cached queries.", "source": "AWS ElastiCache documentation"},
-{"id": "aw-v-016", "q": "What is AWS CloudFormation?", "choices": ["A monitoring tool", "Infrastructure as code: declarative templates that provision stacks of resources repeatably", "A database", "A CDN"], "answer": 1, "explanation": "CloudFormation turns YAML/JSON templates into provisioned, updateable, delete-clean stacks. CDK generates it from code.", "source": "AWS CloudFormation documentation"},
-{"id": "aw-v-017", "q": "Which service gives a serverless event bus for connecting SaaS apps and AWS services?", "choices": ["SQS", "Amazon EventBridge", "SNS classic", "SWF"], "answer": 1, "explanation": "EventBridge routes events with rules to targets - schedules, SaaS integrations, cross-service eventing.", "source": "AWS EventBridge documentation"},
-{"id": "aw-v-018", "q": "What is Amazon VPC?", "choices": ["A VPN client", "Your own isolated virtual network: subnets, route tables, gateways, SGs/NACLs under your control", "A database", "An email service"], "answer": 1, "explanation": "A VPC spans a region's AZs; public subnets reach the internet via an IGW, private subnets egress via NAT.", "source": "AWS VPC documentation"},
-{"id": "aw-v-019", "q": "Which hybrid connectivity options link a data center to AWS?", "choices": ["None", "Site-to-Site VPN over internet, or AWS Direct Connect for a private dedicated line", "Public Wi-Fi", "Carrier pigeon"], "answer": 1, "explanation": "VPN is quick and encrypted over the internet; Direct Connect gives consistent private bandwidth (pair both for resilience).", "source": "AWS hybrid networking documentation"},
-{"id": "aw-v-020", "q": "What is Amazon API Gateway?", "choices": ["A NAT device", "A managed service to create, publish, secure and monitor REST/HTTP/WebSocket APIs", "A load balancer only", "A queue"], "answer": 1, "explanation": "API Gateway fronts Lambda/HTTP backends with auth, throttling, caching and usage plans.", "source": "AWS API Gateway documentation"},
-{"id": "aw-v-021", "q": "Which service runs big-data processing (Spark, Hive, Presto) on managed clusters?", "choices": ["Glue only", "Amazon EMR", "Athena", "Kinesis Data Firehose"], "answer": 1, "explanation": "EMR manages Hadoop/Spark clusters; Glue is serverless ETL; Athena queries S3 with SQL serverlessly.", "source": "AWS EMR documentation"},
-{"id": "aw-v-022", "q": "What is Amazon Athena?", "choices": ["A data warehouse", "Serverless interactive SQL queries directly on data in S3, paying per TB scanned", "A cache", "A streaming platform"], "answer": 1, "explanation": "Point Athena at S3 data (Parquet helps), query with standard SQL - no infrastructure at all.", "source": "AWS Athena documentation"},
-{"id": "aw-v-023", "q": "Which Kinesis service collects and processes real-time streaming data?", "choices": ["Kinesis Data Streams/Firehose/Analytics family", "SQS", "EventBridge", "Batch"], "answer": 0, "explanation": "Kinesis handles high-throughput streams: producers write shards, consumers process; Firehose loads streams to S3/Redshift.", "source": "AWS Kinesis documentation"},
-{"id": "aw-v-024", "q": "What is AWS Elastic Beanstalk?", "choices": ["A database", "PaaS: upload your code and it provisions the environment (ELB, EC2, scaling) for you", "A DNS service", "A VPN"], "answer": 1, "explanation": "Beanstalk is the easy deploy path for web apps while you keep access to the underlying resources.", "source": "AWS Elastic Beanstalk documentation"},
-{"id": "aw-v-025", "q": "Which service is a graph database for highly connected data?", "choices": ["Neptune", "RDS", "DocumentDB", "Timestream"], "answer": 0, "explanation": "Amazon Neptune supports property graph and RDF models for social networks, fraud rings, knowledge graphs.", "source": "AWS Neptune documentation"},
-{"id": "aw-v-026", "q": "What does Amazon S3 Versioning protect against?", "choices": ["DDoS", "Accidental deletes/overwrites: every version is kept and can be restored", "High bills", "Latency"], "answer": 1, "explanation": "With versioning, deletes add markers and old versions persist - combine with lifecycle rules to control cost.", "source": "AWS S3 documentation"},
-{"id": "aw-v-027", "q": "Which S3 storage classes fit rarely-accessed data?", "choices": ["Standard only", "S3 Standard-IA and One Zone-IA for infrequent access; Glacier Instant/Flexible/Deep Archive for archival", "EBS", "Instance store"], "answer": 1, "explanation": "Match retrieval patterns to class: IA tiers trade cheaper storage for retrieval fees; archive tiers are cheapest with minutes-to-hours retrieval.", "source": "AWS S3 storage classes"},
-{"id": "aw-v-028", "q": "What is AWS Batch for?", "choices": ["Web hosting", "Running large-scale batch computing jobs with automatic provisioning and scheduling", "Real-time chat", "DNS"], "answer": 1, "explanation": "Batch queues jobs and spins up the right compute - think rendering, genomics, nightly processing.", "source": "AWS Batch documentation"},
-{"id": "aw-v-029", "q": "Which service provides fully managed file storage for Linux workloads (NFS)?", "choices": ["EFS", "EBS", "S3", "FSx for Windows"], "answer": 0, "explanation": "EFS is elastic NFS shared across instances; FSx variants serve Windows (SMB) and Lustre workloads.", "source": "AWS EFS documentation"},
-{"id": "aw-v-030", "q": "What is the AWS Well-Architected Framework?", "choices": ["A pricing tier", "Six pillars of design best practice: operational excellence, security, reliability, performance efficiency, cost optimization, sustainability", "A console theme", "A certification"], "answer": 1, "explanation": "Well-Architected reviews workloads against the six pillars; the Tool in the console guides reviews.", "source": "AWS Well-Architected Framework"},
-{"id": "aw-v-031", "q": "Which service helps you build conversational chatbots (voice/text) using the tech behind Alexa?", "choices": ["Polly", "Amazon Lex", "Transcribe", "Rekognition"], "answer": 1, "explanation": "Lex builds bots; Polly turns text to speech; Transcribe speech to text; Rekognition analyzes images/video.", "source": "AWS AI services documentation"},
-{"id": "aw-v-032", "q": "What is Amazon SageMaker?", "choices": ["A warehouse", "A managed platform to build, train and deploy machine learning models", "A DNS service", "A queue"], "answer": 1, "explanation": "SageMaker covers the ML lifecycle: notebooks, training, tuning, endpoints, and now Bedrock offers foundation models as an API.", "source": "AWS SageMaker documentation"},
-{"id": "aw-v-033", "q": "Which service streams real-time video from devices for analytics/ML?", "choices": ["Kinesis Video Streams", "SQS", "CloudFront", "EFS"], "answer": 0, "explanation": "Kinesis Video Streams ingests device video for playback, analytics and ML processing.", "source": "AWS Kinesis Video Streams documentation"},
-{"id": "aw-v-034", "q": "What does AWS Auto Scaling do?", "choices": ["Caches content", "Adjusts capacity automatically to keep performance steady at the lowest cost (EC2 ASGs and more)", "Registers domains", "Stores logs"], "answer": 1, "explanation": "Scaling policies (target tracking, step, scheduled) add/remove capacity with demand - elasticity in practice.", "source": "AWS Auto Scaling documentation"},
-{"id": "aw-v-035", "q": "Which service is a managed message broker for RabbitMQ/ActiveMQ?", "choices": ["Amazon MQ", "SNS", "SQS", "EventBridge"], "answer": 0, "explanation": "Amazon MQ runs familiar open brokers for apps that need their protocols; new apps usually pick SQS/SNS/EventBridge.", "source": "AWS MQ documentation"},
-{"id": "aw-v-036", "q": "What is Amazon WorkSpaces?", "choices": ["A code editor", "Managed cloud desktops (DaaS) your users can reach from anywhere", "A database", "A build tool"], "answer": 1, "explanation": "WorkSpaces streams persistent virtual desktops; AppStream 2.0 streams applications.", "source": "AWS WorkSpaces documentation"},
-{"id": "aw-v-037", "q": "Which service copies AMIs/EBS snapshots or syncs data for DR with minimal setup?", "choices": ["AWS Elastic Disaster Recovery (DRS)", "S3 Select", "Athena", "Lex"], "answer": 0, "explanation": "Elastic DRS continuously replicates servers into a low-cost staging area and launches recovery instances when needed.", "source": "AWS DRS documentation"},
-{"id": "aw-v-038", "q": "What is AWS Systems Manager's best-known feature for operations?", "choices": ["DNS hosting", "Fleet visibility and management: Session Manager shell access without SSH, Patch Manager, Run Command, Parameter Store", "Email", "Video"], "answer": 1, "explanation": "Systems Manager is the ops toolbox: manage instances at scale without opening inbound ports.", "source": "AWS Systems Manager documentation"},
-{"id": "aw-v-039", "q": "Which is the right choice for lift-and-shift server migration to EC2?", "choices": ["AWS Application Migration Service (MGN)", "Lambda", "S3", "CloudFront"], "answer": 0, "explanation": "MGN replicates on-prem/VM servers into AWS with minimal downtime - the standard lift-and-shift path.", "source": "AWS MGN documentation"},
-{"id": "aw-v-040", "q": "What does Amazon Lightsail offer?", "choices": ["Bare-metal clusters", "Simplified bundled VPS (compute+storage+network at a flat monthly price) for simple apps", "A data warehouse", "A message queue"], "answer": 1, "explanation": "Lightsail is the easy-entry VPS product with predictable monthly pricing - simpler than full EC2.", "source": "AWS Lightsail documentation"}
-]}
+{
+ "category": "services",
+ "questions": [
+  {
+   "id": "aw-v-001",
+   "q": "What is Amazon EC2?",
+   "choices": [
+    "A DNS service",
+    "Object storage",
+    "A message queue",
+    "Virtual servers (instances) you size and run in the cloud"
+   ],
+   "answer": 3,
+   "explanation": "EC2 provides resizable compute capacity: pick an AMI, instance type, storage and network, and pay per second/second-model pricing.",
+   "source": "AWS EC2 documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-002",
+   "q": "Which storage service is object storage with buckets and virtually unlimited scale?",
+   "choices": [
+    "Amazon S3",
+    "EFS",
+    "EBS",
+    "Instance store"
+   ],
+   "answer": 0,
+   "explanation": "S3 stores objects in buckets with 11 nines durability design, storage classes from Standard to Glacier Deep Archive.",
+   "source": "AWS S3 documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-003",
+   "q": "What is the difference between EBS and instance store?",
+   "choices": [
+    "EBS is persistent network block storage surviving stop/start; instance store is ephemeral local disks lost on stop",
+    "EBS is object storage",
+    "Instance store is cheaper for archives",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "Use EBS for durable volumes; instance store only for scratch data you can lose.",
+   "source": "AWS EC2 storage documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-004",
+   "q": "Which service is a managed relational database supporting MySQL, PostgreSQL, Oracle, SQL Server and Aurora?",
+   "choices": [
+    "Amazon RDS",
+    "Redshift",
+    "ElastiCache",
+    "DynamoDB"
+   ],
+   "answer": 0,
+   "explanation": "RDS automates provisioning, patching, backups and Multi-AZ failover for relational engines.",
+   "source": "AWS RDS documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-005",
+   "q": "What is Amazon DynamoDB?",
+   "choices": [
+    "A data warehouse",
+    "A cache only",
+    "A fully managed NoSQL key-value/document database with single-digit-ms latency at any scale",
+    "A relational DB"
+   ],
+   "answer": 2,
+   "explanation": "DynamoDB is serverless NoSQL with on-demand or provisioned capacity and global tables for multi-region.",
+   "source": "AWS DynamoDB documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-006",
+   "q": "What is AWS Lambda?",
+   "choices": [
+    "Serverless functions that run code in response to events, billed per request and duration",
+    "A container registry",
+    "A VM service",
+    "A VPN"
+   ],
+   "answer": 0,
+   "explanation": "Upload code, set a trigger (S3 event, API call, schedule), and Lambda runs it without servers to manage.",
+   "source": "AWS Lambda documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-007",
+   "q": "Which service distributes content globally with low latency using edge locations?",
+   "choices": [
+    "Direct Connect",
+    "Global Accelerator only",
+    "Route 53",
+    "Amazon CloudFront"
+   ],
+   "answer": 3,
+   "explanation": "CloudFront is the CDN: it caches content at edge locations close to users and integrates with WAF/Shield.",
+   "source": "AWS CloudFront documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-008",
+   "q": "What does Amazon Route 53 provide?",
+   "choices": [
+    "DNS domain registration and routing (including health checks and routing policies)",
+    "Caching",
+    "Email",
+    "Load balancing"
+   ],
+   "answer": 0,
+   "explanation": "Route 53 is the highly available DNS service with simple, weighted, latency-based, geolocation and failover routing.",
+   "source": "AWS Route 53 documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-009",
+   "q": "Which service decouples components with message queues?",
+   "choices": [
+    "SNS",
+    "Kinesis",
+    "EventBridge only",
+    "Amazon SQS"
+   ],
+   "answer": 3,
+   "explanation": "SQS is managed message queuing (standard and FIFO); SNS is pub/sub notifications; EventBridge is an event bus.",
+   "source": "AWS SQS documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-010",
+   "q": "What is Amazon SNS?",
+   "choices": [
+    "A database",
+    "A queue",
+    "A pub/sub notification service that pushes messages to subscribers (SMS, email, Lambda, HTTP)",
+    "A firewall"
+   ],
+   "answer": 2,
+   "explanation": "SNS fans messages out to many subscribers on topics; SQS consumers pull from queues.",
+   "source": "AWS SNS documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-011",
+   "q": "Which services run containers without managing servers directly?",
+   "choices": [
+    "S3",
+    "Amazon ECS/EKS on AWS Fargate",
+    "CloudFormation",
+    "EC2 only"
+   ],
+   "answer": 1,
+   "explanation": "Fargate is serverless compute for containers; ECS is AWS's orchestrator, EKS is managed Kubernetes.",
+   "source": "AWS ECS/EKS/Fargate documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-012",
+   "q": "What does Elastic Load Balancing do?",
+   "choices": [
+    "Runs code",
+    "Stores backups",
+    "Registers domains",
+    "Distributes incoming traffic across targets (ALB for HTTP/S, NLB for TCP/UDP high performance, GLB for appliances)"
+   ],
+   "answer": 3,
+   "explanation": "ELB health-checks targets and spreads load across AZs; ALB routes on content, NLB on connections.",
+   "source": "AWS ELB documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-013",
+   "q": "What is Amazon Aurora?",
+   "choices": [
+    "A cache",
+    "AWS's MySQL/PostgreSQL-compatible relational database with high performance and availability",
+    "A data warehouse",
+    "A queue"
+   ],
+   "answer": 1,
+   "explanation": "Aurora offers up to 5x MySQL/3x PostgreSQL throughput claims, storage auto-scaling and up to 15 read replicas.",
+   "source": "AWS Aurora documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-014",
+   "q": "Which service is a petabyte-scale data warehouse for analytics?",
+   "choices": [
+    "RDS",
+    "Amazon Redshift",
+    "Neptune",
+    "ElastiCache"
+   ],
+   "answer": 1,
+   "explanation": "Redshift runs SQL analytics over large datasets (and Redshift Serverless removes cluster management).",
+   "source": "AWS Redshift documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-015",
+   "q": "What does Amazon ElastiCache provide?",
+   "choices": [
+    "Block storage",
+    "ETL jobs",
+    "Email delivery",
+    "Managed in-memory caching (Redis/Memcached) to speed reads and offload databases"
+   ],
+   "answer": 3,
+   "explanation": "ElastiCache puts hot data in memory for microsecond reads - sessions, leaderboards, cached queries.",
+   "source": "AWS ElastiCache documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-016",
+   "q": "What is AWS CloudFormation?",
+   "choices": [
+    "A CDN",
+    "A database",
+    "Infrastructure as code: declarative templates that provision stacks of resources repeatably",
+    "A monitoring tool"
+   ],
+   "answer": 2,
+   "explanation": "CloudFormation turns YAML/JSON templates into provisioned, updateable, delete-clean stacks. CDK generates it from code.",
+   "source": "AWS CloudFormation documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-017",
+   "q": "Which service gives a serverless event bus for connecting SaaS apps and AWS services?",
+   "choices": [
+    "SWF",
+    "Amazon EventBridge",
+    "SNS classic",
+    "SQS"
+   ],
+   "answer": 1,
+   "explanation": "EventBridge routes events with rules to targets - schedules, SaaS integrations, cross-service eventing.",
+   "source": "AWS EventBridge documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-018",
+   "q": "What is Amazon VPC?",
+   "choices": [
+    "An email service",
+    "A VPN client",
+    "A database",
+    "Your own isolated virtual network: subnets, route tables, gateways, SGs/NACLs under your control"
+   ],
+   "answer": 3,
+   "explanation": "A VPC spans a region's AZs; public subnets reach the internet via an IGW, private subnets egress via NAT.",
+   "source": "AWS VPC documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-019",
+   "q": "Which hybrid connectivity options link a data center to AWS?",
+   "choices": [
+    "Carrier pigeon",
+    "Public Wi-Fi",
+    "Site-to-Site VPN over internet, or AWS Direct Connect for a private dedicated line",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "VPN is quick and encrypted over the internet; Direct Connect gives consistent private bandwidth (pair both for resilience).",
+   "source": "AWS hybrid networking documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-020",
+   "q": "What is Amazon API Gateway?",
+   "choices": [
+    "A NAT device",
+    "A load balancer only",
+    "A managed service to create, publish, secure and monitor REST/HTTP/WebSocket APIs",
+    "A queue"
+   ],
+   "answer": 2,
+   "explanation": "API Gateway fronts Lambda/HTTP backends with auth, throttling, caching and usage plans.",
+   "source": "AWS API Gateway documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-021",
+   "q": "Which service runs big-data processing (Spark, Hive, Presto) on managed clusters?",
+   "choices": [
+    "Athena",
+    "Glue only",
+    "Amazon EMR",
+    "Kinesis Data Firehose"
+   ],
+   "answer": 2,
+   "explanation": "EMR manages Hadoop/Spark clusters; Glue is serverless ETL; Athena queries S3 with SQL serverlessly.",
+   "source": "AWS EMR documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-022",
+   "q": "What is Amazon Athena?",
+   "choices": [
+    "A streaming platform",
+    "Serverless interactive SQL queries directly on data in S3, paying per TB scanned",
+    "A cache",
+    "A data warehouse"
+   ],
+   "answer": 1,
+   "explanation": "Point Athena at S3 data (Parquet helps), query with standard SQL - no infrastructure at all.",
+   "source": "AWS Athena documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-023",
+   "q": "Which Kinesis service collects and processes real-time streaming data?",
+   "choices": [
+    "SQS",
+    "Kinesis Data Streams/Firehose/Analytics family",
+    "Batch",
+    "EventBridge"
+   ],
+   "answer": 1,
+   "explanation": "Kinesis handles high-throughput streams: producers write shards, consumers process; Firehose loads streams to S3/Redshift.",
+   "source": "AWS Kinesis documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-024",
+   "q": "What is AWS Elastic Beanstalk?",
+   "choices": [
+    "A DNS service",
+    "PaaS: upload your code and it provisions the environment (ELB, EC2, scaling) for you",
+    "A database",
+    "A VPN"
+   ],
+   "answer": 1,
+   "explanation": "Beanstalk is the easy deploy path for web apps while you keep access to the underlying resources.",
+   "source": "AWS Elastic Beanstalk documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-025",
+   "q": "Which service is a graph database for highly connected data?",
+   "choices": [
+    "Timestream",
+    "Neptune",
+    "DocumentDB",
+    "RDS"
+   ],
+   "answer": 1,
+   "explanation": "Amazon Neptune supports property graph and RDF models for social networks, fraud rings, knowledge graphs.",
+   "source": "AWS Neptune documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-026",
+   "q": "What does Amazon S3 Versioning protect against?",
+   "choices": [
+    "DDoS",
+    "Latency",
+    "High bills",
+    "Accidental deletes/overwrites: every version is kept and can be restored"
+   ],
+   "answer": 3,
+   "explanation": "With versioning, deletes add markers and old versions persist - combine with lifecycle rules to control cost.",
+   "source": "AWS S3 documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-027",
+   "q": "Which S3 storage classes fit rarely-accessed data?",
+   "choices": [
+    "Standard only",
+    "Instance store",
+    "EBS",
+    "S3 Standard-IA and One Zone-IA for infrequent access; Glacier Instant/Flexible/Deep Archive for archival"
+   ],
+   "answer": 3,
+   "explanation": "Match retrieval patterns to class: IA tiers trade cheaper storage for retrieval fees; archive tiers are cheapest with minutes-to-hours retrieval.",
+   "source": "AWS S3 storage classes",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-028",
+   "q": "What is AWS Batch for?",
+   "choices": [
+    "Running large-scale batch computing jobs with automatic provisioning and scheduling",
+    "DNS",
+    "Web hosting",
+    "Real-time chat"
+   ],
+   "answer": 0,
+   "explanation": "Batch queues jobs and spins up the right compute - think rendering, genomics, nightly processing.",
+   "source": "AWS Batch documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-029",
+   "q": "Which service provides fully managed file storage for Linux workloads (NFS)?",
+   "choices": [
+    "EFS",
+    "FSx for Windows",
+    "S3",
+    "EBS"
+   ],
+   "answer": 0,
+   "explanation": "EFS is elastic NFS shared across instances; FSx variants serve Windows (SMB) and Lustre workloads.",
+   "source": "AWS EFS documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-030",
+   "q": "What is the AWS Well-Architected Framework?",
+   "choices": [
+    "A console theme",
+    "A pricing tier",
+    "A certification",
+    "Six pillars of design best practice: operational excellence, security, reliability, performance efficiency, cost optimization, sustainability"
+   ],
+   "answer": 3,
+   "explanation": "Well-Architected reviews workloads against the six pillars; the Tool in the console guides reviews.",
+   "source": "AWS Well-Architected Framework",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-031",
+   "q": "Which service helps you build conversational chatbots (voice/text) using the tech behind Alexa?",
+   "choices": [
+    "Rekognition",
+    "Transcribe",
+    "Amazon Lex",
+    "Polly"
+   ],
+   "answer": 2,
+   "explanation": "Lex builds bots; Polly turns text to speech; Transcribe speech to text; Rekognition analyzes images/video.",
+   "source": "AWS AI services documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-032",
+   "q": "What is Amazon SageMaker?",
+   "choices": [
+    "A warehouse",
+    "A managed platform to build, train and deploy machine learning models",
+    "A DNS service",
+    "A queue"
+   ],
+   "answer": 1,
+   "explanation": "SageMaker covers the ML lifecycle: notebooks, training, tuning, endpoints, and now Bedrock offers foundation models as an API.",
+   "source": "AWS SageMaker documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-033",
+   "q": "Which service streams real-time video from devices for analytics/ML?",
+   "choices": [
+    "SQS",
+    "Kinesis Video Streams",
+    "CloudFront",
+    "EFS"
+   ],
+   "answer": 1,
+   "explanation": "Kinesis Video Streams ingests device video for playback, analytics and ML processing.",
+   "source": "AWS Kinesis Video Streams documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-034",
+   "q": "What does AWS Auto Scaling do?",
+   "choices": [
+    "Caches content",
+    "Adjusts capacity automatically to keep performance steady at the lowest cost (EC2 ASGs and more)",
+    "Registers domains",
+    "Stores logs"
+   ],
+   "answer": 1,
+   "explanation": "Scaling policies (target tracking, step, scheduled) add/remove capacity with demand - elasticity in practice.",
+   "source": "AWS Auto Scaling documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-035",
+   "q": "Which service is a managed message broker for RabbitMQ/ActiveMQ?",
+   "choices": [
+    "Amazon MQ",
+    "SQS",
+    "SNS",
+    "EventBridge"
+   ],
+   "answer": 0,
+   "explanation": "Amazon MQ runs familiar open brokers for apps that need their protocols; new apps usually pick SQS/SNS/EventBridge.",
+   "source": "AWS MQ documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-036",
+   "q": "What is Amazon WorkSpaces?",
+   "choices": [
+    "A build tool",
+    "A database",
+    "A code editor",
+    "Managed cloud desktops (DaaS) your users can reach from anywhere"
+   ],
+   "answer": 3,
+   "explanation": "WorkSpaces streams persistent virtual desktops; AppStream 2.0 streams applications.",
+   "source": "AWS WorkSpaces documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-037",
+   "q": "Which service copies AMIs/EBS snapshots or syncs data for DR with minimal setup?",
+   "choices": [
+    "AWS Elastic Disaster Recovery (DRS)",
+    "Athena",
+    "Lex",
+    "S3 Select"
+   ],
+   "answer": 0,
+   "explanation": "Elastic DRS continuously replicates servers into a low-cost staging area and launches recovery instances when needed.",
+   "source": "AWS DRS documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-038",
+   "q": "What is AWS Systems Manager's best-known feature for operations?",
+   "choices": [
+    "Fleet visibility and management: Session Manager shell access without SSH, Patch Manager, Run Command, Parameter Store",
+    "Video",
+    "Email",
+    "DNS hosting"
+   ],
+   "answer": 0,
+   "explanation": "Systems Manager is the ops toolbox: manage instances at scale without opening inbound ports.",
+   "source": "AWS Systems Manager documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-039",
+   "q": "Which is the right choice for lift-and-shift server migration to EC2?",
+   "choices": [
+    "Lambda",
+    "AWS Application Migration Service (MGN)",
+    "CloudFront",
+    "S3"
+   ],
+   "answer": 1,
+   "explanation": "MGN replicates on-prem/VM servers into AWS with minimal downtime - the standard lift-and-shift path.",
+   "source": "AWS MGN documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-040",
+   "q": "What does Amazon Lightsail offer?",
+   "choices": [
+    "A message queue",
+    "Simplified bundled VPS (compute+storage+network at a flat monthly price) for simple apps",
+    "A data warehouse",
+    "Bare-metal clusters"
+   ],
+   "answer": 1,
+   "explanation": "Lightsail is the easy-entry VPS product with predictable monthly pricing - simpler than full EC2.",
+   "source": "AWS Lightsail documentation",
+   "sh": "ok"
+  }
+ ]
+}
