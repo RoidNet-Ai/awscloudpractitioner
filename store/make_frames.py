@@ -88,9 +88,8 @@ print("done")
 
 # ---- Google Play feature graphic 1024x500 (per language) ----
 FG_TEXT = {
-    "en": ("CDL Prep 2027", "Practice questions with sources"),
-    "es": ("Examen CDL 2027", "Preguntas con fuentes"),
-    "ar": ("CDL Prep 2027", "أسئلة تدريب مع مصادرها"),
+    "en": ("AWS Cloud Practitioner", "2027 practice questions"),
+    "ar": ("AWS 2027", "أسئلة تدريب مع مصادرها"),
 }
 def feature(lang, path):
     W, H = 1024, 500
