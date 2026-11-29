@@ -1035,6 +1035,201 @@
    "answer": 2,
    "explanation": "FSx for Windows delivers managed SMB file shares with AD integration; FSx for Lustre serves HPC workloads from S3.",
    "source": "AWS FSx documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-076",
+   "q": "Which service provides object storage designed for 99.999999999% (11 nines) durability?",
+   "choices": [
+    "Amazon EBS",
+    "Amazon EFS",
+    "Amazon S3",
+    "Amazon FSx"
+   ],
+   "answer": 2,
+   "explanation": "S3 stores objects redundantly across at least three AZs and is designed for eleven nines of durability.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-077",
+   "q": "A company needs a managed relational database without administering the underlying OS. Which service fits?",
+   "choices": [
+    "Amazon EC2 with a self-installed database engine configured and patched by the company's own team",
+    "Amazon RDS, which handles provisioning, patching, backups and scaling for supported database engines",
+    "Amazon S3, because objects can be queried in place and therefore replace a relational database entirely",
+    "Amazon DynamoDB, because its key-value model is a drop-in replacement for every relational workload"
+   ],
+   "answer": 1,
+   "explanation": "RDS is the managed relational service; the customer manages schema and queries, AWS manages the platform.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-078",
+   "q": "Which service should deliver cached content to users worldwide with low latency?",
+   "choices": [
+    "Amazon CloudFront",
+    "AWS Direct Connect",
+    "Amazon Route 53",
+    "AWS Global Accelerator only"
+   ],
+   "answer": 0,
+   "explanation": "CloudFront is the CDN with global edge locations caching content close to users.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-080",
+   "q": "Which service provides a fully managed NoSQL key-value and document database?",
+   "choices": [
+    "Amazon Aurora",
+    "Amazon Redshift",
+    "Amazon DynamoDB",
+    "Amazon Neptune"
+   ],
+   "answer": 2,
+   "explanation": "DynamoDB is the serverless NoSQL service; Aurora is relational, Redshift a data warehouse, Neptune a graph DB.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-081",
+   "q": "What does Amazon EC2 Auto Scaling do?",
+   "choices": [
+    "It vertically upgrades each instance to a larger type automatically whenever CPU utilization stays high",
+    "It moves instances between regions automatically to follow the lowest spot prices around the world",
+    "It adds or removes instances based on demand or a schedule, maintaining the desired capacity of the group",
+    "It reinstalls the operating system on unhealthy instances using the most recent marketplace AMI available"
+   ],
+   "answer": 2,
+   "explanation": "Auto Scaling groups keep capacity at the desired count by launching or terminating instances per policies.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-082",
+   "q": "Which service is used to register domain names and route DNS queries?",
+   "choices": [
+    "Amazon Route 53",
+    "Amazon CloudFront",
+    "AWS Direct Connect",
+    "Amazon VPC"
+   ],
+   "answer": 0,
+   "explanation": "Route 53 is the DNS and domain registration service with routing policies like latency and failover.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-083",
+   "q": "A firm wants a private, dedicated network connection from its data center into AWS. What should it use?",
+   "choices": [
+    "AWS Direct Connect, which establishes a dedicated physical link between the premises and an AWS location",
+    "An internet-facing NAT gateway, because its traffic is encrypted and therefore effectively a private line",
+    "Amazon CloudFront, because its edge locations can reverse-proxy private traffic into any VPC securely",
+    "A public S3 endpoint, because transferring all data through S3 avoids exposing any private network range"
+   ],
+   "answer": 0,
+   "explanation": "Direct Connect bypasses the public internet with consistent bandwidth and lower, predictable latency.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-084",
+   "q": "Which messaging service is a fully managed pub/sub topic service for fan-out notifications?",
+   "choices": [
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon MQ",
+    "AWS Step Functions"
+   ],
+   "answer": 1,
+   "explanation": "SNS publishes messages to many subscribers (email, SMS, Lambda, SQS); SQS is point-to-point queuing.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-085",
+   "q": "What is Amazon SQS used for in an architecture?",
+   "choices": [
+    "Storing static website assets with built-in versioning and lifecycle rules applied per object prefix",
+    "Distributing traffic across instances by terminating TLS and routing requests based on URL paths",
+    "Decoupling components with a durable queue so producers and consumers work independently at their own pace",
+    "Storing static website assets durably, with built-in versioning and lifecycle expiration rules applied per object prefix"
+   ],
+   "answer": 2,
+   "explanation": "SQS queues buffer messages between producers and consumers, absorbing spikes and isolating failures.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-086",
+   "q": "Which service provides data warehousing for analytics over petabytes of structured data?",
+   "choices": [
+    "Amazon Redshift",
+    "Amazon RDS",
+    "Amazon ElastiCache",
+    "Amazon Athena only for this"
+   ],
+   "answer": 0,
+   "explanation": "Redshift is the managed petabyte-scale data warehouse; Athena queries data in S3 ad hoc without a warehouse.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-087",
+   "q": "What does Amazon Elastic Kubernetes Service (EKS) provide?",
+   "choices": [
+    "A managed Kubernetes control plane, so customers run container workloads without operating the masters",
+    "A serverless container engine that requires no cluster, no node groups and no capacity planning at all",
+    "A virtual machine image marketplace where preconfigured Kubernetes appliances can be purchased hourly",
+    "A continuous integration service that builds container images from source and pushes them to a registry"
+   ],
+   "answer": 0,
+   "explanation": "EKS runs the Kubernetes control plane; ECS is AWS's own orchestrator, and Fargate is the serverless compute option.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-088",
+   "q": "Which service would a team use to define AWS infrastructure as reusable templates?",
+   "choices": [
+    "AWS CloudFormation",
+    "AWS Elastic Beanstalk",
+    "AWS OpsWorks",
+    "Amazon Lightsail"
+   ],
+   "answer": 0,
+   "explanation": "CloudFormation provisions stacks from declarative JSON/YAML templates; Beanstalk deploys apps with less control.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-089",
+   "q": "What is the purpose of an Elastic Load Balancer?",
+   "choices": [
+    "It caches database query results in memory so repeated reads avoid hitting the database engine",
+    "It distributes incoming application traffic across multiple targets, such as EC2 instances in several AZs",
+    "It translates private IP addresses to public ones so instances can reach the internet for software updates",
+    "It converts inbound HTTPS traffic to HTTP so that application servers never need to handle certificates"
+   ],
+   "answer": 1,
+   "explanation": "ELB spreads load across healthy targets across AZs; caching is ElastiCache, outbound NAT is the NAT gateway.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-090",
+   "q": "Which S3 storage class is designed for long-term archival at the lowest cost, with retrieval in hours?",
+   "choices": [
+    "S3 Standard",
+    "S3 Glacier Instant Retrieval with expedited retrieval permanently enabled",
+    "S3 Glacier Deep Archive",
+    "S3 One Zone-IA"
+   ],
+   "answer": 2,
+   "explanation": "Glacier Deep Archive is the cheapest class for rarely accessed archives with retrieval times up to 12 hours.",
+   "source": "AWS service documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-079",
+   "q": "A developer wants code to run in response to image uploads to S3 without provisioning or managing any servers. Which service is designed for this?",
+   "choices": [
+    "AWS Lambda, invoked directly by S3 event notifications each time a new object lands in the bucket",
+    "Amazon EC2, running a polling loop on a small instance that checks the bucket every few seconds",
+    "AWS Batch, which is designed for large scheduled computing jobs rather than lightweight event triggers",
+    "Amazon ECS on EC2, keeping a container running around the clock just to wait for upload events"
+   ],
+   "answer": 0,
+   "explanation": "Lambda is event-driven and serverless: S3 emits an event per upload and Lambda runs the code with no servers to manage.",
+   "source": "AWS Lambda documentation; CLF-C02 domain 3"
   }
  ]
 }

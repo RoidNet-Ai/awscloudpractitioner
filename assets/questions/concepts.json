@@ -965,6 +965,136 @@
    "answer": 2,
    "explanation": "Reliability design principles include automatically recovering from failure: monitoring KPIs and triggering automated remediation.",
    "source": "AWS Well-Architected reliability pillar; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-071",
+   "q": "Which statement best describes elasticity in the AWS Cloud?",
+   "choices": [
+    "The ability to move workloads between on-premises data centers and AWS without any code changes",
+    "The ability to scale resources out and in automatically to match demand, paying only for what is used",
+    "The ability to store unlimited amounts of data in S3 without provisioning any storage capacity upfront",
+    "The ability to deploy an application to every AWS region with a single click from one console screen"
+   ],
+   "answer": 1,
+   "explanation": "Elasticity means capacity follows demand in both directions automatically; it is distinct from simple scalability.",
+   "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-072",
+   "q": "What is an AWS Availability Zone?",
+   "choices": [
+    "A single rack of servers inside a data center that is isolated for maintenance purposes only",
+    "A geographic area that contains exactly one data center operated jointly with a local telecom partner",
+    "One or more discrete data centers with independent power, cooling and networking within a region",
+    "A content caching location that serves static files to end users with the lowest possible latency"
+   ],
+   "answer": 2,
+   "explanation": "AZs are physically separated, fault-isolated groups of data centers within a region, linked by low-latency networks.",
+   "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-073",
+   "q": "Deploying an application across multiple Availability Zones primarily improves which characteristic?",
+   "choices": [
+    "Fault tolerance and high availability, because the failure of one zone does not take down the application",
+    "Global latency, because users worldwide are automatically routed to the closest zone through a single anycast IP address",
+    "Cost, because cross-zone architectures qualify automatically for multi-zone volume pricing discounts",
+    "Compliance, because regulations require every production workload to span at least two zones by law"
+   ],
+   "answer": 0,
+   "explanation": "Multi-AZ design survives the loss of a whole zone; latency to users is the job of edge services like CloudFront.",
+   "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-074",
+   "q": "What is the AWS Shared Responsibility Model?",
+   "choices": [
+    "AWS secures the cloud infrastructure itself, while the customer secures what they put in the cloud, like data and configuration",
+    "The customer manages all of the physical data centers and server hardware, while AWS secures the guest operating systems and the apps",
+    "AWS and the customer each encrypt half of every object, so neither party alone can ever read the stored data",
+    "Responsibility is assigned per region, with AWS owning security in some regions and customers in others"
+   ],
+   "answer": 0,
+   "explanation": "AWS is responsible for security OF the cloud (hardware, facilities, managed services); the customer for security IN it.",
+   "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-075",
+   "q": "Which pillar of the AWS Well-Architected Framework focuses on recovering from failure and meeting demand?",
+   "choices": [
+    "Performance efficiency",
+    "Reliability",
+    "Operational excellence",
+    "Sustainability"
+   ],
+   "answer": 1,
+   "explanation": "Reliability covers recovery from failure, scaling to demand, and mitigating disruption through design.",
+   "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-076",
+   "q": "What does 'decoupling' components of an application achieve in a cloud architecture?",
+   "choices": [
+    "It removes the need for authentication between services, which simplifies the security review process",
+    "It forces all components to run on one instance, which reduces the total hourly compute cost of the stack",
+    "It guarantees that the application compiles to a single deployable artifact for simpler release management",
+    "It lets components fail, scale and deploy independently, so one failing part does not cascade to the rest"
+   ],
+   "answer": 3,
+   "explanation": "Loose coupling via queues, topics and load balancers isolates failures and lets each tier scale on its own.",
+   "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-077",
+   "q": "Which advantage of cloud computing replaces large upfront capital expenses with variable expenses?",
+   "choices": [
+    "Stop guessing capacity",
+    "Stop guessing capacity for each workload in advance",
+    "Trade capital expense for variable expense",
+    "Increase speed and agility"
+   ],
+   "answer": 2,
+   "explanation": "Pay-as-you-go pricing converts hardware capex into opex; this is one of the six published cloud advantages.",
+   "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-079",
+   "q": "Why does 'going global in minutes' describe an advantage of the AWS Cloud?",
+   "choices": [
+    "Because AWS automatically translates application interfaces into the local language of every region",
+    "Because applications can be deployed to regions around the world quickly, putting them closer to end users",
+    "Because every AWS account includes free international data transfer between all regions by default",
+    "Because AWS negotiates the local telecom licensing required to operate in each country on the user's behalf"
+   ],
+   "answer": 1,
+   "explanation": "New regional deployments take minutes instead of the months of building data centers abroad.",
+   "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-080",
+   "q": "In the Well-Architected Framework, what does the performance efficiency pillar emphasize?",
+   "choices": [
+    "Using the right resource types and evolving choices as new technologies and demand patterns change over time",
+    "Writing all infrastructure as handwritten scripts so engineers fully understand each provisioning step they take",
+    "Keeping every workload on the largest available instance type to eliminate any possibility of bottlenecks ever",
+    "Avoiding managed services so the team controls every performance parameter of the underlying stack itself"
+   ],
+   "answer": 0,
+   "explanation": "Performance efficiency is about selecting and right-sizing resources, then revisiting those choices continuously.",
+   "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-078",
+   "q": "A company must keep its customer data within European borders. Which AWS construct lets it choose where resources physically reside?",
+   "choices": [
+    "AWS Regions, because the customer selects the geographic region where its resources are deployed",
+    "Availability Zones, because each zone sits in a different country and the customer picks the right one",
+    "Edge locations, because cached copies of the data count as the legal storage location for regulators",
+    "AWS Local Zones, because they move all account data closer to the customer's own head office building"
+   ],
+   "answer": 0,
+   "explanation": "Customers choose the region for their resources, and AWS does not move their content out of that region without their action; data residency is a region-level decision.",
+   "source": "AWS global infrastructure documentation; CLF-C02 domain 1"
   }
  ]
 }

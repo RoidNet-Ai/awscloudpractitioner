@@ -620,6 +620,201 @@
    "answer": 1,
    "explanation": "Always Free offers (Lambda 1M requests, DynamoDB 25 GB, etc.) never expire, unlike the 12-month Free Tier tied to sign-up date.",
    "source": "AWS Free Tier documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-046",
+   "q": "Which AWS tool lets a user estimate the monthly cost of a planned architecture before deploying it?",
+   "choices": [
+    "AWS Pricing Calculator",
+    "AWS Cost Explorer",
+    "AWS Budgets",
+    "AWS Cost and Usage Report"
+   ],
+   "answer": 0,
+   "explanation": "The Pricing Calculator models future architectures; Cost Explorer and CUR analyze actual spend, and Budgets alerts on it.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-047",
+   "q": "What is the primary purpose of AWS Budgets?",
+   "choices": [
+    "It terminates running EC2 instances automatically whenever the account exceeds its configured spending limit",
+    "It sets custom cost and usage thresholds and sends alerts when actual or forecasted spend passes them",
+    "It applies reserved instance discounts retroactively to any on-demand usage from the previous month",
+    "It converts all on-demand pricing in the account into Savings Plans automatically at renewal time"
+   ],
+   "answer": 1,
+   "explanation": "Budgets watches costs, usage, and reservation coverage and notifies via email or SNS when thresholds are crossed.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-048",
+   "q": "Which Cost Explorer feature helps a company understand which department drives its AWS bill?",
+   "choices": [
+    "Filtering and grouping costs by cost allocation tags such as Department or Project across time ranges",
+    "It automatically moves resources between accounts so that each department is billed completely separately every month",
+    "Blocking new resource creation for any department whose monthly budget has been fully consumed",
+    "Converting the bill into a single flat charge that is divided evenly between all linked accounts"
+   ],
+   "answer": 0,
+   "explanation": "Activating cost allocation tags and grouping by them in Cost Explorer attributes spend to teams or projects.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-049",
+   "q": "Under the AWS Free Tier, which statement is correct?",
+   "choices": [
+    "All services are free for the first 12 months regardless of how heavily they are used each month",
+    "All services are entirely free for the first 12 months regardless of how heavily they are used during that whole period",
+    "Free Tier usage that exceeds its limits is simply billed at the standard on-demand rates for the service",
+    "The Free Tier requires an annual upfront commitment before any of the free allowances become active"
+   ],
+   "answer": 2,
+   "explanation": "Free Tier has 12-month, Always Free, and trial offers; overage beyond an offer's limits bills at normal rates.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-050",
+   "q": "What does the AWS Cost and Usage Report (CUR) provide?",
+   "choices": [
+    "A real-time dashboard showing the current month's estimated charges with hourly automatic refresh",
+    "The most detailed breakdown of costs and usage, delivered to S3 with line items per resource and tag",
+    "A printable invoice designed for auditors that certifies compliance with financial reporting standards",
+    "A chat-based assistant that answers natural-language questions about the account's historical spending"
+   ],
+   "answer": 1,
+   "explanation": "CUR is the granular billing dataset: resource-level line items with tags, delivered to an S3 bucket daily.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-051",
+   "q": "A company wants a discount in exchange for a 1-year spend commitment that applies across EC2, Fargate and Lambda. Which option fits?",
+   "choices": [
+    "Compute Savings Plans, which apply to EC2, Fargate and Lambda usage in exchange for a $/hour commitment",
+    "Spot Instances, which offer the deepest available discounts in exchange for committing to a year of usage",
+    "Spot Instances, which offer the deepest discounts in exchange for committing to a full year of usage",
+    "Dedicated Hosts, which reduce hourly rates whenever physical servers are booked for one or three years"
+   ],
+   "answer": 0,
+   "explanation": "Compute Savings Plans are the flexible option covering EC2, Fargate and Lambda; EC2 Instance Savings Plans cover EC2 only.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-052",
+   "q": "What is the benefit of Consolidated Billing in AWS Organizations?",
+   "choices": [
+    "It merges all member accounts into one account so that IAM permissions only need configuring once",
+    "It combines usage across accounts for volume discounts and presents one bill, while keeping accounts separate",
+    "It merges all the member accounts into a single account so that IAM permissions only need configuring once for everyone",
+    "It moves all data into a single region, which eliminates cross-region data transfer charges entirely"
+   ],
+   "answer": 1,
+   "explanation": "Consolidated Billing aggregates usage for better tiered pricing and RI/Savings Plan sharing, with one payer bill.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-053",
+   "q": "Which support plan level includes access to a Technical Account Manager (TAM)?",
+   "choices": [
+    "Developer",
+    "Business",
+    "Enterprise On-Ramp",
+    "Enterprise"
+   ],
+   "answer": 3,
+   "explanation": "A designated TAM comes with Enterprise Support (and Enterprise On-Ramp); Developer and Business do not include one.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-054",
+   "q": "What can AWS Trusted Advisor do for cost optimization?",
+   "choices": [
+    "It rewrites application code so that expensive API calls are replaced with cheaper alternatives automatically",
+    "It flags idle and underutilized resources, such as unattached EBS volumes and low-utilization EC2 instances",
+    "It purchases reserved capacity on the customer's behalf whenever utilization crosses a threshold value",
+    "It negotiates private pricing agreements with AWS sales for any account that exceeds $10,000 per month"
+   ],
+   "answer": 1,
+   "explanation": "Trusted Advisor's cost checks surface idle load balancers, unattached volumes, underused instances and reservation gaps.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-055",
+   "q": "Which EC2 pricing model offers the largest potential discount in exchange for accepting interruptions?",
+   "choices": [
+    "On-Demand Instances",
+    "Reserved Instances",
+    "Spot Instances",
+    "Dedicated Instances"
+   ],
+   "answer": 2,
+   "explanation": "Spot uses spare capacity at up to 90% off but can be reclaimed with a two-minute warning.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-056",
+   "q": "A workload runs steadily, 24/7, and cannot tolerate interruption. Which purchasing option usually minimizes cost?",
+   "choices": [
+    "On-Demand Instances, because avoiding commitment keeps the flexibility to stop the workload at any moment",
+    "On-Demand Instances, because avoiding any long-term commitment keeps the flexibility to stop the workload at any time",
+    "Savings Plans or Reserved Instances, because committed use discounts apply to exactly this kind of steady usage",
+    "Dedicated Hosts, because per-socket licensing discounts outweigh any commitment discounts for steady loads"
+   ],
+   "answer": 2,
+   "explanation": "Steady, always-on usage is the textbook case for 1- or 3-year commitments: Savings Plans or Standard RIs.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-057",
+   "q": "Where can a customer view service-by-service charges and download invoices for the current account?",
+   "choices": [
+    "The AWS Billing and Cost Management console",
+    "The AWS Systems Manager console, inside the account's primary region",
+    "The AWS Service Catalog console",
+    "The AWS Systems Manager console"
+   ],
+   "answer": 0,
+   "explanation": "The Billing console shows payments, invoices, and the per-service breakdown of the month's charges.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-058",
+   "q": "What is a cost allocation tag?",
+   "choices": [
+    "A tag that AWS generates automatically for every resource so that no manual tagging is ever required",
+    "A tag, activated in the Billing console, whose values appear as dimensions in Cost Explorer and the CUR",
+    "A tag that enforces a hard spending limit on any resource carrying it, terminating the resource at that threshold",
+    "A tag that marks resources as production so that support cases about them receive faster responses"
+   ],
+   "answer": 1,
+   "explanation": "User-defined or AWS-generated tags must be activated before they show up as cost breakdown dimensions.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-059",
+   "q": "Which statement about AWS data transfer pricing is generally true?",
+   "choices": [
+    "Inbound data transfer from the internet is free, while outbound transfer to the internet is charged",
+    "Outbound data transfer to the internet is free below 100 TB per month for every account by default",
+    "Data transfer between two regions is always free as long as both regions belong to the same account",
+    "All data transfer, in any direction and between any services, is billed at a single flat global rate"
+   ],
+   "answer": 0,
+   "explanation": "Ingress is free; egress to the internet and most inter-region/inter-AZ traffic carries per-GB charges.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-060",
+   "q": "A startup wants its developers to try many AWS services at no charge within limits. What should it use?",
+   "choices": [
+    "AWS Activate credits combined with the Free Tier, while monitoring usage with Budgets alerts to stay safe",
+    "An Enterprise Support contract, because it waives all experimentation charges for the account during the first quarter",
+    "Reserved Instances across every service, because their commitment locks in a permanent zero price tier",
+    "A second payer account, because AWS never bills accounts that are linked below a parent organization"
+   ],
+   "answer": 0,
+   "explanation": "Free Tier allowances plus Activate credits cover experimentation; Budgets alerts prevent surprise overage.",
+   "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
   }
  ]
 }
