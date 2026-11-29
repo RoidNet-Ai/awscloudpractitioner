@@ -1410,7 +1410,7 @@
     "Copying a stack's resources into another Region for disaster recovery purposes"
    ],
    "answer": 0,
-   "explanation": "Change sets preview planned modifications before execution.",
+   "explanation": "Change sets show exactly which resources CloudFormation will add, change or replace before you execute, so a risky update (like one that replaces a database) is caught in review instead of in production.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
   {
@@ -1555,6 +1555,356 @@
    "answer": 0,
    "explanation": "Kinesis is the streaming data platform for real-time ingestion and analytics.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-124",
+   "q": "A workload is memory-bound: a large in-memory analytics job. Which EC2 instance family is built for this?",
+   "choices": [
+    "T (burstable)",
+    "C (compute optimized)",
+    "R (memory optimized)",
+    "M (general purpose)"
+   ],
+   "answer": 2,
+   "explanation": "R-family instances carry high memory-to-CPU ratios for in-memory databases and analytics. C optimizes CPU, T is low-cost burstable baseline and M is balanced.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EC2 instance families)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-125",
+   "q": "Which EC2 purchasing option offers the deepest discounts for interruptible, flexible batch work?",
+   "choices": [
+    "On-Demand",
+    "Spot Instances",
+    "Dedicated Hosts",
+    "Reserved Instances"
+   ],
+   "answer": 1,
+   "explanation": "Spot buys spare EC2 capacity at up to 90% off, but AWS can reclaim it with a two-minute warning, so it fits fault-tolerant, interruptible workloads like batch rendering or CI fleets.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EC2 purchasing: Spot)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-126",
+   "q": "Why would a company choose EC2 Dedicated Hosts despite the higher price?",
+   "choices": [
+    "Faster networking than shared tenancy",
+    "Compliance and bring-your-own-license needs that require visibility of physical sockets and cores",
+    "Automatic cost savings versus On-Demand",
+    "They include free EBS storage"
+   ],
+   "answer": 1,
+   "explanation": "Dedicated Hosts give a physical server to one customer, enabling per-socket/per-core licenses (Windows, Oracle) and compliance controls. Dedicated Instances isolate tenancy but hide the physical topology.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EC2 tenancy: Dedicated Hosts)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-127",
+   "q": "What does an Amazon Machine Image (AMI) contain?",
+   "choices": [
+    "Only the instance's user data script",
+    "A template: OS, pre-installed software and configuration used to launch instances",
+    "The instance's live memory state",
+    "A snapshot of the VPC settings"
+   ],
+   "answer": 1,
+   "explanation": "An AMI bundles the root volume template (OS and software), launch permissions and block device mapping. Launching from one AMI produces identical instances, which is what makes fleets reproducible.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EC2: AMIs)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-128",
+   "q": "Which EBS volume type should back a latency-critical database needing sustained 20,000+ IOPS?",
+   "choices": [
+    "gp3 (general purpose SSD)",
+    "io2 Block Express (provisioned IOPS SSD)",
+    "st1 (throughput HDD)",
+    "sc1 (cold HDD)"
+   ],
+   "answer": 1,
+   "explanation": "Provisioned IOPS SSD (io2/io1) is the only EBS family engineered for sustained tens of thousands of IOPS per volume. gp3 caps at 16,000 IOPS and HDD types are throughput, not IOPS, oriented.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EBS volume types)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-129",
+   "q": "How do EBS snapshots stored in S3 keep backup costs down?",
+   "choices": [
+    "They compress data with a proprietary codec",
+    "They delete blocks older than 30 days automatically",
+    "Only the first snapshot is full; later snapshots store just the blocks changed since the previous one",
+    "They store only metadata"
+   ],
+   "answer": 2,
+   "explanation": "EBS snapshots are incremental: each new snapshot copies only blocks modified since the last one, while still presenting a complete point-in-time volume for restores.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EBS snapshots)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-130",
+   "q": "A regulator requires that archived logs cannot be deleted or overwritten for seven years, even by admins. Which S3 feature enforces this?",
+   "choices": [
+    "S3 Versioning",
+    "S3 Object Lock (WORM)",
+    "S3 Lifecycle rules",
+    "Bucket encryption"
+   ],
+   "answer": 1,
+   "explanation": "Object Lock enforces write-once-read-many with retention periods and legal holds; in compliance mode nobody, including the root user, can delete or alter objects before the retention date.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (S3 Object Lock)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-131",
+   "q": "What does S3 Cross-Region Replication (CRR) provide?",
+   "choices": [
+    "Faster uploads from anywhere",
+    "Automatic, asynchronous copying of objects to a bucket in another Region",
+    "A global namespace for all buckets",
+    "Cheaper storage than Standard-IA"
+   ],
+   "answer": 1,
+   "explanation": "CRR continuously replicates new objects to a destination bucket in a different Region, used for compliance distance, latency and disaster recovery. Versioning must be enabled on both buckets.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (S3 replication)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-132",
+   "q": "How can a mobile app let one user download one specific private S3 object without any AWS credentials?",
+   "choices": [
+    "Make the bucket public for a minute",
+    "Share the IAM access key scoped to that object",
+    "Move the object to a public Region",
+    "Issue a presigned URL granting temporary access to that object"
+   ],
+   "answer": 3,
+   "explanation": "A presigned URL embeds a time-limited signature authorizing one operation on one object. The bucket stays private and the link expires, avoiding credential distribution entirely.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (S3 presigned URLs)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-133",
+   "q": "Which S3 Glacier retrieval option brings an archive back in minutes at the highest per-GB retrieval cost?",
+   "choices": [
+    "Bulk",
+    "Standard",
+    "Expedited",
+    "Instant"
+   ],
+   "answer": 2,
+   "explanation": "Glacier retrievals trade speed for price: Expedited returns data in 1-5 minutes, Standard in 3-5 hours and Bulk in 5-12 hours at the lowest cost.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (S3 Glacier retrievals)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-134",
+   "q": "A genomics pipeline needs sub-millisecond, high-throughput POSIX file storage feeding thousands of compute nodes, linked to S3. Which service?",
+   "choices": [
+    "Amazon EFS",
+    "Amazon FSx for Lustre",
+    "Amazon EBS io2",
+    "AWS Storage Gateway"
+   ],
+   "answer": 1,
+   "explanation": "FSx for Lustre delivers the extreme throughput and IOPS of the Lustre parallel file system, with native S3 integration, and is the standard choice for HPC and ML training sets.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (FSx for Lustre)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-135",
+   "q": "How do RDS Multi-AZ and read replicas differ in purpose?",
+   "choices": [
+    "They are identical features with two names",
+    "Multi-AZ is for disaster recovery (synchronous standby, automatic failover); read replicas scale read traffic (asynchronous, promotable)",
+    "Read replicas protect against AZ failure; Multi-AZ speeds reads",
+    "Multi-AZ works only for Aurora"
+   ],
+   "answer": 1,
+   "explanation": "Multi-AZ keeps a synchronous standby in another AZ purely for availability; it never serves traffic. Read replicas are asynchronous copies that answer read queries and can be promoted to standalone instances.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (RDS: Multi-AZ vs read replicas)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-136",
+   "q": "A startup's traffic is spiky and unpredictable; some hours see 10 requests, others 10,000. Which DynamoDB capacity mode avoids both throttling and over-provisioning?",
+   "choices": [
+    "Provisioned with fixed WCU/RCU",
+    "On-demand",
+    "Reserved capacity",
+    "Warm standby"
+   ],
+   "answer": 1,
+   "explanation": "On-demand mode scales read/write capacity instantly with traffic and charges per request, ideal for unknown or spiky workloads. Provisioned mode with auto scaling fits steadier, predictable traffic at lower unit cost.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (DynamoDB capacity modes)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-137",
+   "q": "A leaderboard service reads the same hot keys from DynamoDB millions of times per second and needs microsecond response. What should be added?",
+   "choices": [
+    "A read replica",
+    "DynamoDB Accelerator (DAX)",
+    "A global table",
+    "An SQS buffer"
+   ],
+   "answer": 1,
+   "explanation": "DAX is the fully managed, write-through in-memory cache for DynamoDB, cutting read latency from milliseconds to microseconds and offloading hot-key traffic without application changes.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (DynamoDB: DAX)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-138",
+   "q": "An application load balancer and a network load balancer both front services. What is the core difference?",
+   "choices": [
+    "ALB routes on HTTP content (paths, hosts, headers) at layer 7; NLB forwards TCP/UDP at layer 4 with ultra-low latency and static IPs",
+    "NLB only works for databases",
+    "ALB is cheaper for raw TCP",
+    "NLB terminates TLS only"
+   ],
+   "answer": 0,
+   "explanation": "ALB understands HTTP and can route /api to one target group and /img to another. NLB operates at connection level, preserving source IPs and handling millions of connections with static IPs per AZ.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (ELB: ALB vs NLB)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-139",
+   "q": "Users in Istanbul should resolve the app's DNS name to the Frankfurt endpoint and users in Tokyo to the Singapore one. Which Route 53 routing policy does this?",
+   "choices": [
+    "Simple routing",
+    "Weighted routing",
+    "Latency-based routing",
+    "Failover routing"
+   ],
+   "answer": 2,
+   "explanation": "Latency-based routing answers queries with the Region that historically gives each resolver the lowest latency. Geolocation routes by user country/continent instead; weighted splits by percentage.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (Route 53 routing policies)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-140",
+   "q": "In SQS, what does the visibility timeout control?",
+   "choices": [
+    "How long a message stays in the queue",
+    "How long a message stays hidden from other consumers after one consumer picks it up",
+    "The maximum message size",
+    "How long the queue retains deleted messages"
+   ],
+   "answer": 1,
+   "explanation": "After a ReceiveMessage, the message becomes invisible for the visibility timeout so other consumers do not duplicate work; if it is not deleted in time it reappears for redelivery.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (SQS: visibility timeout)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-141",
+   "q": "Messages keep failing processing after five attempts. Where should they go so they stop blocking the queue but stay available for inspection?",
+   "choices": [
+    "Back to the front of the queue",
+    "A dead-letter queue",
+    "An SNS topic",
+    "CloudWatch Events only"
+   ],
+   "answer": 1,
+   "explanation": "A dead-letter queue receives messages that exceed their maximum receive count, isolating poison messages so the main queue keeps flowing while engineers analyze the failures.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (SQS: dead-letter queues)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-142",
+   "q": "A marketing team needs to send bulk and transactional email without running mail servers. Which AWS service fits?",
+   "choices": [
+    "Amazon SNS",
+    "Amazon SES",
+    "Amazon Connect",
+    "Amazon Chime"
+   ],
+   "answer": 1,
+   "explanation": "Simple Email Service sends and receives email at scale with deliverability tooling, dedicated IPs and bounce/complaint tracking. SNS is pub/sub notification, not a general email platform.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (Amazon SES)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-143",
+   "q": "Which AWS service builds a cloud-based customer contact center with phone, chat and routing, without telephony infrastructure?",
+   "choices": [
+    "Amazon Connect",
+    "Amazon WorkSpaces",
+    "Amazon Pinpoint",
+    "AWS Direct Connect"
+   ],
+   "answer": 0,
+   "explanation": "Amazon Connect is the omnichannel cloud contact center: flows for calls and chat, queues, agent workspaces and integrations, priced per minute of use with no PBX hardware.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (Amazon Connect)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-144",
+   "q": "A microservices app has a latency problem but logs show healthy components. Which service traces one request end to end across all services?",
+   "choices": [
+    "Amazon CloudWatch metrics",
+    "AWS X-Ray",
+    "AWS CloudTrail",
+    "VPC Flow Logs"
+   ],
+   "answer": 1,
+   "explanation": "X-Ray instruments requests as they cross services, producing a service map and trace timeline that exposes which hop adds latency or errors, something per-component metrics cannot show.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (observability: X-Ray)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-145",
+   "q": "Auditors ask: what did this S3 bucket's policy look like on March 3, and what changed since? Which service answers it?",
+   "choices": [
+    "AWS CloudTrail",
+    "AWS Config",
+    "Amazon Inspector",
+    "AWS Artifact"
+   ],
+   "answer": 1,
+   "explanation": "AWS Config records resource configuration history and timeline, so you can diff a resource's state between dates and evaluate rules like 'buckets must not be public'. CloudTrail records API calls, not full state history.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (governance: AWS Config)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-146",
+   "q": "Which service uses OCR plus ML to extract printed text, handwriting, tables and form fields from scanned documents?",
+   "choices": [
+    "Amazon Comprehend",
+    "Amazon Textract",
+    "Amazon Rekognition",
+    "Amazon Transcribe"
+   ],
+   "answer": 1,
+   "explanation": "Textract goes beyond plain OCR: it understands document structure, returning key-value pairs from forms and rows from tables. Comprehend analyzes the meaning of text after it is extracted.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (AI services: Textract)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-147",
+   "q": "A call center wants searchable text from recorded support calls. Which service converts the audio to text with speaker labeling?",
+   "choices": [
+    "Amazon Polly",
+    "Amazon Lex",
+    "Amazon Transcribe",
+    "Amazon Translate"
+   ],
+   "answer": 2,
+   "explanation": "Transcribe is speech-to-text with speaker diarization, channel separation, custom vocabularies and PII redaction. Polly does the reverse (text to speech) and Translate converts between languages.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (AI services: Transcribe)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-148",
+   "q": "A product team wants to add a generative-AI feature using foundation models from several providers through one managed API, without training models. Which service?",
+   "choices": [
+    "Amazon SageMaker",
+    "Amazon Bedrock",
+    "Amazon Lex",
+    "AWS Glue"
+   ],
+   "answer": 1,
+   "explanation": "Bedrock is the serverless gateway to foundation models (Amazon and partners) via one API, with fine-tuning, knowledge bases (RAG) and agents. SageMaker is the full ML build/train/deploy platform instead.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (AI services: Bedrock)",
+   "sh": "ok"
   }
  ]
 }

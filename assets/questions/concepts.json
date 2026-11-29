@@ -1420,6 +1420,356 @@
    "answer": 0,
    "explanation": "Cloud agility is the speed of provisioning and experimenting versus hardware procurement lead times.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-108",
+   "q": "Which disaster recovery strategy keeps only data and core templates replicated, provisioning the whole environment from scratch when disaster strikes?",
+   "choices": [
+    "Pilot light",
+    "Backup and restore",
+    "Warm standby",
+    "Multi-site active-active"
+   ],
+   "answer": 1,
+   "explanation": "Backup and restore keeps only backups off-site and rebuilds everything at recovery time: cheapest option, but the slowest RTO. Pilot light at least keeps minimal core components (like databases) running.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (DR strategies)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-109",
+   "q": "What does the pilot light DR strategy keep running in the recovery Region?",
+   "choices": [
+    "The full production stack at reduced scale",
+    "Nothing but backups",
+    "Minimal critical components such as databases, with servers off until failover",
+    "A live duplicate of everything serving traffic"
+   ],
+   "answer": 2,
+   "explanation": "Pilot light replicates data and keeps the critical core (e.g. database replication) always on; application servers are pre-configured but stopped and scale up at failover. Faster than backup-and-restore, cheaper than warm standby.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (DR strategies)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-110",
+   "q": "Which DR approach serves live traffic from two or more Regions simultaneously and fails over almost instantly?",
+   "choices": [
+    "Backup and restore",
+    "Pilot light",
+    "Warm standby",
+    "Multi-site active-active"
+   ],
+   "answer": 3,
+   "explanation": "Active-active runs production in multiple Regions at once, so a Region loss just shifts traffic via Route 53 or Global Accelerator with near-zero RTO and RPO, at the highest cost and complexity.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (DR strategies)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-111",
+   "q": "A bank needs a private, consistent-bandwidth link between its data center and AWS, bypassing the public internet. Which service provides it?",
+   "choices": [
+    "AWS VPN",
+    "AWS Direct Connect",
+    "An internet gateway",
+    "AWS PrivateLink"
+   ],
+   "answer": 1,
+   "explanation": "Direct Connect is a dedicated physical connection from the customer's facility to AWS, giving consistent latency and bandwidth and often lower data-transfer costs than internet VPN.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (hybrid connectivity: Direct Connect)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-112",
+   "q": "A company has 40 VPCs plus an on-prem network and wants any-to-any routing without a mesh of peering links. Which service simplifies this?",
+   "choices": [
+    "VPC peering",
+    "AWS Transit Gateway",
+    "A NAT gateway",
+    "An internet gateway"
+   ],
+   "answer": 1,
+   "explanation": "Transit Gateway is a hub that connects VPCs, VPNs and Direct Connect with transitive routing, replacing an unmanageable full mesh of peering connections.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (networking: Transit Gateway)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-113",
+   "q": "VPC A peers with VPC B, and VPC B peers with VPC C. Can A reach C through B?",
+   "choices": [
+    "Yes, peering is transitive",
+    "Yes, if routes exist",
+    "No, VPC peering is non-transitive; A needs its own peering or a Transit Gateway",
+    "Only with a NAT instance in B"
+   ],
+   "answer": 2,
+   "explanation": "VPC peering is strictly point-to-point: B will not forward traffic between its peers. At scale this forces either many peering links or a hub like Transit Gateway.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (networking: VPC peering)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-114",
+   "q": "What does a NAT gateway allow instances in a private subnet to do?",
+   "choices": [
+    "Receive inbound connections from the internet",
+    "Initiate outbound internet connections while staying unreachable from outside",
+    "Resolve DNS names only",
+    "Get public IP addresses automatically"
+   ],
+   "answer": 1,
+   "explanation": "NAT gateways translate outbound traffic from private instances so they can fetch updates and reach APIs, while the internet has no route back in. Bastion hosts and load balancers serve the inbound direction.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (VPC: NAT gateway)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-115",
+   "q": "What technically makes a VPC subnet 'public'?",
+   "choices": [
+    "It contains a NAT gateway",
+    "Its name contains the word public",
+    "Its route table has a default route to an internet gateway",
+    "It uses public IPv4 ranges"
+   ],
+   "answer": 2,
+   "explanation": "A subnet is public only because its route table sends 0.0.0.0/0 to an internet gateway. Nothing else about the subnet itself differs; private subnets lack that route.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (VPC: subnets and routing)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-116",
+   "q": "Why would you allocate an Elastic IP address for an EC2 instance?",
+   "choices": [
+    "It doubles the instance's bandwidth",
+    "It is free in all configurations",
+    "It encrypts traffic to the instance",
+    "It gives a static public IPv4 address that survives instance stop/start and can be remapped"
+   ],
+   "answer": 3,
+   "explanation": "Default public IPs change when an instance stops; an Elastic IP is a static, account-owned address you can remap to another instance during failover. AWS charges for idle Elastic IPs.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EC2 networking: Elastic IP)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-117",
+   "q": "A video platform wants traffic to enter the AWS network at the nearest edge and ride the AWS backbone to the app, improving jitter and latency. Which service?",
+   "choices": [
+    "Amazon CloudFront",
+    "AWS Global Accelerator",
+    "AWS Direct Connect",
+    "Amazon Route 53"
+   ],
+   "answer": 1,
+   "explanation": "Global Accelerator gives static anycast entry IPs and routes users onto the AWS backbone at the closest edge, unlike CloudFront which caches content. It suits non-HTTP and latency-sensitive workloads.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (edge services: Global Accelerator)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-118",
+   "q": "A game studio needs single-digit-millisecond latency from AWS compute to mobile users in a specific metro area. Which infrastructure option embeds AWS services inside the carrier network there?",
+   "choices": [
+    "AWS Local Zones only",
+    "AWS Wavelength Zones",
+    "AWS Outposts",
+    "A second Availability Zone"
+   ],
+   "answer": 1,
+   "explanation": "Wavelength Zones place AWS compute and storage inside telecom carriers' 5G networks at the metro edge, cutting the last-mile latency for mobile and edge applications.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (edge infrastructure: Wavelength)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-119",
+   "q": "Which option runs genuine AWS services (EC2, S3, even EKS) on hardware installed in the customer's own data center, managed by AWS?",
+   "choices": [
+    "AWS Outposts",
+    "AWS Snowball Edge",
+    "AWS Local Zones",
+    "VMware Cloud on any laptop"
+   ],
+   "answer": 0,
+   "explanation": "Outposts is AWS-designed hardware racked on-premises, running native AWS APIs and services with the same console, for workloads that must stay local for latency or residency reasons.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (hybrid: Outposts)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-120",
+   "q": "Which practices does the Well-Architected sustainability pillar actually recommend?",
+   "choices": [
+    "Always choosing the biggest instances for headroom",
+    "Matching demand with efficient services, rightsizing, and using managed services that share infrastructure",
+    "Keeping all data forever to avoid recomputation",
+    "Running everything in one Region"
+   ],
+   "answer": 1,
+   "explanation": "Sustainability guidance: understand impact, set goals, maximize utilization, adopt efficient hardware/services, reduce downstream impact of devices. Rightsizing and managed services directly cut energy per unit of work.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (Well-Architected: sustainability)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-121",
+   "q": "In the operational excellence pillar, what role do runbooks and playbooks serve?",
+   "choices": [
+    "They document the org chart for auditors",
+    "They capture repeatable procedures for operations and incident response, kept current and tested",
+    "They replace monitoring entirely",
+    "They are marketing documents for stakeholders"
+   ],
+   "answer": 1,
+   "explanation": "OpEx pillar practices include performing operations as code and annotating documentation: runbooks describe routine procedures, playbooks describe incident responses, and both are exercised regularly.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (Well-Architected: operational excellence)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-122",
+   "q": "An SDK call to an AWS API fails with a throttling error. What is the recommended retry behavior?",
+   "choices": [
+    "Retry immediately in a tight loop",
+    "Give up after the first failure",
+    "Retry with exponential backoff and jitter",
+    "Switch to a different Region for every retry"
+   ],
+   "answer": 2,
+   "explanation": "Exponential backoff with jitter spaces retries at growing, randomized intervals, letting the throttled service recover and avoiding a thundering-herd of synchronized retries from many clients.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (reliability: retry behavior)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-123",
+   "q": "A team replaces servers at every deployment instead of patching them in place, rolling back by redeploying the previous image. What is this practice called?",
+   "choices": [
+    "Mutable infrastructure",
+    "Immutable infrastructure",
+    "Hot patching",
+    "Configuration drift"
+   ],
+   "answer": 1,
+   "explanation": "Immutable infrastructure never modifies running servers: changes ship as new images/instances, making deployments repeatable, drift impossible and rollback a redeploy of the old artifact.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (deployment: immutable infrastructure)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-124",
+   "q": "In a blue/green deployment on AWS, what happens at the moment of release?",
+   "choices": [
+    "Users are migrated gradually over weeks",
+    "Traffic switches from the old (blue) environment to the new (green) one, keeping blue alive for instant rollback",
+    "The old environment is deleted first",
+    "DNS is flushed worldwide"
+   ],
+   "answer": 1,
+   "explanation": "Blue/green keeps both environments; the cutover flips traffic (via DNS, load balancer or routing) to green. Any problem means switching back to the untouched blue environment immediately.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (deployment: blue/green)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-125",
+   "q": "In AWS Organizations, what does a service control policy (SCP) do?",
+   "choices": [
+    "It grants permissions to IAM users",
+    "It sets the maximum available permissions for member accounts, acting as a guardrail",
+    "It encrypts the root account",
+    "It consolidates billing only"
+   ],
+   "answer": 1,
+   "explanation": "SCPs are guardrails applied to organizational units or accounts: even the account's IAM policies cannot exceed what the SCP allows. SCPs never grant permissions on their own.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (Organizations: SCPs)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-126",
+   "q": "Why do AWS best practices recommend separate accounts for production and development instead of one big account?",
+   "choices": [
+    "Extra accounts are free of any charges",
+    "Isolation: blast radius, billing clarity, quotas and SCP guardrails per account",
+    "It doubles the service quotas automatically",
+    "One account cannot hold two VPCs"
+   ],
+   "answer": 1,
+   "explanation": "Account-level isolation limits security blast radius, separates cost reporting, avoids quota contention and lets Organizations apply different guardrails per environment.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (multi-account strategy)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-127",
+   "q": "Why does a tagging strategy (cost-center, owner, environment tags) matter for cloud management?",
+   "choices": [
+    "Tags encrypt resources at rest",
+    "Tags speed up API calls",
+    "Tags make resources attributable for cost allocation, automation and access policies",
+    "Tags replace the need for IAM"
+   ],
+   "answer": 2,
+   "explanation": "Consistent tags let Cost Explorer split spend by team or product, let automation find resources (stop dev at night), and let IAM policies scope by tag. Untagged resources become unattributable spend.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (governance: tagging)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-128",
+   "q": "A launch fails because the account hit its default limit of 5 Elastic IPs per Region. What could have prevented this?",
+   "choices": [
+    "Nothing; limits are absolute",
+    "Buying a support plan after the failure",
+    "Monitoring service quotas and requesting an increase before the launch",
+    "Using a second AWS account immediately"
+   ],
+   "answer": 2,
+   "explanation": "Most service quotas are soft limits: Service Quotas console and Trusted Advisor show current usage, and increases are requested ahead of need. Some quotas are hard, but the EIP one is adjustable.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (service quotas)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-129",
+   "q": "Which AWS tool models the cost of a planned architecture (instances, storage, transfer) before you build it?",
+   "choices": [
+    "AWS Cost Explorer",
+    "AWS Budgets",
+    "AWS Pricing Calculator",
+    "AWS Cost and Usage Report"
+   ],
+   "answer": 2,
+   "explanation": "The Pricing Calculator produces estimates for planned services. Cost Explorer and CUR analyze actual spend after the fact, and Budgets alert on thresholds.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (cost tools: Pricing Calculator)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-130",
+   "q": "What does the Business support plan add over Developer support?",
+   "choices": [
+    "A dedicated Technical Account Manager",
+    "24/7 phone/chat access to Cloud Support Engineers and full Trusted Advisor checks",
+    "Concierge billing team access",
+    "Infrastructure event management"
+   ],
+   "answer": 1,
+   "explanation": "Business adds 24/7 human support by phone/chat/email, production-impairing response targets and the full Trusted Advisor check set. The TAM, concierge and IEM features belong to Enterprise.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (support plans)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-131",
+   "q": "Who can open technical support cases, and what response do they get, on the Developer support plan?",
+   "choices": [
+    "Unlimited contacts, 1-hour responses",
+    "One primary contact, business-hours email with guidance targets under 24 hours",
+    "Nobody; it is forum-only",
+    "The whole company, 15-minute responses"
+   ],
+   "answer": 1,
+   "explanation": "Developer allows one named contact to open cases during business hours by email, aimed at non-production experimentation. Production workloads belong on Business or Enterprise.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (support plans: Developer)",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-132",
+   "q": "A billing script deletes a snapshot, and the API allows an accidental second delete call without error. Which design property makes retries and duplicates safe here?",
+   "choices": [
+    "Eventual consistency",
+    "Idempotency",
+    "Loose coupling",
+    "Polyglot persistence"
+   ],
+   "answer": 1,
+   "explanation": "An idempotent operation has the same end state no matter how many times it runs, so retried or duplicated API calls are safe. AWS SDKs use client tokens to make create calls idempotent too.",
+   "source": "AWS Certified Cloud Practitioner CLF-C02 domain (design: idempotency)",
+   "sh": "ok"
   }
  ]
 }
