@@ -490,6 +490,136 @@
    "explanation": "Billing metrics live in CloudWatch (us-east-1); an alarm on EstimatedCharges notifies via SNS.",
    "source": "AWS CloudWatch billing alarm documentation; CLF-C02 guide",
    "sh": "ok"
+  },
+  {
+   "id": "aw-b-036",
+   "q": "Why might a company choose EC2 Dedicated Hosts?",
+   "choices": [
+    "Cheapest compute",
+    "To use existing per-socket or per-core software licenses (BYOL) and meet compliance needs for physical isolation",
+    "Automatic scaling",
+    "Free support"
+   ],
+   "answer": 0,
+   "explanation": "Dedicated Hosts give visibility and control over physical socket/core placement, required by some licenses (Windows, Oracle).",
+   "source": "AWS EC2 Dedicated Hosts pricing; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-037",
+   "q": "Beyond storage per GB, what does S3 charge for?",
+   "choices": [
+    "Nothing else",
+    "Requests (PUT/GET), retrieval fees on cold classes and data transfer out",
+    "CPU seconds",
+    "Users"
+   ],
+   "answer": 1,
+   "explanation": "S3 bills storage, request counts, retrieval/early-deletion fees on infrequent classes, and egress - which is why lifecycle design matters.",
+   "source": "AWS S3 pricing; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-038",
+   "q": "How is AWS Lambda billed?",
+   "choices": [
+    "Per hour of uptime",
+    "Per request plus compute duration measured in GB-seconds",
+    "Per server",
+    "Flat monthly fee"
+   ],
+   "answer": 2,
+   "explanation": "Lambda charges per request and per millisecond of execution scaled by allocated memory; idle time costs nothing.",
+   "source": "AWS Lambda pricing; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-039",
+   "q": "What is the key difference between Savings Plans and Reserved Instances?",
+   "choices": [
+    "They are identical",
+    "Savings Plans commit to a dollar-per-hour spend across compute usage; RIs reserve specific instance attributes",
+    "RIs are cheaper always",
+    "Savings Plans require hardware"
+   ],
+   "answer": 3,
+   "explanation": "Savings Plans trade instance specificity for flexibility: a $/hour commitment applies across instance families, sizes, regions and even Lambda/Fargate (Compute SP).",
+   "source": "AWS Savings Plans documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-040",
+   "q": "Is data transfer between Availability Zones in the same Region free?",
+   "choices": [
+    "Always free",
+    "No - cross-AZ data transfer is billed in each direction, which influences architecture design",
+    "Only at night",
+    "Only with a support plan"
+   ],
+   "answer": 0,
+   "explanation": "Intra-region cross-AZ traffic incurs per-GB charges both ways; chatty multi-AZ designs should account for it.",
+   "source": "AWS EC2 data transfer pricing; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-041",
+   "q": "Which AWS tool models the total cost of moving on-premises workloads to AWS, comparing current costs to projected cloud costs?",
+   "choices": [
+    "AWS Pricing Calculator",
+    "Migration Evaluator (formerly TSO)",
+    "AWS Budgets",
+    "Cost Explorer"
+   ],
+   "answer": 1,
+   "explanation": "Migration Evaluator inventories on-prem estates and projects the AWS total cost of ownership; Pricing Calculator estimates a planned architecture.",
+   "source": "AWS Migration Evaluator documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-042",
+   "q": "How does S3 Standard's tiered pricing work as usage grows?",
+   "choices": [
+    "Price per GB increases",
+    "Per-GB price drops at higher storage tiers within the month",
+    "Pricing is flat",
+    "It becomes free"
+   ],
+   "answer": 2,
+   "explanation": "S3 Standard is tiered: the per-GB rate steps down as monthly volume crosses thresholds (e.g. past 50 TB, 500 TB).",
+   "source": "AWS S3 pricing; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-043",
+   "q": "Which Support plan guarantees a response within one hour for a production system down, and within 15 minutes for business-critical?",
+   "choices": [
+    "Basic",
+    "Developer",
+    "Business (1 hour) and Enterprise (15 minutes for business-critical)",
+    "None"
+   ],
+   "answer": 3,
+   "explanation": "Business support targets <1 hour for production-down; Enterprise adds a 15-minute target for business-critical and a TAM.",
+   "source": "AWS Support plans comparison; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-044",
+   "q": "Which service uses machine learning to detect unusual spend and alert you automatically?",
+   "choices": [
+    "AWS Cost Anomaly Detection",
+    "Amazon Macie",
+    "AWS Shield",
+    "Amazon Inspector"
+   ],
+   "answer": 0,
+   "explanation": "Cost Anomaly Detection (part of Cost Explorer) learns spend patterns and notifies on unexpected changes with root-cause hints.",
+   "source": "AWS Cost Anomaly Detection documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-045",
+   "q": "What does the 'Always Free' tier category mean?",
+   "choices": [
+    "Free for 12 months",
+    "Selected services stay free each month up to set limits, with no expiry - e.g. 1M Lambda requests",
+    "Free forever with no limits",
+    "Only for students"
+   ],
+   "answer": 1,
+   "explanation": "Always Free offers (Lambda 1M requests, DynamoDB 25 GB, etc.) never expire, unlike the 12-month Free Tier tied to sign-up date.",
+   "source": "AWS Free Tier documentation; CLF-C02 domain 4"
   }
  ]
 }

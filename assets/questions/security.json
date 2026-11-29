@@ -451,16 +451,16 @@
   },
   {
    "id": "aw-s-033",
-   "q": "What does AWS Shield Standard provide?",
+   "q": "Which DDoS protection is automatically enabled at no cost for all AWS customers?",
    "choices": [
-    "Email filtering",
-    "Antivirus for EC2",
-    "Automatic DDoS protection at no extra charge for all customers",
-    "A firewall appliance shipped to you"
+    "AWS Shield Standard",
+    "AWS Shield Advanced",
+    "AWS Network Firewall",
+    "Amazon Inspector"
    ],
-   "answer": 2,
-   "explanation": "Shield Standard is always-on DDoS mitigation included free; Shield Advanced adds cost protection, 24/7 DRT access and more.",
-   "source": "AWS Shield documentation; CLF-C02 guide",
+   "answer": 0,
+   "explanation": "Shield Standard is on by default and free, defending against common network and transport layer DDoS attacks; Shield Advanced is a paid add-on with the DDoS Response Team.",
+   "source": "AWS Shield documentation; CLF-C02 domain 3",
    "sh": "ok"
   },
   {
@@ -700,6 +700,136 @@
    "explanation": "Security Hub centralizes findings and checks them against standards; Macie finds sensitive data in S3.",
    "source": "AWS Security Hub documentation; CLF-C02 guide",
    "sh": "ok"
+  },
+  {
+   "id": "aw-s-051",
+   "q": "When IAM evaluates a request, which outcome wins if policies contain both an allow and an explicit deny?",
+   "choices": [
+    "The allow",
+    "The explicit deny always wins",
+    "The most recent policy",
+    "The longest policy"
+   ],
+   "answer": 0,
+   "explanation": "Evaluation order: explicit deny overrides any allow; without an explicit allow the default is implicit deny.",
+   "source": "AWS IAM policy evaluation logic; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-s-052",
+   "q": "What is the IAM-recommended way to grant the same permissions to a new employee joining a team?",
+   "choices": [
+    "Create a user and attach inline policies",
+    "Add their IAM user to the group's existing IAM group",
+    "Share the team lead's credentials",
+    "Create a role per person"
+   ],
+   "answer": 1,
+   "explanation": "Groups centralize permissions by job function; membership assigns the policies, keeping access consistent and easy to audit.",
+   "source": "AWS IAM best practices; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-s-053",
+   "q": "What is an IAM permissions boundary?",
+   "choices": [
+    "A firewall rule",
+    "A maximum-permissions ceiling that an identity-based policy cannot exceed, used to delegate safely",
+    "A VPC feature",
+    "A billing limit"
+   ],
+   "answer": 2,
+   "explanation": "Boundaries cap what a user or role can ever do, letting teams create roles without risk of privilege escalation.",
+   "source": "AWS IAM permissions boundaries documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-s-054",
+   "q": "In AWS KMS, what is envelope encryption?",
+   "choices": [
+    "Encrypting the key twice",
+    "Encrypting data with a data key, and encrypting that data key with a KMS key",
+    "TLS only",
+    "Storing keys in S3"
+   ],
+   "answer": 3,
+   "explanation": "Data keys encrypt the data locally; the KMS master key encrypts the data keys. Only encrypted data keys travel with the data.",
+   "source": "AWS KMS documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-s-055",
+   "q": "What does an S3 presigned URL allow?",
+   "choices": [
+    "Public buckets",
+    "Time-limited access to a specific private object for someone without AWS credentials",
+    "Free storage",
+    "Version rollback"
+   ],
+   "answer": 0,
+   "explanation": "A presigned URL carries a signature granting temporary GET/PUT access to one object - the standard way to share private objects.",
+   "source": "AWS S3 documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-s-056",
+   "q": "What does a VPC gateway endpoint for S3 provide?",
+   "choices": [
+    "Internet access",
+    "Private connectivity from the VPC to S3 without traversing the public internet or a NAT device",
+    "DNS hosting",
+    "Load balancing"
+   ],
+   "answer": 1,
+   "explanation": "Gateway endpoints route S3/DynamoDB traffic privately inside AWS, improving security and removing NAT data charges.",
+   "source": "AWS VPC endpoints documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-s-057",
+   "q": "What does AWS Shield Advanced add over Shield Standard?",
+   "choices": [
+    "Nothing",
+    "Cost protection for scaling during DDoS attacks, 24/7 DDoS Response Team access and near-real-time attack visibility",
+    "WAF rules by default",
+    "Free certificates"
+   ],
+   "answer": 2,
+   "explanation": "Shield Advanced adds the DDoS Response Team, attack diagnostics and protection against scaling costs caused by attacks.",
+   "source": "AWS Shield documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-s-058",
+   "q": "What does IAM Access Analyzer do?",
+   "choices": [
+    "Analyzes costs",
+    "Finds resources shared with external entities and validates policies against best practices",
+    "Scans EC2 for malware",
+    "Rotates passwords"
+   ],
+   "answer": 3,
+   "explanation": "Access Analyzer flags unintended public or cross-account access to S3 buckets, roles, KMS keys and more, and generates least-privilege policies.",
+   "source": "AWS IAM Access Analyzer documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-s-059",
+   "q": "Why use AWS Systems Manager Session Manager instead of SSH with a bastion host?",
+   "choices": [
+    "It is faster",
+    "Browser/CLI shell access to instances without open inbound ports, SSH keys or bastion hosts, with full session logging",
+    "It is free",
+    "It works without an agent"
+   ],
+   "answer": 0,
+   "explanation": "Session Manager tunnels through the SSM agent: no port 22 exposure, no key management, and sessions are auditable in CloudTrail/S3.",
+   "source": "AWS Systems Manager documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-s-060",
+   "q": "What is the difference between identity-based and resource-based policies?",
+   "choices": [
+    "They are identical",
+    "Identity policies attach to users/roles; resource policies attach to resources like S3 buckets and can grant cross-account access",
+    "Resource policies only work in one AZ",
+    "Identity policies are always stronger"
+   ],
+   "answer": 1,
+   "explanation": "Identity-based policies say what a principal may do; resource-based policies (bucket policies, KMS key policies) say who may touch that resource.",
+   "source": "AWS IAM documentation; CLF-C02 domain 3"
   }
  ]
 }

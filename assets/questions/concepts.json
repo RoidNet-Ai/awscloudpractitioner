@@ -437,16 +437,16 @@
   },
   {
    "id": "aw-c-032",
-   "q": "What is an AWS Region?",
+   "q": "What is the relationship between an AWS Region and its Availability Zones?",
    "choices": [
-    "A geographic cluster of multiple isolated Availability Zones",
-    "A billing boundary",
-    "An edge cache location",
-    "A single data center"
+    "Each Region contains multiple isolated AZs connected by high-bandwidth, low-latency links",
+    "Each AZ contains multiple Regions",
+    "They are the same thing",
+    "Regions share one power grid"
    ],
    "answer": 0,
-   "explanation": "A Region contains at least three physically separate AZs; edge locations serve CloudFront, and billing is global per payer.",
-   "source": "AWS global infrastructure documentation; CLF-C02 guide",
+   "explanation": "A Region is a geographic area; its AZs are physically separate facilities with independent power/networking, linked by redundant low-latency fiber for synchronous replication.",
+   "source": "AWS global infrastructure documentation; CLF-C02 domain 1",
    "sh": "ok"
   },
   {
@@ -770,6 +770,201 @@
    "explanation": "The core cloud economic model: usage-metered billing without long-term commitments.",
    "source": "AWS pricing documentation; CLF-C02 guide",
    "sh": "ok"
+  },
+  {
+   "id": "aw-c-056",
+   "q": "Which Well-Architected pillar covers running and monitoring systems, and continually improving operations?",
+   "choices": [
+    "Reliability",
+    "Operational excellence",
+    "Cost optimization",
+    "Performance efficiency"
+   ],
+   "answer": 0,
+   "explanation": "Operational excellence is the operations pillar: observability, runbooks, small reversible changes and learning from failure.",
+   "source": "AWS Well-Architected Framework; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-057",
+   "q": "Which is the sixth pillar added to the Well-Architected Framework?",
+   "choices": [
+    "Sustainability",
+    "Migration",
+    "Innovation",
+    "Availability"
+   ],
+   "answer": 1,
+   "explanation": "The sustainability pillar (added 2021) addresses environmental impact: region choice, utilization and managed services.",
+   "source": "AWS Well-Architected Framework; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-058",
+   "q": "How does cloud spending shift a company's cost model?",
+   "choices": [
+    "Capex to opex: variable expense replaces large upfront capital investment",
+    "Opex to capex",
+    "No change",
+    "All costs become fixed"
+   ],
+   "answer": 2,
+   "explanation": "Cloud converts capital expenditure on hardware into variable operating expense that tracks actual usage.",
+   "source": "AWS Cloud Economics; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-c-059",
+   "q": "Which DR strategy keeps a minimal always-on replica of core systems and scales up during a disaster?",
+   "choices": [
+    "Backup and restore",
+    "Warm standby / pilot light",
+    "Active-active multi-site",
+    "No strategy"
+   ],
+   "answer": 3,
+   "explanation": "Pilot light keeps only the critical core running; warm standby runs a scaled-down full copy. Both are cheaper than active-active.",
+   "source": "AWS disaster recovery whitepaper; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-060",
+   "q": "What do RPO and RTO define in disaster recovery planning?",
+   "choices": [
+    "Pricing tiers",
+    "Maximum tolerable data loss (point in time) and maximum tolerable recovery time",
+    "Region names",
+    "Support levels"
+   ],
+   "answer": 0,
+   "explanation": "RPO bounds acceptable data loss measured in time; RTO bounds how long restoration may take. DR strategy choice follows both.",
+   "source": "AWS disaster recovery whitepaper; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-061",
+   "q": "Under the shared responsibility model, who is responsible for the physical security of AWS data centers?",
+   "choices": [
+    "The customer",
+    "AWS",
+    "Both equally",
+    "Third-party auditors only"
+   ],
+   "answer": 1,
+   "explanation": "AWS owns security OF the cloud, including facilities, physical hardware and the global infrastructure; customers handle security IN the cloud.",
+   "source": "AWS shared responsibility model; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-c-062",
+   "q": "What is an AWS Local Zone?",
+   "choices": [
+    "A new continent",
+    "An extension of an AWS Region placing compute, storage and database services near large metro areas for single-digit-millisecond latency",
+    "A private data center",
+    "An edge cache"
+   ],
+   "answer": 2,
+   "explanation": "Local Zones put core services close to population centers (e.g. for media or gaming) where no full Region exists.",
+   "source": "AWS Local Zones documentation; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-063",
+   "q": "What does 'design for failure' mean in cloud architecture?",
+   "choices": [
+    "Expect outages and automate detection, recovery and redundancy so components can fail without taking the system down",
+    "Buy the largest instance",
+    "Avoid testing failures",
+    "Use one AZ"
+   ],
+   "answer": 3,
+   "explanation": "Assume components fail: distribute across AZs, automate recovery, and remove single points of failure.",
+   "source": "AWS Well-Architected reliability pillar; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-064",
+   "q": "What is vertical scaling (scaling up)?",
+   "choices": [
+    "Adding more instances",
+    "Moving to a larger, more powerful instance",
+    "Adding regions",
+    "Using spot capacity"
+   ],
+   "answer": 0,
+   "explanation": "Scaling up enlarges one instance (CPU/RAM); scaling out adds instances. Horizontal scale is the cloud-preferred pattern for stateless tiers.",
+   "source": "AWS Well-Architected performance efficiency; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-065",
+   "q": "What is the main trade-off of choosing managed services (RDS, ElastiCache) over self-managed EC2?",
+   "choices": [
+    "Higher latency",
+    "Less operational overhead in exchange for less low-level control",
+    "Always more expensive",
+    "No backups"
+   ],
+   "answer": 1,
+   "explanation": "Managed services offload patching, backups and failover to AWS but constrain OS-level and engine-level customization.",
+   "source": "AWS managed services documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-c-066",
+   "q": "Under shared responsibility, which service leaves AWS responsible for MORE of the stack?",
+   "choices": [
+    "EC2",
+    "Lambda",
+    "Self-managed Kubernetes on EC2",
+    "A database installed on EC2"
+   ],
+   "answer": 2,
+   "explanation": "With Lambda (serverless) AWS manages the OS, runtime and scaling; the customer manages code and IAM. EC2 leaves the guest OS to the customer.",
+   "source": "AWS shared responsibility model; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-c-067",
+   "q": "Which migration strategy ('6 R's') moves an app to a managed equivalent, like self-hosted MySQL to RDS?",
+   "choices": [
+    "Rehost",
+    "Replatform",
+    "Refactor",
+    "Repurchase"
+   ],
+   "answer": 3,
+   "explanation": "Replatforming is 'lift and reshape': modest optimizations such as moving to RDS without changing the application core.",
+   "source": "AWS migration strategies (6 R's); CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-c-068",
+   "q": "Which migration strategy replaces the product with a SaaS offering, like moving from on-prem CRM to Salesforce?",
+   "choices": [
+    "Retain",
+    "Repurchase",
+    "Rehost",
+    "Retire"
+   ],
+   "answer": 0,
+   "explanation": "Repurchase means switching to a different product, typically SaaS, instead of migrating the existing one.",
+   "source": "AWS migration strategies (6 R's); CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-c-069",
+   "q": "During a migration assessment, what does 'retire' mean in the 6 R's?",
+   "choices": [
+    "Archive the data center",
+    "Decommission applications found to be no longer useful, cutting cost and scope",
+    "Move to Lambda",
+    "Delay the decision"
+   ],
+   "answer": 1,
+   "explanation": "Portfolio discovery typically finds 10-20% of workloads no longer needed; retiring them saves effort and spend.",
+   "source": "AWS migration strategies (6 R's); CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-c-070",
+   "q": "Why do cloud architectures favor automation for recovery over manual intervention?",
+   "choices": [
+    "It is fashionable",
+    "Automated detection and recovery cut mean time to repair and remove human error under pressure",
+    "Manual steps are cheaper",
+    "Automation is optional"
+   ],
+   "answer": 2,
+   "explanation": "Reliability design principles include automatically recovering from failure: monitoring KPIs and triggering automated remediation.",
+   "source": "AWS Well-Architected reliability pillar; CLF-C02 domain 1"
   }
  ]
 }

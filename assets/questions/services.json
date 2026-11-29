@@ -840,6 +840,201 @@
    "explanation": "Trusted Advisor inspects your environment against AWS best practices across five categories (checks vary by support plan).",
    "source": "AWS Trusted Advisor documentation; CLF-C02 guide",
    "sh": "ok"
+  },
+  {
+   "id": "aw-v-061",
+   "q": "How does Amazon SQS FIFO differ from SQS Standard?",
+   "choices": [
+    "FIFO is cheaper",
+    "FIFO guarantees exactly-once processing and message ordering within a group",
+    "Standard guarantees ordering",
+    "FIFO only works with Lambda"
+   ],
+   "answer": 0,
+   "explanation": "FIFO queues preserve order and deduplicate messages; standard queues offer higher throughput with at-least-once delivery and best-effort ordering.",
+   "source": "AWS SQS documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-062",
+   "q": "Which AWS service family moves petabytes of data into AWS using physical devices shipped to your data center?",
+   "choices": [
+    "AWS Direct Connect",
+    "AWS Snow Family (Snowcone, Snowball)",
+    "AWS DataSync",
+    "Amazon Kinesis"
+   ],
+   "answer": 1,
+   "explanation": "The Snow Family are rugged physical devices for offline bulk transfer and edge computing when network transfer is impractical.",
+   "source": "AWS Snow Family documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-063",
+   "q": "What does AWS Storage Gateway provide?",
+   "choices": [
+    "Object storage buckets",
+    "Hybrid storage integration: on-premises apps access cloud storage via file, volume or tape interfaces",
+    "A CDN",
+    "A database engine"
+   ],
+   "answer": 2,
+   "explanation": "Storage Gateway bridges on-premises environments to S3/EBS/Glacier through file gateway, volume gateway and tape gateway modes.",
+   "source": "AWS Storage Gateway documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-064",
+   "q": "Which service adds intelligent search to websites and applications using natural language queries?",
+   "choices": [
+    "Amazon Kendra",
+    "Amazon Athena",
+    "AWS Glue",
+    "Amazon Redshift"
+   ],
+   "answer": 3,
+   "explanation": "Amazon Kendra is an ML-powered enterprise search service that answers natural-language questions across indexed content.",
+   "source": "AWS Kendra documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-065",
+   "q": "Which AWS service extracts text, sentiment, entities and language from documents?",
+   "choices": [
+    "Amazon Rekognition",
+    "Amazon Comprehend",
+    "Amazon Polly",
+    "Amazon Textract only"
+   ],
+   "answer": 0,
+   "explanation": "Amazon Comprehend is the NLP service for sentiment, entities, key phrases and language detection in text.",
+   "source": "AWS Comprehend documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-066",
+   "q": "What does Amazon Rekognition analyze?",
+   "choices": [
+    "Network traffic",
+    "Images and videos for objects, faces, text and unsafe content",
+    "Cost reports",
+    "Database queries"
+   ],
+   "answer": 1,
+   "explanation": "Rekognition is the computer-vision service: labels, faces, text-in-image, celebrity and content moderation for images and video.",
+   "source": "AWS Rekognition documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-067",
+   "q": "Which service is a serverless ETL (extract, transform, load) tool with a data catalog?",
+   "choices": [
+    "AWS Glue",
+    "AWS Batch",
+    "Amazon EMR only",
+    "Amazon QuickSight"
+   ],
+   "answer": 2,
+   "explanation": "AWS Glue discovers, catalogs and transforms data serverlessly; its crawlers populate the Data Catalog used by Athena and Redshift Spectrum.",
+   "source": "AWS Glue documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-068",
+   "q": "Which service builds interactive business-intelligence dashboards from AWS data sources?",
+   "choices": [
+    "Amazon QuickSight",
+    "Amazon CloudWatch",
+    "AWS Config",
+    "Amazon Athena"
+   ],
+   "answer": 3,
+   "explanation": "QuickSight is the serverless BI service for dashboards and ML-powered insights; Athena queries, QuickSight visualizes.",
+   "source": "AWS QuickSight documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-069",
+   "q": "What does AWS Step Functions orchestrate?",
+   "choices": [
+    "EC2 hardware",
+    "Multi-step workflows as state machines coordinating Lambda and other services",
+    "DNS routing",
+    "VPN tunnels"
+   ],
+   "answer": 0,
+   "explanation": "Step Functions models workflows (retries, branching, parallel steps, human approval) as visual state machines across services.",
+   "source": "AWS Step Functions documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-070",
+   "q": "Which AWS service converts text into lifelike speech?",
+   "choices": [
+    "Amazon Transcribe",
+    "Amazon Polly",
+    "Amazon Lex",
+    "Amazon Comprehend"
+   ],
+   "answer": 1,
+   "explanation": "Polly is text-to-speech; Transcribe is speech-to-text, Lex builds chatbots, Comprehend analyzes text.",
+   "source": "AWS Polly documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-071",
+   "q": "Which services form AWS's native CI/CD toolchain?",
+   "choices": [
+    "CodeCommit, CodeBuild, CodeDeploy and CodePipeline",
+    "Jenkins only",
+    "S3 and Glacier",
+    "ECS and EKS only"
+   ],
+   "answer": 2,
+   "explanation": "CodePipeline orchestrates pipelines using CodeCommit (source), CodeBuild (build/test) and CodeDeploy (deployment) - the AWS-native CI/CD set.",
+   "source": "AWS developer tools documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-072",
+   "q": "Which database service is compatible with MongoDB workloads?",
+   "choices": [
+    "Amazon DocumentDB",
+    "Amazon DynamoDB",
+    "Amazon Neptune",
+    "Amazon RDS for Oracle"
+   ],
+   "answer": 3,
+   "explanation": "DocumentDB is the managed document database with MongoDB API compatibility; Neptune is graph, DynamoDB is key-value/document with its own API.",
+   "source": "AWS DocumentDB documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-073",
+   "q": "What does AWS Global Accelerator improve?",
+   "choices": [
+    "Storage durability",
+    "Availability and performance by routing user traffic over AWS's global network to the nearest healthy endpoint",
+    "Billing consolidation",
+    "DNS registration"
+   ],
+   "answer": 0,
+   "explanation": "Global Accelerator gives two static anycast IPs that route users onto AWS's backbone, cutting latency and failing over between regions/AZs.",
+   "source": "AWS Global Accelerator documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-074",
+   "q": "Which service runs containerized web apps and APIs from source code with no infrastructure management at all?",
+   "choices": [
+    "AWS App Runner",
+    "Amazon EC2",
+    "AWS Outposts",
+    "AWS Batch"
+   ],
+   "answer": 1,
+   "explanation": "App Runner builds and runs containerized web services directly from source or images, handling load balancing and scaling fully.",
+   "source": "AWS App Runner documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-v-075",
+   "q": "What does Amazon FSx for Windows File Server provide?",
+   "choices": [
+    "Object storage",
+    "Fully managed Windows file shares (SMB) with Active Directory integration",
+    "A block device for one instance",
+    "Archival tape"
+   ],
+   "answer": 2,
+   "explanation": "FSx for Windows delivers managed SMB file shares with AD integration; FSx for Lustre serves HPC workloads from S3.",
+   "source": "AWS FSx documentation; CLF-C02 domain 2"
   }
  ]
 }
