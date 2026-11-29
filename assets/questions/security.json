@@ -7,7 +7,7 @@
    "choices": [
     "A firewall rule",
     "A billing tag",
-    "A network cable spec",
+    "A network firewall rule set applied to every resource inside a VPC automatically",
     "A JSON document defining permissions attached to identities or resources"
    ],
    "answer": 3,
@@ -20,7 +20,7 @@
    "q": "What should you use instead of long-term access keys for an application running on EC2?",
    "choices": [
     "An IAM role attached to the instance (instance profile)",
-    "The root user keys",
+    "Store the keys in an environment variable that only the application can read",
     "A shared password",
     "Hard-coded keys"
    ],
@@ -33,7 +33,7 @@
    "id": "aw-s-003",
    "q": "What is the IAM root user and how should it be used?",
    "choices": [
-    "A billing contact only",
+    "A shared operations account for the whole team, since individual IAM users complicate auditing",
     "The account owner identity; lock it away with MFA and use IAM/Identity Center for daily work",
     "Daily admin account",
     "A service role"
@@ -50,7 +50,7 @@
     "KMS",
     "IAM groups",
     "IAM Identity Center (AWS SSO successor)",
-    "Security groups"
+    "Amazon Cognito user pools and identity pools"
    ],
    "answer": 2,
    "explanation": "IAM Identity Center federates workforce users (e.g., from Active Directory/Okta) into accounts with permission sets.",
@@ -64,7 +64,7 @@
     "Grant only the specific actions on the specific resources each identity needs",
     "Disable IAM",
     "One shared user per team",
-    "Give AdministratorAccess to be safe"
+    "Grant broad permissions initially and remove the ones that cause visible problems later"
    ],
    "answer": 0,
    "explanation": "Start with no permissions and add only what is required; use managed policies sparingly and scope resources and conditions.",
@@ -89,7 +89,7 @@
    "id": "aw-s-007",
    "q": "What does AWS Shield Standard provide?",
    "choices": [
-    "Paid DDoS response team",
+    "A paid add-on that must be enabled per resource before any protection begins",
     "Automatic DDoS protection for all customers at no extra cost",
     "Key storage",
     "Web request filtering"
@@ -119,7 +119,7 @@
    "choices": [
     "Security groups are stateful instance-level allow rules; NACLs are stateless subnet-level allow/deny rules",
     "NACLs are for S3 only",
-    "Security groups deny only",
+    "Security groups are stateless subnet-level rules; NACLs are stateful instance-level rules evaluated in order",
     "They are the same"
    ],
    "answer": 0,
@@ -134,7 +134,7 @@
     "CloudWatch",
     "AWS CloudTrail",
     "AWS Config",
-    "VPC Flow Logs"
+    "AWS Config Timeline"
    ],
    "answer": 1,
    "explanation": "CloudTrail logs who called which API, when and from where - the core audit trail. Config tracks resource configuration history; Flow Logs capture network metadata.",
@@ -148,7 +148,7 @@
     "Stores secrets",
     "Records and evaluates resource configurations against desired rules over time",
     "Blocks DDoS",
-    "Configures EC2 automatically"
+    "It provisions resources automatically from templates so configurations never drift from the baseline"
    ],
    "answer": 1,
    "explanation": "Config keeps a configuration history of resources and evaluates them against rules (e.g., 'encrypted volumes only') for compliance.",
@@ -173,7 +173,7 @@
    "id": "aw-s-013",
    "q": "What does Amazon Macie discover?",
    "choices": [
-    "Expired certificates",
+    "Unencrypted EBS snapshots shared publicly",
     "Open ports",
     "Sensitive data such as PII in S3 buckets",
     "DDoS attacks"
@@ -203,7 +203,7 @@
    "choices": [
     "Multiple passwords",
     "Air-gapping everything",
-    "One very strong firewall",
+    "Buying the most expensive managed security service available, since one strong control is simpler to audit than many smaller ones",
     "Layered controls: edge (WAF/Shield), network (SG/NACL), identity (IAM), data (KMS), detection (GuardDuty/CloudTrail)"
    ],
    "answer": 3,
@@ -216,7 +216,7 @@
    "q": "Which compliance programs does AWS Artifact provide reports for?",
    "choices": [
     "SOC, ISO, PCI and other audit/compliance reports downloadable on demand",
-    "Only HIPAA",
+    "Only AWS's internal financial audits, which customers may cite but never download",
     "None",
     "Only GDPR"
    ],
@@ -232,7 +232,7 @@
     "Nobody",
     "The customer chooses/configures encryption; AWS provides the mechanisms (SSE, client-side)",
     "The ISP",
-    "AWS always"
+    "AWS, because server-side encryption is mandatory and cannot be disabled on any bucket created today"
    ],
    "answer": 1,
    "explanation": "AWS offers SSE-S3/SSE-KMS/SSE-C and client-side options; enabling and governing them is the customer's responsibility.",
@@ -245,7 +245,7 @@
    "choices": [
     "A second authentication factor that defeats stolen passwords; required best practice for root and privileged users",
     "Optional decoration",
-    "A way to share accounts",
+    "A convenience feature that speeds up sign-in on trusted devices; it is optional and can safely be disabled for the root user",
     "A firewall feature"
    ],
    "answer": 0,
@@ -257,7 +257,7 @@
    "id": "aw-s-019",
    "q": "Which service issues and manages public/private TLS certificates for AWS load balancers and CloudFront?",
    "choices": [
-    "Secrets Manager",
+    "AWS Private Certificate Authority",
     "KMS",
     "IAM",
     "AWS Certificate Manager (ACM)"
@@ -274,7 +274,7 @@
     "Organization-level guardrails that set the maximum available permissions for member accounts",
     "DNS policies",
     "Firewall appliances",
-    "IAM policies for users"
+    "IAM policies with additional permissions that member accounts are free to grant to any of their users"
    ],
    "answer": 0,
    "explanation": "SCPs in AWS Organizations cap what accounts in an OU can do at all - even their administrators cannot exceed them.",
@@ -285,7 +285,7 @@
    "id": "aw-s-021",
    "q": "A public S3 bucket with customer data made the news. Which tool would have flagged it continuously?",
    "choices": [
-    "CloudWatch RUM",
+    "A one-time manual review of bucket policies by the security team each quarter",
     "AWS Budgets",
     "Route 53",
     "S3 Block Public Access plus Config rules/Access Analyzer findings"
@@ -299,7 +299,7 @@
    "id": "aw-s-022",
    "q": "What does Amazon Inspector assess?",
    "choices": [
-    "Network throughput",
+    "Compliance of IAM password policies and whether root MFA is enabled across the organization",
     "DNS health",
     "Billing errors",
     "Software vulnerabilities and unintended network exposure of EC2, ECR images and Lambda"
@@ -315,7 +315,7 @@
    "choices": [
     "Store credentials in Secrets Manager, grant the function's role read access, keep the DB in private subnets",
     "One shared admin account",
-    "Make the DB public with a strong password",
+    "Hard-code the credentials in environment variables, since Lambda execution environments are already isolated per invocation",
     "Embed the DB password in code"
    ],
    "answer": 0,
@@ -327,7 +327,7 @@
    "id": "aw-s-024",
    "q": "What is the AWS Cloud Adoption Framework's (CAF) security perspective about?",
    "choices": [
-    "Only firewalls",
+    "A prescriptive checklist that certifies the account as compliant with all regulations once every item is ticked and filed with AWS",
     "Aligning governance, identity, infrastructure protection, data protection, detection and incident response for the cloud journey",
     "Marketing",
     "Hiring"
@@ -341,7 +341,7 @@
    "id": "aw-s-025",
    "q": "What does 'encryption in transit' on AWS typically rely on?",
    "choices": [
-    "Private cabling only",
+    "IPsec tunnels between every pair of instances inside the VPC, managed manually by the customer",
     "Zipping files",
     "TLS endpoints on services (ALB/CloudFront/API Gateway) with ACM-issued certificates",
     "IP addresses"
@@ -355,7 +355,7 @@
    "id": "aw-s-026",
    "q": "Which identity approach should temporary contractor access use?",
    "choices": [
-    "Share an IAM user's password",
+    "Named IAM users with long-term access keys, each deleted manually when the contract ends",
     "Federation/roles with short-lived credentials and an expiry, least privilege scoped",
     "Root credentials",
     "A permanent admin account"
@@ -370,7 +370,7 @@
    "q": "What is Amazon Cognito for?",
    "choices": [
     "Customer identity (sign-up/sign-in, social login, tokens) for web and mobile apps",
-    "Network firewalling",
+    "Workforce single sign-on that replaces IAM Identity Center for employee access to AWS accounts",
     "Employee IAM",
     "Key storage"
    ],
@@ -397,7 +397,7 @@
    "id": "aw-s-029",
    "q": "What is 'security by default' shown by S3's current behavior?",
    "choices": [
-    "New buckets are public",
+    "Nothing; bucket security posture has been unchanged since S3 launched in 2006",
     "Buckets are write-only",
     "New buckets block public access and have encryption enabled by default",
     "S3 needs no security"
@@ -412,7 +412,7 @@
    "q": "An auditor asks: 'prove who changed a security group last month.' Fastest source?",
    "choices": [
     "Tag editor",
-    "CloudWatch graphs",
+    "AWS Config conformance packs, which record the desired state but not who made each change",
     "The monthly bill",
     "CloudTrail event history for ModifySecurityGroup/AuthorizeSecurityGroupIngress calls"
    ],
@@ -425,7 +425,7 @@
    "id": "aw-s-031",
    "q": "Which IAM practice follows least privilege?",
    "choices": [
-    "Give everyone AdministratorAccess for speed",
+    "Attach the AdministratorAccess policy during onboarding and remove unneeded actions later",
     "Grant only the permissions a role needs, scoped to required resources and actions",
     "Disable MFA to reduce friction",
     "Share one root key"
@@ -483,7 +483,7 @@
    "choices": [
     "Rarely: only for a few account-level tasks, with MFA enabled and no access keys",
     "Daily administration",
-    "Sharing with the ops team",
+    "Daily operations, since root bypasses permission errors that would otherwise slow the team down",
     "Running applications"
    ],
    "answer": 0,
@@ -498,7 +498,7 @@
     "Amazon S3",
     "AWS Secrets Manager",
     "Amazon Route 53",
-    "AWS CloudFormation"
+    "AWS Systems Manager Parameter Store"
    ],
    "answer": 1,
    "explanation": "Secrets Manager stores, rotates and audits credentials; S3 is object storage, CloudFormation provisioning.",
@@ -510,7 +510,7 @@
    "q": "What does AWS WAF protect against?",
    "choices": [
     "Email phishing",
-    "Malware on endpoints",
+    "Network-layer DDoS floods and malformed packets before they reach the VPC",
     "Common web exploits like SQL injection and XSS at the application layer",
     "DDoS at layer 3 only"
    ],
@@ -526,7 +526,7 @@
     "A signed URL hardcoded in code",
     "An IAM role attached to the instance (instance profile)",
     "The root user",
-    "A shared IAM user with stored keys"
+    "An IAM user whose access keys are stored in the application environment variables"
    ],
    "answer": 1,
    "explanation": "Roles provide temporary credentials automatically; storing long-term keys on instances is an anti-pattern.",
@@ -538,7 +538,7 @@
    "q": "What does AWS CloudTrail record?",
    "choices": [
     "API calls and account activity for auditing",
-    "Application source code",
+    "Nightly snapshots of resource configurations",
     "Customer credit cards",
     "Network packet payloads"
    ],
@@ -552,7 +552,7 @@
    "q": "Encrypting an S3 bucket with SSE-KMS means...",
    "choices": [
     "Files are visible to anyone",
-    "Data is replicated to another account",
+    "AWS controls the keys and can decrypt customer data without any record of access",
     "Objects are encrypted with keys managed in AWS KMS, with key usage logged",
     "AWS scans for viruses"
    ],
@@ -581,7 +581,7 @@
    "choices": [
     "DDoS protection",
     "Automated vulnerability scanning of EC2, ECR images and Lambda functions",
-    "Cost forecasting",
+    "Penetration testing performed manually by AWS staff against the customer's applications",
     "Key storage"
    ],
    "answer": 1,
@@ -595,7 +595,7 @@
    "choices": [
     "Object tagging",
     "S3 Block Public Access at the account level",
-    "Transfer acceleration",
+    "Bucket policies with explicit deny statements",
     "Bucket versioning"
    ],
    "answer": 1,
@@ -608,7 +608,7 @@
    "q": "What does MFA add to console sign-in?",
    "choices": [
     "Faster logins",
-    "Automatic region selection",
+    "A small speed benefit, since fewer password characters are needed when MFA is enabled",
     "Free support",
     "A second factor so a stolen password alone cannot log in"
    ],
@@ -637,7 +637,7 @@
    "choices": [
     "A stateful virtual firewall at the instance/ENI level allowing only defined traffic",
     "A WAF rule set",
-    "An OS patch manager",
+    "A stateless subnet firewall that evaluates both allow and deny rules in numeric order",
     "A VPN concentrator"
    ],
    "answer": 0,
@@ -650,7 +650,7 @@
    "q": "What is the purpose of IAM policy conditions?",
    "choices": [
     "Speed up evaluation",
-    "Grant wildcard admin",
+    "They grant additional permissions when conditions like time of day or source IP match",
     "Further restrict when a permission applies, e.g. by source IP, MFA or time",
     "Encrypt the policy"
    ],
@@ -679,7 +679,7 @@
    "choices": [
     "Delete the repo only",
     "Wait for AWS to call",
-    "Change the AWS account email",
+    "Delete the IAM user entirely, then open a support case asking AWS to investigate",
     "Deactivate/rotate the keys immediately, then review CloudTrail for misuse"
    ],
    "answer": 3,
@@ -718,7 +718,7 @@
    "id": "aw-s-052",
    "q": "What is the IAM-recommended way to grant the same permissions to a new employee joining a team?",
    "choices": [
-    "Create a user and attach inline policies",
+    "Create a new IAM group for each project the employee joins",
     "Add their IAM user to the group's existing IAM group",
     "Share the team lead's credentials",
     "Create a role per person"
@@ -770,7 +770,7 @@
    "id": "aw-s-056",
    "q": "What does a VPC gateway endpoint for S3 provide?",
    "choices": [
-    "Internet access",
+    "A public route through the NAT gateway with TLS enforced end to end, which is equally private in practice",
     "Private connectivity from the VPC to S3 without traversing the public internet or a NAT device",
     "DNS hosting",
     "Load balancing"
@@ -824,7 +824,7 @@
    "choices": [
     "They are identical",
     "Identity policies attach to users/roles; resource policies attach to resources like S3 buckets and can grant cross-account access",
-    "Resource policies only work in one AZ",
+    "Identity policies and resource policies are interchangeable JSON documents; only the attachment point in the console differs, with no functional difference",
     "Identity policies are always stronger"
    ],
    "answer": 1,

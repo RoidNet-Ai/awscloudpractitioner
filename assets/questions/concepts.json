@@ -8,7 +8,7 @@
     "A legal partnership",
     "AWS secures the cloud (facilities, hardware, managed layers); the customer secures what they put in it (data, config, access)",
     "AWS secures everything",
-    "The customer secures the data centers"
+    "AWS secures everything including customer data and application code; the customer is only responsible for paying the bill on time"
    ],
    "answer": 1,
    "explanation": "Security OF the cloud is AWS's job; security IN the cloud (data, IAM, OS on EC2, network config) is the customer's, varying by service type.",
@@ -21,7 +21,7 @@
    "choices": [
     "Owning more hardware",
     "Higher fixed costs",
-    "Longer procurement cycles",
+    "Eliminating the need for any IT staff, since the cloud runs itself entirely",
     "Trading capital expense for variable expense that scales with usage"
    ],
    "answer": 3,
@@ -34,7 +34,7 @@
    "q": "What is an AWS Region?",
    "choices": [
     "A single data center",
-    "A content delivery endpoint",
+    "A single very large data center campus serving one continent's customers",
     "A geographic area containing multiple, isolated Availability Zones",
     "A billing boundary"
    ],
@@ -47,7 +47,7 @@
    "id": "aw-c-003",
    "q": "What is an Availability Zone (AZ)?",
    "choices": [
-    "A support tier",
+    "A content-caching site at the network edge that serves CloudFront traffic closest to end users",
     "A DNS zone",
     "A VPC subnet",
     "One or more discrete data centers with independent power, cooling and networking in a Region"
@@ -63,7 +63,7 @@
    "choices": [
     "High availability and fault tolerance",
     "Lower cost",
-    "Free data transfer",
+    "Lower latency for every user worldwide at all times",
     "Faster code"
    ],
    "answer": 0,
@@ -75,7 +75,7 @@
    "id": "aw-c-005",
    "q": "What is an edge location used for?",
    "choices": [
-    "Hosting the AWS console",
+    "A failover data center that takes over when an entire Region becomes unavailable",
     "Storing backups only",
     "Running EC2 instances",
     "Caching content closer to users through CloudFront to cut latency"
@@ -131,7 +131,7 @@
    "id": "aw-c-009",
    "q": "What does 'undifferentiated heavy lifting' refer to in AWS's value pitch?",
    "choices": [
-    "Writing application code",
+    "The customer's own proprietary business logic that differentiates them from competitors",
     "Data science",
     "Hiring staff",
     "Routine infrastructure work AWS handles so customers can focus on their business"
@@ -145,7 +145,7 @@
    "id": "aw-c-010",
    "q": "Which is a benefit of massive economies of scale in cloud?",
    "choices": [
-    "Higher prices for small users",
+    "Guaranteed uptime of 100% for all services",
     "Fewer services",
     "Lower variable costs passed to customers",
     "Slower innovation"
@@ -162,7 +162,7 @@
     "Scalability is only vertical",
     "They are identical",
     "Scalability is the ability to grow; elasticity adds automatic shrink-to-fit with demand",
-    "Elasticity needs manual tickets"
+    "Scalability is automatic; elasticity always requires a manual approval step before any capacity change"
    ],
    "answer": 2,
    "explanation": "A scalable system can handle growth; an elastic one also contracts automatically when demand falls, saving cost.",
@@ -174,7 +174,7 @@
    "q": "Which deployment model keeps dedicated infrastructure for one organization but uses cloud technology?",
    "choices": [
     "Private cloud / on-premises cloud",
-    "Community CDN",
+    "Public cloud on dedicated hardware",
     "Public cloud",
     "Serverless"
    ],
@@ -203,7 +203,7 @@
    "choices": [
     "Data is encrypted",
     "Data loads fast",
-    "Data can never be deleted",
+    "Data is encrypted so thoroughly that no unauthorized party can ever read or recover it",
     "Data is extremely unlikely to be lost due to redundant storage across facilities"
    ],
    "answer": 3,
@@ -216,7 +216,7 @@
    "q": "What is 'loose coupling' and why does the cloud favor it?",
    "choices": [
     "Bigger monoliths",
-    "Components calling each other synchronously",
+    "Components deployed on a single large instance so network calls between them never fail",
     "Avoiding APIs",
     "Components communicating through queues/streams so one failure does not cascade"
    ],
@@ -230,7 +230,7 @@
    "q": "Which is the BEST reason to go 'serverless' where possible?",
    "choices": [
     "No servers to manage, automatic scaling, and pay-per-use billing",
-    "It is always cheaper for steady 24/7 load",
+    "The cheapest option in every scenario, regardless of traffic pattern or utilization",
     "No code needed",
     "It removes the need for security"
    ],
@@ -246,7 +246,7 @@
     "A VPN provider",
     "A logically isolated virtual network you define inside AWS",
     "A storage class",
-    "A virtual private server"
+    "A physical network segment AWS assigns to each customer in a shared data center"
    ],
    "answer": 1,
    "explanation": "Amazon VPC lets you define an isolated network: subnets, route tables, gateways and security controls.",
@@ -260,7 +260,7 @@
     "Cache DNS",
     "Store secrets",
     "Provide a hardened single entry point to administer instances in private subnets",
-    "Serve web traffic"
+    "A load balancer that distributes administrative SSH sessions across all instances in the fleet"
    ],
    "answer": 2,
    "explanation": "A bastion (jump host) in a public subnet is the only SSH/RDP path into private instances, reducing attack surface.",
@@ -271,7 +271,7 @@
    "id": "aw-c-019",
    "q": "What does 'pay only for what you use' mean for an EC2 On-Demand instance?",
    "choices": [
-    "Flat monthly fee",
+    "A flat monthly rate per instance type, so stopping the instance does not change the bill",
     "Per-second/hour billing while the instance runs; stop it and compute billing stops",
     "Free always",
     "Pay per login"
@@ -285,7 +285,7 @@
    "id": "aw-c-020",
    "q": "Which cloud principle says 'stop guessing capacity'?",
    "choices": [
-    "Over-provision for peak",
+    "Provision for peak capacity upfront so performance never degrades",
     "Buy 3 years of hardware",
     "Average peak and trough",
     "Provision what you need now and scale as demand changes"
@@ -316,7 +316,7 @@
     "User data quality",
     "Schema design",
     "Database engine patching and hardware maintenance",
-    "Query optimization"
+    "Schema design, query tuning and user access management for the data"
    ],
    "answer": 2,
    "explanation": "RDS is managed: AWS patches the engine and runs the infrastructure; the customer manages data, access and tuning.",
@@ -327,7 +327,7 @@
    "id": "aw-c-024",
    "q": "What is an SLA in cloud services?",
    "choices": [
-    "A marketing slogan",
+    "A marketing document describing average uptime without any contractual remedy for customers",
     "A service level agreement defining availability commitments and remedies",
     "A software license",
     "A support plan"
@@ -344,7 +344,7 @@
     "Increase bandwidth",
     "Use one AZ",
     "Serve from a nearby Region and cache content in edge locations",
-    "Pick the biggest Region"
+    "Deploy the full stack in every Region so users always reach a local copy"
    ],
    "answer": 2,
    "explanation": "Proximity matters: choose the closest Region and push static content through CloudFront edge locations near users.",
@@ -358,7 +358,7 @@
     "Reserving everything",
     "Matching instance type/size to actual workload needs and adjusting as usage evolves",
     "Using only free tier",
-    "Buying the largest instance"
+    "Buying the largest instance type available so the workload never needs to be resized again"
    ],
    "answer": 1,
    "explanation": "Right sizing analyzes utilization and chooses the cheapest resource that meets performance - an ongoing activity, not a one-time pick.",
@@ -369,7 +369,7 @@
    "id": "aw-c-027",
    "q": "What is AWS Organizations used for?",
    "choices": [
-    "Load balancing",
+    "A single sign-on portal that lets employees log into third-party SaaS applications with one password",
     "Centrally managing and governing multiple AWS accounts with consolidated billing and policies",
     "Org charts",
     "Email"
@@ -386,7 +386,7 @@
     "Avoid change",
     "Automatically recover from failure and test recovery procedures",
     "Use one big server",
-    "Assume nothing fails"
+    "Preventing all failures by over-provisioning every layer of the architecture"
    ],
    "answer": 1,
    "explanation": "Reliability principles: test recovery, automate recovery, scale horizontally, stop guessing capacity, manage change through automation.",
@@ -398,7 +398,7 @@
    "q": "What is 'infrastructure as code' (IaC) on AWS most associated with?",
    "choices": [
     "Defining infrastructure in templates (CloudFormation, CDK) for repeatable, reviewable deployments",
-    "Manual console work",
+    "Manually clicking through the console for each change so every step is reviewed by an operator in real time",
     "Writing SQL",
     "ClickOps"
    ],
@@ -413,7 +413,7 @@
    "choices": [
     "Everything is free forever",
     "It applies only in one Region",
-    "It requires Enterprise Support",
+    "Unlimited use of all services for 12 months, after which a discounted startup rate applies automatically to the account",
     "It offers always-free, 12-month and short-trial allowances per service, with normal charges beyond limits"
    ],
    "answer": 3,
@@ -428,7 +428,7 @@
     "The customer manages the hypervisors",
     "AWS secures the cloud (facilities, hardware, managed service layers); the customer secures what they put in it (data, configs, IAM)",
     "AWS is responsible for everything",
-    "Responsibility never changes by service"
+    "AWS is responsible for everything above the hypervisor, including customer data classification, identity management and application code security"
    ],
    "answer": 1,
    "explanation": "The split varies by service (more customer duty on EC2, less on managed services), but AWS never manages customer data classification or IAM for them.",
@@ -440,7 +440,7 @@
    "q": "What is the relationship between an AWS Region and its Availability Zones?",
    "choices": [
     "Each Region contains multiple isolated AZs connected by high-bandwidth, low-latency links",
-    "Each AZ contains multiple Regions",
+    "Each AZ contains several smaller Regions that share one power grid and one network backbone",
     "They are the same thing",
     "Regions share one power grid"
    ],
@@ -454,7 +454,7 @@
    "q": "Why deploy an application across multiple Availability Zones?",
    "choices": [
     "To avoid using IAM",
-    "To double bandwidth automatically",
+    "To halve the bill, since multi-AZ deployments receive a 50% discount",
     "To keep serving if one AZ fails, improving availability",
     "To reduce cost"
    ],
@@ -483,7 +483,7 @@
    "choices": [
     "Automatically scaling resources up and down to match demand",
     "Running on one big server",
-    "Buying capacity a year ahead",
+    "Manually adding servers during predictable seasonal peaks each year",
     "Fixed monthly capacity"
    ],
    "answer": 0,
@@ -498,7 +498,7 @@
     "Trade capital expense for variable expense and stop guessing capacity",
     "No need for internet",
     "Hardware is free",
-    "Compliance is automatic"
+    "Cloud hardware is faster than on-premises hardware, so fewer servers are needed overall"
    ],
    "answer": 0,
    "explanation": "Cloud replaces upfront capex and capacity guesses with pay-as-you-go opex; compliance remains a customer responsibility.",
@@ -510,7 +510,7 @@
    "q": "What is an Availability Zone?",
    "choices": [
     "A CDN cache",
-    "A support tier",
+    "A caching site at the network edge that serves CloudFront content close to end users",
     "A DNS record",
     "One or more discrete data centers with independent power/networking within a Region"
    ],
@@ -523,7 +523,7 @@
    "id": "aw-c-038",
    "q": "Which cloud deployment model runs AWS services on-premises via AWS-managed hardware?",
    "choices": [
-    "Public region only",
+    "AWS Snowball Edge devices",
     "Edge location",
     "AWS Outposts (hybrid)",
     "GovCloud"
@@ -538,7 +538,7 @@
    "q": "What is the main purpose of Amazon CloudFront?",
    "choices": [
     "Host databases",
-    "Run virtual servers",
+    "Stream media content directly to viewers with adaptive bitrate encoding",
     "Store backups",
     "Cache content at global edge locations to cut latency for users"
    ],
@@ -551,7 +551,7 @@
    "id": "aw-c-040",
    "q": "The Well-Architected cost optimization pillar recommends which practice?",
    "choices": [
-    "Disable monitoring to save money",
+    "Reserve all capacity three years in advance to lock the lowest price",
     "Never use reserved capacity",
     "Always buy the largest instances",
     "Match supply to demand and measure overall efficiency"
@@ -566,7 +566,7 @@
    "q": "What is 'undifferentiated heavy lifting' that cloud removes?",
    "choices": [
     "Running data centers, racking hardware and maintaining capacity instead of focusing on the product",
-    "Writing application code",
+    "Writing application code and business logic, which customers can now outsource entirely to AWS managed services",
     "Designing schemas",
     "Customer support"
    ],
@@ -582,7 +582,7 @@
     "Reserved scaling",
     "Horizontal scaling (scale out)",
     "Manual scaling only",
-    "Vertical scaling (scale up)"
+    "Vertical scaling to larger instances"
    ],
    "answer": 1,
    "explanation": "Horizontal scaling adds instances and pairs with load balancing; vertical scaling enlarges one instance.",
@@ -593,7 +593,7 @@
    "id": "aw-c-043",
    "q": "A global company must keep EU customer data within the EU. Which concept addresses this?",
    "choices": [
-    "Edge caching",
+    "Encrypting the data with KMS keys so its physical location no longer matters",
     "Spot pricing",
     "Data residency via choosing appropriate AWS Regions",
     "Tagging"
@@ -608,7 +608,7 @@
    "q": "What is the AWS Cloud Adoption Framework (CAF) for?",
    "choices": [
     "Guidance across business, people, governance, platform, security and operations perspectives for cloud adoption",
-    "A migration hardware appliance",
+    "A certification program that audits a customer's architecture and issues an official compliance badge for the website",
     "A billing API",
     "A container runtime"
    ],
@@ -623,7 +623,7 @@
    "choices": [
     "Prices never change",
     "AWS's aggregated volume lowers per-unit costs, passed on as pay-as-you-go prices and regular price cuts",
-    "Small users pay more per unit than large users",
+    "Large customers negotiate private discounts, so smaller customers effectively subsidize them through higher prices",
     "Scale only affects storage"
    ],
    "answer": 1,
@@ -637,7 +637,7 @@
    "choices": [
     "A support contract",
     "A logically isolated virtual network with your own subnets, route tables and gateways",
-    "A physical leased line",
+    "A physically separate rack in an AWS data center reserved exclusively for one customer's network",
     "A billing report"
    ],
    "answer": 1,
@@ -651,7 +651,7 @@
    "choices": [
     "Never delete anything",
     "Keep credentials in code",
-    "Use a single AZ for simplicity",
+    "Adding redundancy to every component regardless of cost or actual failure risk",
     "Test recovery procedures and automate recovery where possible"
    ],
    "answer": 3,
@@ -665,7 +665,7 @@
    "choices": [
     "A government region",
     "A site closer to users that caches content to reduce latency",
-    "A second name for an AZ",
+    "A second copy of the Region kept warm for disaster recovery failover",
     "An IAM boundary"
    ],
    "answer": 1,
@@ -679,7 +679,7 @@
    "choices": [
     "Letting components fail or scale independently via queues/load balancers between them",
     "Removing all network calls",
-    "Sharing one database across all apps",
+    "Running all components on one instance so there are no network hops between them at all",
     "Making one big monolith"
    ],
    "answer": 0,
@@ -693,7 +693,7 @@
    "choices": [
     "Using the right resource types and evolving with new options as demand and technology change",
     "Maximizing utilization to 100%",
-    "Buying the fastest hardware once",
+    "Reducing cost by always choosing the cheapest available resource type for every workload in the account",
     "Avoiding managed services"
    ],
    "answer": 0,
@@ -707,7 +707,7 @@
    "choices": [
     "An IAM group only",
     "A new Region",
-    "A second VPC in the same account",
+    "A dedicated VPC inside an existing shared corporate account",
     "A separate AWS account, possibly under AWS Organizations"
    ],
    "answer": 3,
@@ -722,7 +722,7 @@
     "Refactor",
     "Retire",
     "Rehost (lift and shift)",
-    "Repurchase"
+    "Replatform (lift-tinker-shift)"
    ],
    "answer": 2,
    "explanation": "Rehost moves as-is; refactor redesigns, repurchase swaps products (e.g. to SaaS), retire decommissions.",
@@ -733,7 +733,7 @@
    "id": "aw-c-053",
    "q": "What does high availability require that fault tolerance goes beyond?",
    "choices": [
-    "Fault tolerance requires no redundancy",
+    "They are synonyms in practice; any architecture marketed as highly available already guarantees zero interruption",
     "HA minimizes downtime through redundancy; fault tolerance means no interruption at all during component failure",
     "They are identical",
     "HA is cheaper because it uses one AZ"
@@ -747,7 +747,7 @@
    "id": "aw-c-054",
    "q": "Which factor should MOST drive choosing an AWS Region for a workload?",
    "choices": [
-    "Number of edge locations",
+    "Picking the Region with the newest hardware generation regardless of user location",
     "Alphabetical order",
     "Time zone of the office",
     "Latency to users, legal/data residency, service availability and cost"
@@ -762,7 +762,7 @@
    "q": "What does 'pay-as-you-go' mean for most AWS services?",
    "choices": [
     "Annual flat contract",
-    "Free until profitable",
+    "A monthly subscription with a fixed quota of usage included for every AWS service in the account",
     "Billing per employee",
     "No upfront commitment; billed per usage unit such as seconds, requests or GB stored"
    ],
@@ -894,7 +894,7 @@
    "choices": [
     "Higher latency",
     "Less operational overhead in exchange for less low-level control",
-    "Always more expensive",
+    "Higher cost in every scenario in exchange for access to AWS's engineering support",
     "No backups"
    ],
    "answer": 1,
@@ -908,7 +908,7 @@
     "EC2",
     "Lambda",
     "Self-managed Kubernetes on EC2",
-    "A database installed on EC2"
+    "Amazon Elastic Kubernetes Service"
    ],
    "answer": 2,
    "explanation": "With Lambda (serverless) AWS manages the OS, runtime and scaling; the customer manages code and IAM. EC2 leaves the guest OS to the customer.",
@@ -944,7 +944,7 @@
    "id": "aw-c-069",
    "q": "During a migration assessment, what does 'retire' mean in the 6 R's?",
    "choices": [
-    "Archive the data center",
+    "Repurchasing the application as a SaaS product from the AWS Marketplace instead of migrating it",
     "Decommission applications found to be no longer useful, cutting cost and scope",
     "Move to Lambda",
     "Delay the decision"

@@ -7,7 +7,7 @@
    "choices": [
     "A DNS service",
     "Object storage",
-    "A message queue",
+    "A managed container orchestration platform for Docker workloads",
     "Virtual servers (instances) you size and run in the cloud"
    ],
    "answer": 3,
@@ -35,7 +35,7 @@
    "choices": [
     "EBS is persistent network block storage surviving stop/start; instance store is ephemeral local disks lost on stop",
     "EBS is object storage",
-    "Instance store is cheaper for archives",
+    "Instance store persists independently of the instance lifecycle; EBS is deleted automatically whenever the instance stops",
     "None"
    ],
    "answer": 0,
@@ -61,7 +61,7 @@
    "id": "aw-v-005",
    "q": "What is Amazon DynamoDB?",
    "choices": [
-    "A data warehouse",
+    "A relational database with automatic sharding that replaces RDS for transactional workloads at scale",
     "A cache only",
     "A fully managed NoSQL key-value/document database with single-digit-ms latency at any scale",
     "A relational DB"
@@ -76,7 +76,7 @@
    "q": "What is AWS Lambda?",
    "choices": [
     "Serverless functions that run code in response to events, billed per request and duration",
-    "A container registry",
+    "A container hosting platform that keeps warm servers running for each deployed application",
     "A VM service",
     "A VPN"
    ],
@@ -106,7 +106,7 @@
     "DNS domain registration and routing (including health checks and routing policies)",
     "Caching",
     "Email",
-    "Load balancing"
+    "A private interconnect service linking customer data centers to AWS over dedicated fiber lines"
    ],
    "answer": 0,
    "explanation": "Route 53 is the highly available DNS service with simple, weighted, latency-based, geolocation and failover routing.",
@@ -131,7 +131,7 @@
    "id": "aw-v-010",
    "q": "What is Amazon SNS?",
    "choices": [
-    "A database",
+    "A durable message queue holding each message until exactly one consumer pulls it, with ordering guarantees",
     "A queue",
     "A pub/sub notification service that pushes messages to subscribers (SMS, email, Lambda, HTTP)",
     "A firewall"
@@ -147,7 +147,7 @@
    "choices": [
     "S3",
     "Amazon ECS/EKS on AWS Fargate",
-    "CloudFormation",
+    "Amazon EC2 Auto Scaling groups",
     "EC2 only"
    ],
    "answer": 1,
@@ -161,7 +161,7 @@
    "choices": [
     "Runs code",
     "Stores backups",
-    "Registers domains",
+    "Terminates TLS, then forwards each connection to a single fixed backend server chosen when the load balancer is first created",
     "Distributes incoming traffic across targets (ALB for HTTP/S, NLB for TCP/UDP high performance, GLB for appliances)"
    ],
    "answer": 3,
@@ -175,7 +175,7 @@
    "choices": [
     "A cache",
     "AWS's MySQL/PostgreSQL-compatible relational database with high performance and availability",
-    "A data warehouse",
+    "A fork of MySQL with a proprietary wire protocol that existing MySQL drivers cannot connect to directly",
     "A queue"
    ],
    "answer": 1,
@@ -190,7 +190,7 @@
     "RDS",
     "Amazon Redshift",
     "Neptune",
-    "ElastiCache"
+    "Amazon RDS for MySQL"
    ],
    "answer": 1,
    "explanation": "Redshift runs SQL analytics over large datasets (and Redshift Serverless removes cluster management).",
@@ -203,7 +203,7 @@
    "choices": [
     "Block storage",
     "ETL jobs",
-    "Email delivery",
+    "A durable object store built for infrequently accessed backups and long-term archives",
     "Managed in-memory caching (Redis/Memcached) to speed reads and offload databases"
    ],
    "answer": 3,
@@ -218,7 +218,7 @@
     "A CDN",
     "A database",
     "Infrastructure as code: declarative templates that provision stacks of resources repeatably",
-    "A monitoring tool"
+    "A continuous delivery service that deploys application code to EC2 instances and on-premises servers"
    ],
    "answer": 2,
    "explanation": "CloudFormation turns YAML/JSON templates into provisioned, updateable, delete-clean stacks. CDK generates it from code.",
@@ -231,7 +231,7 @@
    "choices": [
     "SWF",
     "Amazon EventBridge",
-    "SNS classic",
+    "Amazon Simple Queue Service",
     "SQS"
    ],
    "answer": 1,
@@ -243,7 +243,7 @@
    "id": "aw-v-018",
    "q": "What is Amazon VPC?",
    "choices": [
-    "An email service",
+    "A dedicated physical network segment in an AWS data center that only one customer's traffic can traverse",
     "A VPN client",
     "A database",
     "Your own isolated virtual network: subnets, route tables, gateways, SGs/NACLs under your control"
@@ -257,7 +257,7 @@
    "id": "aw-v-019",
    "q": "Which hybrid connectivity options link a data center to AWS?",
    "choices": [
-    "Carrier pigeon",
+    "A second internet connection from a different ISP, routed into the VPC through an internet gateway",
     "Public Wi-Fi",
     "Site-to-Site VPN over internet, or AWS Direct Connect for a private dedicated line",
     "None"
@@ -272,7 +272,7 @@
    "q": "What is Amazon API Gateway?",
    "choices": [
     "A NAT device",
-    "A load balancer only",
+    "A hosted GraphQL engine with built-in data synchronization for offline mobile applications",
     "A managed service to create, publish, secure and monitor REST/HTTP/WebSocket APIs",
     "A queue"
    ],
@@ -299,7 +299,7 @@
    "id": "aw-v-022",
    "q": "What is Amazon Athena?",
    "choices": [
-    "A streaming platform",
+    "A managed Hadoop cluster service for long-running batch analysis workloads at scale",
     "Serverless interactive SQL queries directly on data in S3, paying per TB scanned",
     "A cache",
     "A data warehouse"
@@ -316,7 +316,7 @@
     "SQS",
     "Kinesis Data Streams/Firehose/Analytics family",
     "Batch",
-    "EventBridge"
+    "Amazon MQ managed message broker service family"
    ],
    "answer": 1,
    "explanation": "Kinesis handles high-throughput streams: producers write shards, consumers process; Firehose loads streams to S3/Redshift.",
@@ -327,7 +327,7 @@
    "id": "aw-v-024",
    "q": "What is AWS Elastic Beanstalk?",
    "choices": [
-    "A DNS service",
+    "A monitoring dashboard that consolidates logs and metrics from every deployed environment",
     "PaaS: upload your code and it provisions the environment (ELB, EC2, scaling) for you",
     "A database",
     "A VPN"
@@ -357,7 +357,7 @@
    "choices": [
     "DDoS",
     "Latency",
-    "High bills",
+    "S3 Object Lock, which is the only mechanism that can restore previous versions",
     "Accidental deletes/overwrites: every version is kept and can be restored"
    ],
    "answer": 3,
@@ -370,7 +370,7 @@
    "q": "Which S3 storage classes fit rarely-accessed data?",
    "choices": [
     "Standard only",
-    "Instance store",
+    "S3 Standard with lifecycle rules disabled, since transitions add retrieval latency that infrequent workloads cannot tolerate",
     "EBS",
     "S3 Standard-IA and One Zone-IA for infrequent access; Glacier Instant/Flexible/Deep Archive for archival"
    ],
@@ -386,7 +386,7 @@
     "Running large-scale batch computing jobs with automatic provisioning and scheduling",
     "DNS",
     "Web hosting",
-    "Real-time chat"
+    "Interactive notebooks for data science teams running short experiments on shared clusters"
    ],
    "answer": 0,
    "explanation": "Batch queues jobs and spins up the right compute - think rendering, genomics, nightly processing.",
@@ -411,7 +411,7 @@
    "id": "aw-v-030",
    "q": "What is the AWS Well-Architected Framework?",
    "choices": [
-    "A console theme",
+    "A certification exam blueprint listing the AWS services an architect must memorize before being allowed to design any production system in an account",
     "A pricing tier",
     "A certification",
     "Six pillars of design best practice: operational excellence, security, reliability, performance efficiency, cost optimization, sustainability"
@@ -441,7 +441,7 @@
    "choices": [
     "A warehouse",
     "A managed platform to build, train and deploy machine learning models",
-    "A DNS service",
+    "A labeling workforce service for preparing training data sets manually",
     "A queue"
    ],
    "answer": 1,
@@ -455,7 +455,7 @@
    "choices": [
     "SQS",
     "Kinesis Video Streams",
-    "CloudFront",
+    "Amazon Interactive Video Service",
     "EFS"
    ],
    "answer": 1,
@@ -469,7 +469,7 @@
    "choices": [
     "Caches content",
     "Adjusts capacity automatically to keep performance steady at the lowest cost (EC2 ASGs and more)",
-    "Registers domains",
+    "A forecasting report that recommends how much capacity to purchase manually for the coming quarter",
     "Stores logs"
    ],
    "answer": 1,
@@ -497,7 +497,7 @@
    "choices": [
     "A build tool",
     "A database",
-    "A code editor",
+    "A VPN appliance that gives remote employees secure access to the corporate network",
     "Managed cloud desktops (DaaS) your users can reach from anywhere"
    ],
    "answer": 3,
@@ -512,7 +512,7 @@
     "AWS Elastic Disaster Recovery (DRS)",
     "Athena",
     "Lex",
-    "S3 Select"
+    "AWS Backup cross-Region copy vaults (cold)"
    ],
    "answer": 0,
    "explanation": "Elastic DRS continuously replicates servers into a low-cost staging area and launches recovery instances when needed.",
@@ -526,7 +526,7 @@
     "Fleet visibility and management: Session Manager shell access without SSH, Patch Manager, Run Command, Parameter Store",
     "Video",
     "Email",
-    "DNS hosting"
+    "A ticketing system for routing operational tasks to the on-call engineer with escalation policies and SLA tracking dashboards"
    ],
    "answer": 0,
    "explanation": "Systems Manager is the ops toolbox: manage instances at scale without opening inbound ports.",
@@ -539,7 +539,7 @@
    "choices": [
     "Lambda",
     "AWS Application Migration Service (MGN)",
-    "CloudFront",
+    "AWS Database Migration Service (DMS) tool",
     "S3"
    ],
    "answer": 1,
@@ -554,7 +554,7 @@
     "A message queue",
     "Simplified bundled VPS (compute+storage+network at a flat monthly price) for simple apps",
     "A data warehouse",
-    "Bare-metal clusters"
+    "Bare-metal performance with full hypervisor access for specialized licensing requirements"
    ],
    "answer": 1,
    "explanation": "Lightsail is the easy-entry VPS product with predictable monthly pricing - simpler than full EC2.",
@@ -594,7 +594,7 @@
    "q": "What is Amazon S3?",
    "choices": [
     "A relational database",
-    "A block device for one instance",
+    "A block storage service for attaching persistent volumes to compute instances",
     "A message queue",
     "Object storage with buckets, high durability and lifecycle policies"
    ],
@@ -636,7 +636,7 @@
    "q": "What does Amazon RDS manage for you?",
    "choices": [
     "Application code",
-    "Guest OS on EC2 only",
+    "Only the initial installation; everything after that is the customer's responsibility",
     "Provisioning, patching, backups and failover of relational databases",
     "Schema design"
    ],
@@ -663,7 +663,7 @@
    "id": "aw-v-048",
    "q": "What is Amazon Route 53?",
    "choices": [
-    "A monitoring dashboard",
+    "A global load balancer distributing traffic across Regions with anycast",
     "A scalable DNS service with domain registration and routing policies",
     "A VPN service",
     "A firewall"
@@ -694,7 +694,7 @@
     "Infrastructure as code: declarative templates that provision stacks of resources",
     "Container orchestration",
     "Source code hosting",
-    "Manual console wizards only"
+    "A CI/CD pipeline service building and deploying application code automatically on commits"
    ],
    "answer": 0,
    "explanation": "CloudFormation models infrastructure in JSON/YAML templates and provisions it repeatably.",
@@ -722,7 +722,7 @@
     "A DNS service",
     "Network-attached block storage volumes for EC2 instances",
     "A CDN",
-    "Object storage"
+    "Ephemeral local storage physically attached to the host server"
    ],
    "answer": 1,
    "explanation": "EBS provides persistent block volumes attached to instances, with snapshots to S3.",
@@ -747,7 +747,7 @@
    "id": "aw-v-054",
    "q": "What is Amazon SNS primarily for?",
    "choices": [
-    "Relational queries",
+    "A durable pull-based queue where one consumer processes each message",
     "Pub/sub notifications to many subscribers (email, SMS, SQS, Lambda)",
     "Block storage",
     "Version control"
@@ -761,7 +761,7 @@
    "id": "aw-v-055",
    "q": "Which service helps migrate databases to AWS with minimal downtime?",
    "choices": [
-    "Amazon S3 Transfer Acceleration",
+    "AWS Schema Conversion Tool alone (SCT)",
     "AWS Database Migration Service (DMS)",
     "AWS Snowball",
     "AWS Site-to-Site VPN"
@@ -776,7 +776,7 @@
    "q": "What does Amazon CloudWatch provide?",
    "choices": [
     "Metrics, logs, alarms and dashboards for AWS resources and applications",
-    "Domain registration",
+    "A long-term log archive with fixed 7-year retention for compliance audits",
     "Managed databases",
     "DDoS mitigation"
    ],
@@ -789,7 +789,7 @@
    "id": "aw-v-057",
    "q": "Which S3 feature automatically moves objects between storage classes based on access patterns?",
    "choices": [
-    "S3 Object Lock",
+    "S3 Lifecycle transition rules",
     "S3 Versioning",
     "S3 Select",
     "S3 Intelligent-Tiering"
@@ -803,7 +803,7 @@
    "id": "aw-v-058",
    "q": "What is AWS IAM Identity Center (formerly SSO)?",
    "choices": [
-    "An antivirus console",
+    "A consumer-facing identity service for app sign-up and social login flows",
     "A secrets store",
     "A VPN gateway",
     "Central workforce identity with SSO to AWS accounts and business apps"
@@ -829,12 +829,12 @@
   },
   {
    "id": "aw-v-060",
-   "q": "What is AWS Trusted Advisor?",
+   "q": "Which tool flags cost, performance, security and fault-tolerance improvements against AWS best practices?",
    "choices": [
     "A tool that flags cost, performance, security and fault-tolerance improvements against best practices",
     "A VPN checker",
     "A hiring service",
-    "A code reviewer for applications"
+    "A billing console page that only lists cost-saving recommendations for underutilized EC2 instances in the account"
    ],
    "answer": 0,
    "explanation": "Trusted Advisor inspects your environment against AWS best practices across five categories (checks vary by support plan).",
@@ -858,7 +858,7 @@
    "id": "aw-v-062",
    "q": "Which AWS service family moves petabytes of data into AWS using physical devices shipped to your data center?",
    "choices": [
-    "AWS Direct Connect",
+    "AWS DataSync online transfer agent fleet",
     "AWS Snow Family (Snowcone, Snowball)",
     "AWS DataSync",
     "Amazon Kinesis"
@@ -884,10 +884,10 @@
    "id": "aw-v-064",
    "q": "Which service adds intelligent search to websites and applications using natural language queries?",
    "choices": [
-    "Amazon Kendra",
+    "Amazon OpenSearch Service",
     "Amazon Athena",
     "AWS Glue",
-    "Amazon Redshift"
+    "Amazon Kendra"
    ],
    "answer": 3,
    "explanation": "Amazon Kendra is an ML-powered enterprise search service that answers natural-language questions across indexed content.",
@@ -913,7 +913,7 @@
     "Network traffic",
     "Images and videos for objects, faces, text and unsafe content",
     "Cost reports",
-    "Database queries"
+    "Audio streams for speaker identification and sentiment analysis"
    ],
    "answer": 1,
    "explanation": "Rekognition is the computer-vision service: labels, faces, text-in-image, celebrity and content moderation for images and video.",
@@ -988,10 +988,10 @@
    "id": "aw-v-072",
    "q": "Which database service is compatible with MongoDB workloads?",
    "choices": [
-    "Amazon DocumentDB",
+    "Amazon RDS for MongoDB",
     "Amazon DynamoDB",
     "Amazon Neptune",
-    "Amazon RDS for Oracle"
+    "Amazon DocumentDB"
    ],
    "answer": 3,
    "explanation": "DocumentDB is the managed document database with MongoDB API compatibility; Neptune is graph, DynamoDB is key-value/document with its own API.",

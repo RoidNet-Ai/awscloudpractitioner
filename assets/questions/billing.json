@@ -19,7 +19,7 @@
    "id": "aw-b-002",
    "q": "Which workloads are the best fit for Spot Instances?",
    "choices": [
-    "Anything needing an SLA",
+    "Latency-sensitive, stateful production databases that must never be interrupted",
     "A production database",
     "A domain controller",
     "Fault-tolerant, interruptible work like batch processing and CI builds"
@@ -33,7 +33,7 @@
    "id": "aw-b-003",
    "q": "Which tool provides an itemized view of charges and lets you filter cost by service, tag or account over time?",
    "choices": [
-    "AWS Budgets",
+    "AWS Cost and Usage Report console",
     "AWS Cost Explorer",
     "AWS Config",
     "CloudTrail"
@@ -49,7 +49,7 @@
    "choices": [
     "Caps spending automatically",
     "Sets cost/usage/RI/SP budgets and alerts (and optional actions) when thresholds are forecast or exceeded",
-    "Deletes resources when over budget",
+    "Sends a monthly PDF invoice summary to the account's billing contact with no alerting or action capability",
     "Negotiates discounts"
    ],
    "answer": 1,
@@ -64,7 +64,7 @@
     "A single bill for all member accounts with volume discounts shared across the family",
     "One invoice per account",
     "Automatic tax filing",
-    "Free cross-account transfers"
+    "A way to merge multiple AWS accounts into one login so a single root user manages every resource"
    ],
    "answer": 0,
    "explanation": "The management account pays one combined bill; pooled usage can unlock better volume pricing (e.g., S3, data transfer tiers).",
@@ -76,7 +76,7 @@
    "q": "Which support plan includes a Technical Account Manager (TAM) and concierge-level guidance?",
    "choices": [
     "Business",
-    "Developer",
+    "Enterprise On-Ramp",
     "Enterprise",
     "Basic"
    ],
@@ -89,7 +89,7 @@
    "id": "aw-b-007",
    "q": "Which support plan is required for 24/7 access to Cloud Support Engineers by phone and chat?",
    "choices": [
-    "Free tier",
+    "Developer or Enterprise Support",
     "Basic",
     "Developer",
     "Business or Enterprise"
@@ -106,7 +106,7 @@
     "Automated best-practice checks across cost, performance, security, fault tolerance, service quotas (and operations)",
     "A hiring service",
     "A billing API only",
-    "A monitoring agent you install"
+    "A manual consulting engagement where AWS architects review one workload per year and deliver a written findings report"
    ],
    "answer": 0,
    "explanation": "Trusted Advisor flags open ports, underused resources, missing MFA and more; the full check set needs Business/Enterprise support.",
@@ -118,7 +118,7 @@
    "q": "Which pricing dimension does S3 Standard primarily charge on?",
    "choices": [
     "Storage GB-month, requests, and data transfer out",
-    "Number of IAM users",
+    "A flat monthly fee per bucket regardless of stored volume or request counts",
     "Number of buckets",
     "CPU seconds"
    ],
@@ -148,7 +148,7 @@
     "Both directions are free",
     "Data transfer IN from the internet is generally free; transfer OUT is billed",
     "It is billed per GB",
-    "Both directions are billed"
+    "Both directions are billed at the same per-GB rate in every Region and service"
    ],
    "answer": 1,
    "explanation": "Inbound data transfer is typically free; outbound (to internet or cross-Region) is the major variable cost.",
@@ -159,7 +159,7 @@
    "id": "aw-b-012",
    "q": "Which tool estimates the cost of a planned architecture before you build it?",
    "choices": [
-    "Cost and Usage Report",
+    "AWS Migration Evaluator",
     "Cost Explorer",
     "AWS Budgets",
     "AWS Pricing Calculator"
@@ -174,7 +174,7 @@
    "q": "A company has a stable, predictable production database workload for the next year. Cheapest appropriate option?",
    "choices": [
     "Spot",
-    "Dedicated Host",
+    "On-Demand Instances with a stop-start schedule managed by an Instance Scheduler",
     "Reserved Instances or a Savings Plan commitment",
     "On-Demand"
    ],
@@ -188,7 +188,7 @@
    "q": "What is an AWS Cost Allocation Tag used for?",
    "choices": [
     "Security scanning",
-    "Speeding up queries",
+    "Labels that change how resources are technically grouped in the console without any billing effect",
     "Attributing costs to teams/projects/environments in billing reports",
     "Encrypting volumes"
    ],
@@ -204,7 +204,7 @@
     "All support is free",
     "Only Enterprise is paid",
     "Developer/Business/Enterprise are paid plans priced per account with usage-based minimums at higher tiers",
-    "Support is billed per ticket"
+    "All support plans including Basic are billed as a flat percentage of the account's total monthly AWS usage"
    ],
    "answer": 2,
    "explanation": "Basic is free (docs, forums, health dashboard). Paid tiers are monthly per account, with Enterprise/Business priced as a percentage of usage above minimums.",
@@ -217,7 +217,7 @@
    "choices": [
     "The date the AWS account was created",
     "First invoice",
-    "Account verification",
+    "The date the first paid resource is launched in the account",
     "First EC2 launch"
    ],
    "answer": 0,
@@ -232,7 +232,7 @@
     "CloudWatch only",
     "Cost Explorer",
     "AWS Health Dashboard (Personal Health Dashboard) and Health API",
-    "AWS Service Health Dashboard"
+    "AWS Trusted Advisor's fault-tolerance checks, which open support cases automatically"
    ],
    "answer": 2,
    "explanation": "The Health Dashboard personalizes AWS service events to your accounts/resources; the public Service Health Dashboard shows general status.",
@@ -245,7 +245,7 @@
    "choices": [
     "Enable MFA",
     "Use CloudTrail",
-    "Check the bill monthly",
+    "A CloudWatch alarm on the EstimatedCharges metric with an SNS topic, checked at the end of each day",
     "Create a cost budget in AWS Budgets with a forecasted-spend threshold and SNS/email notification"
    ],
    "answer": 3,
@@ -272,7 +272,7 @@
    "q": "A startup wants architectural reviews and best-practice guidance without an Enterprise contract. Which option fits?",
    "choices": [
     "Business Support (full Trusted Advisor) plus the Well-Architected Tool",
-    "Basic Support only",
+    "Enterprise On-Ramp, since architectural reviews are exclusive to the Enterprise support tier",
     "Enterprise Support",
     "Hire AWS as staff"
    ],
@@ -285,7 +285,7 @@
    "id": "aw-b-021",
    "q": "Which AWS pricing model gives the largest EC2 discount in exchange for a 1 or 3 year commitment?",
    "choices": [
-    "Dedicated Hosts billed hourly",
+    "Spot Instances with a defined duration",
     "Spot Instances",
     "On-Demand",
     "Savings Plans or Reserved Instances"
@@ -301,7 +301,7 @@
    "choices": [
     "Negotiating discounts",
     "Setting custom cost/usage budgets with alerts when thresholds are exceeded",
-    "Paying invoices automatically",
+    "Automatically terminating resources when their spend passes the configured monthly limit",
     "Creating accounts"
    ],
    "answer": 1,
@@ -314,7 +314,7 @@
    "q": "A company wants one bill with volume discounts pooled across 50 AWS accounts. Which feature provides this?",
    "choices": [
     "AWS Organizations consolidated billing",
-    "AWS Pricing Calculator",
+    "A single AWS account with tagged cost centers",
     "Tag policies",
     "Cost Explorer"
    ],
@@ -330,7 +330,7 @@
     "One year of free support plans",
     "All services free forever",
     "A mix of 12-month-free, always-free and short trial offers with specific usage limits",
-    "Free unlimited EC2 for startups"
+    "Unlimited free usage of every service for the first 12 months after the account is created"
    ],
    "answer": 2,
    "explanation": "The Free Tier has three offer types with service-specific limits (e.g. 750 EC2 hours/month for 12 months); exceeding them bills normally.",
@@ -342,7 +342,7 @@
    "q": "Which tool estimates the cost of a planned architecture before you deploy it?",
    "choices": [
     "AWS Pricing Calculator",
-    "Cost and Usage Report",
+    "AWS Cost and Usage Report",
     "AWS Budgets",
     "AWS Cost Explorer"
    ],
@@ -355,7 +355,7 @@
    "id": "aw-b-026",
    "q": "Cost allocation tags are used to do what?",
    "choices": [
-    "Apply automatic discounts",
+    "Automatically moving tagged resources into cheaper storage classes to reduce their cost",
     "Encrypt billing data",
     "Lock resource configs",
     "Attribute spend to teams/projects in cost reports after activation"
@@ -371,7 +371,7 @@
    "choices": [
     "Basic Support",
     "Business Support",
-    "Developer Support",
+    "Enterprise On-Ramp Support",
     "Enterprise Support"
    ],
    "answer": 3,
@@ -385,7 +385,7 @@
    "choices": [
     "Up to ~90% discount for interruptible, fault-tolerant workloads",
     "Free storage",
-    "Reserved networking",
+    "Guaranteed capacity in a chosen AZ at On-Demand prices for burst workloads",
     "Guaranteed capacity"
    ],
    "answer": 0,
@@ -397,7 +397,7 @@
    "id": "aw-b-029",
    "q": "Which report provides the most granular raw billing data, down to hourly resource-level line items?",
    "choices": [
-    "Trusted Advisor summary",
+    "AWS Cost Explorer hourly view export",
     "Cost Explorer graph",
     "Monthly invoice PDF",
     "AWS Cost and Usage Report (CUR)"
@@ -411,7 +411,7 @@
    "id": "aw-b-030",
    "q": "A workload runs 24/7 for a known 3-year horizon. Which purchasing option usually minimizes EC2 cost?",
    "choices": [
-    "Dedicated Host",
+    "On-Demand with a 3-year Compute Savings Plan covering only half the usage",
     "Spot only",
     "On-Demand",
     "All Upfront Reserved Instance or 3-year Compute Savings Plan"
@@ -427,7 +427,7 @@
    "choices": [
     "Always free",
     "Flat monthly fee",
-    "Only charged between regions",
+    "A fixed monthly flat rate per VPC regardless of how much data leaves",
     "Per GB after a small free allowance, varying by service/region"
    ],
    "answer": 3,
@@ -442,7 +442,7 @@
     "Historical utilization metrics to suggest smaller or different instance types",
     "Free tier eligibility",
     "Security scans",
-    "Future weather forecasts"
+    "The prices of alternative Regions, recommending the cheapest Region to redeploy the workload into"
    ],
    "answer": 0,
    "explanation": "Rightsizing analyzes CloudWatch utilization to flag underused instances and suggest cheaper shapes.",
@@ -455,7 +455,7 @@
    "choices": [
     "S3 Glacier Deep Archive",
     "S3 Standard",
-    "S3 Intelligent-Tiering",
+    "S3 Glacier Instant Retrieval",
     "S3 Standard-IA"
    ],
    "answer": 0,
@@ -483,7 +483,7 @@
    "choices": [
     "A CloudWatch billing alarm on the EstimatedCharges metric",
     "An S3 event",
-    "A VPC flow log",
+    "A budget action in AWS Budgets that disables the account's services at the threshold",
     "An IAM policy"
    ],
    "answer": 0,
@@ -508,7 +508,7 @@
    "id": "aw-b-037",
    "q": "Beyond storage per GB, what does S3 charge for?",
    "choices": [
-    "Nothing else",
+    "A per-bucket monthly maintenance fee and charges for versioning being enabled",
     "Requests (PUT/GET), retrieval fees on cold classes and data transfer out",
     "CPU seconds",
     "Users"
@@ -560,7 +560,7 @@
    "id": "aw-b-041",
    "q": "Which AWS tool models the total cost of moving on-premises workloads to AWS, comparing current costs to projected cloud costs?",
    "choices": [
-    "AWS Pricing Calculator",
+    "AWS Application Discovery Service (ADS)",
     "Migration Evaluator (formerly TSO)",
     "AWS Budgets",
     "Cost Explorer"
@@ -602,7 +602,7 @@
     "AWS Cost Anomaly Detection",
     "Amazon Macie",
     "AWS Shield",
-    "Amazon Inspector"
+    "AWS Budgets forecasted alerts engine"
    ],
    "answer": 0,
    "explanation": "Cost Anomaly Detection (part of Cost Explorer) learns spend patterns and notifies on unexpected changes with root-cause hints.",
@@ -614,7 +614,7 @@
    "choices": [
     "Free for 12 months",
     "Selected services stay free each month up to set limits, with no expiry - e.g. 1M Lambda requests",
-    "Free forever with no limits",
+    "Every service remains free forever below a generous quota, so small workloads never pay anything at all",
     "Only for students"
    ],
    "answer": 1,
