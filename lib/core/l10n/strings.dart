@@ -252,6 +252,40 @@ class Strings {
       'cat_services': 'Technology & Services',
       'cat_billing': 'Billing, Pricing & Support',
       'questionsEnglishNote': 'Questions are in English, like the real test. Explanations are translated.',
+      'settingsWhatsNew': '''What's new''',
+      'whatsNewTitle': '''What's new''',
+      'whatsNewBody': '''This release grows the question bank to 600 original practice questions across the four CLF-C02 domains: cloud concepts, security & compliance, technology & services, and billing & pricing.
+
+Every question carries its own explanation and a source reference to the exam domain or AWS documentation it aligns with.
+
+New: a short study guide for each domain - find it under Settings > Study guides.''',
+      'settingsGuides': '''Study guides''',
+      'guidesTitle': '''Study guides''',
+      'guidesSub': '''A short orientation for each exam domain before you start drilling.''',
+      'guide_concepts_title': '''Cloud Concepts''',
+      'guide_concepts_body': '''Cloud concepts cover the value of cloud: Regions and Availability Zones, elasticity vs scalability, the shared responsibility model, the Well-Architected pillars and migration strategies.
+
+How to study: these questions are vocabulary with judgment. Learn each definition precisely, then practice spotting which concept a scenario describes - 'add instances automatically' is elasticity, 'bigger instance' is vertical scaling.
+
+Watch for: shared-responsibility boundaries per service type, the six Well-Architected pillars, and the 6/7 Rs of migration.''',
+      'guide_security_title': '''Security & Compliance''',
+      'guide_security_body': '''Security is the biggest CLF-C02 domain: IAM, encryption, detective services (CloudTrail, Config, GuardDuty), network controls and compliance artifacts.
+
+How to study: learn what each security service does in one sentence, then which scenario calls for it - 'record API calls' is CloudTrail, 'assess configurations against rules' is Config, 'detect threats' is GuardDuty. Root account hygiene and least privilege appear constantly.
+
+Watch for: security groups (stateful, instance level) vs NACLs (stateless, subnet level), who patches what under shared responsibility, and KMS vs CloudHSM.''',
+      'guide_services_title': '''Technology & Services''',
+      'guide_services_body': '''This domain tests whether you can match a need to the right AWS service: compute, storage, databases, networking, messaging, analytics and AI/ML.
+
+How to study: build a one-line mental card per service. S3 is object storage, RDS managed relational, DynamoDB key-value NoSQL, Lambda event-driven compute, SQS queues, SNS topics. Scenario questions name requirements that map to exactly one card.
+
+Watch for: the common confusions - SNS vs SQS, EBS vs EFS vs S3, ALB vs NLB, and which services are serverless.''',
+      'guide_billing_title': '''Billing & Pricing''',
+      'guide_billing_body': '''Billing covers pricing models (On-Demand, Reserved, Spot, Savings Plans), cost tools (Cost Explorer, Budgets, CUR), support plans and the Free Tier.
+
+How to study: anchor each purchasing option to a workload shape: steady 24/7 means Reserved or Savings Plans, interruptible batch means Spot, unpredictable experiments mean On-Demand. Learn which cost tool does which job.
+
+Watch for: what consolidated billing pools, data-transfer pricing (inbound free, outbound billed), and which support plan unlocks which feature (TAM = Enterprise).''',
     },
     'es': {
       'appName': 'AWS Cloud Practitioner',
@@ -456,6 +490,40 @@ class Strings {
       'cat_services': 'Tecnología y servicios',
       'cat_billing': 'Facturación, precios y soporte',
       'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
+      'settingsWhatsNew': '''Novedades''',
+      'whatsNewTitle': '''Novedades''',
+      'whatsNewBody': '''Esta version amplia el banco a 600 preguntas de practica originales en los cuatro dominios CLF-C02: conceptos de nube, seguridad y cumplimiento, tecnologia y servicios, y facturacion y precios.
+
+Cada pregunta incluye su explicacion y una referencia al dominio del examen o a la documentacion de AWS con la que se alinea.
+
+Nuevo: una guia de estudio breve por dominio, en Ajustes > Guias de estudio.''',
+      'settingsGuides': '''Guias de estudio''',
+      'guidesTitle': '''Guias de estudio''',
+      'guidesSub': '''Una orientacion breve para cada dominio del examen antes de empezar a practicar.''',
+      'guide_concepts_title': '''Conceptos de nube''',
+      'guide_concepts_body': '''Los conceptos de nube cubren el valor del cloud: Regiones y Zonas de Disponibilidad, elasticidad frente a escalabilidad, el modelo de responsabilidad compartida, los pilares Well-Architected y las estrategias de migracion.
+
+Como estudiar: estas preguntas son vocabulario con juicio. Aprende cada definicion con precision y luego practica identificar que concepto describe un escenario - 'agregar instancias automaticamente' es elasticidad, 'instancia mas grande' es escalado vertical.
+
+Atencion a: los limites de responsabilidad compartida por tipo de servicio, los seis pilares Well-Architected y las 6/7 R de migracion.''',
+      'guide_security_title': '''Seguridad y cumplimiento''',
+      'guide_security_body': '''Seguridad es el dominio mas grande del CLF-C02: IAM, cifrado, servicios de deteccion (CloudTrail, Config, GuardDuty), controles de red y artefactos de cumplimiento.
+
+Como estudiar: aprende que hace cada servicio de seguridad en una frase y luego que escenario lo invoca - 'registrar llamadas API' es CloudTrail, 'evaluar configuraciones contra reglas' es Config, 'detectar amenazas' es GuardDuty. La higiene de la cuenta root y el minimo privilegio aparecen constantemente.
+
+Atencion a: security groups (con estado, a nivel de instancia) frente a NACL (sin estado, a nivel de subred), quien parchea que en la responsabilidad compartida, y KMS frente a CloudHSM.''',
+      'guide_services_title': '''Tecnologia y servicios''',
+      'guide_services_body': '''Este dominio evalua si sabes emparejar una necesidad con el servicio AWS correcto: computo, almacenamiento, bases de datos, redes, mensajeria, analitica e IA/ML.
+
+Como estudiar: crea una ficha mental de una linea por servicio. S3 es almacenamiento de objetos, RDS relacional gestionado, DynamoDB NoSQL clave-valor, Lambda computo por eventos, SQS colas, SNS temas. Los escenarios nombran requisitos que apuntan a una sola ficha.
+
+Atencion a: las confusiones habituales - SNS frente a SQS, EBS frente a EFS frente a S3, ALB frente a NLB, y que servicios son serverless.''',
+      'guide_billing_title': '''Facturacion y precios''',
+      'guide_billing_body': '''Facturacion cubre modelos de precios (On-Demand, Reserved, Spot, Savings Plans), herramientas de coste (Cost Explorer, Budgets, CUR), planes de soporte y el Free Tier.
+
+Como estudiar: ancla cada opcion de compra a una forma de carga: 24/7 estable significa Reserved o Savings Plans, lotes interrumpibles significa Spot, experimentos impredecibles significa On-Demand. Aprende que hace cada herramienta de coste.
+
+Atencion a: que agrupa la facturacion consolidada, los precios de transferencia de datos (entrada gratis, salida cobrada) y que plan de soporte desbloquea cada funcion (TAM = Enterprise).''',
     },
     'ar': {
       'appName': 'AWS Cloud Practitioner',
@@ -660,6 +728,40 @@ class Strings {
       'cat_services': 'التقنية والخدمات',
       'cat_billing': 'الفوترة والأسعار والدعم',
       'questionsEnglishNote': 'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
+      'settingsWhatsNew': '''ما الجديد''',
+      'whatsNewTitle': '''ما الجديد''',
+      'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 600 سؤال تدريبي اصلي عبر مجالات CLF-C02 الاربعة: مفاهيم السحابة، والامان والامتثال، والتقنية والخدمات، والفوترة والتسعير.
+
+كل سؤال يحمل شرحه الخاص ومرجعا الى مجال الامتحان او توثيق AWS الذي يتوافق معه.
+
+جديد: دليل دراسة قصير لكل مجال، تجده في الاعدادات ثم ادلة الدراسة.''',
+      'settingsGuides': '''ادلة الدراسة''',
+      'guidesTitle': '''ادلة الدراسة''',
+      'guidesSub': '''توجيه قصير لكل مجال من مجالات الامتحان قبل بدء التدريب.''',
+      'guide_concepts_title': '''مفاهيم السحابة''',
+      'guide_concepts_body': '''تغطي مفاهيم السحابة قيمة الحوسبة السحابية: المناطق ومناطق التوفر، والمرونة مقابل قابلية التوسع، ونموذج المسؤولية المشتركة، وركائز Well-Architected واستراتيجيات الترحيل.
+
+طريقة الدراسة: هذه الاسئلة مصطلحات بحكم. تعلم كل تعريف بدقة ثم تدرب على تمييز اي مفهوم يصفه السيناريو - 'اضافة نسخ تلقائيا' هي المرونة، و'نسخة اكبر' هي التوسع الراسي.
+
+انتبه الى: حدود المسؤولية المشتركة حسب نوع الخدمة، والركائز الست لـ Well-Architected، وحروف R الست او السبع للترحيل.''',
+      'guide_security_title': '''الامان والامتثال''',
+      'guide_security_body': '''الامان هو اكبر مجالات CLF-C02: IAM والتشفير وخدمات الكشف (CloudTrail و Config و GuardDuty) وضوابط الشبكة ووثائق الامتثال.
+
+طريقة الدراسة: تعلم وظيفة كل خدمة امنية في جملة واحدة ثم اي سيناريو يستدعيها - 'تسجيل استدعاءات API' هو CloudTrail، و'تقييم الاعدادات مقابل القواعد' هو Config، و'كشف التهديدات' هو GuardDuty. نظافة حساب root ومبدأ اقل الامتيازات يتكرران باستمرار.
+
+انتبه الى: مجموعات الامان (ذات حالة، على مستوى النسخة) مقابل NACL (بلا حالة، على مستوى الشبكة الفرعية)، ومن يرقع ماذا في المسؤولية المشتركة، و KMS مقابل CloudHSM.''',
+      'guide_services_title': '''التقنية والخدمات''',
+      'guide_services_body': '''يقيس هذا المجال قدرتك على مطابقة الحاجة مع خدمة AWS الصحيحة: الحوسبة والتخزين وقواعد البيانات والشبكات والمراسلة والتحليلات والذكاء الاصطناعي.
+
+طريقة الدراسة: ابنِ بطاقة ذهنية من سطر واحد لكل خدمة. S3 تخزين كائنات، RDS علائقية مُدارة، DynamoDB بلا SQL مفتاح-قيمة، Lambda حوسبة بالاحداث، SQS طوابير، SNS مواضيع. اسئلة السيناريو تذكر متطلبات تشير الى بطاقة واحدة.
+
+انتبه الى: الخلطات الشائعة - SNS مقابل SQS، و EBS مقابل EFS مقابل S3، و ALB مقابل NLB، واي الخدمات بلا خوادم.''',
+      'guide_billing_title': '''الفوترة والتسعير''',
+      'guide_billing_body': '''تغطي الفوترة نماذج التسعير (On-Demand و Reserved و Spot و Savings Plans) وادوات التكلفة (Cost Explorer و Budgets و CUR) وخطط الدعم والفئة المجانية.
+
+طريقة الدراسة: اربط كل خيار شراء بشكل حمل: 24/7 ثابت يعني Reserved او Savings Plans، والدفعات القابلة للمقاطعة تعني Spot، والتجارب غير المتوقعة تعني On-Demand. تعلم وظيفة كل اداة تكلفة.
+
+انتبه الى: ما تجمعه الفوترة الموحدة، وتسعير نقل البيانات (الداخل مجاني والخارج مفوتر)، واي خطة دعم تفتح اي ميزة (TAM = Enterprise).''',
     },
   };
 }
