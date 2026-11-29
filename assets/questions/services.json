@@ -560,6 +560,286 @@
    "explanation": "Lightsail is the easy-entry VPS product with predictable monthly pricing - simpler than full EC2.",
    "source": "AWS Lightsail documentation",
    "sh": "ok"
+  },
+  {
+   "id": "aw-v-041",
+   "q": "Which service runs code in response to events without provisioning servers?",
+   "choices": [
+    "AWS Lambda",
+    "Amazon ECS Anywhere",
+    "AWS Batch",
+    "Amazon EC2"
+   ],
+   "answer": 0,
+   "explanation": "Lambda is serverless, event-driven compute billed per invocation and duration.",
+   "source": "AWS Lambda documentation; CLF-C02 guide domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-042",
+   "q": "Which database service is a fully managed relational engine compatible with MySQL and PostgreSQL, designed by AWS for cloud scale?",
+   "choices": [
+    "Amazon RDS for Oracle",
+    "Amazon DynamoDB",
+    "Amazon Aurora",
+    "Amazon Redshift"
+   ],
+   "answer": 2,
+   "explanation": "Aurora is AWS's cloud-optimized MySQL/PostgreSQL-compatible relational engine; Redshift is a data warehouse, DynamoDB NoSQL.",
+   "source": "Amazon Aurora documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-043",
+   "q": "What is Amazon S3?",
+   "choices": [
+    "A relational database",
+    "A block device for one instance",
+    "A message queue",
+    "Object storage with buckets, high durability and lifecycle policies"
+   ],
+   "answer": 3,
+   "explanation": "S3 stores objects in buckets with 11-nines durability design, versioning, lifecycle rules and storage classes.",
+   "source": "Amazon S3 documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-044",
+   "q": "Which service decouples application components with a durable message queue?",
+   "choices": [
+    "Amazon SNS",
+    "Amazon SQS",
+    "Amazon Kinesis",
+    "AWS Step Functions"
+   ],
+   "answer": 1,
+   "explanation": "SQS is a pull-based message queue; SNS is pub/sub push, Kinesis is streaming, Step Functions orchestrate workflows.",
+   "source": "Amazon SQS documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-045",
+   "q": "Which service distributes incoming traffic across multiple targets like EC2 instances?",
+   "choices": [
+    "AWS Auto Scaling group policy",
+    "Amazon Route 53",
+    "Elastic Load Balancing (ELB)",
+    "Amazon CloudFront"
+   ],
+   "answer": 2,
+   "explanation": "ELB (ALB/NLB/GLB) spreads traffic across healthy targets; Route 53 is DNS, CloudFront a CDN.",
+   "source": "AWS ELB documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-046",
+   "q": "What does Amazon RDS manage for you?",
+   "choices": [
+    "Application code",
+    "Guest OS on EC2 only",
+    "Provisioning, patching, backups and failover of relational databases",
+    "Schema design"
+   ],
+   "answer": 2,
+   "explanation": "RDS is a managed relational service: AWS handles undifferentiated database operations while you own schema and data.",
+   "source": "Amazon RDS documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-047",
+   "q": "Which NoSQL service offers single-digit-millisecond key-value and document access at any scale?",
+   "choices": [
+    "Amazon Aurora",
+    "Amazon DynamoDB",
+    "Amazon Redshift",
+    "Amazon ElastiCache for Memcached"
+   ],
+   "answer": 1,
+   "explanation": "DynamoDB is the fully managed NoSQL key-value/document store; ElastiCache is an in-memory cache layer, not a system of record.",
+   "source": "Amazon DynamoDB documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-048",
+   "q": "What is Amazon Route 53?",
+   "choices": [
+    "A monitoring dashboard",
+    "A scalable DNS service with domain registration and routing policies",
+    "A VPN service",
+    "A firewall"
+   ],
+   "answer": 1,
+   "explanation": "Route 53 provides DNS hosting, health checks and routing policies (latency, weighted, failover), plus registration.",
+   "source": "Amazon Route 53 documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-049",
+   "q": "Which service is a data warehouse for analytics over large datasets?",
+   "choices": [
+    "Amazon Redshift",
+    "Amazon RDS",
+    "AWS DMS",
+    "Amazon S3 Glacier"
+   ],
+   "answer": 0,
+   "explanation": "Redshift is the petabyte-scale columnar data warehouse; DMS migrates databases.",
+   "source": "Amazon Redshift documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-050",
+   "q": "What does AWS CloudFormation provide?",
+   "choices": [
+    "Infrastructure as code: declarative templates that provision stacks of resources",
+    "Container orchestration",
+    "Source code hosting",
+    "Manual console wizards only"
+   ],
+   "answer": 0,
+   "explanation": "CloudFormation models infrastructure in JSON/YAML templates and provisions it repeatably.",
+   "source": "AWS CloudFormation documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-051",
+   "q": "Which service provides managed Kubernetes on AWS?",
+   "choices": [
+    "Amazon EKS",
+    "Amazon ECS only",
+    "AWS Lambda",
+    "AWS Fargate only"
+   ],
+   "answer": 0,
+   "explanation": "EKS is managed Kubernetes; ECS is AWS's own orchestrator, Fargate is serverless compute for both.",
+   "source": "Amazon EKS documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-052",
+   "q": "What is Amazon EBS?",
+   "choices": [
+    "A DNS service",
+    "Network-attached block storage volumes for EC2 instances",
+    "A CDN",
+    "Object storage"
+   ],
+   "answer": 1,
+   "explanation": "EBS provides persistent block volumes attached to instances, with snapshots to S3.",
+   "source": "Amazon EBS documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-053",
+   "q": "Which service lets you run containers without managing servers or clusters?",
+   "choices": [
+    "AWS Fargate",
+    "Amazon EMR",
+    "Amazon EC2 Auto Scaling",
+    "AWS Outposts"
+   ],
+   "answer": 0,
+   "explanation": "Fargate is serverless container compute for ECS/EKS; EMR is managed big-data frameworks.",
+   "source": "AWS Fargate documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-054",
+   "q": "What is Amazon SNS primarily for?",
+   "choices": [
+    "Relational queries",
+    "Pub/sub notifications to many subscribers (email, SMS, SQS, Lambda)",
+    "Block storage",
+    "Version control"
+   ],
+   "answer": 1,
+   "explanation": "SNS pushes messages from one topic to many subscribers; SQS is pull-based queuing.",
+   "source": "Amazon SNS documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-055",
+   "q": "Which service helps migrate databases to AWS with minimal downtime?",
+   "choices": [
+    "Amazon S3 Transfer Acceleration",
+    "AWS Database Migration Service (DMS)",
+    "AWS Snowball",
+    "AWS Site-to-Site VPN"
+   ],
+   "answer": 1,
+   "explanation": "DMS replicates databases continuously for low-downtime migrations; Snowball moves bulk data physically.",
+   "source": "AWS DMS documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-056",
+   "q": "What does Amazon CloudWatch provide?",
+   "choices": [
+    "Metrics, logs, alarms and dashboards for AWS resources and applications",
+    "Domain registration",
+    "Managed databases",
+    "DDoS mitigation"
+   ],
+   "answer": 0,
+   "explanation": "CloudWatch is the monitoring/observability service: metrics, logs, alarms, dashboards.",
+   "source": "Amazon CloudWatch documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-057",
+   "q": "Which S3 feature automatically moves objects between storage classes based on access patterns?",
+   "choices": [
+    "S3 Object Lock",
+    "S3 Versioning",
+    "S3 Select",
+    "S3 Intelligent-Tiering"
+   ],
+   "answer": 3,
+   "explanation": "Intelligent-Tiering shifts objects between access tiers per usage without retrieval fees; lifecycle policies move on fixed schedules.",
+   "source": "Amazon S3 storage classes documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-058",
+   "q": "What is AWS IAM Identity Center (formerly SSO)?",
+   "choices": [
+    "An antivirus console",
+    "A secrets store",
+    "A VPN gateway",
+    "Central workforce identity with SSO to AWS accounts and business apps"
+   ],
+   "answer": 3,
+   "explanation": "IAM Identity Center provides workforce SSO/federation across accounts and apps.",
+   "source": "AWS IAM Identity Center documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-059",
+   "q": "Which service provides file storage accessible via NFS across many EC2 instances?",
+   "choices": [
+    "Amazon EBS",
+    "Amazon EFS",
+    "AWS Storage Gateway Tape",
+    "Amazon S3"
+   ],
+   "answer": 1,
+   "explanation": "EFS is managed NFS file storage mountable by many instances; EBS attaches to one (or few with Multi-Attach).",
+   "source": "Amazon EFS documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-060",
+   "q": "What is AWS Trusted Advisor?",
+   "choices": [
+    "A tool that flags cost, performance, security and fault-tolerance improvements against best practices",
+    "A VPN checker",
+    "A hiring service",
+    "A code reviewer for applications"
+   ],
+   "answer": 0,
+   "explanation": "Trusted Advisor inspects your environment against AWS best practices across five categories (checks vary by support plan).",
+   "source": "AWS Trusted Advisor documentation; CLF-C02 guide",
+   "sh": "ok"
   }
  ]
 }

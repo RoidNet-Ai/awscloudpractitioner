@@ -420,6 +420,356 @@
    "explanation": "Free tier types: Always Free (e.g., 1M Lambda requests/mo), 12 Months Free (e.g., 750h t2/t3.micro), and Trials. Exceeding limits bills normally.",
    "source": "AWS Free Tier documentation; CLF-C02 Domain 4",
    "sh": "ok"
+  },
+  {
+   "id": "aw-c-031",
+   "q": "Which statement best describes the AWS shared responsibility model?",
+   "choices": [
+    "The customer manages the hypervisors",
+    "AWS secures the cloud (facilities, hardware, managed service layers); the customer secures what they put in it (data, configs, IAM)",
+    "AWS is responsible for everything",
+    "Responsibility never changes by service"
+   ],
+   "answer": 1,
+   "explanation": "The split varies by service (more customer duty on EC2, less on managed services), but AWS never manages customer data classification or IAM for them.",
+   "source": "AWS shared responsibility model; CLF-C02 guide domain 1/2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-032",
+   "q": "What is an AWS Region?",
+   "choices": [
+    "A geographic cluster of multiple isolated Availability Zones",
+    "A billing boundary",
+    "An edge cache location",
+    "A single data center"
+   ],
+   "answer": 0,
+   "explanation": "A Region contains at least three physically separate AZs; edge locations serve CloudFront, and billing is global per payer.",
+   "source": "AWS global infrastructure documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-033",
+   "q": "Why deploy an application across multiple Availability Zones?",
+   "choices": [
+    "To avoid using IAM",
+    "To double bandwidth automatically",
+    "To keep serving if one AZ fails, improving availability",
+    "To reduce cost"
+   ],
+   "answer": 2,
+   "explanation": "AZs are isolated fault domains; multi-AZ design survives one AZ's loss - a core Well-Architected reliability practice.",
+   "source": "AWS Well-Architected reliability pillar; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-034",
+   "q": "Which Well-Architected pillar focuses on recovering from failure and meeting demand?",
+   "choices": [
+    "Reliability",
+    "Performance efficiency",
+    "Cost optimization",
+    "Sustainability"
+   ],
+   "answer": 0,
+   "explanation": "Reliability covers recovery, resiliency and scaling to demand; sustainability is a separate sixth pillar.",
+   "source": "AWS Well-Architected Framework; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-035",
+   "q": "What does 'elasticity' mean in cloud computing?",
+   "choices": [
+    "Automatically scaling resources up and down to match demand",
+    "Running on one big server",
+    "Buying capacity a year ahead",
+    "Fixed monthly capacity"
+   ],
+   "answer": 0,
+   "explanation": "Elasticity is demand-matched scaling, paying only for what is used at any moment.",
+   "source": "AWS cloud concepts documentation; CLF-C02 guide domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-036",
+   "q": "Which is an advantage of cloud over on-premises capacity planning?",
+   "choices": [
+    "Trade capital expense for variable expense and stop guessing capacity",
+    "No need for internet",
+    "Hardware is free",
+    "Compliance is automatic"
+   ],
+   "answer": 0,
+   "explanation": "Cloud replaces upfront capex and capacity guesses with pay-as-you-go opex; compliance remains a customer responsibility.",
+   "source": "AWS cloud economics documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-037",
+   "q": "What is an Availability Zone?",
+   "choices": [
+    "A CDN cache",
+    "A support tier",
+    "A DNS record",
+    "One or more discrete data centers with independent power/networking within a Region"
+   ],
+   "answer": 3,
+   "explanation": "AZs are physically separated facilities with independent utilities, connected by low-latency links inside a Region.",
+   "source": "AWS global infrastructure documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-038",
+   "q": "Which cloud deployment model runs AWS services on-premises via AWS-managed hardware?",
+   "choices": [
+    "Public region only",
+    "Edge location",
+    "AWS Outposts (hybrid)",
+    "GovCloud"
+   ],
+   "answer": 2,
+   "explanation": "Outposts extends AWS infrastructure and services into customer data centers for hybrid needs.",
+   "source": "AWS Outposts documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-039",
+   "q": "What is the main purpose of Amazon CloudFront?",
+   "choices": [
+    "Host databases",
+    "Run virtual servers",
+    "Store backups",
+    "Cache content at global edge locations to cut latency for users"
+   ],
+   "answer": 3,
+   "explanation": "CloudFront is AWS's CDN, serving cached content from edge locations near users.",
+   "source": "AWS CloudFront documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-040",
+   "q": "The Well-Architected cost optimization pillar recommends which practice?",
+   "choices": [
+    "Disable monitoring to save money",
+    "Never use reserved capacity",
+    "Always buy the largest instances",
+    "Match supply to demand and measure overall efficiency"
+   ],
+   "answer": 3,
+   "explanation": "Cost optimization means right-sized, demand-matched, measured spending - including commitments where usage is steady.",
+   "source": "AWS Well-Architected cost pillar; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-041",
+   "q": "What is 'undifferentiated heavy lifting' that cloud removes?",
+   "choices": [
+    "Running data centers, racking hardware and maintaining capacity instead of focusing on the product",
+    "Writing application code",
+    "Designing schemas",
+    "Customer support"
+   ],
+   "answer": 0,
+   "explanation": "AWS takes over infrastructure operations so customers focus on their differentiating work.",
+   "source": "AWS cloud concepts documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-042",
+   "q": "Which scaling approach adds more instances of the same size?",
+   "choices": [
+    "Reserved scaling",
+    "Horizontal scaling (scale out)",
+    "Manual scaling only",
+    "Vertical scaling (scale up)"
+   ],
+   "answer": 1,
+   "explanation": "Horizontal scaling adds instances and pairs with load balancing; vertical scaling enlarges one instance.",
+   "source": "AWS architecture documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-043",
+   "q": "A global company must keep EU customer data within the EU. Which concept addresses this?",
+   "choices": [
+    "Edge caching",
+    "Spot pricing",
+    "Data residency via choosing appropriate AWS Regions",
+    "Tagging"
+   ],
+   "answer": 2,
+   "explanation": "Selecting Regions and controlling where data is stored/replicated addresses residency requirements.",
+   "source": "AWS compliance/data residency documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-044",
+   "q": "What is the AWS Cloud Adoption Framework (CAF) for?",
+   "choices": [
+    "Guidance across business, people, governance, platform, security and operations perspectives for cloud adoption",
+    "A migration hardware appliance",
+    "A billing API",
+    "A container runtime"
+   ],
+   "answer": 0,
+   "explanation": "AWS CAF structures organizational readiness across six perspectives; it is guidance, not a tool.",
+   "source": "AWS CAF documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-045",
+   "q": "Which statement about economies of scale applies to AWS?",
+   "choices": [
+    "Prices never change",
+    "AWS's aggregated volume lowers per-unit costs, passed on as pay-as-you-go prices and regular price cuts",
+    "Small users pay more per unit than large users",
+    "Scale only affects storage"
+   ],
+   "answer": 1,
+   "explanation": "Massive aggregate usage lets AWS buy efficiently and reduce prices over time, benefiting all customers.",
+   "source": "AWS cloud economics; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-046",
+   "q": "What does a VPC let you define?",
+   "choices": [
+    "A support contract",
+    "A logically isolated virtual network with your own subnets, route tables and gateways",
+    "A physical leased line",
+    "A billing report"
+   ],
+   "answer": 1,
+   "explanation": "A VPC is your isolated network slice in AWS: subnets, routing, gateways, ACLs and security groups.",
+   "source": "Amazon VPC documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-047",
+   "q": "Which design principle belongs to the reliability pillar?",
+   "choices": [
+    "Never delete anything",
+    "Keep credentials in code",
+    "Use a single AZ for simplicity",
+    "Test recovery procedures and automate recovery where possible"
+   ],
+   "answer": 3,
+   "explanation": "Reliability guidance includes practicing and automating recovery, since assumptions fail in real incidents.",
+   "source": "AWS Well-Architected reliability pillar; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-048",
+   "q": "What is an edge location used with CloudFront?",
+   "choices": [
+    "A government region",
+    "A site closer to users that caches content to reduce latency",
+    "A second name for an AZ",
+    "An IAM boundary"
+   ],
+   "answer": 1,
+   "explanation": "Edge locations are the CDN points of presence distinct from Regions/AZs.",
+   "source": "AWS CloudFront documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-049",
+   "q": "Loose coupling in cloud architecture primarily helps by...",
+   "choices": [
+    "Letting components fail or scale independently via queues/load balancers between them",
+    "Removing all network calls",
+    "Sharing one database across all apps",
+    "Making one big monolith"
+   ],
+   "answer": 0,
+   "explanation": "Decoupled components (SQS, ELB between them) isolate failures and scale tiers independently - a Well-Architected principle.",
+   "source": "AWS Well-Architected Framework; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-050",
+   "q": "What is the performance efficiency pillar about?",
+   "choices": [
+    "Using the right resource types and evolving with new options as demand and technology change",
+    "Maximizing utilization to 100%",
+    "Buying the fastest hardware once",
+    "Avoiding managed services"
+   ],
+   "answer": 0,
+   "explanation": "Performance efficiency means matching resources to workload and re-evaluating as AWS releases new options.",
+   "source": "AWS Well-Architected performance pillar; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-051",
+   "q": "A company wants its own isolated section of AWS with separate billing and users. What should it create?",
+   "choices": [
+    "An IAM group only",
+    "A new Region",
+    "A second VPC in the same account",
+    "A separate AWS account, possibly under AWS Organizations"
+   ],
+   "answer": 3,
+   "explanation": "Accounts are the hard isolation and billing boundary; Organizations manages many accounts centrally.",
+   "source": "AWS Organizations documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-052",
+   "q": "Which migration strategy ('R') moves an app to the cloud without changes?",
+   "choices": [
+    "Refactor",
+    "Retire",
+    "Rehost (lift and shift)",
+    "Repurchase"
+   ],
+   "answer": 2,
+   "explanation": "Rehost moves as-is; refactor redesigns, repurchase swaps products (e.g. to SaaS), retire decommissions.",
+   "source": "AWS migration strategies (7 Rs); CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-053",
+   "q": "What does high availability require that fault tolerance goes beyond?",
+   "choices": [
+    "Fault tolerance requires no redundancy",
+    "HA minimizes downtime through redundancy; fault tolerance means no interruption at all during component failure",
+    "They are identical",
+    "HA is cheaper because it uses one AZ"
+   ],
+   "answer": 1,
+   "explanation": "HA aims for minimal downtime with redundant failover; true fault tolerance maintains operation with zero interruption, at higher cost.",
+   "source": "AWS reliability documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-054",
+   "q": "Which factor should MOST drive choosing an AWS Region for a workload?",
+   "choices": [
+    "Number of edge locations",
+    "Alphabetical order",
+    "Time zone of the office",
+    "Latency to users, legal/data residency, service availability and cost"
+   ],
+   "answer": 3,
+   "explanation": "Region choice weighs user latency, compliance/residency, required services per Region and price differences.",
+   "source": "AWS Region selection guidance; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-055",
+   "q": "What does 'pay-as-you-go' mean for most AWS services?",
+   "choices": [
+    "Annual flat contract",
+    "Free until profitable",
+    "Billing per employee",
+    "No upfront commitment; billed per usage unit such as seconds, requests or GB stored"
+   ],
+   "answer": 3,
+   "explanation": "The core cloud economic model: usage-metered billing without long-term commitments.",
+   "source": "AWS pricing documentation; CLF-C02 guide",
+   "sh": "ok"
   }
  ]
 }

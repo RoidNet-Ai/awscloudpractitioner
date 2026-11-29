@@ -420,6 +420,286 @@
    "explanation": "CloudTrail records the API call with identity, time and parameters - exactly the audit evidence requested.",
    "source": "AWS CloudTrail documentation",
    "sh": "ok"
+  },
+  {
+   "id": "aw-s-031",
+   "q": "Which IAM practice follows least privilege?",
+   "choices": [
+    "Give everyone AdministratorAccess for speed",
+    "Grant only the permissions a role needs, scoped to required resources and actions",
+    "Disable MFA to reduce friction",
+    "Share one root key"
+   ],
+   "answer": 1,
+   "explanation": "Least privilege limits permissions to actual need, reducing blast radius of mistakes and compromise.",
+   "source": "AWS IAM best practices; CLF-C02 guide domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-032",
+   "q": "Who is responsible for patching the guest OS on an EC2 instance?",
+   "choices": [
+    "The customer",
+    "The instance vendor",
+    "AWS",
+    "Nobody"
+   ],
+   "answer": 0,
+   "explanation": "On EC2, AWS manages the physical host and hypervisor; the guest OS and everything above is the customer's duty under shared responsibility.",
+   "source": "AWS shared responsibility model; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-033",
+   "q": "What does AWS Shield Standard provide?",
+   "choices": [
+    "Email filtering",
+    "Antivirus for EC2",
+    "Automatic DDoS protection at no extra charge for all customers",
+    "A firewall appliance shipped to you"
+   ],
+   "answer": 2,
+   "explanation": "Shield Standard is always-on DDoS mitigation included free; Shield Advanced adds cost protection, 24/7 DRT access and more.",
+   "source": "AWS Shield documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-034",
+   "q": "Which service detects threats by analyzing CloudTrail, VPC Flow Logs and DNS logs with ML?",
+   "choices": [
+    "Amazon Inspector",
+    "Amazon GuardDuty",
+    "AWS Config",
+    "AWS WAF"
+   ],
+   "answer": 1,
+   "explanation": "GuardDuty is the managed threat-detection service over those log sources; Inspector scans for vulnerabilities, WAF filters web traffic.",
+   "source": "Amazon GuardDuty documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-035",
+   "q": "What is the correct use of the AWS root user?",
+   "choices": [
+    "Rarely: only for a few account-level tasks, with MFA enabled and no access keys",
+    "Daily administration",
+    "Sharing with the ops team",
+    "Running applications"
+   ],
+   "answer": 0,
+   "explanation": "Root has unrestricted power; best practice is MFA, no access keys and use only for tasks that truly require root.",
+   "source": "AWS IAM best practices; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-036",
+   "q": "Which service centrally manages and rotates secrets like database credentials?",
+   "choices": [
+    "Amazon S3",
+    "AWS Secrets Manager",
+    "Amazon Route 53",
+    "AWS CloudFormation"
+   ],
+   "answer": 1,
+   "explanation": "Secrets Manager stores, rotates and audits credentials; S3 is object storage, CloudFormation provisioning.",
+   "source": "AWS Secrets Manager documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-037",
+   "q": "What does AWS WAF protect against?",
+   "choices": [
+    "Email phishing",
+    "Malware on endpoints",
+    "Common web exploits like SQL injection and XSS at the application layer",
+    "DDoS at layer 3 only"
+   ],
+   "answer": 2,
+   "explanation": "WAF is a web application firewall filtering L7 traffic to CloudFront, ALB, API Gateway and AppSync.",
+   "source": "AWS WAF documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-038",
+   "q": "Which IAM entity should an application on EC2 use to call S3?",
+   "choices": [
+    "A signed URL hardcoded in code",
+    "An IAM role attached to the instance (instance profile)",
+    "The root user",
+    "A shared IAM user with stored keys"
+   ],
+   "answer": 1,
+   "explanation": "Roles provide temporary credentials automatically; storing long-term keys on instances is an anti-pattern.",
+   "source": "AWS IAM roles documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-039",
+   "q": "What does AWS CloudTrail record?",
+   "choices": [
+    "API calls and account activity for auditing",
+    "Application source code",
+    "Customer credit cards",
+    "Network packet payloads"
+   ],
+   "answer": 0,
+   "explanation": "CloudTrail logs control-plane API events (who did what, when, from where) for governance and investigation.",
+   "source": "AWS CloudTrail documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-040",
+   "q": "Encrypting an S3 bucket with SSE-KMS means...",
+   "choices": [
+    "Files are visible to anyone",
+    "Data is replicated to another account",
+    "Objects are encrypted with keys managed in AWS KMS, with key usage logged",
+    "AWS scans for viruses"
+   ],
+   "answer": 2,
+   "explanation": "SSE-KMS encrypts at rest using KMS keys, adding key-usage auditing and key policy control.",
+   "source": "Amazon S3 encryption documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-041",
+   "q": "Which service assesses resource configurations against rules and records change history?",
+   "choices": [
+    "AWS Config",
+    "Amazon CloudWatch",
+    "Amazon SNS",
+    "AWS CloudTrail"
+   ],
+   "answer": 0,
+   "explanation": "AWS Config tracks configuration state and evaluates compliance rules; CloudTrail logs API calls, CloudWatch metrics.",
+   "source": "AWS Config documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-042",
+   "q": "What is Amazon Inspector used for?",
+   "choices": [
+    "DDoS protection",
+    "Automated vulnerability scanning of EC2, ECR images and Lambda functions",
+    "Cost forecasting",
+    "Key storage"
+   ],
+   "answer": 1,
+   "explanation": "Inspector continuously scans workloads for software vulnerabilities and unintended network exposure.",
+   "source": "Amazon Inspector documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-043",
+   "q": "Which control prevents accidental public exposure of S3 buckets account-wide?",
+   "choices": [
+    "Object tagging",
+    "S3 Block Public Access at the account level",
+    "Transfer acceleration",
+    "Bucket versioning"
+   ],
+   "answer": 1,
+   "explanation": "Block Public Access overrides bucket/object settings that would expose data publicly - the recommended default.",
+   "source": "Amazon S3 Block Public Access documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-044",
+   "q": "What does MFA add to console sign-in?",
+   "choices": [
+    "Faster logins",
+    "Automatic region selection",
+    "Free support",
+    "A second factor so a stolen password alone cannot log in"
+   ],
+   "answer": 3,
+   "explanation": "MFA combines something you know (password) with something you have (device), blocking password-only compromise.",
+   "source": "AWS IAM MFA documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-045",
+   "q": "Which compliance resource gives on-demand access to AWS's audit reports like SOC and ISO?",
+   "choices": [
+    "AWS Artifact",
+    "AWS Marketplace",
+    "AWS Config",
+    "AWS Trusted Advisor"
+   ],
+   "answer": 0,
+   "explanation": "Artifact is the self-service portal for AWS compliance reports and agreements.",
+   "source": "AWS Artifact documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-046",
+   "q": "A security group acts as what?",
+   "choices": [
+    "A stateful virtual firewall at the instance/ENI level allowing only defined traffic",
+    "A WAF rule set",
+    "An OS patch manager",
+    "A VPN concentrator"
+   ],
+   "answer": 0,
+   "explanation": "Security groups are stateful: allowed inbound replies flow out automatically; NACLs at subnet level are stateless.",
+   "source": "Amazon VPC security group documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-047",
+   "q": "What is the purpose of IAM policy conditions?",
+   "choices": [
+    "Speed up evaluation",
+    "Grant wildcard admin",
+    "Further restrict when a permission applies, e.g. by source IP, MFA or time",
+    "Encrypt the policy"
+   ],
+   "answer": 2,
+   "explanation": "Conditions scope permissions contextually (aws:SourceIp, aws:MultiFactorAuthPresent, dates).",
+   "source": "AWS IAM policy reference; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-048",
+   "q": "Which service provides managed key creation and control for encryption across AWS?",
+   "choices": [
+    "Amazon EBS",
+    "AWS CloudHSM only",
+    "AWS Certificate Manager",
+    "AWS KMS"
+   ],
+   "answer": 3,
+   "explanation": "KMS is the managed multi-tenant key service integrated with most AWS storage; CloudHSM offers dedicated single-tenant HSMs.",
+   "source": "AWS KMS documentation; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-049",
+   "q": "What should you do first when IAM access keys are accidentally committed to a public repo?",
+   "choices": [
+    "Delete the repo only",
+    "Wait for AWS to call",
+    "Change the AWS account email",
+    "Deactivate/rotate the keys immediately, then review CloudTrail for misuse"
+   ],
+   "answer": 3,
+   "explanation": "Exposed keys must be treated as compromised: revoke/rotate first, then investigate usage and clean history.",
+   "source": "AWS security best practices; CLF-C02 guide",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-050",
+   "q": "Which service aggregates security findings from GuardDuty, Inspector and others into one view?",
+   "choices": [
+    "AWS Security Hub",
+    "AWS Artifact",
+    "Amazon Detective only",
+    "Amazon Macie"
+   ],
+   "answer": 0,
+   "explanation": "Security Hub centralizes findings and checks them against standards; Macie finds sensitive data in S3.",
+   "source": "AWS Security Hub documentation; CLF-C02 guide",
+   "sh": "ok"
   }
  ]
 }
