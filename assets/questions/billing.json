@@ -815,6 +815,331 @@
    "answer": 0,
    "explanation": "Free Tier allowances plus Activate credits cover experimentation; Budgets alerts prevent surprise overage.",
    "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4"
+  },
+  {
+   "id": "aw-b-061",
+   "q": "Which AWS tool estimates the monthly cost of a planned architecture before deployment?",
+   "choices": [
+    "AWS Pricing Calculator",
+    "AWS Cost Explorer",
+    "AWS Budgets",
+    "AWS Cost and Usage Report"
+   ],
+   "answer": 0,
+   "explanation": "The Pricing Calculator models future architectures; Cost Explorer analyzes actual past spend.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-062",
+   "q": "What does AWS Cost Explorer provide?",
+   "choices": [
+    "Interactive graphs of historical and forecasted spend, filterable by service, account, or tag",
+    "Real-time alerts when any single API call exceeds a configured cost threshold per hour",
+    "Automatic termination of resources whose hourly price rises above the account's limit",
+    "A marketplace where unused Reserved Instance capacity can be traded between any customers without going through AWS approval"
+   ],
+   "answer": 0,
+   "explanation": "Cost Explorer visualizes and forecasts actual spend; it does not act on resources.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-063",
+   "q": "What can AWS Budgets trigger when spending crosses a threshold?",
+   "choices": [
+    "Notifications to email or SNS, and optionally automated actions like denying further IAM changes",
+    "Immediate shutdown of the most expensive running instance in the affected account",
+    "A support case with the billing team opened automatically on the account owner's behalf and assigned to the billing specialists team",
+    "Conversion of On-Demand instances into Spot instances to bring costs back under control"
+   ],
+   "answer": 0,
+   "explanation": "Budgets alerts and can attach actions; it never terminates compute directly.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-064",
+   "q": "What is the Cost and Usage Report (CUR)?",
+   "choices": [
+    "The most detailed billing dataset, delivering line-item usage and cost data to an S3 bucket",
+    "A monthly PDF summary of the account's total charges sent to the registered billing contact",
+    "A real-time dashboard in the console showing the current hour's estimated spend by service",
+    "An audit log of every pricing change AWS has made for the services the account uses"
+   ],
+   "answer": 0,
+   "explanation": "The CUR is the granular line-item export to S3 used for deep cost analysis.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-065",
+   "q": "How does consolidated billing in AWS Organizations reduce cost?",
+   "choices": [
+    "Usage across member accounts combines for volume pricing tiers, and one bill covers the whole organization",
+    "Each member account receives the payer account's Enterprise support plan at no additional charge",
+    "Reserved Instances purchased in any account automatically refund if unused at the end of the term and the credit posts within one billing cycle",
+    "Member accounts in the same Region share a single VPC so inter-account traffic is always free"
+   ],
+   "answer": 0,
+   "explanation": "Consolidated billing pools usage for volume discounts and RI sharing across the organization.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-066",
+   "q": "Which pricing factor is typically FREE of charge on AWS?",
+   "choices": [
+    "Inbound data transfer from the internet into AWS services",
+    "Outbound data transfer from AWS to the internet",
+    "Data transfer between different AWS Regions",
+    "Data transfer between Availability Zones in a VPC between subnets in different parts of it"
+   ],
+   "answer": 0,
+   "explanation": "Inbound internet traffic is free; outbound and cross-AZ or cross-Region traffic are billed.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-067",
+   "q": "What does an EC2 Spot Instance's price depend on?",
+   "choices": [
+    "Current spare capacity supply and demand in each pool, adjusted gradually by AWS",
+    "A fixed percentage of the On-Demand price negotiated when the account was created",
+    "The age of the instance, with prices falling as the hardware generation grows older",
+    "The number of Spot requests the customer has placed in the current calendar month"
+   ],
+   "answer": 0,
+   "explanation": "Spot prices float with spare capacity supply and demand and can reclaim capacity with notice.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-068",
+   "q": "When does a Spot Instance get interrupted?",
+   "choices": [
+    "When AWS needs the capacity back, after delivering a two-minute warning to the instance",
+    "Exactly at the hour boundary, so workloads can plan checkpoints around predictable events",
+    "Only when the customer exceeds the vCPU quota assigned to their Spot fleet for the Region",
+    "Whenever a Reserved Instance owner in the same zone powers their matching instance on"
+   ],
+   "answer": 0,
+   "explanation": "EC2 reclaims Spot capacity with a two-minute interruption notice when capacity is needed.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-069",
+   "q": "What is a Savings Plan?",
+   "choices": [
+    "A commitment to a consistent hourly compute spend for one or three years in exchange for discounts",
+    "A prepaid voucher for a fixed list of services that expires at the end of the contract year and cannot be applied to any other service",
+    "An automatic enrollment that converts idle Reserved Instances into account credits monthly",
+    "A tiered discount applied when the account's monthly bill exceeds published thresholds"
+   ],
+   "answer": 0,
+   "explanation": "Savings Plans commit to dollars-per-hour of usage and discount any eligible compute against it.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-070",
+   "q": "Which Storage class is cheapest for rarely accessed data with retrieval times of hours?",
+   "choices": [
+    "S3 Glacier Deep Archive",
+    "S3 Standard-Infrequent Access",
+    "S3 One Zone-IA",
+    "S3 Intelligent-Tiering"
+   ],
+   "answer": 0,
+   "explanation": "Deep Archive is the lowest-cost S3 storage, designed for data retrieved once or twice a year.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-071",
+   "q": "What is the benefit of tagging resources for cost management?",
+   "choices": [
+    "Tags enable cost allocation reports that attribute spend to teams, projects, or environments",
+    "Tagged resources receive an automatic five percent discount on their monthly usage charges",
+    "Tags prevent accidental deletion of resources by requiring a confirmation code at destroy time",
+    "Tags let AWS Support identify resources instantly, which shortens billing dispute resolution"
+   ],
+   "answer": 0,
+   "explanation": "Cost allocation tags turn the bill into per-team and per-project reporting.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-073",
+   "q": "What does the AWS Free Tier 'always free' category include?",
+   "choices": [
+    "Specific monthly usage amounts on select services that do not expire after twelve months",
+    "All services at reduced capacity limits for accounts that have never entered a credit card",
+    "Every new service launched, free for the first year regardless of the account's age",
+    "Unlimited use of t2.micro instances in a single Region chosen at account creation"
+   ],
+   "answer": 0,
+   "explanation": "Always Free offers persist beyond the first year with fixed monthly allowances on select services.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-074",
+   "q": "Which tool gives real-time guidance following AWS best practices, including cost optimization checks?",
+   "choices": [
+    "AWS Trusted Advisor",
+    "AWS Config",
+    "AWS CloudTrail",
+    "AWS Service Catalog"
+   ],
+   "answer": 0,
+   "explanation": "Trusted Advisor inspects the account and flags cost, performance, security and limit improvements.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-075",
+   "q": "A company's bill spikes and they suspect forgotten test resources. Which is the FASTEST way to find the top spend drivers?",
+   "choices": [
+    "Open Cost Explorer grouped by service and Region for the current month",
+    "Download last quarter's Cost and Usage Report and analyze it in a spreadsheet",
+    "Open a billing support case asking AWS to itemize the unusual charges",
+    "Enable AWS Budgets and wait for the next threshold notification to arrive"
+   ],
+   "answer": 0,
+   "explanation": "Cost Explorer's service and Region breakdown immediately shows where the spike comes from.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-076",
+   "q": "What is an advantage of a three-year all-upfront Reserved Instance over a one-year no-upfront one?",
+   "choices": [
+    "A larger total discount in exchange for the longer term and full prepayment",
+    "The ability to sell the reservation back to AWS at any time for a prorated refund",
+    "Guaranteed capacity in every Availability Zone of the chosen Region simultaneously",
+    "Automatic conversion to the newest instance generation whenever one is released"
+   ],
+   "answer": 0,
+   "explanation": "Longer terms and more upfront payment deepen the discount; refunds and upgrades are not included.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-077",
+   "q": "Which support plan level opens access to the full set of Trusted Advisor checks?",
+   "choices": [
+    "Business or Enterprise",
+    "Developer",
+    "Basic",
+    "Any plan including Basic"
+   ],
+   "answer": 0,
+   "explanation": "Basic and Developer get a limited check set; the full library needs Business or Enterprise.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-078",
+   "q": "How does S3 storage pricing work?",
+   "choices": [
+    "Per gigabyte stored per month, varying by storage class, plus requests and data transfer out",
+    "A flat monthly fee per bucket regardless of the volume of objects the bucket contains",
+    "Per object created, with storage duration and retrieval volume included at no extra charge for as long as the bucket remains in place",
+    "By provisioned capacity only, so customers pre-purchase the gigabytes they expect to fill"
+   ],
+   "answer": 0,
+   "explanation": "S3 bills for storage by class, plus request counts and egress; there is no flat bucket fee.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-079",
+   "q": "What does the AWS Total Cost of Ownership calculator help compare?",
+   "choices": [
+    "The cost of running workloads on-premises or in a colocation versus running them on AWS",
+    "The monthly price of the same architecture across every AWS Region to find the cheapest",
+    "The cost difference between EC2 purchasing options for a fleet with known utilization",
+    "The license cost of commercial software against its open-source equivalent on AWS"
+   ],
+   "answer": 0,
+   "explanation": "The TCO calculator contrasts current infrastructure cost with an equivalent AWS deployment.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-080",
+   "q": "Which statement about data transfer pricing between Availability Zones is correct?",
+   "choices": [
+    "Traffic between AZs in the same Region is charged for both directions at a small per-GB rate",
+    "Traffic between AZs is always free, which makes multi-AZ architectures cost-neutral by design",
+    "Traffic between AZs costs the same as internet egress, so single-AZ designs are far cheaper",
+    "Only inter-AZ traffic crossing a NAT gateway is billed; direct private traffic is never charged"
+   ],
+   "answer": 0,
+   "explanation": "Same-Region cross-AZ traffic carries a modest per-GB charge in each direction.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-081",
+   "q": "What is the simplest way to stop all charges from an unused test account?",
+   "choices": [
+    "Terminate or delete every billable resource, then close the account from the account settings",
+    "Remove the credit card from the payment methods page, which suspends billing immediately and the account converts to a free-only mode",
+    "Downgrade the support plan to Basic, which converts all running services to free tier",
+    "Enable MFA delete on the root user, which locks the account against any further charges"
+   ],
+   "answer": 0,
+   "explanation": "Charges come from running resources; deleting them and closing the account ends billing.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-082",
+   "q": "Which EC2 pricing model allows bringing existing server-bound software licenses?",
+   "choices": [
+    "Dedicated Hosts, which expose physical sockets and cores for license compliance",
+    "Spot Instances, which discount workloads that carry their own commercial licenses",
+    "On-Demand Instances, which include a license mobility option in every instance family",
+    "Savings Plans, which bundle license costs into the committed hourly rate"
+   ],
+   "answer": 0,
+   "explanation": "Dedicated Hosts provide the physical visibility BYOL licensing terms usually require.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-083",
+   "q": "A company wants alert emails when forecasted spend will exceed this month's budget. What feature covers this?",
+   "choices": [
+    "AWS Budgets with a forecasted-cost threshold, which notifies before the budget is actually breached",
+    "Cost Explorer's trend view, which sends automatic warnings whenever the slope turns upward",
+    "The Cost and Usage Report delivered hourly, which finance can monitor for rising totals",
+    "Trusted Advisor's service limit checks, which warn before usage triggers higher pricing tiers and the warning arrives well before the invoice"
+   ],
+   "answer": 0,
+   "explanation": "Budgets supports forecasted thresholds, alerting before the actual spend arrives.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-084",
+   "q": "Why are unused Elastic IP addresses billed?",
+   "choices": [
+    "To discourage hoarding of scarce public IPv4 addresses that sit attached to nothing running",
+    "Because AWS pays an annual registry fee to ICANN for every address any customer holds",
+    "Because idle addresses still route through the backbone and consume measurable bandwidth across every Availability Zone in the Region",
+    "To offset the DDoS mitigation capacity AWS reserves for every allocated public address"
+   ],
+   "answer": 0,
+   "explanation": "Public IPv4 is scarce, so AWS charges for addresses allocated but not associated with running instances.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-085",
+   "q": "Which is a valid strategy to reduce RDS costs for a non-production database?",
+   "choices": [
+    "Stop the instance outside working hours and right-size the class to the measured workload",
+    "Convert it to a Multi-AZ deployment, which halves the price through shared standby capacity",
+    "Enable storage autoscaling, which compresses existing data and lowers the monthly storage rate",
+    "Purchase Spot capacity for the database, since RDS offers interruptible pricing for test tiers"
+   ],
+   "answer": 0,
+   "explanation": "Stopping idle non-production databases and right-sizing cuts cost; Multi-AZ raises it, and RDS has no Spot.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-b-086",
+   "q": "Which option lets a customer reserve capacity in a specific Availability Zone while getting a discount?",
+   "choices": [
+    "A zonal Reserved Instance, which combines a capacity reservation with the RI discount for that zone",
+    "A Savings Plan, which reserves capacity in every zone of the Region at the committed rate for the full duration of the commitment term",
+    "An On-Demand Capacity Reservation, which holds capacity and also lowers the hourly price",
+    "A Spot Block, which fixes both the capacity and the price for a defined number of hours"
+   ],
+   "answer": 0,
+   "explanation": "Zonal RIs pair the discount with a capacity reservation; regional RIs and Savings Plans discount without reserving.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   }
  ]
 }

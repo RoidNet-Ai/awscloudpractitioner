@@ -960,6 +960,331 @@
    "answer": 0,
    "explanation": "AWS Config records configuration history and checks resources against rules; Macie finds sensitive data in S3.",
    "source": "AWS Security documentation; CLF-C02 domain 2"
+  },
+  {
+   "id": "aw-s-071",
+   "q": "Under the shared responsibility model, who patches the guest operating system on an EC2 instance?",
+   "choices": [
+    "The customer, who controls the operating system and everything installed on the instance",
+    "AWS, which maintains every layer of the stack from the hardware to the guest operating system",
+    "Both parties alternately, with AWS handling kernel patches and the customer handling packages",
+    "The instance vendor AMI publisher, who is contractually required to patch for the AMI's life"
+   ],
+   "answer": 0,
+   "explanation": "EC2 guests are customer-managed: OS patching and configuration sit on the customer side of the line.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-072",
+   "q": "Which IAM feature grants temporary access to AWS resources for an application running on EC2?",
+   "choices": [
+    "An IAM role attached to the instance, delivering short-lived credentials automatically",
+    "An IAM user with a long-lived access key stored in the application's configuration file",
+    "The root user's credentials restricted to the instance through a resource-based policy",
+    "A signed CloudFront URL that authorizes API calls from the instance's private address"
+   ],
+   "answer": 0,
+   "explanation": "Roles provide rotating temporary credentials; embedding long-lived keys is the anti-pattern.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-073",
+   "q": "What is the purpose of AWS KMS?",
+   "choices": [
+    "Centralized creation and control of encryption keys used to protect data across AWS services",
+    "Managed storage for application secrets such as database passwords with automatic rotation",
+    "A certificate authority that issues public TLS certificates for load balancers and distributions",
+    "Network traffic inspection that blocks known malicious payloads before they reach instances"
+   ],
+   "answer": 0,
+   "explanation": "KMS manages encryption keys; Secrets Manager stores secrets and Certificate Manager issues certificates.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-074",
+   "q": "Which service records API calls made in an AWS account for auditing?",
+   "choices": [
+    "AWS CloudTrail",
+    "Amazon CloudWatch",
+    "AWS Config",
+    "AWS Trusted Advisor"
+   ],
+   "answer": 0,
+   "explanation": "CloudTrail logs account API activity; CloudWatch monitors metrics, Config tracks resource state.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-076",
+   "q": "What is the recommended use of the AWS account root user?",
+   "choices": [
+    "Lock it away with MFA and use IAM identities for daily work, reserving root for rare account tasks",
+    "Use it for all administrative work since it is the only identity with billing console access",
+    "Share it among the infrastructure team so any on-call engineer can respond to urgent issues",
+    "Delete it after creating the first admin user, since the account operates normally without it and can be recreated later from the console settings"
+   ],
+   "answer": 0,
+   "explanation": "Root cannot be restricted internally, so best practice is MFA, no access keys, and minimal use.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-077",
+   "q": "Which IAM policy element defines whether a statement allows or denies?",
+   "choices": [
+    "The Effect field, set to Allow or Deny",
+    "The Action field, listing the permitted operations",
+    "The Principal field, naming who the statement covers",
+    "The Condition field, constraining when it applies"
+   ],
+   "answer": 0,
+   "explanation": "Effect is Allow or Deny; an explicit Deny always wins over any Allow.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-078",
+   "q": "What is a security group in a VPC?",
+   "choices": [
+    "A stateful virtual firewall at the instance level, where allowed return traffic passes automatically",
+    "A stateless packet filter at the subnet boundary, evaluating every rule for each direction",
+    "A web application firewall inspecting HTTP payloads for injection and scripting attacks",
+    "A host-based agent that reports instance vulnerabilities to the security operations console and opens a ticket for each finding it records there"
+   ],
+   "answer": 0,
+   "explanation": "Security groups are stateful instance-level firewalls; network ACLs are the stateless subnet filters.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-079",
+   "q": "How does a network ACL differ from a security group?",
+   "choices": [
+    "It operates at the subnet level statelessly, so return traffic must be explicitly allowed in both directions",
+    "It applies only to internet-facing subnets, while security groups cover private subnets exclusively under the default configuration of a new VPC setup",
+    "It supports only deny rules, acting purely as a blocklist in front of the subnet's instances",
+    "It inspects encrypted TLS payloads after terminating the connection at the subnet router"
+   ],
+   "answer": 0,
+   "explanation": "NACLs are stateless subnet-level filters; both directions need explicit rules.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-080",
+   "q": "Which service inspects running EC2 instances and workloads for software vulnerabilities and exposure?",
+   "choices": [
+    "Amazon Inspector",
+    "Amazon GuardDuty",
+    "AWS Security Hub",
+    "Amazon Macie"
+   ],
+   "answer": 0,
+   "explanation": "Inspector scans for vulnerabilities; GuardDuty detects threats, Macie finds sensitive data in S3.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-082",
+   "q": "Which service discovers and protects sensitive data such as personal information stored in S3?",
+   "choices": [
+    "Amazon Macie",
+    "AWS KMS",
+    "Amazon Inspector",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "Macie uses pattern matching and machine learning to find and report sensitive data in S3.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-083",
+   "q": "What does AWS Artifact provide?",
+   "choices": [
+    "On-demand downloads of AWS compliance reports and agreements such as SOC and ISO certifications",
+    "A repository of hardened machine images that pass AWS security baselines for every Region",
+    "Versioned storage for software artifacts with provenance tracking across the build pipeline and integrated with the artifact signing service too",
+    "Signed audit evidence packages the customer can submit to regulators on AWS's behalf"
+   ],
+   "answer": 0,
+   "explanation": "Artifact is the self-service portal for AWS's own compliance reports and agreements.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-084",
+   "q": "What is the principle of least privilege in IAM?",
+   "choices": [
+    "Granting only the permissions a user or role needs for its tasks, and nothing beyond that",
+    "Giving every new account one default policy so access reviews stay simple and consistent",
+    "Restricting powerful permissions to the root user, which nobody uses for daily operations",
+    "Requiring MFA before any permission is exercised, regardless of how sensitive the action is"
+   ],
+   "answer": 0,
+   "explanation": "Least privilege means minimum necessary permissions, tightened over time from actual usage.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-085",
+   "q": "Which feature lets users sign in once and access multiple AWS accounts and business applications?",
+   "choices": [
+    "AWS IAM Identity Center (successor to SSO)",
+    "Amazon Cognito user pools with social federation added",
+    "IAM cross-account groups",
+    "AWS Directory Service trusts"
+   ],
+   "answer": 0,
+   "explanation": "IAM Identity Center is the workforce single sign-on for accounts and applications.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-086",
+   "q": "What is AWS WAF used for?",
+   "choices": [
+    "Filtering HTTP and HTTPS requests to web applications using rules against common exploits",
+    "Filtering all inbound network traffic to a VPC before it reaches any public subnet",
+    "Inspecting outbound traffic from instances for signs of data exfiltration to block destinations",
+    "Detecting and removing malware from EBS volumes attached to internet-facing instances"
+   ],
+   "answer": 0,
+   "explanation": "WAF is the Layer 7 web application firewall for CloudFront, ALB, API Gateway and AppSync.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-087",
+   "q": "A security team wants one dashboard of findings from GuardDuty, Inspector, and Macie. Which service provides this?",
+   "choices": [
+    "AWS Security Hub",
+    "AWS Systems Manager",
+    "Amazon Detective",
+    "AWS Audit Manager"
+   ],
+   "answer": 0,
+   "explanation": "Security Hub aggregates and prioritizes findings across AWS security services and partner tools.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-088",
+   "q": "What does MFA add to an IAM user's password?",
+   "choices": [
+    "A second authentication factor from a device, so a leaked password alone cannot open the account",
+    "A requirement to change the password every ninety days, enforced by the IAM policy engine with no exceptions granted for service accounts either",
+    "An IP address restriction, so sign-ins only succeed from the registered corporate network",
+    "A temporary session token valid for fifteen minutes before credentials must be re-entered"
+   ],
+   "answer": 0,
+   "explanation": "MFA pairs the password with a device-generated code, defeating credential theft alone.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-089",
+   "q": "Which is the customer's responsibility when using Amazon RDS?",
+   "choices": [
+    "Managing database users, table-level access, and the data stored inside the database",
+    "Patching the underlying operating system that hosts the managed database engine",
+    "Replacing failed hardware in the data centers where the database cluster runs",
+    "Maintaining the hypervisor layer that isolates one customer's database from another's"
+   ],
+   "answer": 0,
+   "explanation": "RDS is managed up to the engine; the data, users, and schema permissions remain the customer's.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-090",
+   "q": "What does an IAM access analyzer help identify?",
+   "choices": [
+    "Resources shared with external principals, such as unintended public or cross-account access",
+    "Users whose passwords violate the account's complexity policy and require immediate rotation",
+    "Roles that have not been used recently, so they can be deleted to shrink the attack surface",
+    "API calls made from regions where the company has no employees or expected operations"
+   ],
+   "answer": 0,
+   "explanation": "Access Analyzer flags resource policies granting access from outside the account's zone of trust.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-091",
+   "q": "Which control protects data in transit between a user's browser and an Application Load Balancer?",
+   "choices": [
+    "An HTTPS listener with a TLS certificate from AWS Certificate Manager terminating encryption",
+    "A security group rule limiting inbound traffic to port 443 from the user's IP address range and only during the defined maintenance windows too",
+    "An S3 bucket policy requiring the aws:SecureTransport condition on every object request",
+    "A VPC flow log capturing the encrypted session so its integrity can be audited later"
+   ],
+   "answer": 0,
+   "explanation": "TLS termination at the load balancer encrypts the browser-to-ALB path; ACM manages the certificates.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-092",
+   "q": "What is AWS Secrets Manager's key advantage over storing secrets in environment variables?",
+   "choices": [
+    "Secrets are encrypted, retrievable programmatically, and can rotate automatically on a schedule",
+    "Secrets load faster at application start because they are cached in the same Availability Zone which removes the cold-start latency penalty entirely",
+    "Secrets cost nothing to store, while environment variables are billed per kilobyte per month",
+    "Secrets appear in CloudTrail automatically, while environment variables leave no audit record"
+   ],
+   "answer": 0,
+   "explanation": "Secrets Manager adds encryption at rest, programmatic access, rotation and auditability.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-093",
+   "q": "Which IAM policy type attaches directly to a user, group, or role?",
+   "choices": [
+    "An identity-based policy",
+    "A resource-based policy",
+    "A permissions boundary",
+    "A service control policy"
+   ],
+   "answer": 0,
+   "explanation": "Identity-based policies attach to IAM identities; resource-based policies attach to resources like buckets.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-094",
+   "q": "What do AWS Organizations service control policies (SCPs) do?",
+   "choices": [
+    "Set the maximum permissions available to accounts, which no account admin can exceed",
+    "Grant baseline permissions to every IAM user in member accounts automatically at creation",
+    "Enforce encryption on all S3 buckets in the organization by rotating their keys centrally",
+    "Audit API activity across member accounts and deliver one consolidated CloudTrail to the payer"
+   ],
+   "answer": 0,
+   "explanation": "SCPs are guardrails bounding what accounts may do; they grant nothing by themselves.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-095",
+   "q": "Which practice protects S3 data from accidental public exposure by default?",
+   "choices": [
+    "Enabling S3 Block Public Access at the account level before any bucket policy can open data",
+    "Relying on the default bucket settings, which log every public read for later manual review",
+    "Encrypting all objects with SSE-KMS, since encrypted objects cannot be served to anonymous users",
+    "Versioning every bucket, so a public configuration change can always be rolled back quickly"
+   ],
+   "answer": 0,
+   "explanation": "Block Public Access at the account level overrides policies that would make buckets public.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-096",
+   "q": "Which tool checks an AWS environment against the CIS Foundations Benchmark automatically?",
+   "choices": [
+    "AWS Security Hub's standards controls, which continuously evaluate configuration against the benchmark",
+    "AWS CloudTrail Insights, which flags API activity patterns that deviate from the benchmark rules and maps each violation to its remediation steps too",
+    "Amazon Inspector's network reachability findings, which map directly to the benchmark sections",
+    "AWS Artifact's compliance packages, which apply the benchmark to the account on download"
+   ],
+   "answer": 0,
+   "explanation": "Security Hub runs continuous checks against standards like CIS Foundations; the others do not benchmark configuration.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-s-097",
+   "q": "What should a company enable to get detailed forensic visibility into network traffic to and from its VPC?",
+   "choices": [
+    "VPC Flow Logs delivered to CloudWatch Logs or S3 for retention and analysis",
+    "AWS WAF logging on the load balancer, capturing every HTTP request header and body",
+    "CloudTrail data events on the VPC, which record each packet's source and destination",
+    "GuardDuty's malware scanning, which inspects traffic payloads for known signatures"
+   ],
+   "answer": 0,
+   "explanation": "Flow Logs capture network interface traffic metadata for the VPC; CloudTrail logs API calls, not packets.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   }
  ]
 }

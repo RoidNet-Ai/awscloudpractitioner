@@ -1095,6 +1095,331 @@
    "answer": 0,
    "explanation": "Customers choose the region for their resources, and AWS does not move their content out of that region without their action; data residency is a region-level decision.",
    "source": "AWS global infrastructure documentation; CLF-C02 domain 1"
+  },
+  {
+   "id": "aw-c-081",
+   "q": "Which characteristic of cloud computing lets a company trade capital expense for variable expense?",
+   "choices": [
+    "Paying only for the resources consumed, instead of buying servers up front for peak capacity",
+    "Signing a three-year commitment, which converts the hourly price into a lower fixed monthly fee",
+    "Sharing hardware with other tenants, which legally transfers the capital cost to the provider",
+    "Using open-source software in the cloud, which removes the licensing portion of every bill"
+   ],
+   "answer": 0,
+   "explanation": "Variable expense replaces capital expense because usage is billed as consumed, with no hardware purchase.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-082",
+   "q": "What does 'elasticity' mean in the context of AWS?",
+   "choices": [
+    "Resources scale out and in automatically to match the current demand without manual provisioning",
+    "Data is replicated across Availability Zones so a single facility failure cannot interrupt service",
+    "Reserved capacity can be exchanged for a different instance family when requirements change",
+    "Network bandwidth between regions adjusts dynamically based on the volume of cross-region traffic"
+   ],
+   "answer": 0,
+   "explanation": "Elasticity is automatic adjustment of capacity to demand; resilience and reservations are separate ideas.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-083",
+   "q": "Which is a benefit of deploying applications across multiple AWS Regions?",
+   "choices": [
+    "Lower latency for globally distributed users and the ability to meet data residency requirements",
+    "A single consolidated bill, because cross-region deployments merge into one pricing dimension",
+    "Automatic cost reduction, since inter-region deployments qualify for multi-region discount tiers",
+    "Simplified compliance, because one region's certifications automatically extend to all the others"
+   ],
+   "answer": 0,
+   "explanation": "Multiple Regions bring workloads closer to users and satisfy residency rules; billing and certification stay per-region.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-086",
+   "q": "What is the primary purpose of an AWS edge location?",
+   "choices": [
+    "To cache content closer to end users through services like CloudFront, reducing delivery latency",
+    "To host EC2 instances in cities that have no full AWS Region, extending compute to the edge",
+    "To provide backup power to the nearest Availability Zone during a regional utility failure",
+    "To terminate AWS Direct Connect links so private traffic avoids the public internet entirely between the customer site and that location"
+   ],
+   "answer": 0,
+   "explanation": "Edge locations are the CloudFront and Route 53 points of presence that serve content near users.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-087",
+   "q": "A workload has steady, predictable usage for the next year. Which purchasing option minimizes EC2 cost?",
+   "choices": [
+    "Savings Plans or Reserved Instances committing to a one or three year term",
+    "On-Demand Instances, which avoid any commitment and stay flexible for changes",
+    "Spot Instances, which offer the deepest discounts for interruptible workloads",
+    "Dedicated Hosts, which provide physical servers dedicated to a single customer"
+   ],
+   "answer": 0,
+   "explanation": "Commitment-based pricing (Savings Plans or RIs) discounts steady usage far below On-Demand rates.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-088",
+   "q": "What does 'infrastructure as code' enable on AWS?",
+   "choices": [
+    "Defining and provisioning resources through templates like CloudFormation for repeatable, reviewable deployments",
+    "Running application code on bare-metal servers without the overhead of a hypervisor layer",
+    "Writing SQL queries against the infrastructure inventory to generate monthly compliance reports and feed them into the monthly audit meeting",
+    "Embedding monitoring agents into the operating system image so every instance reports metrics"
+   ],
+   "answer": 0,
+   "explanation": "IaC describes infrastructure in declarative templates, making environments repeatable and versionable.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-089",
+   "q": "Which is a key advantage of cloud economics over traditional data centers?",
+   "choices": [
+    "Capacity follows actual demand, so money stops being spent on idle over-provisioned hardware",
+    "Hardware refresh cycles disappear from the budget because cloud providers never replace equipment",
+    "All software licensing is included in the hourly rate, eliminating separate license management",
+    "Staffing needs drop to zero because the provider operates the customer's application workloads"
+   ],
+   "answer": 0,
+   "explanation": "Cloud removes the need to buy for peak: capacity tracks demand and idle spend disappears.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-090",
+   "q": "What is a VPC (Virtual Private Cloud)?",
+   "choices": [
+    "A logically isolated virtual network in AWS where the customer defines subnets, routes, and gateways",
+    "A physically separate data center hall reserved for a single customer's exclusive hardware racks with controlled badge access for their staff",
+    "A managed VPN service that connects two AWS Regions with encrypted tunnels by default",
+    "A content delivery configuration that serves private media to authenticated viewers only"
+   ],
+   "answer": 0,
+   "explanation": "A VPC is the customer's own isolated network within AWS, with full control of addressing and routing.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-091",
+   "q": "Which design principle belongs to the AWS Well-Architected reliability pillar?",
+   "choices": [
+    "Automatically recover from failure and scale horizontally to increase aggregate workload availability",
+    "Encrypt every data set at rest and in transit, including backups, logs, and temporary files",
+    "Choose the cheapest resource type that meets the minimum performance target for each workload",
+    "Assign every user the smallest set of permissions required and review them on a fixed schedule as part of the quarterly access review cycle"
+   ],
+   "answer": 0,
+   "explanation": "Reliability covers recovery and horizontal scaling; encryption and least privilege are security pillar items.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-092",
+   "q": "What does 'decoupling' components with queues achieve in cloud architecture?",
+   "choices": [
+    "A failing component no longer takes down its neighbors, and each part scales at its own rate",
+    "Messages between components are encrypted automatically, so sensitive data stays protected in transit",
+    "The total cost falls because queue services are always cheaper than direct connections between tiers",
+    "Deployment becomes simpler because all components can be updated and released at the same time"
+   ],
+   "answer": 0,
+   "explanation": "Loose coupling through queues isolates failures and lets components scale independently.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-093",
+   "q": "Which AWS support plan includes a Technical Account Manager and concierge support?",
+   "choices": [
+    "Enterprise",
+    "Business",
+    "Developer with annual upgrade",
+    "Basic"
+   ],
+   "answer": 0,
+   "explanation": "The Enterprise plan adds a Technical Account Manager; Business has 24x7 support but no TAM.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-094",
+   "q": "What is the minimum response time target for production system-down cases under the Business support plan?",
+   "choices": [
+    "One hour",
+    "Fifteen minutes",
+    "Four hours",
+    "Thirty minutes"
+   ],
+   "answer": 0,
+   "explanation": "Business support targets under one hour for production system-down; fifteen minutes requires Enterprise.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-095",
+   "q": "A startup cannot predict traffic for its launch. Which instance strategy fits BEST?",
+   "choices": [
+    "On-Demand Instances, keeping full flexibility until a stable usage pattern emerges to commit against",
+    "Three-year all-upfront Reserved Instances, since the maximum discount applies from the very first day",
+    "Dedicated Hosts in two Availability Zones, guaranteeing capacity regardless of how demand evolves",
+    "A single large instance type, because vertical scaling is always simpler than horizontal scaling"
+   ],
+   "answer": 0,
+   "explanation": "Unpredictable demand suits On-Demand flexibility; commitments wait for a measured baseline.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-096",
+   "q": "What does the AWS global infrastructure's fault isolation design protect against?",
+   "choices": [
+    "A failure in one Availability Zone or Region does not cascade into the others by design",
+    "A misconfigured security group in one account cannot affect resources in any other account",
+    "A bug in one AWS service release cannot be deployed to more than one service at a time",
+    "A single customer's traffic spike cannot consume more than its share of any edge location"
+   ],
+   "answer": 0,
+   "explanation": "Regions and AZs are fault-isolated so facility or regional failures stay contained.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-097",
+   "q": "Which pillar of the Well-Architected Framework focuses on using computing resources efficiently to meet demand?",
+   "choices": [
+    "Performance efficiency",
+    "Cost optimization",
+    "Operational excellence",
+    "Sustainability"
+   ],
+   "answer": 0,
+   "explanation": "Performance efficiency is about matching the right resource types and sizes to demand.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-098",
+   "q": "What is the purpose of AWS CloudFormation?",
+   "choices": [
+    "To model and provision a collection of related AWS resources from a declarative template",
+    "To consolidate billing across accounts and apply volume discounts to the whole organization",
+    "To record every API call made in an account and deliver the history for auditing",
+    "To compare the performance of instance types and recommend the most cost-effective option"
+   ],
+   "answer": 0,
+   "explanation": "CloudFormation is the infrastructure-as-code service that builds stacks from templates.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-099",
+   "q": "Which describes 'high availability' versus 'fault tolerance'?",
+   "choices": [
+    "High availability minimizes downtime with fast recovery, while fault tolerance eliminates downtime entirely at higher cost",
+    "High availability requires two data centers, while fault tolerance requires three or more by definition",
+    "High availability is a property of stateless tiers only, while fault tolerance applies to stateful tiers only under the official AWS terminology definitions",
+    "The terms are interchangeable marketing names for the same underlying redundancy mechanism"
+   ],
+   "answer": 0,
+   "explanation": "HA recovers quickly after failure; fault tolerance runs through failure with no interruption, at greater cost.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-100",
+   "q": "What does an AWS Region's service availability depend on?",
+   "choices": [
+    "AWS rolls services out per Region, so not every service exists in every Region at a given time",
+    "Every service launches in all Regions simultaneously, so availability is uniform worldwide",
+    "Only the customer's account type determines which services appear in the console per Region until the next global console update is rolled out",
+    "Service availability per Region is fixed at Region launch and never changes afterwards"
+   ],
+   "answer": 0,
+   "explanation": "Services expand Region by Region; the regional services table lists what is available where.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-101",
+   "q": "Which is a recommended practice when architecting for the cloud?",
+   "choices": [
+    "Design for failure by assuming any component can fail and automating its replacement or recovery",
+    "Size every tier for the busiest hour of the busiest day so performance never degrades under load",
+    "Centralize state in a single database so application servers remain simple and interchangeable",
+    "Test recovery procedures once before launch and freeze the architecture to keep it stable"
+   ],
+   "answer": 0,
+   "explanation": "Cloud architectures assume failure and automate recovery rather than trying to prevent every failure.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-102",
+   "q": "What is the AWS Free Tier's '12 months free' component?",
+   "choices": [
+    "Specified usage amounts of certain services free for twelve months from the account's sign-up date",
+    "Unlimited use of all AWS services for twelve months on accounts registered by new companies",
+    "A credit equal to twelve months of average usage applied after the first paid invoice is issued and reflected on the thirteenth invoice of the account",
+    "Free technical support for the first twelve months, covering unlimited cases for new customers"
+   ],
+   "answer": 0,
+   "explanation": "The 12-month tier grants defined monthly usage amounts on select services for the first year only.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-103",
+   "q": "What does 'scaling horizontally' mean?",
+   "choices": [
+    "Adding more instances to a tier instead of moving to a bigger single instance",
+    "Increasing the memory and CPU of the existing instance during a maintenance window",
+    "Extending storage volumes to hold more data without adding compute capacity",
+    "Deploying the application to additional Regions for geographic redundancy"
+   ],
+   "answer": 0,
+   "explanation": "Horizontal scaling adds instances; vertical scaling enlarges one instance.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-104",
+   "q": "Which scenario BEST fits a serverless approach?",
+   "choices": [
+    "Event-driven workloads with variable or spiky traffic where idle capacity would be wasted",
+    "A legacy application requiring a specific kernel version and persistent local disk state that must survive instance replacement events intact",
+    "A high-performance computing cluster that saturates every core around the clock",
+    "A database workload needing microsecond consistent latency on every single query"
+   ],
+   "answer": 0,
+   "explanation": "Serverless shines when demand varies and paying for idle capacity makes no sense.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-105",
+   "q": "What is the benefit of the AWS Well-Architected Tool?",
+   "choices": [
+    "It reviews workloads against framework best practices and produces a report with improvement plans",
+    "It automatically reconfigures any workload that violates the framework so compliance is continuous",
+    "It certifies architectures with an official AWS seal that customers can display on their websites",
+    "It prices an architecture before deployment so finance can approve the exact monthly cost"
+   ],
+   "answer": 0,
+   "explanation": "The Well-Architected Tool is a guided review producing findings and improvement recommendations.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-106",
+   "q": "Why does AWS encourage using managed services where they fit?",
+   "choices": [
+    "They shift patching, scaling, and availability plumbing to AWS so teams focus on the application",
+    "They are always cheaper than self-managed equivalents once data transfer costs are included at every scale of the workload lifecycle as well",
+    "They remove the need for any security configuration, since AWS secures them end to end",
+    "They guarantee single-digit millisecond latency regardless of where the users are located"
+   ],
+   "answer": 0,
+   "explanation": "Managed services offload undifferentiated operations work to AWS; cost and security still need attention.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-c-107",
+   "q": "What does 'agility' mean as a cloud value proposition?",
+   "choices": [
+    "New environments spin up in minutes, so experimenting and iterating costs little time or money",
+    "The provider negotiates contracts faster, so procurement cycles shrink from months to days in most traditional enterprise procurement settings",
+    "Applications automatically rewrite themselves to use newer instance types as they launch",
+    "Data centers exist on every continent, so expansion requires no physical planning at all"
+   ],
+   "answer": 0,
+   "explanation": "Cloud agility is the speed of provisioning and experimenting versus hardware procurement lead times.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   }
  ]
 }

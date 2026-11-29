@@ -1230,6 +1230,331 @@
    "answer": 0,
    "explanation": "Lambda is event-driven and serverless: S3 emits an event per upload and Lambda runs the code with no servers to manage.",
    "source": "AWS Lambda documentation; CLF-C02 domain 3"
+  },
+  {
+   "id": "aw-v-091",
+   "q": "Which AWS service provides resizable virtual servers in the cloud?",
+   "choices": [
+    "Amazon EC2",
+    "Amazon ECS",
+    "AWS Lambda",
+    "Amazon Lightsail only"
+   ],
+   "answer": 0,
+   "explanation": "EC2 is the core virtual server service; Lambda is serverless functions and ECS runs containers.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-094",
+   "q": "What is Amazon RDS?",
+   "choices": [
+    "Managed relational databases such as MySQL and PostgreSQL, with AWS handling patching and backups",
+    "A fully managed NoSQL key-value database designed for single-digit millisecond latency at any scale",
+    "An in-memory caching layer that accelerates read-heavy workloads in front of a primary database",
+    "A petabyte-scale data warehouse optimized for analytical queries over structured datasets"
+   ],
+   "answer": 0,
+   "explanation": "RDS is the managed relational service; DynamoDB is NoSQL, ElastiCache is caching, Redshift is warehousing.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-095",
+   "q": "Which service provides a fully managed NoSQL key-value database?",
+   "choices": [
+    "Amazon DynamoDB",
+    "Amazon Aurora",
+    "Amazon DocumentDB",
+    "Amazon Neptune"
+   ],
+   "answer": 0,
+   "explanation": "DynamoDB is the serverless key-value and document NoSQL database.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-096",
+   "q": "What does Amazon CloudFront do?",
+   "choices": [
+    "Delivers content through a global edge network, caching copies close to viewers for lower latency",
+    "Balances incoming application traffic across targets in multiple Availability Zones",
+    "Provides a private dedicated connection from customer premises into the AWS backbone",
+    "Distributes DNS queries across the AWS Regions to keep name resolution highly available regardless of the current load on each name server"
+   ],
+   "answer": 0,
+   "explanation": "CloudFront is the CDN; ELB balances traffic, Direct Connect is private connectivity, Route 53 is DNS.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-097",
+   "q": "Which service decouples application components using message queues?",
+   "choices": [
+    "Amazon SQS",
+    "Amazon SNS",
+    "AWS Step Functions",
+    "Amazon EventBridge"
+   ],
+   "answer": 0,
+   "explanation": "SQS is the managed message queue; SNS is pub/sub notification rather than queued pull.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-098",
+   "q": "What is the difference between Amazon SNS and Amazon SQS?",
+   "choices": [
+    "SNS pushes messages to many subscribers at once, while SQS queues messages for one consumer to pull",
+    "SNS stores messages until deleted, while SQS deletes every message after a single delivery attempt unless the consumer explicitly extends the visibility",
+    "SNS is for email only, while SQS is for SMS and push notifications to mobile devices",
+    "SNS encrypts messages by default, while SQS transmits all payloads in plaintext between services"
+   ],
+   "answer": 0,
+   "explanation": "SNS is fan-out publish/subscribe; SQS is a pull-based queue for point-to-point decoupling.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-099",
+   "q": "Which service monitors AWS resources with metrics, alarms, and dashboards?",
+   "choices": [
+    "Amazon CloudWatch",
+    "AWS CloudTrail",
+    "AWS Config",
+    "Amazon EventBridge"
+   ],
+   "answer": 0,
+   "explanation": "CloudWatch collects metrics, logs, and alarms; CloudTrail records API activity.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-101",
+   "q": "Which storage service provides file storage mountable by many EC2 Linux instances at once?",
+   "choices": [
+    "Amazon EFS",
+    "Amazon EBS",
+    "Amazon S3",
+    "AWS Storage Gateway"
+   ],
+   "answer": 0,
+   "explanation": "EFS is the shared NFS file system; EBS volumes attach to a single instance.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-102",
+   "q": "What is Amazon VPC's internet gateway used for?",
+   "choices": [
+    "Allowing instances in public subnets to communicate between the VPC and the internet",
+    "Translating private addresses so instances without public IPs can initiate outbound connections",
+    "Connecting two VPCs in different Regions with encrypted tunnels over the AWS backbone",
+    "Filtering inbound traffic to the VPC based on destination port and protocol rules"
+   ],
+   "answer": 0,
+   "explanation": "The internet gateway is the VPC's door to the internet; NAT gateways handle outbound-only private instances.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-104",
+   "q": "What does AWS Auto Scaling do for an EC2 fleet?",
+   "choices": [
+    "Adds or removes instances according to demand policies so capacity follows the load",
+    "Migrates instances to newer hardware generations during scheduled maintenance windows",
+    "Rebalances instances across Regions so each geography carries an equal share of traffic",
+    "Hibernates instances at night and restores their exact memory state each morning"
+   ],
+   "answer": 0,
+   "explanation": "Auto Scaling adjusts instance counts against policies; it works within a Region's AZs.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-107",
+   "q": "Which service lets you query data in S3 with SQL without loading it into a database?",
+   "choices": [
+    "Amazon Athena",
+    "Amazon Redshift Spectrum only",
+    "AWS Glue",
+    "Amazon QuickSight"
+   ],
+   "answer": 0,
+   "explanation": "Athena runs serverless SQL directly over S3 data; QuickSight visualizes results.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-108",
+   "q": "What is AWS IAM used for?",
+   "choices": [
+    "Controlling who can authenticate and what actions they may perform on which resources",
+    "Encrypting data at rest across all storage services with centrally managed keys",
+    "Logging every API call in the account for security auditing and compliance review and for tracing activity during security investigations",
+    "Detecting anomalies in network traffic that may indicate compromised credentials"
+   ],
+   "answer": 0,
+   "explanation": "IAM governs authentication and authorization; KMS handles keys, CloudTrail logs calls.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-109",
+   "q": "Which service sends event notifications when AWS resources change state?",
+   "choices": [
+    "Amazon EventBridge",
+    "Amazon SNS topics only",
+    "AWS CloudFormation",
+    "Amazon CloudWatch Logs"
+   ],
+   "answer": 0,
+   "explanation": "EventBridge is the event bus routing resource state changes to targets.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-110",
+   "q": "What is AWS CloudFormation's change set feature used for?",
+   "choices": [
+    "Previewing the modifications a template update will make before any resource is touched",
+    "Rolling back the last deployment automatically when any resource fails its health check",
+    "Tracking which engineer changed each template parameter over the stack's lifetime",
+    "Copying a stack's resources into another Region for disaster recovery purposes"
+   ],
+   "answer": 0,
+   "explanation": "Change sets preview planned modifications before execution.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-111",
+   "q": "Which service provides a managed in-memory data store compatible with Redis or Memcached?",
+   "choices": [
+    "Amazon ElastiCache",
+    "Amazon MemoryDB only",
+    "Amazon DynamoDB DAX only",
+    "Amazon RDS with memory-optimized instances"
+   ],
+   "answer": 0,
+   "explanation": "ElastiCache is the managed Redis/Memcached service for caching and session stores.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-112",
+   "q": "What is the purpose of AWS Direct Connect?",
+   "choices": [
+    "A dedicated private network link from on-premises to AWS that bypasses the public internet",
+    "A managed site-to-site VPN that encrypts traffic between the office and the VPC over internet",
+    "A peering service that joins two VPCs in the same Region with private connectivity",
+    "A content transfer acceleration option that speeds uploads to S3 over long distances"
+   ],
+   "answer": 0,
+   "explanation": "Direct Connect is private physical connectivity; site-to-site VPN rides the public internet encrypted.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-115",
+   "q": "Which service converts and synchronizes data between on-premises storage and S3 over the network?",
+   "choices": [
+    "AWS DataSync",
+    "AWS Snowcone",
+    "AWS Storage Gateway volumes only",
+    "AWS Transfer Family"
+   ],
+   "answer": 0,
+   "explanation": "DataSync automates scheduled network transfers; Snow devices move data physically, Transfer Family handles SFTP.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-116",
+   "q": "Which service orchestrates multi-step application workflows as state machines?",
+   "choices": [
+    "AWS Step Functions",
+    "Amazon EventBridge",
+    "AWS App Runner",
+    "Amazon SWF only"
+   ],
+   "answer": 0,
+   "explanation": "Step Functions coordinates workflows as visual state machines with retries and branching.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-117",
+   "q": "What is AWS Fargate?",
+   "choices": [
+    "Serverless compute for containers, running ECS or EKS tasks without managing any instances",
+    "A managed Kubernetes control plane that replaces worker nodes with Lambda functions",
+    "A batch computing service that schedules containerized jobs across Spot capacity automatically",
+    "A container registry that stores, scans, and replicates Docker images across Regions"
+   ],
+   "answer": 0,
+   "explanation": "Fargate removes server management from container tasks; the registry is ECR.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-118",
+   "q": "Which service provides managed message brokers for RabbitMQ and ActiveMQ?",
+   "choices": [
+    "Amazon MQ",
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon MSK"
+   ],
+   "answer": 0,
+   "explanation": "Amazon MQ runs managed RabbitMQ/ActiveMQ brokers; MSK is managed Kafka.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-119",
+   "q": "What is AWS Outposts?",
+   "choices": [
+    "AWS infrastructure and services installed in the customer's own data center for low-latency or residency needs",
+    "A program that ships ruggedized portable devices for offline data collection at remote sites and then synchronize the results once back online",
+    "An extension of CloudFront that caches dynamic application logic at the edge locations",
+    "A disaster recovery service that keeps a warm copy of the workload in a second Region"
+   ],
+   "answer": 0,
+   "explanation": "Outposts extends AWS hardware and services into customer premises; Snow devices are the portable edge family.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-120",
+   "q": "Which service offers fully managed file storage for Windows workloads over SMB?",
+   "choices": [
+    "Amazon FSx for Windows File Server",
+    "Amazon EFS with Windows drivers",
+    "Amazon S3 with the SMB gateway",
+    "AWS Storage Gateway file shares only"
+   ],
+   "answer": 0,
+   "explanation": "FSx for Windows is the native SMB/Active Directory file service; EFS is NFS for Linux.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-121",
+   "q": "What is Amazon API Gateway used for?",
+   "choices": [
+    "Creating, publishing, and securing REST and WebSocket APIs with throttling and authorization",
+    "Routing DNS queries to the healthiest regional endpoint based on latency measurements",
+    "Terminating TCP connections and distributing them across containers in a cluster",
+    "Authenticating mobile app users against social identity providers with hosted sign-in pages without writing any custom backend code at all"
+   ],
+   "answer": 0,
+   "explanation": "API Gateway fronts and manages APIs; Cognito handles app user sign-in.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-122",
+   "q": "Which service helps build data lakes by discovering, cataloging, and transforming data with crawlers and ETL jobs?",
+   "choices": [
+    "AWS Glue",
+    "Amazon EMR",
+    "Amazon Kinesis Data Firehose",
+    "AWS Lake Formation permissions only"
+   ],
+   "answer": 0,
+   "explanation": "Glue provides the data catalog and serverless ETL; Lake Formation manages lake security.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
+  },
+  {
+   "id": "aw-v-123",
+   "q": "What is Amazon Kinesis primarily used for?",
+   "choices": [
+    "Collecting, processing, and analyzing streaming data such as logs, events, and telemetry in real time",
+    "Storing infrequently accessed backups at the lowest cost with retrieval in hours",
+    "Converting relational schemas so heterogeneous database migrations can proceed automatically before the migration cutover window even begins",
+    "Serving cached database query results with microsecond latency to high-traffic applications"
+   ],
+   "answer": 0,
+   "explanation": "Kinesis is the streaming data platform for real-time ingestion and analytics.",
+   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   }
  ]
 }
