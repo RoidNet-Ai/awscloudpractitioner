@@ -1770,6 +1770,356 @@
    "explanation": "An idempotent operation has the same end state no matter how many times it runs, so retried or duplicated API calls are safe. AWS SDKs use client tokens to make create calls idempotent too.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (design: idempotency)",
    "sh": "ok"
+  },
+  {
+   "id": "aw-c-133",
+   "q": "Why do architects split a system into cells or smaller blast-radius units?",
+   "choices": [
+    "More billing",
+    "A failure in one cell affects only that cell's users instead of the whole platform",
+    "Easier DNS",
+    "Fewer Regions"
+   ],
+   "answer": 1,
+   "explanation": "Cell-based architecture bounds failure impact; global outages become single-cell events.",
+   "source": "AWS reliability best practices; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-134",
+   "q": "What does the circuit breaker pattern prevent in a microservices call chain?",
+   "choices": [
+    "Power loss",
+    "Cascading failure by stopping calls to a struggling dependency until it recovers",
+    "Slow DNS",
+    "High bills"
+   ],
+   "answer": 1,
+   "explanation": "After repeated failures the breaker 'opens', failing fast instead of piling load onto an unhealthy dependency.",
+   "source": "AWS reliability best practices; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-135",
+   "q": "Why must retry logic include exponential backoff and jitter?",
+   "choices": [
+    "It looks professional",
+    "So thousands of clients do not retry in lockstep and re-crush the recovering service",
+    "AWS requires it",
+    "It saves memory"
+   ],
+   "answer": 1,
+   "explanation": "Backoff spreads retries over growing delays; jitter desynchronizes them, avoiding thundering-herd retries.",
+   "source": "AWS reliability best practices; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-136",
+   "q": "What does an idempotent API guarantee?",
+   "choices": [
+    "It is fast",
+    "Repeating the same request has the same effect as sending it once",
+    "It needs no auth",
+    "It never fails"
+   ],
+   "answer": 1,
+   "explanation": "Idempotency lets clients retry safely after timeouts without creating duplicates (e.g., double orders).",
+   "source": "AWS architecture best practices; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-137",
+   "q": "What is graceful degradation?",
+   "choices": [
+    "Shutting down",
+    "Serving reduced functionality (cached data, fewer features) when a dependency fails",
+    "Deleting data",
+    "Charging less"
+   ],
+   "answer": 1,
+   "explanation": "The system sheds nonessential features under failure so the core user journey keeps working.",
+   "source": "AWS reliability best practices; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-138",
+   "q": "Why externalize session state (to ElastiCache or DynamoDB) from app servers?",
+   "choices": [
+    "It is fashionable",
+    "Any instance can serve any request, enabling scaling and instance replacement without losing sessions",
+    "Sessions expire faster",
+    "It removes SSL"
+   ],
+   "answer": 1,
+   "explanation": "Stateless instances are interchangeable, which auto scaling and rolling deploys depend on.",
+   "source": "AWS architecture best practices; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-139",
+   "q": "Which Well-Architected principle says pillars must be balanced against each other?",
+   "choices": [
+    "Security always wins",
+    "Trade-offs: optimize for context, since improving one pillar can cost another",
+    "Cost never matters",
+    "Use every service"
+   ],
+   "answer": 1,
+   "explanation": "The framework explicitly expects trade-off decisions (e.g., multi-AZ reliability vs cost) documented per workload.",
+   "source": "AWS Well-Architected Framework; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-140",
+   "q": "In operational excellence, why are 'small, frequent, reversible changes' preferred?",
+   "choices": [
+    "They are slower",
+    "They reduce failure scope and make rollback a routine, low-risk operation",
+    "They avoid testing",
+    "They need no approval"
+   ],
+   "answer": 1,
+   "explanation": "Small changes limit blast radius; reversibility turns incidents into quick rollbacks.",
+   "source": "AWS Well-Architected operational excellence; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-141",
+   "q": "Which service automates multi-account environment setup with guardrails (a landing zone)?",
+   "choices": [
+    "AWS Config",
+    "AWS Control Tower",
+    "Amazon VPC",
+    "AWS Budgets"
+   ],
+   "answer": 1,
+   "explanation": "Control Tower sets up the landing zone, account factory and preventive/detective guardrails.",
+   "source": "AWS Control Tower documentation; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-142",
+   "q": "What is the 'retain/revisit' migration strategy?",
+   "choices": [
+    "Delete the app",
+    "Keep it on-premises for now and revisit its disposition later",
+    "Rewrite it",
+    "Sell it"
+   ],
+   "answer": 1,
+   "explanation": "Retain means doing nothing yet (dependencies, recent upgrades); the portfolio is revisited next wave.",
+   "source": "AWS migration strategies (7 Rs); CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-143",
+   "q": "What is the strangler fig pattern in modernization?",
+   "choices": [
+    "Deleting old code first",
+    "Gradually routing slices of functionality to new services until the legacy system can retire",
+    "Big-bang rewrite",
+    "Buying SaaS"
+   ],
+   "answer": 1,
+   "explanation": "New capability grows around the legacy edge while traffic shifts incrementally, avoiding a risky big-bang cutover.",
+   "source": "AWS modernization guidance; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-144",
+   "q": "What does AWS Application Discovery Service collect before a migration?",
+   "choices": [
+    "Marketing data",
+    "On-premises server inventory, utilization and dependency data for wave planning",
+    "DNS zones",
+    "SSL keys"
+   ],
+   "answer": 1,
+   "explanation": "Discovery agents/agentless collectors build the server map that grouping and wave planning depend on.",
+   "source": "AWS Application Discovery Service; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-145",
+   "q": "What is AWS Migration Hub's role?",
+   "choices": [
+    "It migrates automatically",
+    "A single place to plan and track migration progress across discovery, MGN and DMS",
+    "A DNS service",
+    "A cost tool"
+   ],
+   "answer": 1,
+   "explanation": "Migration Hub orchestrates and tracks migrations across AWS and partner tools from one console.",
+   "source": "AWS Migration Hub documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-146",
+   "q": "When is a site-to-site VPN preferred over Direct Connect?",
+   "choices": [
+    "For 100 Gbps needs",
+    "For quick setup, lower cost, or as an encrypted backup path over the internet",
+    "Never",
+    "For zero latency"
+   ],
+   "answer": 1,
+   "explanation": "VPNs provision in hours at low cost; DX takes weeks but gives consistent private bandwidth.",
+   "source": "AWS hybrid connectivity documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-147",
+   "q": "Why pair a VPN with a Direct Connect link?",
+   "choices": [
+    "Double cost",
+    "The VPN provides an encrypted failover path when the DX circuit is down",
+    "VPN is faster",
+    "Compliance requires both"
+   ],
+   "answer": 1,
+   "explanation": "DX failures are rare but long; an IPsec VPN over the internet is the standard cheap backup.",
+   "source": "AWS Direct Connect resilience documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-148",
+   "q": "What is the difference between default and dedicated EC2 tenancy?",
+   "choices": [
+    "None",
+    "Dedicated tenancy runs instances on single-tenant hardware for compliance, at higher cost",
+    "Dedicated is free",
+    "Default is slower"
+   ],
+   "answer": 1,
+   "explanation": "Some licenses/regulations demand physical isolation; dedicated instances/hosts provide it at a premium.",
+   "source": "AWS EC2 tenancy documentation; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-149",
+   "q": "When should a placement group's 'spread' strategy be chosen over 'cluster'?",
+   "choices": [
+    "For HPC",
+    "When instances must sit on distinct racks to limit correlated hardware failure",
+    "For lower latency",
+    "For Spot"
+   ],
+   "answer": 1,
+   "explanation": "Spread puts instances on separate hardware for availability; cluster packs them for 10 Gbps+ low-latency networking.",
+   "source": "AWS EC2 placement groups documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-150",
+   "q": "What is the AWS Nitro System?",
+   "choices": [
+    "A database",
+    "Offload hardware/cards that handle networking, storage and security functions for EC2",
+    "A VPN product",
+    "A Region"
+   ],
+   "answer": 1,
+   "explanation": "Nitro cards offload virtualization functions, giving near-bare-metal performance and enabling instance variety.",
+   "source": "AWS Nitro System documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-151",
+   "q": "Why do teams migrate workloads to Graviton (ARM) instances?",
+   "choices": [
+    "Better graphics",
+    "Roughly 20-40% better price-performance for supported workloads versus x86",
+    "It is the only option",
+    "Fewer licenses"
+   ],
+   "answer": 1,
+   "explanation": "Graviton chips deliver strong performance per dollar for scale-out workloads once software is ported.",
+   "source": "AWS Graviton documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-152",
+   "q": "What is a burstable (T-family) instance's CPU credit model?",
+   "choices": [
+    "Unlimited CPU",
+    "A baseline performance level with credits banked for bursts above it",
+    "Spot pricing",
+    "GPU sharing"
+   ],
+   "answer": 1,
+   "explanation": "T instances accumulate credits at low utilization and spend them during bursts; running out throttles to baseline.",
+   "source": "AWS burstable instances documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-153",
+   "q": "What does an SLA's service credit compensate?",
+   "choices": [
+    "Lost revenue",
+    "A percentage of the bill when uptime misses the committed level",
+    "Legal damages",
+    "Support fees"
+   ],
+   "answer": 1,
+   "explanation": "SLAs promise an availability percentage and define bill credits, not damages, for misses.",
+   "source": "AWS SLAs; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-154",
+   "q": "Why does AWS recommend testing recovery procedures regularly (game days)?",
+   "choices": [
+    "Auditors demand only",
+    "Untested backups and runbooks routinely fail when first used in a real disaster",
+    "It is fun",
+    "Insurance requires it"
+   ],
+   "answer": 1,
+   "explanation": "Reliability guidance: only exercised recovery paths can be trusted; game days find gaps cheaply.",
+   "source": "AWS reliability pillar; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-155",
+   "q": "What does 'undifferentiated heavy lifting' removed by managed services typically include?",
+   "choices": [
+    "Business logic",
+    "Capacity planning, patching, hardware replacement and scaling infrastructure",
+    "Product design",
+    "Hiring"
+   ],
+   "answer": 1,
+   "explanation": "Managed services absorb the generic operations work so teams spend effort on what differentiates the business.",
+   "source": "AWS value proposition; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-156",
+   "q": "Why does loose coupling favor queues and event buses between components?",
+   "choices": [
+    "Fewer services",
+    "Components survive each other's failures and scale independently",
+    "Cheaper DNS",
+    "Simpler IAM"
+   ],
+   "answer": 1,
+   "explanation": "Buffering via SQS/EventBridge isolates failures and smooths load spikes between producers and consumers.",
+   "source": "AWS architecture best practices; CLF-C02 Domain 1",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-c-157",
+   "q": "What does 'scale out, not up' buy you in cloud architecture?",
+   "choices": [
+    "Nothing",
+    "Linear capacity growth plus better fault tolerance across many small units",
+    "Bigger single servers",
+    "Fewer instances"
+   ],
+   "answer": 1,
+   "explanation": "Horizontal scaling adds capacity without single points and matches auto scaling's pay-per-unit economics.",
+   "source": "AWS architecture best practices; CLF-C02 Domain 1",
+   "sh": "ok"
   }
  ]
 }

@@ -1490,6 +1490,356 @@
    "explanation": "RDS pricing combines instance class hours, storage type and size, provisioned IOPS for io1/io2 volumes, backup storage past the free amount equal to the DB size, and data transfer out. Multi-AZ roughly doubles instance and storage cost.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (RDS pricing dimensions)",
    "sh": "ok"
+  },
+  {
+   "id": "aw-b-112",
+   "q": "How is a hibernated EC2 instance billed?",
+   "choices": [
+    "Like a running instance",
+    "Compute stops (as stopped), but EBS volumes and the RAM snapshot on EBS keep billing",
+    "All charges stop",
+    "Double"
+   ],
+   "answer": 1,
+   "explanation": "Hibernation frees compute but keeps the root/data volumes and saved RAM contents, which are billed as EBS storage.",
+   "source": "AWS EC2 hibernation documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-113",
+   "q": "How much warning does AWS give before interrupting a Spot Instance?",
+   "choices": [
+    "1 hour",
+    "2 minutes",
+    "None",
+    "1 day"
+   ],
+   "answer": 1,
+   "explanation": "Spot delivers a two-minute interruption notice via instance metadata and EventBridge before reclaiming capacity.",
+   "source": "AWS Spot Instances documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-114",
+   "q": "What does 'instance size flexibility' mean for regional Reserved Instances?",
+   "choices": [
+    "Any instance is free",
+    "A regional Linux RI automatically applies across sizes within the same instance family",
+    "RIs cover all families",
+    "It applies to Savings Plans"
+   ],
+   "answer": 1,
+   "explanation": "Regional Linux/Unix RIs with default tenancy discount any size in the family (e.g., two m5.large = one m5.xlarge).",
+   "source": "AWS RI documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-115",
+   "q": "How does a zonal Reserved Instance differ from a regional RI?",
+   "choices": [
+    "It is cheaper per hour",
+    "It reserves capacity in one specific AZ but loses size flexibility and AZ portability",
+    "It spans Regions",
+    "It covers Spot"
+   ],
+   "answer": 1,
+   "explanation": "Zonal RIs guarantee capacity in the chosen AZ; regional RIs trade that for AZ and size flexibility.",
+   "source": "AWS RI documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-116",
+   "q": "What does an On-Demand Capacity Reservation (ODCR) cost?",
+   "choices": [
+    "Nothing",
+    "The equivalent On-Demand rate for the reserved capacity, whether or not instances run",
+    "A one-time fee",
+    "Half price"
+   ],
+   "answer": 1,
+   "explanation": "ODCRs hold capacity at On-Demand prices; the charge applies from creation until cancelled.",
+   "source": "AWS capacity reservations documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-117",
+   "q": "Which AWS service analyzes CloudWatch metrics to recommend right-sized EC2, EBS and Lambda configurations?",
+   "choices": [
+    "Cost Explorer",
+    "AWS Compute Optimizer",
+    "AWS Budgets",
+    "Trusted Advisor only"
+   ],
+   "answer": 1,
+   "explanation": "Compute Optimizer uses ML on utilization metrics to recommend optimal instance types, volumes and function memory.",
+   "source": "AWS Compute Optimizer documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-118",
+   "q": "Which Cost Explorer feature lets finance review spending at hourly granularity?",
+   "choices": [
+    "It cannot",
+    "Enabling hourly and resource-level granularity for the last 14 days",
+    "Only monthly totals exist",
+    "The CUR replaces it"
+   ],
+   "answer": 1,
+   "explanation": "Cost Explorer supports daily, monthly and (for recent periods) hourly/resource-level views once enabled.",
+   "source": "AWS Cost Explorer documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-119",
+   "q": "When multiple Savings Plans could apply, which discount does AWS apply first?",
+   "choices": [
+    "The newest",
+    "The plan giving the highest percentage savings for that usage",
+    "The oldest",
+    "Random"
+   ],
+   "answer": 1,
+   "explanation": "Savings Plans apply to the usage that yields the highest discount percentage first.",
+   "source": "AWS Savings Plans documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-120",
+   "q": "What do Savings Plans 'coverage' and 'utilization' reports measure respectively?",
+   "choices": [
+    "The same thing",
+    "Coverage: share of spend covered by plans; utilization: how much of purchased commitment was used",
+    "Only EC2 metrics",
+    "Support usage"
+   ],
+   "answer": 1,
+   "explanation": "Coverage finds uncommitted on-demand spend; utilization finds wasted commitment. Both guide purchases.",
+   "source": "AWS Savings Plans documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-121",
+   "q": "How do third-party AMIs from AWS Marketplace appear on the bill?",
+   "choices": [
+    "They are free",
+    "A separate software charge line per running instance-hour, on top of EC2",
+    "Only annually",
+    "As S3 storage"
+   ],
+   "answer": 1,
+   "explanation": "Marketplace AMI license fees bill per instance-hour alongside the infrastructure charge.",
+   "source": "AWS Marketplace documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-122",
+   "q": "What do AWS Cost Categories add beyond tags?",
+   "choices": [
+    "More tags",
+    "Rule-based grouping of costs into business dimensions (e.g., project = tag team + tag env)",
+    "Cheaper storage",
+    "Free support"
+   ],
+   "answer": 1,
+   "explanation": "Cost Categories map accounts and tags into custom groups for reporting in Cost Explorer and budgets.",
+   "source": "AWS Cost Categories documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-123",
+   "q": "Which S3 pricing dimension charges per 1,000 PUT, COPY, POST and LIST requests?",
+   "choices": [
+    "Storage",
+    "Requests and retrievals",
+    "Replication",
+    "Encryption"
+   ],
+   "answer": 1,
+   "explanation": "Beyond GB-months, S3 bills request operations, which dominates for millions of tiny objects.",
+   "source": "AWS S3 pricing documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-124",
+   "q": "Is data transfer between two EC2 instances in the same Availability Zone free?",
+   "choices": [
+    "Never",
+    "Yes, when using private IP addresses in the same AZ",
+    "Only same instance",
+    "Only with a NAT gateway"
+   ],
+   "answer": 1,
+   "explanation": "Same-AZ private-IP traffic is free; cross-AZ traffic bills both directions.",
+   "source": "AWS EC2 data transfer pricing; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-125",
+   "q": "What is the minimum storage duration charge for S3 Glacier Deep Archive?",
+   "choices": [
+    "30 days",
+    "90 days",
+    "180 days",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "Deep Archive carries a 180-day minimum; deleting earlier bills the remaining days.",
+   "source": "AWS S3 storage classes documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-126",
+   "q": "What extra per-object charge does S3 Intelligent-Tiering add?",
+   "choices": [
+    "None ever",
+    "A small monthly monitoring and automation charge per object",
+    "A daily scan fee",
+    "Double storage"
+   ],
+   "answer": 1,
+   "explanation": "Intelligent-Tiering bills a per-object monthly monitoring fee in exchange for automatic tier moves.",
+   "source": "AWS S3 Intelligent-Tiering documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-127",
+   "q": "Which two dimensions drive AWS Fargate pricing for containers?",
+   "choices": [
+    "Requests and bandwidth",
+    "vCPU and memory allocated, billed per second while tasks run",
+    "Clusters and nodes",
+    "Images pulled"
+   ],
+   "answer": 1,
+   "explanation": "Fargate bills per-second on the vCPU and GB memory configured for each task or pod.",
+   "source": "AWS Fargate pricing documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-128",
+   "q": "Why does a provisioned IOPS (io2) EBS volume cost more than its size suggests?",
+   "choices": [
+    "Encryption fees",
+    "Provisioned IOPS bill separately and continuously, independent of actual use",
+    "Snapshot fees",
+    "AZ fees"
+   ],
+   "answer": 1,
+   "explanation": "io1/io2 charge per provisioned IOPS-month on top of GB-month, so over-provisioning is expensive.",
+   "source": "AWS EBS pricing documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-129",
+   "q": "Why is EBS gp3 usually cheaper than gp2 for the same performance?",
+   "choices": [
+    "It is slower",
+    "gp3 decouples IOPS/throughput from capacity, so you stop buying gigabytes just to get IOPS",
+    "It has no snapshots",
+    "It is Spot"
+   ],
+   "answer": 1,
+   "explanation": "gp3 baseline includes 3,000 IOPS free and lets you buy extra IOPS directly, typically 20% cheaper than gp2.",
+   "source": "AWS EBS gp3 documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-130",
+   "q": "How does Aurora I/O-Optimized pricing differ from Aurora Standard?",
+   "choices": [
+    "It adds I/O fees",
+    "You pay more for storage/instances but nothing per I/O request, suiting I/O-heavy workloads",
+    "It removes storage fees",
+    "It is read-only"
+   ],
+   "answer": 1,
+   "explanation": "Standard bills per million I/O requests; I/O-Optimized trades higher base rates for zero I/O charges.",
+   "source": "AWS Aurora pricing documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-131",
+   "q": "When does DynamoDB on-demand capacity beat provisioned capacity on cost?",
+   "choices": [
+    "Always",
+    "For spiky, unpredictable or idle-prone tables that would waste provisioned throughput",
+    "For steady traffic",
+    "Never"
+   ],
+   "answer": 1,
+   "explanation": "On-demand bills per request; provisioned bills reserved capacity hourly. Idle time decides which is cheaper.",
+   "source": "AWS DynamoDB pricing documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-132",
+   "q": "Which CloudWatch dimension commonly surprises teams on the bill?",
+   "choices": [
+    "Metrics are free",
+    "Custom metrics, log ingestion/retention and high-resolution alarms all carry per-unit charges",
+    "Alarms are free",
+    "Dashboards cost nothing"
+   ],
+   "answer": 1,
+   "explanation": "Detailed monitoring, custom metrics, log storage beyond free allotments and extra alarms accumulate cost.",
+   "source": "AWS CloudWatch pricing documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-133",
+   "q": "Why can abandoned S3 multipart uploads cost money?",
+   "choices": [
+    "They are free",
+    "Uploaded parts of never-completed multipart uploads bill as storage until lifecycle-aborted",
+    "They bill as requests only",
+    "S3 blocks them"
+   ],
+   "answer": 1,
+   "explanation": "Incomplete parts sit in the bucket invisibly; an AbortIncompleteMultipartUpload lifecycle rule deletes them.",
+   "source": "AWS S3 multipart upload documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-134",
+   "q": "How do lifecycle rules cut costs on a versioned S3 bucket specifically?",
+   "choices": [
+    "They cannot",
+    "Expire noncurrent versions so old object copies stop billing",
+    "Delete the bucket",
+    "Disable versioning"
+   ],
+   "answer": 1,
+   "explanation": "Every overwrite keeps a billed prior version; NoncurrentVersionExpiration removes them after N days.",
+   "source": "AWS S3 lifecycle documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-135",
+   "q": "What does AWS Lambda's Provisioned Concurrency change about billing?",
+   "choices": [
+    "It is free",
+    "You pay for the warm capacity per second configured, in addition to request and duration charges",
+    "It removes duration charges",
+    "It doubles requests"
+   ],
+   "answer": 1,
+   "explanation": "Provisioned concurrency pre-warms execution environments for latency, billed per GB-second allocated.",
+   "source": "AWS Lambda pricing documentation; CLF-C02 Domain 4",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-b-136",
+   "q": "Which checks does Trusted Advisor give accounts on the Basic or Developer support plan?",
+   "choices": [
+    "All checks",
+    "Only a limited subset (service quotas and some security checks)",
+    "None",
+    "Only cost checks"
+   ],
+   "answer": 1,
+   "explanation": "Full Trusted Advisor check access requires Business support or higher.",
+   "source": "AWS Trusted Advisor documentation; CLF-C02 Domain 4",
+   "sh": "ok"
   }
  ]
 }

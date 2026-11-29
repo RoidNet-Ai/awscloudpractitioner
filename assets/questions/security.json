@@ -1635,6 +1635,356 @@
    "explanation": "Network ACLs evaluate inbound and outbound rules independently with no connection tracking, so return traffic to high ephemeral ports must be allowed explicitly. Security groups are stateful and handle this automatically.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (NACL statelessness)",
    "sh": "ok"
+  },
+  {
+   "id": "aw-s-123",
+   "q": "What is a service-linked role?",
+   "choices": [
+    "A user account",
+    "An IAM role AWS creates and manages so a specific service can act on your behalf",
+    "A billing tag",
+    "A VPC feature"
+   ],
+   "answer": 1,
+   "explanation": "Service-linked roles are predefined, deletable-only-by-the-service roles that grant services like Auto Scaling their permissions.",
+   "source": "AWS IAM documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-124",
+   "q": "Can IAM groups be nested inside other IAM groups?",
+   "choices": [
+    "Yes, three deep",
+    "No: groups contain users only, never other groups",
+    "Yes, unlimited",
+    "Only in Organizations"
+   ],
+   "answer": 1,
+   "explanation": "IAM groups are flat; use permission sets or separate groups instead of nesting.",
+   "source": "AWS IAM documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-125",
+   "q": "What is the maximum lifetime of temporary credentials returned by AWS STS for a role session?",
+   "choices": [
+    "1 hour always",
+    "Up to 12 hours depending on role settings",
+    "7 days",
+    "30 minutes"
+   ],
+   "answer": 1,
+   "explanation": "Role sessions can last up to 12 hours (role-configurable); this is why roles beat long-term keys.",
+   "source": "AWS STS documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-126",
+   "q": "Why does AWS recommend enforcing IMDSv2 on EC2 instances?",
+   "choices": [
+    "It is faster",
+    "Session-oriented metadata requests defeat SSRF-based credential theft that IMDSv1 allowed",
+    "It costs less",
+    "It enables IPv6"
+   ],
+   "answer": 1,
+   "explanation": "IMDSv2 requires a token PUT first, which most SSRF exploits cannot perform, protecting instance credentials.",
+   "source": "AWS EC2 IMDSv2 documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-127",
+   "q": "Which AWS service is a managed network firewall with intrusion-prevention-style rules at the VPC level?",
+   "choices": [
+    "Security groups",
+    "AWS Network Firewall",
+    "Amazon Inspector",
+    "AWS WAF"
+   ],
+   "answer": 1,
+   "explanation": "Network Firewall deploys stateful, Suricata-rule-compatible inspection for VPC traffic; WAF is layer 7 for web apps.",
+   "source": "AWS Network Firewall documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-128",
+   "q": "Where in the architecture should AWS WAF rules typically run for a global web app?",
+   "choices": [
+    "On the database",
+    "On CloudFront (or the ALB) so hostile requests are filtered at the edge before reaching origins",
+    "On the NAT gateway",
+    "In DNS"
+   ],
+   "answer": 1,
+   "explanation": "Attaching WAF to CloudFront blocks attacks at edge locations closest to the attacker.",
+   "source": "AWS WAF documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-129",
+   "q": "What does an AWS Config rule's auto-remediation do?",
+   "choices": [
+    "Deletes resources",
+    "Runs an SSM Automation document (e.g., re-enable encryption) when a resource goes noncompliant",
+    "Sends faxes",
+    "Nothing"
+   ],
+   "answer": 1,
+   "explanation": "Remediation actions execute automatically on noncompliant findings, closing drift without human toil.",
+   "source": "AWS Config remediation documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-130",
+   "q": "How does a Config aggregator help a 200-account organization?",
+   "choices": [
+    "It merges accounts",
+    "It centralizes configuration and compliance data from all accounts/Regions into one view",
+    "It reduces costs",
+    "It replaces IAM"
+   ],
+   "answer": 1,
+   "explanation": "Aggregators collect Config data org-wide so compliance posture is visible in one account.",
+   "source": "AWS Config aggregator documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-131",
+   "q": "What is an organization trail in CloudTrail?",
+   "choices": [
+    "A faster trail",
+    "One trail that automatically logs events for every account in the AWS Organization to a central bucket",
+    "A free tier",
+    "A VPC log"
+   ],
+   "answer": 1,
+   "explanation": "Organization trails guarantee uniform, tamper-resistant logging across all member accounts.",
+   "source": "AWS CloudTrail documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-132",
+   "q": "How long does CloudTrail keep viewable event history in the console by default?",
+   "choices": [
+    "7 days",
+    "90 days",
+    "1 year",
+    "Forever"
+   ],
+   "answer": 1,
+   "explanation": "Event history covers the last 90 days; older retention requires a trail delivering to S3.",
+   "source": "AWS CloudTrail documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-133",
+   "q": "How do CloudWatch Logs and CloudTrail differ in scope?",
+   "choices": [
+    "They are the same",
+    "CloudTrail records API/control-plane activity; CloudWatch Logs stores application and system log output",
+    "CloudTrail stores app logs",
+    "CloudWatch Logs is free"
+   ],
+   "answer": 1,
+   "explanation": "Audit 'who did what to the account' in CloudTrail; debug app behavior in CloudWatch Logs.",
+   "source": "AWS CloudTrail/CloudWatch documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-134",
+   "q": "Why enable S3 server access logging on a sensitive bucket?",
+   "choices": [
+    "Faster downloads",
+    "It records every request to the bucket for audit and unauthorized-access investigation",
+    "Cheaper storage",
+    "Versioning"
+   ],
+   "answer": 1,
+   "explanation": "Access logs capture requester, operation and time, complementing CloudTrail data events.",
+   "source": "AWS S3 access logging documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-135",
+   "q": "Where is TLS typically terminated for an HTTPS application behind an Application Load Balancer?",
+   "choices": [
+    "On every client",
+    "At the ALB using an ACM certificate, with optional re-encryption to targets",
+    "In Route 53",
+    "In S3"
+   ],
+   "answer": 1,
+   "explanation": "The ALB presents the ACM-issued certificate and decrypts TLS, simplifying certificate management.",
+   "source": "AWS ALB/ACM documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-136",
+   "q": "When would an organization use AWS Private CA instead of public ACM certificates?",
+   "choices": [
+    "For websites",
+    "To issue private certificates for internal services, devices and mTLS inside the organization",
+    "For DNSSEC",
+    "For S3"
+   ],
+   "answer": 1,
+   "explanation": "Public CAs only sign public names; internal mTLS and device identity need a private CA.",
+   "source": "AWS Private CA documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-137",
+   "q": "Why are secrets in environment variables considered weak practice?",
+   "choices": [
+    "They are slow",
+    "They appear in consoles, crash dumps and process listings, and never rotate automatically",
+    "They cost money",
+    "Lambda forbids them"
+   ],
+   "answer": 1,
+   "explanation": "Environment variables leak through many paths; Secrets Manager injection with rotation is the standard.",
+   "source": "AWS Secrets Manager best practices; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-138",
+   "q": "Which Systems Manager capability automates OS patching across an EC2 fleet?",
+   "choices": [
+    "Run Command",
+    "Patch Manager with patch baselines and maintenance windows",
+    "Session Manager",
+    "Parameter Store"
+   ],
+   "answer": 1,
+   "explanation": "Patch Manager scans and applies approved patches on schedule using baselines and maintenance windows.",
+   "source": "AWS Systems Manager Patch Manager; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-139",
+   "q": "What is a 'golden AMI' strategy?",
+   "choices": [
+    "Expensive images",
+    "Pre-hardened, pre-patched base images teams must build from, baking security in by default",
+    "Public AMIs",
+    "Deleted AMIs"
+   ],
+   "answer": 1,
+   "explanation": "Standard hardened AMIs shift security left: every instance starts compliant.",
+   "source": "AWS security best practices; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-140",
+   "q": "What does ECR image scanning detect?",
+   "choices": [
+    "Copyright issues",
+    "Known CVEs in container image packages, on push or continuously",
+    "Slow code",
+    "License fees"
+   ],
+   "answer": 1,
+   "explanation": "ECR scanning (basic or enhanced via Inspector) flags vulnerable packages before deployment.",
+   "source": "AWS ECR/Inspector documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-141",
+   "q": "Which service automates evidence collection for audits like PCI and SOC 2 from AWS activity?",
+   "choices": [
+    "AWS Artifact",
+    "AWS Audit Manager",
+    "Amazon Macie",
+    "AWS Config only"
+   ],
+   "answer": 1,
+   "explanation": "Audit Manager continuously maps usage to controls and prebuilt frameworks, generating audit-ready reports.",
+   "source": "AWS Audit Manager documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-142",
+   "q": "An instance is suspected compromised. What isolation step preserves evidence while cutting its network access?",
+   "choices": [
+    "Terminate it",
+    "Swap its security group to a quarantine SG with no inbound/outbound rules, then snapshot before forensics",
+    "Reboot it",
+    "Detach IAM role only"
+   ],
+   "answer": 1,
+   "explanation": "Quarantine SGs cut communication without destroying volatile evidence; snapshots capture state for forensics.",
+   "source": "AWS incident response guidance; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-143",
+   "q": "What are the default rules of a new (custom) security group?",
+   "choices": [
+    "All open",
+    "Deny all inbound, allow all outbound",
+    "Allow all inbound",
+    "Deny everything both ways"
+   ],
+   "answer": 1,
+   "explanation": "New security groups start closed inbound and open outbound; every inbound allow is explicit.",
+   "source": "AWS security groups documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-144",
+   "q": "What is the default behavior of the VPC's default network ACL?",
+   "choices": [
+    "Blocks all traffic",
+    "Allows all inbound and outbound traffic",
+    "Blocks SSH only",
+    "Allows only HTTPS"
+   ],
+   "answer": 1,
+   "explanation": "The default NACL permits everything; custom NACLs start denied and are opened deliberately.",
+   "source": "AWS NACL documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-145",
+   "q": "Why use an AWS managed prefix list in security groups?",
+   "choices": [
+    "Faster rules",
+    "To reference CloudFront or other AWS service IP ranges without hardcoding addresses",
+    "To block AWS",
+    "Cheaper VPCs"
+   ],
+   "answer": 1,
+   "explanation": "Managed prefix lists stay current as AWS ranges change, keeping origin lockdown rules correct.",
+   "source": "AWS prefix lists documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-146",
+   "q": "What does GuardDuty's suppression rule do?",
+   "choices": [
+    "Deletes findings",
+    "Archives known-safe finding patterns so analysts see only what matters",
+    "Blocks IPs",
+    "Disables logging"
+   ],
+   "answer": 1,
+   "explanation": "Suppression filters noise from expected activity (like sanctioned scanners) without losing the data.",
+   "source": "AWS GuardDuty documentation; CLF-C02 Domain 2",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-s-147",
+   "q": "Which IAM feature shows when a role or user last used each service, guiding permission reduction?",
+   "choices": [
+    "Credential report",
+    "IAM Access Advisor (last accessed data)",
+    "CloudTrail insights",
+    "Access Analyzer only"
+   ],
+   "answer": 1,
+   "explanation": "Access Advisor's service-last-accessed data reveals granted-but-unused permissions safe to remove.",
+   "source": "AWS IAM access advisor documentation; CLF-C02 Domain 2",
+   "sh": "ok"
   }
  ]
 }

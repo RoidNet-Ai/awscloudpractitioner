@@ -1905,6 +1905,356 @@
    "explanation": "Bedrock is the serverless gateway to foundation models (Amazon and partners) via one API, with fine-tuning, knowledge bases (RAG) and agents. SageMaker is the full ML build/train/deploy platform instead.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (AI services: Bedrock)",
    "sh": "ok"
+  },
+  {
+   "id": "aw-v-149",
+   "q": "What is Amazon ECR?",
+   "choices": [
+    "A container orchestrator",
+    "A managed registry that stores, scans and serves container images",
+    "A VM service",
+    "A CDN"
+   ],
+   "answer": 1,
+   "explanation": "ECR hosts Docker/OCI images that ECS, EKS and App Runner pull from.",
+   "source": "AWS ECR documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-150",
+   "q": "What are Lambda layers used for?",
+   "choices": [
+    "More RAM",
+    "Sharing common code and libraries across functions without repacking each one",
+    "Faster CPUs",
+    "Longer timeouts"
+   ],
+   "answer": 1,
+   "explanation": "Layers package shared dependencies (SDKs, libraries) once and attach them to many functions.",
+   "source": "AWS Lambda layers documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-151",
+   "q": "What does Lambda SnapStart (for Java) improve?",
+   "choices": [
+    "Deployment size",
+    "Cold-start latency by restoring a pre-initialized snapshot of the function",
+    "Billing",
+    "Timeouts"
+   ],
+   "answer": 1,
+   "explanation": "SnapStart initializes the function ahead of time and resumes from a snapshot, cutting cold starts up to 10x.",
+   "source": "AWS Lambda SnapStart documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-152",
+   "q": "Which API Gateway feature throttles a partner's usage and meters it with API keys?",
+   "choices": [
+    "Stages",
+    "Usage plans",
+    "Authorizers",
+    "Models"
+   ],
+   "answer": 1,
+   "explanation": "Usage plans tie API keys to per-client throttling and quota limits.",
+   "source": "AWS API Gateway documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-153",
+   "q": "Which API Gateway API type supports persistent two-way connections for chat apps?",
+   "choices": [
+    "REST",
+    "HTTP",
+    "WebSocket",
+    "SOAP"
+   ],
+   "answer": 2,
+   "explanation": "WebSocket APIs keep connections open for server-push patterns like chat and live dashboards.",
+   "source": "AWS API Gateway documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-154",
+   "q": "What is AWS AppSync?",
+   "choices": [
+    "A backup tool",
+    "A managed GraphQL service that syncs data between apps and backends",
+    "A VPN client",
+    "A CI tool"
+   ],
+   "answer": 1,
+   "explanation": "AppSync serves GraphQL APIs with real-time subscriptions and offline data sync.",
+   "source": "AWS AppSync documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-155",
+   "q": "Why configure SQS long polling instead of short polling?",
+   "choices": [
+    "It is newer",
+    "It waits (up to 20s) for messages, cutting empty responses, cost and latency",
+    "It is required",
+    "It adds ordering"
+   ],
+   "answer": 1,
+   "explanation": "Long polling reduces ReceiveMessage calls on quiet queues, lowering API costs.",
+   "source": "AWS SQS documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-156",
+   "q": "What does an SQS delay queue do?",
+   "choices": [
+    "Deletes messages",
+    "Postpones delivery of new messages for a set number of seconds",
+    "Speeds messages",
+    "Encrypts messages"
+   ],
+   "answer": 1,
+   "explanation": "Delay queues hold messages invisible for the delay period, useful for scheduled work.",
+   "source": "AWS SQS documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-157",
+   "q": "How does SNS FIFO differ from SNS Standard?",
+   "choices": [
+    "It is cheaper",
+    "It guarantees ordering and exactly-once delivery to SQS FIFO subscribers",
+    "It has no topics",
+    "It is email only"
+   ],
+   "answer": 1,
+   "explanation": "SNS FIFO preserves strict ordering and deduplication, pairing with SQS FIFO queues.",
+   "source": "AWS SNS documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-158",
+   "q": "What does SNS message filtering save subscribers from?",
+   "choices": [
+    "Spam filters",
+    "Receiving every topic message when they only want matching subsets",
+    "Encryption overhead",
+    "Slow delivery"
+   ],
+   "answer": 1,
+   "explanation": "Filter policies deliver only messages whose attributes match, removing client-side discard work.",
+   "source": "AWS SNS documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-159",
+   "q": "Which Kinesis service loads streaming data directly into S3, Redshift or OpenSearch without code?",
+   "choices": [
+    "Data Streams",
+    "Data Firehose",
+    "Data Analytics",
+    "Video Streams"
+   ],
+   "answer": 1,
+   "explanation": "Kinesis Data Firehose buffers, optionally transforms, and delivers streams to destinations near-real-time.",
+   "source": "AWS Kinesis documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-160",
+   "q": "What is Amazon MSK?",
+   "choices": [
+    "A Kubernetes distro",
+    "Fully managed Apache Kafka clusters on AWS",
+    "A monitoring tool",
+    "A NoSQL DB"
+   ],
+   "answer": 1,
+   "explanation": "MSK runs Kafka for teams that want the Kafka API without operating brokers.",
+   "source": "AWS MSK documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-161",
+   "q": "What is Amazon OpenSearch Service used for?",
+   "choices": [
+    "File storage",
+    "Log analytics, full-text search and observability dashboards on the OpenSearch engine",
+    "Email",
+    "DNS"
+   ],
+   "answer": 1,
+   "explanation": "OpenSearch (successor to Elasticsearch service) powers search boxes and log analytics (ELK-style stacks).",
+   "source": "AWS OpenSearch documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-162",
+   "q": "When would you choose Amazon Keyspaces over self-managed Cassandra?",
+   "choices": [
+    "Never",
+    "When you want Cassandra API compatibility without running Cassandra clusters",
+    "For SQL joins",
+    "For caching"
+   ],
+   "answer": 1,
+   "explanation": "Keyspaces is serverless Cassandra-compatible storage billed per request/capacity.",
+   "source": "AWS Keyspaces documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-163",
+   "q": "Which database fits time-series data from IoT sensors and metrics?",
+   "choices": [
+    "Amazon RDS",
+    "Amazon Timestream",
+    "Amazon Neptune",
+    "Amazon QLDB"
+   ],
+   "answer": 1,
+   "explanation": "Timestream is purpose-built for time-series with automatic tiering and time-based queries.",
+   "source": "AWS Timestream documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-164",
+   "q": "What is Amazon QLDB designed for?",
+   "choices": [
+    "Graph queries",
+    "An immutable, cryptographically verifiable ledger of application data changes",
+    "Caching",
+    "Blob storage"
+   ],
+   "answer": 1,
+   "explanation": "QLDB keeps a complete, tamper-evident history (like a bank ledger) with SQL-like queries.",
+   "source": "AWS QLDB documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-165",
+   "q": "What does RDS Proxy provide for Lambda-heavy architectures?",
+   "choices": [
+    "Free connections",
+    "Connection pooling so thousands of functions do not exhaust database connections",
+    "Faster queries",
+    "Backups"
+   ],
+   "answer": 1,
+   "explanation": "RDS Proxy multiplexes many application connections onto few database connections, protecting RDS from Lambda storms.",
+   "source": "AWS RDS Proxy documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-166",
+   "q": "What does an Aurora global database add over cross-Region read replicas?",
+   "choices": [
+    "Nothing",
+    "Sub-second cross-Region replication with fast Region-level disaster recovery",
+    "Cheaper storage",
+    "SQL support"
+   ],
+   "answer": 1,
+   "explanation": "Aurora global database replicates storage at low latency for DR and low-latency global reads.",
+   "source": "AWS Aurora documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-167",
+   "q": "Which DynamoDB feature serves single-region data at multi-Region low latency with conflict handling?",
+   "choices": [
+    "DAX",
+    "Global tables",
+    "Streams",
+    "TTL"
+   ],
+   "answer": 1,
+   "explanation": "Global tables replicate tables across Regions active-active with last-writer-wins conflict resolution.",
+   "source": "AWS DynamoDB documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-168",
+   "q": "What do DynamoDB Streams capture?",
+   "choices": [
+    "CloudTrail events",
+    "An ordered record of item-level changes, triggerable by Lambda",
+    "Slow queries",
+    "Backups"
+   ],
+   "answer": 1,
+   "explanation": "Streams power change-data-capture patterns: updates invoke Lambda for search indexing, replication or notifications.",
+   "source": "AWS DynamoDB Streams documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-169",
+   "q": "What does CloudWatch metric filters on a log group enable?",
+   "choices": [
+    "Free logs",
+    "Alarms on patterns in log data, like counting 'ERROR' lines",
+    "Log deletion",
+    "VPC flow"
+   ],
+   "answer": 1,
+   "explanation": "Metric filters turn log patterns into metrics, which alarms can watch (e.g., page on 10 errors/minute).",
+   "source": "AWS CloudWatch Logs documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-170",
+   "q": "How do EventBridge scheduled rules replace cron servers?",
+   "choices": [
+    "They do not",
+    "Serverless schedule expressions invoke targets (Lambda, ECS tasks) without an always-on instance",
+    "They run on EC2 only",
+    "They cost more"
+   ],
+   "answer": 1,
+   "explanation": "EventBridge Scheduler triggers work on cron/rate expressions with no servers to manage.",
+   "source": "AWS EventBridge documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-171",
+   "q": "What do CloudFormation StackSets deploy?",
+   "choices": [
+    "Single stacks",
+    "The same stack across multiple accounts and Regions from one operation",
+    "DNS zones",
+    "AMIs"
+   ],
+   "answer": 1,
+   "explanation": "StackSets push infrastructure templates org-wide, a staple for baselining member accounts.",
+   "source": "AWS CloudFormation StackSets documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-172",
+   "q": "What is the AWS CDK?",
+   "choices": [
+    "A CLI theme",
+    "Define infrastructure in TypeScript/Python/etc. that synthesizes to CloudFormation",
+    "A monitoring agent",
+    "A database client"
+   ],
+   "answer": 1,
+   "explanation": "CDK lets developers write real code (loops, conditions, tests) that compiles into CloudFormation templates.",
+   "source": "AWS CDK documentation; CLF-C02 Domain 3",
+   "sh": "ok"
+  },
+  {
+   "id": "aw-v-173",
+   "q": "What is AWS CodeArtifact?",
+   "choices": [
+    "A code editor",
+    "A managed artifact repository for package dependencies (npm, Maven, pip)",
+    "A CI runner",
+    "A container registry"
+   ],
+   "answer": 1,
+   "explanation": "CodeArtifact hosts private package feeds and proxies public registries for build systems.",
+   "source": "AWS CodeArtifact documentation; CLF-C02 Domain 3",
+   "sh": "ok"
   }
  ]
 }
