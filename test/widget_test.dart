@@ -42,7 +42,7 @@ void main() {
   test('repository search finds known questions', () async {
     final repo = QuestionRepository();
     final results = await repo.search('shared responsibility');
-    expect(results.any((q) => q.id == 'aw-c-001'), true);
+    expect(results.any((q) => q.id == 'aw-c-021'), true);
   });
 
   test('missed queue exits after two consecutive correct answers', () {
