@@ -1,1 +1,1 @@
-cdl prep,cdl practice test,cdl class a,cdl class b,cdl 2027,trucking,fmcsa
+aws,cloud,clf-c02,certification,practice test,exam,iam,s3,ec2,billing,security,mock exam
