@@ -1,1 +1,1 @@
-AWS Certified Cloud Practitioner (CLF-C02) exam prep: 600 questions, timed exams
+AWS CLF-C02 prep: 600 questions, timed exams, review queue.
