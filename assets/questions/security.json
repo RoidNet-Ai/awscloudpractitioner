@@ -749,7 +749,7 @@
     "TLS only",
     "Storing keys in S3"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Data keys encrypt the data locally; the KMS master key encrypts the data keys. Only encrypted data keys travel with the data.",
    "source": "AWS KMS documentation; CLF-C02 domain 3"
   },
@@ -788,7 +788,7 @@
     "WAF rules by default",
     "Free certificates"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Shield Advanced adds the DDoS Response Team, attack diagnostics and protection against scaling costs caused by attacks.",
    "source": "AWS Shield documentation; CLF-C02 domain 3"
   },

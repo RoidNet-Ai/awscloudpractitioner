@@ -780,7 +780,7 @@
     "Cost optimization",
     "Performance efficiency"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Operational excellence is the operations pillar: observability, runbooks, small reversible changes and learning from failure.",
    "source": "AWS Well-Architected Framework; CLF-C02 domain 1"
   },
@@ -806,7 +806,7 @@
     "No change",
     "All costs become fixed"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "Cloud converts capital expenditure on hardware into variable operating expense that tracks actual usage.",
    "source": "AWS Cloud Economics; CLF-C02 domain 4"
   },
@@ -819,7 +819,7 @@
     "Active-active multi-site",
     "No strategy"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Pilot light keeps only the critical core running; warm standby runs a scaled-down full copy. Both are cheaper than active-active.",
    "source": "AWS disaster recovery whitepaper; CLF-C02 domain 1"
   },
@@ -871,7 +871,7 @@
     "Avoid testing failures",
     "Use one AZ"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Assume components fail: distribute across AZs, automate recovery, and remove single points of failure.",
    "source": "AWS Well-Architected reliability pillar; CLF-C02 domain 1"
   },
@@ -910,7 +910,7 @@
     "Self-managed Kubernetes on EC2",
     "Amazon Elastic Kubernetes Service"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "With Lambda (serverless) AWS manages the OS, runtime and scaling; the customer manages code and IAM. EC2 leaves the guest OS to the customer.",
    "source": "AWS shared responsibility model; CLF-C02 domain 3"
   },
@@ -936,7 +936,7 @@
     "Rehost",
     "Retire"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Repurchase means switching to a different product, typically SaaS, instead of migrating the existing one.",
    "source": "AWS migration strategies (6 R's); CLF-C02 domain 2"
   },

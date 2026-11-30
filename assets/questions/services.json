@@ -876,7 +876,7 @@
     "A CDN",
     "A database engine"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Storage Gateway bridges on-premises environments to S3/EBS/Glacier through file gateway, volume gateway and tape gateway modes.",
    "source": "AWS Storage Gateway documentation; CLF-C02 domain 2"
   },
@@ -902,7 +902,7 @@
     "Amazon Polly",
     "Amazon Textract only"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Amazon Comprehend is the NLP service for sentiment, entities, key phrases and language detection in text.",
    "source": "AWS Comprehend documentation; CLF-C02 domain 2"
   },
@@ -928,7 +928,7 @@
     "Amazon EMR only",
     "Amazon QuickSight"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "AWS Glue discovers, catalogs and transforms data serverlessly; its crawlers populate the Data Catalog used by Athena and Redshift Spectrum.",
    "source": "AWS Glue documentation; CLF-C02 domain 2"
   },
@@ -980,7 +980,7 @@
     "S3 and Glacier",
     "ECS and EKS only"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "CodePipeline orchestrates pipelines using CodeCommit (source), CodeBuild (build/test) and CodeDeploy (deployment) - the AWS-native CI/CD set.",
    "source": "AWS developer tools documentation; CLF-C02 domain 2"
   },
@@ -1019,7 +1019,7 @@
     "AWS Outposts",
     "AWS Batch"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "App Runner builds and runs containerized web services directly from source or images, handling load balancing and scaling fully.",
    "source": "AWS App Runner documentation; CLF-C02 domain 2"
   },
@@ -1032,7 +1032,7 @@
     "A block device for one instance",
     "Archival tape"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "FSx for Windows delivers managed SMB file shares with AD integration; FSx for Lustre serves HPC workloads from S3.",
    "source": "AWS FSx documentation; CLF-C02 domain 2"
   },
