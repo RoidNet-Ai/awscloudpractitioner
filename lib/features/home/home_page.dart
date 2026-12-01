@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/banner_ad_bar.dart';
-import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -87,7 +86,7 @@ class HomePage extends ConsumerWidget {
                   Text(context.tr('homeOfBank',
                       {'done': '${progress.answeredCount}', 'total': '$total'})),
                   const SizedBox(height: 8),
-                  _PassChance(progress: progress, total: total),
+                  _PracticeAccuracy(progress: progress, total: total),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 16,
@@ -308,10 +307,10 @@ class _CategoryTile extends ConsumerWidget {
   }
 }
 
-/// Estimated chance of passing: logistic on accuracy around the 80% pass
-/// mark, scaled by how much of the bank was covered. Shown as an estimate.
-class _PassChance extends StatelessWidget {
-  const _PassChance({required this.progress, required this.total});
+/// Own practice accuracy, scaled down until at least half of the bank has
+/// been tried. It describes past practice only and never predicts a result.
+class _PracticeAccuracy extends StatelessWidget {
+  const _PracticeAccuracy({required this.progress, required this.total});
   final ProgressData progress;
   final int total;
 
@@ -321,10 +320,8 @@ class _PassChance extends StatelessWidget {
       return Text(context.tr('homePassChanceNeed'),
           style: Theme.of(context).textTheme.bodyMedium);
     }
-    final acc = progress.accuracy;
-    final p = 1 / (1 + math.exp(-(acc - AppConfig.passScore) * 12));
     final coverage = math.min(1.0, progress.answeredCount / (total * 0.5));
-    final pct = math.min(99, (p * coverage * 100).round());
+    final pct = (progress.accuracy * coverage * 100).round();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
