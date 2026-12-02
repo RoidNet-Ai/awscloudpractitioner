@@ -500,7 +500,7 @@
     "Automatic scaling",
     "Free support"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Dedicated Hosts give visibility and control over physical socket/core placement, required by some licenses (Windows, Oracle).",
    "source": "AWS EC2 Dedicated Hosts pricing; CLF-C02 domain 4"
   },
@@ -526,7 +526,7 @@
     "Per server",
     "Flat monthly fee"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Lambda charges per request and per millisecond of execution scaled by allocated memory; idle time costs nothing.",
    "source": "AWS Lambda pricing; CLF-C02 domain 4"
   },
@@ -539,7 +539,7 @@
     "RIs are cheaper always",
     "Savings Plans require hardware"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Savings Plans trade instance specificity for flexibility: a $/hour commitment applies across instance families, sizes, regions and even Lambda/Fargate (Compute SP).",
    "source": "AWS Savings Plans documentation; CLF-C02 domain 4"
   },
@@ -552,7 +552,7 @@
     "Only at night",
     "Only with a support plan"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Intra-region cross-AZ traffic incurs per-GB charges both ways; chatty multi-AZ designs should account for it.",
    "source": "AWS EC2 data transfer pricing; CLF-C02 domain 4"
   },
@@ -578,7 +578,7 @@
     "Pricing is flat",
     "It becomes free"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "S3 Standard is tiered: the per-GB rate steps down as monthly volume crosses thresholds (e.g. past 50 TB, 500 TB).",
    "source": "AWS S3 pricing; CLF-C02 domain 4"
   },
