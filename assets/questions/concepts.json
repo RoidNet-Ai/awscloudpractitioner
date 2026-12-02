@@ -832,7 +832,7 @@
     "Region names",
     "Support levels"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "RPO bounds acceptable data loss measured in time; RTO bounds how long restoration may take. DR strategy choice follows both.",
    "source": "AWS disaster recovery whitepaper; CLF-C02 domain 1"
   },
@@ -858,7 +858,7 @@
     "A private data center",
     "An edge cache"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Local Zones put core services close to population centers (e.g. for media or gaming) where no full Region exists.",
    "source": "AWS Local Zones documentation; CLF-C02 domain 1"
   },
@@ -923,7 +923,7 @@
     "Refactor",
     "Repurchase"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Replatforming is 'lift and reshape': modest optimizations such as moving to RDS without changing the application core.",
    "source": "AWS migration strategies (6 R's); CLF-C02 domain 2"
   },
@@ -962,7 +962,7 @@
     "Manual steps are cheaper",
     "Automation is optional"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Reliability design principles include automatically recovering from failure: monitoring KPIs and triggering automated remediation.",
    "source": "AWS Well-Architected reliability pillar; CLF-C02 domain 1"
   },
