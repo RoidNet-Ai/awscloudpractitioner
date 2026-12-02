@@ -850,7 +850,7 @@
     "Standard guarantees ordering",
     "FIFO only works with Lambda"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "FIFO queues preserve order and deduplicate messages; standard queues offer higher throughput with at-least-once delivery and best-effort ordering.",
    "source": "AWS SQS documentation; CLF-C02 domain 2"
   },
@@ -941,7 +941,7 @@
     "AWS Config",
     "Amazon Athena"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "QuickSight is the serverless BI service for dashboards and ML-powered insights; Athena queries, QuickSight visualizes.",
    "source": "AWS QuickSight documentation; CLF-C02 domain 2"
   },
@@ -1006,7 +1006,7 @@
     "Billing consolidation",
     "DNS registration"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Global Accelerator gives two static anycast IPs that route users onto AWS's backbone, cutting latency and failing over between regions/AZs.",
    "source": "AWS Global Accelerator documentation; CLF-C02 domain 2"
   },
