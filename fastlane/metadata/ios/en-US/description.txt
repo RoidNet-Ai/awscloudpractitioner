@@ -5,6 +5,8 @@ AWS Certified Cloud Practitioner (CLF-C02) exam prep: 600 original questions wit
 - Missed-question review queue, bookmarks, search and per-category stats
 - English, works offline
 
+Contains ads (Google AdMob).
+
 Study material only.
 
 Not affiliated with or endorsed by Amazon Web Services.

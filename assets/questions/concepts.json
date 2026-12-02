@@ -793,7 +793,7 @@
     "Innovation",
     "Availability"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "The sustainability pillar (added 2021) addresses environmental impact: region choice, utilization and managed services.",
    "source": "AWS Well-Architected Framework; CLF-C02 domain 1"
   },
@@ -804,7 +804,7 @@
     "Capex to opex: variable expense replaces large upfront capital investment",
     "Opex to capex",
     "No change",
-    "All costs become fixed"
+    "All costs become fixed and must be paid in advance for the entire contract term"
    ],
    "answer": 0,
    "explanation": "Cloud converts capital expenditure on hardware into variable operating expense that tracks actual usage.",
@@ -816,7 +816,7 @@
    "choices": [
     "Backup and restore",
     "Warm standby / pilot light",
-    "Active-active multi-site",
+    "Active-active multi-site with full production capacity running in two Regions",
     "No strategy"
    ],
    "answer": 1,
@@ -867,7 +867,7 @@
    "q": "What does 'design for failure' mean in cloud architecture?",
    "choices": [
     "Expect outages and automate detection, recovery and redundancy so components can fail without taking the system down",
-    "Buy the largest instance",
+    "Buy the largest instance available and run every component on it so that no individual component can ever fail or need replacement during operation",
     "Avoid testing failures",
     "Use one AZ"
    ],
@@ -1442,7 +1442,7 @@
     "The full production stack at reduced scale",
     "Nothing but backups",
     "Minimal critical components such as databases, with servers off until failover",
-    "A live duplicate of everything serving traffic"
+    "A live duplicate of everything serving production traffic at full scale in the recovery Region"
    ],
    "answer": 2,
    "explanation": "Pilot light replicates data and keeps the critical core (e.g. database replication) always on; application servers are pre-configured but stopped and scale up at failover. Faster than backup-and-restore, cheaper than warm standby.",
@@ -1453,7 +1453,7 @@
    "id": "aw-c-110",
    "q": "Which DR approach serves live traffic from two or more Regions simultaneously and fails over almost instantly?",
    "choices": [
-    "Backup and restore",
+    "Backup and restore from cross-Region snapshots",
     "Pilot light",
     "Warm standby",
     "Multi-site active-active"
@@ -1498,7 +1498,7 @@
     "Yes, peering is transitive",
     "Yes, if routes exist",
     "No, VPC peering is non-transitive; A needs its own peering or a Transit Gateway",
-    "Only with a NAT instance in B"
+    "Only with a NAT instance in B that forwards the traffic between the two peering connections"
    ],
    "answer": 2,
    "explanation": "VPC peering is strictly point-to-point: B will not forward traffic between its peers. At scale this forces either many peering links or a hub like Transit Gateway.",
@@ -1509,7 +1509,7 @@
    "id": "aw-c-114",
    "q": "What does a NAT gateway allow instances in a private subnet to do?",
    "choices": [
-    "Receive inbound connections from the internet",
+    "Receive inbound connections from the internet on any port, without a security group",
     "Initiate outbound internet connections while staying unreachable from outside",
     "Resolve DNS names only",
     "Get public IP addresses automatically"
@@ -1524,7 +1524,7 @@
    "q": "What technically makes a VPC subnet 'public'?",
    "choices": [
     "It contains a NAT gateway",
-    "Its name contains the word public",
+    "Its name tag contains the word public, which AWS uses to open it to the internet",
     "Its route table has a default route to an internet gateway",
     "It uses public IPv4 ranges"
    ],
@@ -1537,7 +1537,7 @@
    "id": "aw-c-116",
    "q": "Why would you allocate an Elastic IP address for an EC2 instance?",
    "choices": [
-    "It doubles the instance's bandwidth",
+    "It doubles the instance's network bandwidth and removes the per-GB charge for data transfer out",
     "It is free in all configurations",
     "It encrypts traffic to the instance",
     "It gives a static public IPv4 address that survives instance stop/start and can be remapped"
@@ -1553,7 +1553,7 @@
    "choices": [
     "Amazon CloudFront",
     "AWS Global Accelerator",
-    "AWS Direct Connect",
+    "AWS Direct Connect between your office and a Region",
     "Amazon Route 53"
    ],
    "answer": 1,
@@ -1593,7 +1593,7 @@
    "id": "aw-c-120",
    "q": "Which practices does the Well-Architected sustainability pillar actually recommend?",
    "choices": [
-    "Always choosing the biggest instances for headroom",
+    "Always choosing the biggest instances for headroom so that capacity is never a constraint at any point in the year",
     "Matching demand with efficient services, rightsizing, and using managed services that share infrastructure",
     "Keeping all data forever to avoid recomputation",
     "Running everything in one Region"
@@ -1610,7 +1610,7 @@
     "They document the org chart for auditors",
     "They capture repeatable procedures for operations and incident response, kept current and tested",
     "They replace monitoring entirely",
-    "They are marketing documents for stakeholders"
+    "They are marketing documents for stakeholders and prospective customers outside the company and its partners"
    ],
    "answer": 1,
    "explanation": "OpEx pillar practices include performing operations as code and annotating documentation: runbooks describe routine procedures, playbooks describe incident responses, and both are exercised regularly.",
@@ -1649,7 +1649,7 @@
    "id": "aw-c-124",
    "q": "In a blue/green deployment on AWS, what happens at the moment of release?",
    "choices": [
-    "Users are migrated gradually over weeks",
+    "Users are migrated gradually over weeks while the old environment is slowly drained of its traffic by weighted DNS records only",
     "Traffic switches from the old (blue) environment to the new (green) one, keeping blue alive for instant rollback",
     "The old environment is deleted first",
     "DNS is flushed worldwide"
@@ -1663,7 +1663,7 @@
    "id": "aw-c-125",
    "q": "In AWS Organizations, what does a service control policy (SCP) do?",
    "choices": [
-    "It grants permissions to IAM users",
+    "It grants permissions to IAM users and roles in member accounts, replacing their identity policies",
     "It sets the maximum available permissions for member accounts, acting as a guardrail",
     "It encrypts the root account",
     "It consolidates billing only"
@@ -1679,7 +1679,7 @@
    "choices": [
     "Extra accounts are free of any charges",
     "Isolation: blast radius, billing clarity, quotas and SCP guardrails per account",
-    "It doubles the service quotas automatically",
+    "It doubles the service quotas automatically for every account created in the Organization",
     "One account cannot hold two VPCs"
    ],
    "answer": 1,
@@ -1691,7 +1691,7 @@
    "id": "aw-c-127",
    "q": "Why does a tagging strategy (cost-center, owner, environment tags) matter for cloud management?",
    "choices": [
-    "Tags encrypt resources at rest",
+    "Tags encrypt resources at rest using the KMS key named in the tag value on each resource",
     "Tags speed up API calls",
     "Tags make resources attributable for cost allocation, automation and access policies",
     "Tags replace the need for IAM"
@@ -1706,7 +1706,7 @@
    "q": "A launch fails because the account hit its default limit of 5 Elastic IPs per Region. What could have prevented this?",
    "choices": [
     "Nothing; limits are absolute",
-    "Buying a support plan after the failure",
+    "Buying a support plan after the failure to raise the limit instantly for the account",
     "Monitoring service quotas and requesting an increase before the launch",
     "Using a second AWS account immediately"
    ],
@@ -1733,7 +1733,7 @@
    "id": "aw-c-130",
    "q": "What does the Business support plan add over Developer support?",
    "choices": [
-    "A dedicated Technical Account Manager",
+    "A dedicated Technical Account Manager who reviews the architecture and joins every support case",
     "24/7 phone/chat access to Cloud Support Engineers and full Trusted Advisor checks",
     "Concierge billing team access",
     "Infrastructure event management"
@@ -1750,7 +1750,7 @@
     "Unlimited contacts, 1-hour responses",
     "One primary contact, business-hours email with guidance targets under 24 hours",
     "Nobody; it is forum-only",
-    "The whole company, 15-minute responses"
+    "The whole company, with 15-minute responses guaranteed for every case severity level"
    ],
    "answer": 1,
    "explanation": "Developer allows one named contact to open cases during business hours by email, aimed at non-production experimentation. Production workloads belong on Business or Enterprise.",
@@ -1778,7 +1778,7 @@
     "More billing",
     "A failure in one cell affects only that cell's users instead of the whole platform",
     "Easier DNS",
-    "Fewer Regions"
+    "Fewer Regions to operate and a single shared failure domain for all customers of the platform"
    ],
    "answer": 1,
    "explanation": "Cell-based architecture bounds failure impact; global outages become single-cell events.",
@@ -1789,7 +1789,7 @@
    "id": "aw-c-134",
    "q": "What does the circuit breaker pattern prevent in a microservices call chain?",
    "choices": [
-    "Power loss",
+    "Power loss in the data center that hosts the service, switching to generator power",
     "Cascading failure by stopping calls to a struggling dependency until it recovers",
     "Slow DNS",
     "High bills"
@@ -1803,7 +1803,7 @@
    "id": "aw-c-135",
    "q": "Why must retry logic include exponential backoff and jitter?",
    "choices": [
-    "It looks professional",
+    "It looks professional and AWS rejects requests that arrive without any randomized delay",
     "So thousands of clients do not retry in lockstep and re-crush the recovering service",
     "AWS requires it",
     "It saves memory"
@@ -1819,7 +1819,7 @@
    "choices": [
     "It is fast",
     "Repeating the same request has the same effect as sending it once",
-    "It needs no auth",
+    "It needs no authentication because the same request is accepted from any caller",
     "It never fails"
    ],
    "answer": 1,
@@ -1831,7 +1831,7 @@
    "id": "aw-c-137",
    "q": "What is graceful degradation?",
    "choices": [
-    "Shutting down",
+    "Shutting down the whole application as soon as any single dependency becomes unavailable",
     "Serving reduced functionality (cached data, fewer features) when a dependency fails",
     "Deleting data",
     "Charging less"
@@ -1847,7 +1847,7 @@
    "choices": [
     "It is fashionable",
     "Any instance can serve any request, enabling scaling and instance replacement without losing sessions",
-    "Sessions expire faster",
+    "Sessions expire faster, which is required by AWS so that unused sessions free their memory sooner on each instance",
     "It removes SSL"
    ],
    "answer": 1,
@@ -1859,7 +1859,7 @@
    "id": "aw-c-139",
    "q": "Which Well-Architected principle says pillars must be balanced against each other?",
    "choices": [
-    "Security always wins",
+    "Security always wins over every other pillar, so cost and performance are never traded",
     "Trade-offs: optimize for context, since improving one pillar can cost another",
     "Cost never matters",
     "Use every service"
@@ -1876,7 +1876,7 @@
     "They are slower",
     "They reduce failure scope and make rollback a routine, low-risk operation",
     "They avoid testing",
-    "They need no approval"
+    "They need no approval, testing or review because each change is too small to cause harm"
    ],
    "answer": 1,
    "explanation": "Small changes limit blast radius; reversibility turns incidents into quick rollbacks.",
@@ -1890,7 +1890,7 @@
     "AWS Config",
     "AWS Control Tower",
     "Amazon VPC",
-    "AWS Budgets"
+    "AWS Budgets for landing zones"
    ],
    "answer": 1,
    "explanation": "Control Tower sets up the landing zone, account factory and preventive/detective guardrails.",
@@ -1901,7 +1901,7 @@
    "id": "aw-c-142",
    "q": "What is the 'retain/revisit' migration strategy?",
    "choices": [
-    "Delete the app",
+    "Delete the application and its data, with no replacement environment in AWS",
     "Keep it on-premises for now and revisit its disposition later",
     "Rewrite it",
     "Sell it"
@@ -1915,7 +1915,7 @@
    "id": "aw-c-143",
    "q": "What is the strangler fig pattern in modernization?",
    "choices": [
-    "Deleting old code first",
+    "Deleting old code first and rewriting the whole system in one release on a fixed date window",
     "Gradually routing slices of functionality to new services until the legacy system can retire",
     "Big-bang rewrite",
     "Buying SaaS"
@@ -1929,7 +1929,7 @@
    "id": "aw-c-144",
    "q": "What does AWS Application Discovery Service collect before a migration?",
    "choices": [
-    "Marketing data",
+    "Marketing data about customers collected from the website and campaign tools of the company",
     "On-premises server inventory, utilization and dependency data for wave planning",
     "DNS zones",
     "SSL keys"
@@ -1943,7 +1943,7 @@
    "id": "aw-c-145",
    "q": "What is AWS Migration Hub's role?",
    "choices": [
-    "It migrates automatically",
+    "It migrates every server and database automatically without any agent or replication tool installed",
     "A single place to plan and track migration progress across discovery, MGN and DMS",
     "A DNS service",
     "A cost tool"
@@ -1957,7 +1957,7 @@
    "id": "aw-c-146",
    "q": "When is a site-to-site VPN preferred over Direct Connect?",
    "choices": [
-    "For 100 Gbps needs",
+    "For 100 Gbps needs, since a VPN always provides more bandwidth than a dedicated connection",
     "For quick setup, lower cost, or as an encrypted backup path over the internet",
     "Never",
     "For zero latency"
@@ -1974,7 +1974,7 @@
     "Double cost",
     "The VPN provides an encrypted failover path when the DX circuit is down",
     "VPN is faster",
-    "Compliance requires both"
+    "Compliance requires both connections to be active in every AWS Region at once"
    ],
    "answer": 1,
    "explanation": "DX failures are rare but long; an IPsec VPN over the internet is the standard cheap backup.",
@@ -1987,7 +1987,7 @@
    "choices": [
     "None",
     "Dedicated tenancy runs instances on single-tenant hardware for compliance, at higher cost",
-    "Dedicated is free",
+    "Dedicated is free because the single-tenant hardware is paid for by AWS in all Regions for all accounts",
     "Default is slower"
    ],
    "answer": 1,
@@ -2001,7 +2001,7 @@
    "choices": [
     "For HPC",
     "When instances must sit on distinct racks to limit correlated hardware failure",
-    "For lower latency",
+    "For lower latency between instances, because they share the same rack and network spine",
     "For Spot"
    ],
    "answer": 1,
@@ -2015,7 +2015,7 @@
    "choices": [
     "A database",
     "Offload hardware/cards that handle networking, storage and security functions for EC2",
-    "A VPN product",
+    "A VPN product that encrypts traffic between on-premises networks and the Regions of AWS",
     "A Region"
    ],
    "answer": 1,
@@ -2029,7 +2029,7 @@
    "choices": [
     "Better graphics",
     "Roughly 20-40% better price-performance for supported workloads versus x86",
-    "It is the only option",
+    "It is the only option for new instances, since x86 families are retired in all Regions",
     "Fewer licenses"
    ],
    "answer": 1,
@@ -2041,7 +2041,7 @@
    "id": "aw-c-152",
    "q": "What is a burstable (T-family) instance's CPU credit model?",
    "choices": [
-    "Unlimited CPU",
+    "Unlimited CPU at all times at no extra charge for every instance in the family",
     "A baseline performance level with credits banked for bursts above it",
     "Spot pricing",
     "GPU sharing"
@@ -2057,7 +2057,7 @@
    "choices": [
     "Lost revenue",
     "A percentage of the bill when uptime misses the committed level",
-    "Legal damages",
+    "Legal damages for lost revenue and reputation caused by the outage, paid in cash",
     "Support fees"
    ],
    "answer": 1,
@@ -2072,7 +2072,7 @@
     "Auditors demand only",
     "Untested backups and runbooks routinely fail when first used in a real disaster",
     "It is fun",
-    "Insurance requires it"
+    "Insurance requires it, and the policy is void if no game day has been held this year"
    ],
    "answer": 1,
    "explanation": "Reliability guidance: only exercised recovery paths can be trusted; game days find gaps cheaply.",
@@ -2083,7 +2083,7 @@
    "id": "aw-c-155",
    "q": "What does 'undifferentiated heavy lifting' removed by managed services typically include?",
    "choices": [
-    "Business logic",
+    "Business logic that differentiates the product, which managed services write for you",
     "Capacity planning, patching, hardware replacement and scaling infrastructure",
     "Product design",
     "Hiring"
@@ -2097,7 +2097,7 @@
    "id": "aw-c-156",
    "q": "Why does loose coupling favor queues and event buses between components?",
    "choices": [
-    "Fewer services",
+    "Fewer services to operate, because queues and event buses replace every component",
     "Components survive each other's failures and scale independently",
     "Cheaper DNS",
     "Simpler IAM"
@@ -2113,7 +2113,7 @@
    "choices": [
     "Nothing",
     "Linear capacity growth plus better fault tolerance across many small units",
-    "Bigger single servers",
+    "Bigger single servers that handle all load, giving a single point of failure for the workload",
     "Fewer instances"
    ],
    "answer": 1,

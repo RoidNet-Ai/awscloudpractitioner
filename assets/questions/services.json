@@ -871,7 +871,7 @@
    "id": "aw-v-063",
    "q": "What does AWS Storage Gateway provide?",
    "choices": [
-    "Object storage buckets",
+    "Object storage buckets that replace Amazon S3 for on-premises applications and have no connection to local servers",
     "Hybrid storage integration: on-premises apps access cloud storage via file, volume or tape interfaces",
     "A CDN",
     "A database engine"
@@ -949,12 +949,12 @@
    "id": "aw-v-069",
    "q": "What does AWS Step Functions orchestrate?",
    "choices": [
-    "EC2 hardware",
+    "EC2 hardware racks and the physical servers that host the virtual machines in every Availability Zone",
     "Multi-step workflows as state machines coordinating Lambda and other services",
     "DNS routing",
     "VPN tunnels"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Step Functions models workflows (retries, branching, parallel steps, human approval) as visual state machines across services.",
    "source": "AWS Step Functions documentation; CLF-C02 domain 2"
   },
@@ -978,7 +978,7 @@
     "CodeCommit, CodeBuild, CodeDeploy and CodePipeline",
     "Jenkins only",
     "S3 and Glacier",
-    "ECS and EKS only"
+    "ECS and EKS only, together with Fargate for running container workloads"
    ],
    "answer": 0,
    "explanation": "CodePipeline orchestrates pipelines using CodeCommit (source), CodeBuild (build/test) and CodeDeploy (deployment) - the AWS-native CI/CD set.",
@@ -1016,7 +1016,7 @@
    "choices": [
     "AWS App Runner",
     "Amazon EC2",
-    "AWS Outposts",
+    "AWS Outposts rack",
     "AWS Batch"
    ],
    "answer": 0,
@@ -1029,7 +1029,7 @@
    "choices": [
     "Object storage",
     "Fully managed Windows file shares (SMB) with Active Directory integration",
-    "A block device for one instance",
+    "A block device attached to one instance at a time in a single Availability Zone, formatted with NTFS",
     "Archival tape"
    ],
    "answer": 1,
@@ -1590,7 +1590,7 @@
    "choices": [
     "Faster networking than shared tenancy",
     "Compliance and bring-your-own-license needs that require visibility of physical sockets and cores",
-    "Automatic cost savings versus On-Demand",
+    "Automatic cost savings versus On-Demand pricing for every instance that runs on the host in the account",
     "They include free EBS storage"
    ],
    "answer": 1,
@@ -1602,7 +1602,7 @@
    "id": "aw-v-127",
    "q": "What does an Amazon Machine Image (AMI) contain?",
    "choices": [
-    "Only the instance's user data script",
+    "Only the instance's user data script and the SSH key pair used to log in to it for the first time",
     "A template: OS, pre-installed software and configuration used to launch instances",
     "The instance's live memory state",
     "A snapshot of the VPC settings"
@@ -1616,7 +1616,7 @@
    "id": "aw-v-128",
    "q": "Which EBS volume type should back a latency-critical database needing sustained 20,000+ IOPS?",
    "choices": [
-    "gp3 (general purpose SSD)",
+    "gp3 (general purpose SSD) at its default 3,000 IOPS baseline",
     "io2 Block Express (provisioned IOPS SSD)",
     "st1 (throughput HDD)",
     "sc1 (cold HDD)"
@@ -1631,7 +1631,7 @@
    "q": "How do EBS snapshots stored in S3 keep backup costs down?",
    "choices": [
     "They compress data with a proprietary codec",
-    "They delete blocks older than 30 days automatically",
+    "They delete blocks older than 30 days automatically, keeping only the most recent month of changes in S3",
     "Only the first snapshot is full; later snapshots store just the blocks changed since the previous one",
     "They store only metadata"
    ],
@@ -1646,7 +1646,7 @@
    "choices": [
     "S3 Versioning",
     "S3 Object Lock (WORM)",
-    "S3 Lifecycle rules",
+    "S3 Lifecycle rules (expiration)",
     "Bucket encryption"
    ],
    "answer": 1,
@@ -1660,7 +1660,7 @@
    "choices": [
     "Faster uploads from anywhere",
     "Automatic, asynchronous copying of objects to a bucket in another Region",
-    "A global namespace for all buckets",
+    "A global namespace for all buckets so that every Region shares the same bucket names and objects",
     "Cheaper storage than Standard-IA"
    ],
    "answer": 1,
@@ -1673,7 +1673,7 @@
    "q": "How can a mobile app let one user download one specific private S3 object without any AWS credentials?",
    "choices": [
     "Make the bucket public for a minute",
-    "Share the IAM access key scoped to that object",
+    "Share the IAM access key scoped to that object so that the app signs its own requests",
     "Move the object to a public Region",
     "Issue a presigned URL granting temporary access to that object"
    ],
@@ -1703,7 +1703,7 @@
     "Amazon EFS",
     "Amazon FSx for Lustre",
     "Amazon EBS io2",
-    "AWS Storage Gateway"
+    "AWS Storage Gateway file gateway"
    ],
    "answer": 1,
    "explanation": "FSx for Lustre delivers the extreme throughput and IOPS of the Lustre parallel file system, with native S3 integration, and is the standard choice for HPC and ML training sets.",
@@ -1716,7 +1716,7 @@
    "choices": [
     "They are identical features with two names",
     "Multi-AZ is for disaster recovery (synchronous standby, automatic failover); read replicas scale read traffic (asynchronous, promotable)",
-    "Read replicas protect against AZ failure; Multi-AZ speeds reads",
+    "Read replicas protect against AZ failure with automatic failover; Multi-AZ speeds reads by serving queries from the standby instance in the second AZ",
     "Multi-AZ works only for Aurora"
    ],
    "answer": 1,
@@ -1742,7 +1742,7 @@
    "id": "aw-v-137",
    "q": "A leaderboard service reads the same hot keys from DynamoDB millions of times per second and needs microsecond response. What should be added?",
    "choices": [
-    "A read replica",
+    "A read replica of the table",
     "DynamoDB Accelerator (DAX)",
     "A global table",
     "An SQS buffer"
@@ -1757,7 +1757,7 @@
    "q": "An application load balancer and a network load balancer both front services. What is the core difference?",
    "choices": [
     "ALB routes on HTTP content (paths, hosts, headers) at layer 7; NLB forwards TCP/UDP at layer 4 with ultra-low latency and static IPs",
-    "NLB only works for databases",
+    "NLB only works for databases and cannot route to web servers, while ALB is limited to static content on S3 and does not support HTTP routing rules",
     "ALB is cheaper for raw TCP",
     "NLB terminates TLS only"
    ],
@@ -1787,7 +1787,7 @@
     "How long a message stays in the queue",
     "How long a message stays hidden from other consumers after one consumer picks it up",
     "The maximum message size",
-    "How long the queue retains deleted messages"
+    "How long the queue retains deleted messages before they are permanently removed from storage by SQS"
    ],
    "answer": 1,
    "explanation": "After a ReceiveMessage, the message becomes invisible for the visibility timeout so other consumers do not duplicate work; if it is not deleted in time it reappears for redelivery.",
@@ -1910,7 +1910,7 @@
    "id": "aw-v-149",
    "q": "What is Amazon ECR?",
    "choices": [
-    "A container orchestrator",
+    "A container orchestrator that schedules tasks and manages the cluster nodes for your applications",
     "A managed registry that stores, scans and serves container images",
     "A VM service",
     "A CDN"
@@ -1927,7 +1927,7 @@
     "More RAM",
     "Sharing common code and libraries across functions without repacking each one",
     "Faster CPUs",
-    "Longer timeouts"
+    "Longer timeouts of up to 15 minutes for functions that import a shared layer of libraries in the same Region"
    ],
    "answer": 1,
    "explanation": "Layers package shared dependencies (SDKs, libraries) once and attach them to many functions.",
@@ -1938,7 +1938,7 @@
    "id": "aw-v-151",
    "q": "What does Lambda SnapStart (for Java) improve?",
    "choices": [
-    "Deployment size",
+    "Deployment size, by compressing the function package before it is uploaded to the service",
     "Cold-start latency by restoring a pre-initialized snapshot of the function",
     "Billing",
     "Timeouts"
@@ -1980,7 +1980,7 @@
    "id": "aw-v-154",
    "q": "What is AWS AppSync?",
    "choices": [
-    "A backup tool",
+    "A backup tool that replicates application data between Regions and restores it on demand",
     "A managed GraphQL service that syncs data between apps and backends",
     "A VPN client",
     "A CI tool"
@@ -1997,7 +1997,7 @@
     "It is newer",
     "It waits (up to 20s) for messages, cutting empty responses, cost and latency",
     "It is required",
-    "It adds ordering"
+    "It adds ordering of messages so that consumers always receive them in the sequence sent by producers"
    ],
    "answer": 1,
    "explanation": "Long polling reduces ReceiveMessage calls on quiet queues, lowering API costs.",
@@ -2011,7 +2011,7 @@
     "Deletes messages",
     "Postpones delivery of new messages for a set number of seconds",
     "Speeds messages",
-    "Encrypts messages"
+    "Encrypts messages with a customer-managed key before they are delivered to consumers"
    ],
    "answer": 1,
    "explanation": "Delay queues hold messages invisible for the delay period, useful for scheduled work.",
@@ -2024,7 +2024,7 @@
    "choices": [
     "It is cheaper",
     "It guarantees ordering and exactly-once delivery to SQS FIFO subscribers",
-    "It has no topics",
+    "It has no topics, so publishers send messages directly to each subscriber's queue",
     "It is email only"
    ],
    "answer": 1,
@@ -2038,7 +2038,7 @@
    "choices": [
     "Spam filters",
     "Receiving every topic message when they only want matching subsets",
-    "Encryption overhead",
+    "Encryption overhead on every message delivered to subscribers in the same Region",
     "Slow delivery"
    ],
    "answer": 1,
@@ -2064,7 +2064,7 @@
    "id": "aw-v-160",
    "q": "What is Amazon MSK?",
    "choices": [
-    "A Kubernetes distro",
+    "A managed Kubernetes distribution for containers",
     "Fully managed Apache Kafka clusters on AWS",
     "A monitoring tool",
     "A NoSQL DB"
@@ -2078,7 +2078,7 @@
    "id": "aw-v-161",
    "q": "What is Amazon OpenSearch Service used for?",
    "choices": [
-    "File storage",
+    "File storage for documents and media that supports NFS mounts from many Linux instances at once",
     "Log analytics, full-text search and observability dashboards on the OpenSearch engine",
     "Email",
     "DNS"
@@ -2094,7 +2094,7 @@
    "choices": [
     "Never",
     "When you want Cassandra API compatibility without running Cassandra clusters",
-    "For SQL joins",
+    "For SQL joins across relational tables, since Keyspaces supports the same ACID model as RDS",
     "For caching"
    ],
    "answer": 1,
@@ -2120,7 +2120,7 @@
    "id": "aw-v-164",
    "q": "What is Amazon QLDB designed for?",
    "choices": [
-    "Graph queries",
+    "Graph queries over highly connected data using Gremlin or SPARQL on managed clusters",
     "An immutable, cryptographically verifiable ledger of application data changes",
     "Caching",
     "Blob storage"
@@ -2134,7 +2134,7 @@
    "id": "aw-v-165",
    "q": "What does RDS Proxy provide for Lambda-heavy architectures?",
    "choices": [
-    "Free connections",
+    "Free connections to the database that bypass the instance's maximum connection limit entirely",
     "Connection pooling so thousands of functions do not exhaust database connections",
     "Faster queries",
     "Backups"
@@ -2150,7 +2150,7 @@
    "choices": [
     "Nothing",
     "Sub-second cross-Region replication with fast Region-level disaster recovery",
-    "Cheaper storage",
+    "Cheaper storage because replicas in other Regions are stored without any replication charges",
     "SQL support"
    ],
    "answer": 1,
@@ -2176,7 +2176,7 @@
    "id": "aw-v-168",
    "q": "What do DynamoDB Streams capture?",
    "choices": [
-    "CloudTrail events",
+    "CloudTrail events recorded for every API call made against the table's control plane",
     "An ordered record of item-level changes, triggerable by Lambda",
     "Slow queries",
     "Backups"
@@ -2192,7 +2192,7 @@
    "choices": [
     "Free logs",
     "Alarms on patterns in log data, like counting 'ERROR' lines",
-    "Log deletion",
+    "Log deletion once a pattern is found, so that matching lines stop being stored",
     "VPC flow"
    ],
    "answer": 1,
@@ -2206,7 +2206,7 @@
    "choices": [
     "They do not",
     "Serverless schedule expressions invoke targets (Lambda, ECS tasks) without an always-on instance",
-    "They run on EC2 only",
+    "They run on EC2 only, so an always-on instance with an agent is still needed to evaluate the schedule",
     "They cost more"
    ],
    "answer": 1,
@@ -2218,7 +2218,7 @@
    "id": "aw-v-171",
    "q": "What do CloudFormation StackSets deploy?",
    "choices": [
-    "Single stacks",
+    "Single stacks inside one account and one Region, one operation per stack and per template version",
     "The same stack across multiple accounts and Regions from one operation",
     "DNS zones",
     "AMIs"
@@ -2234,7 +2234,7 @@
    "choices": [
     "A CLI theme",
     "Define infrastructure in TypeScript/Python/etc. that synthesizes to CloudFormation",
-    "A monitoring agent",
+    "A monitoring agent that collects metrics and logs from instances and sends them to CloudWatch",
     "A database client"
    ],
    "answer": 1,
@@ -2249,7 +2249,7 @@
     "A code editor",
     "A managed artifact repository for package dependencies (npm, Maven, pip)",
     "A CI runner",
-    "A container registry"
+    "A container registry that stores and scans Docker images for deployment on ECS and EKS clusters"
    ],
    "answer": 1,
    "explanation": "CodeArtifact hosts private package feeds and proxies public registries for build systems.",

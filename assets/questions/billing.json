@@ -589,9 +589,9 @@
     "Basic",
     "Developer",
     "Business (1 hour) and Enterprise (15 minutes for business-critical)",
-    "None"
+    "None of the plans, since AWS publishes no response targets for any support level and only offers best effort replies"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Business support targets <1 hour for production-down; Enterprise adds a 15-minute target for business-critical and a TAM.",
    "source": "AWS Support plans comparison; CLF-C02 domain 4"
   },
@@ -1146,7 +1146,7 @@
    "q": "What defines EC2 On-Demand pricing?",
    "choices": [
     "Pay for compute by the second or hour with no commitment or up-front payment",
-    "Pay only when instances are stopped",
+    "Pay only when instances are stopped, with a discount for each full month of idle time",
     "A fixed monthly fee per account",
     "Bidding for unused capacity"
    ],
@@ -1173,7 +1173,7 @@
    "id": "aw-b-089",
    "q": "What can a Convertible Reserved Instance do that a Standard Reserved Instance cannot?",
    "choices": [
-    "Be sold on the RI Marketplace",
+    "Be sold on the Reserved Instance Marketplace to other AWS customers before the term ends",
     "Be cancelled at any time",
     "Be exchanged for another RI with different family, OS or tenancy during the term",
     "Apply to Spot capacity"
@@ -1201,7 +1201,7 @@
    "id": "aw-b-091",
    "q": "An EC2 instance is stopped for a month. Which charges continue?",
    "choices": [
-    "None; stopped means free",
+    "None; stopped means free, including the attached storage and any Elastic IP address",
     "EBS volume and snapshot storage, and any attached Elastic IP",
     "Full compute charges",
     "Data transfer out only"
@@ -1232,7 +1232,7 @@
     "They delete old accounts",
     "They transition objects to cheaper classes or expire them automatically based on age rules",
     "They compress objects in place",
-    "They negotiate lower per-GB rates"
+    "They negotiate lower per-GB rates with AWS automatically once a bucket reaches a size threshold"
    ],
    "answer": 1,
    "explanation": "Lifecycle rules move objects to S3 Standard-IA, Glacier or Deep Archive after N days, or delete them, so data's storage cost tracks its actual access frequency without manual work.",
@@ -1246,7 +1246,7 @@
     "All retrievals are instant and free",
     "Expedited is minutes at the highest cost; standard is hours; bulk is the cheapest at 5-12 hours",
     "Bulk retrievals are fastest",
-    "Retrieval speed depends on bucket Region only"
+    "Retrieval speed depends on bucket Region only, and every tier costs the same per GB, whatever tier is chosen at request time"
    ],
    "answer": 1,
    "explanation": "Glacier offers three retrieval tiers: expedited (1-5 minutes, priciest), standard (3-5 hours) and bulk (5-12 hours, cheapest). Matching the tier to the urgency controls archive restore spend.",
@@ -1273,7 +1273,7 @@
    "choices": [
     "Nothing; deletes are free",
     "A prorated early-deletion fee, because Glacier carries a 90-day minimum storage duration",
-    "The object cannot be deleted that early",
+    "The object cannot be deleted that early because Glacier locks objects for the first 90 days",
     "Double storage charges forever"
    ],
    "answer": 1,
@@ -1286,7 +1286,7 @@
    "q": "Which two dimensions make NAT gateway a common source of surprise bills?",
    "choices": [
     "An hourly charge per gateway plus a per-GB data processing charge",
-    "Only outbound internet egress",
+    "Only outbound internet egress charged per GB, with no hourly charge for the gateway itself",
     "A flat monthly fee",
     "Per-connection pricing"
    ],
@@ -1301,7 +1301,7 @@
    "choices": [
     "Latency and error budgets",
     "Usage budgets, RI/Savings Plan utilization budgets and coverage budgets",
-    "Employee and project budgets",
+    "Employee and project budgets that cap spend per person and per team automatically",
     "Region and AZ budgets"
    ],
    "answer": 1,
@@ -1314,7 +1314,7 @@
    "q": "What can an AWS Budgets action do automatically when a cost threshold is breached?",
    "choices": [
     "Apply a custom IAM policy or service control policy that denies new spend, or stop chosen EC2/RDS instances",
-    "Delete the account's resources",
+    "Delete the account's resources automatically, including S3 buckets and databases, once the threshold is crossed",
     "Issue an automatic refund",
     "Downgrade the support plan"
    ],
@@ -1329,7 +1329,7 @@
    "choices": [
     "CloudWatch only exists there",
     "Billing metric data is global and is delivered only to us-east-1",
-    "Billing alarms cost less in that Region",
+    "Billing alarms cost less in that Region than anywhere else in the AWS commercial partition",
     "It is a legacy quirk with no reason"
    ],
    "answer": 1,
@@ -1342,7 +1342,7 @@
    "q": "What does the Basic Support plan include at no additional cost?",
    "choices": [
     "24/7 phone support from engineers",
-    "A dedicated Technical Account Manager",
+    "A dedicated Technical Account Manager who reviews the architecture and answers cases around the clock for every account",
     "Customer service for billing/account issues, documentation, forums and the full AWS Health Dashboard",
     "Infrastructure event management"
    ],
@@ -1357,7 +1357,7 @@
    "choices": [
     "They bill by API call count",
     "Only the changed blocks since the previous snapshot are stored, so you pay for deltas, not full copies",
-    "They are stored uncompressed",
+    "They are stored uncompressed in full, so every snapshot bills for the whole size of the volume each time",
     "They expire after 30 days"
    ],
    "answer": 1,
@@ -1372,7 +1372,7 @@
     "Per full hour",
     "Per minute",
     "Per millisecond of duration, priced as GB-seconds of memory-allocated runtime",
-    "Per deployment"
+    "Per deployment of each function version, regardless of how long the code actually runs"
    ],
    "answer": 2,
    "explanation": "Lambda bills by requests plus duration measured in 1 ms increments, scaled by allocated memory (GB-seconds). The free tier covers 1M requests and 400,000 GB-seconds monthly, always free.",
@@ -1400,7 +1400,7 @@
     "Service stops until next month",
     "Standard pay-as-you-go rates apply to the excess",
     "The account is suspended",
-    "A warning appears but nothing bills"
+    "A warning appears but nothing bills until the end of the year"
    ],
    "answer": 1,
    "explanation": "Free tier is a usage allowance, not a cap: consumption beyond the limit bills at normal rates. Billing alerts and the free-tier usage tracker in the console prevent surprises.",
@@ -1411,7 +1411,7 @@
    "id": "aw-b-106",
    "q": "Which Enterprise Support feature helps a customer plan for events like a major product launch or a migration cutover?",
    "choices": [
-    "The Service Health Dashboard",
+    "The Service Health Dashboard, which AWS staff use to plan launches for each customer",
     "Concierge billing team",
     "Infrastructure Event Management (IEM), included with Enterprise Support",
     "Basic plan forums"
@@ -1427,7 +1427,7 @@
    "choices": [
     "Hosts give a physical server with visibility of sockets/cores for BYOL compliance; dedicated instances only guarantee isolation at instance level",
     "They are identical",
-    "Dedicated Instances are more expensive",
+    "Dedicated Instances are more expensive because they give a whole physical server with visibility of sockets and cores to the customer, so BYOL licensing is impossible",
     "Hosts cannot run Windows"
    ],
    "answer": 0,
@@ -1442,7 +1442,7 @@
     "The AWS Price List API (with bulk price list files)",
     "Cost Explorer",
     "AWS Budgets",
-    "The billing console only"
+    "The billing console only, since no programmatic price source exists"
    ],
    "answer": 0,
    "explanation": "The Price List Query API and the bulk price list JSON/CSV files expose current public pricing for every service, letting finance systems compute costs outside the console.",
@@ -1455,7 +1455,7 @@
    "choices": [
     "They cannot be shared",
     "Unused RI capacity automatically applies to matching usage in other member accounts, lowering the whole bill",
-    "Other accounts inherit them permanently",
+    "Other accounts inherit them permanently, even after the purchasing account leaves the Organization, with no further billing",
     "They must be re-purchased per account"
    ],
    "answer": 1,
@@ -1470,7 +1470,7 @@
     "One hour",
     "60 seconds, then per-second billing",
     "One full day",
-    "There is no minimum"
+    "There is no minimum, billing is per millisecond"
    ],
    "answer": 1,
    "explanation": "Linux, Windows and Ubuntu Pro On-Demand, Reserved and Spot instances bill per second with a 60-second minimum. Per-second billing rewards short, spiky tasks like batch jobs that run for minutes.",
@@ -1483,7 +1483,7 @@
    "choices": [
     "Only instance size",
     "DB instance hours, provisioned storage GB, I/O requests, backup storage beyond the free allotment, and data transfer",
-    "A flat fee per database",
+    "A flat fee per database that covers all instance hours, storage, I/O and data transfer in the account for the whole calendar month regardless of size",
     "Number of SQL queries"
    ],
    "answer": 1,
@@ -1495,7 +1495,7 @@
    "id": "aw-b-112",
    "q": "How is a hibernated EC2 instance billed?",
    "choices": [
-    "Like a running instance",
+    "Like a running instance, with full compute charges plus storage for the RAM snapshot on EBS",
     "Compute stops (as stopped), but EBS volumes and the RAM snapshot on EBS keep billing",
     "All charges stop",
     "Double"
@@ -1526,7 +1526,7 @@
     "Any instance is free",
     "A regional Linux RI automatically applies across sizes within the same instance family",
     "RIs cover all families",
-    "It applies to Savings Plans"
+    "It applies to Savings Plans, letting one plan cover any family in any Region at a flat price"
    ],
    "answer": 1,
    "explanation": "Regional Linux/Unix RIs with default tenancy discount any size in the family (e.g., two m5.large = one m5.xlarge).",
@@ -1537,7 +1537,7 @@
    "id": "aw-b-115",
    "q": "How does a zonal Reserved Instance differ from a regional RI?",
    "choices": [
-    "It is cheaper per hour",
+    "It is cheaper per hour than a regional RI and keeps full size flexibility across every Availability Zone",
     "It reserves capacity in one specific AZ but loses size flexibility and AZ portability",
     "It spans Regions",
     "It covers Spot"
@@ -1553,7 +1553,7 @@
    "choices": [
     "Nothing",
     "The equivalent On-Demand rate for the reserved capacity, whether or not instances run",
-    "A one-time fee",
+    "A one-time fee when the reservation is created, after which the capacity is free to use",
     "Half price"
    ],
    "answer": 1,
@@ -1568,7 +1568,7 @@
     "Cost Explorer",
     "AWS Compute Optimizer",
     "AWS Budgets",
-    "Trusted Advisor only"
+    "Trusted Advisor cost checks only"
    ],
    "answer": 1,
    "explanation": "Compute Optimizer uses ML on utilization metrics to recommend optimal instance types, volumes and function memory.",
@@ -1581,7 +1581,7 @@
    "choices": [
     "It cannot",
     "Enabling hourly and resource-level granularity for the last 14 days",
-    "Only monthly totals exist",
+    "Only monthly totals exist, and hourly data can be requested only by AWS Support staff",
     "The CUR replaces it"
    ],
    "answer": 1,
@@ -1593,7 +1593,7 @@
    "id": "aw-b-119",
    "q": "When multiple Savings Plans could apply, which discount does AWS apply first?",
    "choices": [
-    "The newest",
+    "The newest plan purchased, regardless of how much it saves for that usage",
     "The plan giving the highest percentage savings for that usage",
     "The oldest",
     "Random"
@@ -1609,7 +1609,7 @@
    "choices": [
     "The same thing",
     "Coverage: share of spend covered by plans; utilization: how much of purchased commitment was used",
-    "Only EC2 metrics",
+    "Only EC2 metrics, covering instance hours at the on-demand rate for the previous billing month in each Region",
     "Support usage"
    ],
    "answer": 1,
@@ -1621,7 +1621,7 @@
    "id": "aw-b-121",
    "q": "How do third-party AMIs from AWS Marketplace appear on the bill?",
    "choices": [
-    "They are free",
+    "They are free because the software fee is included in the standard EC2 instance-hour price",
     "A separate software charge line per running instance-hour, on top of EC2",
     "Only annually",
     "As S3 storage"
@@ -1637,7 +1637,7 @@
    "choices": [
     "More tags",
     "Rule-based grouping of costs into business dimensions (e.g., project = tag team + tag env)",
-    "Cheaper storage",
+    "Cheaper storage for cost data that is automatically moved to the Glacier tier each month of the account",
     "Free support"
    ],
    "answer": 1,
@@ -1651,7 +1651,7 @@
    "choices": [
     "Storage",
     "Requests and retrievals",
-    "Replication",
+    "Replication charges per GB copied",
     "Encryption"
    ],
    "answer": 1,
@@ -1666,7 +1666,7 @@
     "Never",
     "Yes, when using private IP addresses in the same AZ",
     "Only same instance",
-    "Only with a NAT gateway"
+    "Only with a NAT gateway placed in the same Availability Zone"
    ],
    "answer": 1,
    "explanation": "Same-AZ private-IP traffic is free; cross-AZ traffic bills both directions.",
@@ -1693,7 +1693,7 @@
    "choices": [
     "None ever",
     "A small monthly monitoring and automation charge per object",
-    "A daily scan fee",
+    "A daily scan fee for every object, charged even when no objects are accessed",
     "Double storage"
    ],
    "answer": 1,
@@ -1705,7 +1705,7 @@
    "id": "aw-b-127",
    "q": "Which two dimensions drive AWS Fargate pricing for containers?",
    "choices": [
-    "Requests and bandwidth",
+    "Requests and bandwidth processed by the cluster, billed per million per month",
     "vCPU and memory allocated, billed per second while tasks run",
     "Clusters and nodes",
     "Images pulled"
@@ -1719,7 +1719,7 @@
    "id": "aw-b-128",
    "q": "Why does a provisioned IOPS (io2) EBS volume cost more than its size suggests?",
    "choices": [
-    "Encryption fees",
+    "Encryption fees for every provisioned IOPS, billed independently of any actual use",
     "Provisioned IOPS bill separately and continuously, independent of actual use",
     "Snapshot fees",
     "AZ fees"
@@ -1735,7 +1735,7 @@
    "choices": [
     "It is slower",
     "gp3 decouples IOPS/throughput from capacity, so you stop buying gigabytes just to get IOPS",
-    "It has no snapshots",
+    "It has no snapshots, so there is no backup storage charge for volumes of that type at all, even for backups",
     "It is Spot"
    ],
    "answer": 1,
@@ -1749,7 +1749,7 @@
    "choices": [
     "It adds I/O fees",
     "You pay more for storage/instances but nothing per I/O request, suiting I/O-heavy workloads",
-    "It removes storage fees",
+    "It removes storage fees entirely and bills only for the I/O requests actually performed each month",
     "It is read-only"
    ],
    "answer": 1,
@@ -1763,7 +1763,7 @@
    "choices": [
     "Always",
     "For spiky, unpredictable or idle-prone tables that would waste provisioned throughput",
-    "For steady traffic",
+    "For steady traffic that is fully predictable and keeps provisioned throughput busy all day",
     "Never"
    ],
    "answer": 1,
@@ -1778,7 +1778,7 @@
     "Metrics are free",
     "Custom metrics, log ingestion/retention and high-resolution alarms all carry per-unit charges",
     "Alarms are free",
-    "Dashboards cost nothing"
+    "Dashboards cost nothing, and neither do custom metrics, log ingestion or alarms of any resolution"
    ],
    "answer": 1,
    "explanation": "Detailed monitoring, custom metrics, log storage beyond free allotments and extra alarms accumulate cost.",
@@ -1791,7 +1791,7 @@
    "choices": [
     "They are free",
     "Uploaded parts of never-completed multipart uploads bill as storage until lifecycle-aborted",
-    "They bill as requests only",
+    "They bill as requests only, because incomplete parts are never stored in the bucket at all by S3",
     "S3 blocks them"
    ],
    "answer": 1,
@@ -1806,7 +1806,7 @@
     "They cannot",
     "Expire noncurrent versions so old object copies stop billing",
     "Delete the bucket",
-    "Disable versioning"
+    "Disable versioning on the bucket so noncurrent copies are deleted immediately"
    ],
    "answer": 1,
    "explanation": "Every overwrite keeps a billed prior version; NoncurrentVersionExpiration removes them after N days.",
@@ -1819,7 +1819,7 @@
    "choices": [
     "It is free",
     "You pay for the warm capacity per second configured, in addition to request and duration charges",
-    "It removes duration charges",
+    "It removes duration charges and bills only a flat monthly fee per function version that is configured",
     "It doubles requests"
    ],
    "answer": 1,
@@ -1834,7 +1834,7 @@
     "All checks",
     "Only a limited subset (service quotas and some security checks)",
     "None",
-    "Only cost checks"
+    "Only cost checks, with the security and fault tolerance checks locked behind Business support"
    ],
    "answer": 1,
    "explanation": "Full Trusted Advisor check access requires Business support or higher.",
