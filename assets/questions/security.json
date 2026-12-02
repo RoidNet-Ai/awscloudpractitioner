@@ -710,7 +710,7 @@
     "The most recent policy",
     "The longest policy"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Evaluation order: explicit deny overrides any allow; without an explicit allow the default is implicit deny.",
    "source": "AWS IAM policy evaluation logic; CLF-C02 domain 3"
   },
@@ -736,7 +736,7 @@
     "A VPC feature",
     "A billing limit"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Boundaries cap what a user or role can ever do, letting teams create roles without risk of privilege escalation.",
    "source": "AWS IAM permissions boundaries documentation; CLF-C02 domain 3"
   },
@@ -762,7 +762,7 @@
     "Free storage",
     "Version rollback"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "A presigned URL carries a signature granting temporary GET/PUT access to one object - the standard way to share private objects.",
    "source": "AWS S3 documentation; CLF-C02 domain 3"
   },
@@ -801,7 +801,7 @@
     "Scans EC2 for malware",
     "Rotates passwords"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Access Analyzer flags unintended public or cross-account access to S3 buckets, roles, KMS keys and more, and generates least-privilege policies.",
    "source": "AWS IAM Access Analyzer documentation; CLF-C02 domain 3"
   },
@@ -814,7 +814,7 @@
     "It is free",
     "It works without an agent"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Session Manager tunnels through the SSM agent: no port 22 exposure, no key management, and sessions are auditable in CloudTrail/S3.",
    "source": "AWS Systems Manager documentation; CLF-C02 domain 3"
   },
