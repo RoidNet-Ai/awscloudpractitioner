@@ -3,3 +3,4 @@
 # was written against; a gate that learns a new shape makes the row STALE and stops the run.
 block_owner	2	lib/core/l10n/strings.dart has no static const _en block, so there is no module/table pair to compare
 sources	2	no sources line in the table (looked for sources, sourcesBody, sourceBody, sources_body), so this gate has nothing to check
+dup_defs	2	no scripts/ directory, so there are no generated definitions to scan for duplicates
