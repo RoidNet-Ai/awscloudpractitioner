@@ -2870,6 +2870,891 @@
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.1)",
    "sh": "ok",
    "dom": "security"
+  },
+  {
+   "id": "aw-s-0207",
+   "q": "Which IAM policy type is attached directly to a user, group or role?",
+   "choices": [
+    "Identity-based",
+    "Resource-based",
+    "Session policy",
+    "SCP"
+   ],
+   "answer": 0,
+   "explanation": "Identity-based policies are attached to a principal. Resource-based policies sit on the resource itself.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0208",
+   "q": "Which IAM element lets an application assume permissions temporarily?",
+   "choices": [
+    "Alias",
+    "Role",
+    "User",
+    "Group"
+   ],
+   "answer": 1,
+   "explanation": "Roles are assumed by trusted principals and return short-lived credentials, which avoids stored keys.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0209",
+   "q": "Which feature forces a second factor at sign-in for IAM users?",
+   "choices": [
+    "Access key",
+    "Boundary",
+    "MFA",
+    "Password policy"
+   ],
+   "answer": 2,
+   "explanation": "MFA means a stolen password alone cannot complete a sign-in.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0210",
+   "q": "Which service provides single sign-on across many AWS accounts?",
+   "choices": [
+    "AWS Organizations",
+    "Amazon Cognito",
+    "AWS Directory Service",
+    "IAM Identity Center"
+   ],
+   "answer": 3,
+   "explanation": "Identity Center federates users and assigns permission sets per account, which avoids per-account IAM users.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0211",
+   "q": "Which protocol does IAM Identity Center use for federation with an external IdP?",
+   "choices": [
+    "SAML",
+    "SNMP",
+    "SFTP",
+    "SMTP"
+   ],
+   "answer": 0,
+   "explanation": "SAML assertions from the corporate IdP establish identity, and AWS maps them to permission sets.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0212",
+   "q": "Which service checks resource policies for external sharing?",
+   "choices": [
+    "AWS Shield",
+    "IAM Access Analyzer",
+    "AWS Config",
+    "Amazon Macie"
+   ],
+   "answer": 1,
+   "explanation": "Access Analyzer reviews policies and reports resources reachable from outside the account or organization.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0213",
+   "q": "Which control blocks a whole Region for member accounts?",
+   "choices": [
+    "Security group",
+    "NACL",
+    "Service control policy",
+    "Bucket policy"
+   ],
+   "answer": 2,
+   "explanation": "An SCP denies the action across accounts, which supports residency and risk policies centrally.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0214",
+   "q": "Which credential type should never be created for the root user?",
+   "choices": [
+    "Password",
+    "MFA device",
+    "Email address",
+    "Access key"
+   ],
+   "answer": 3,
+   "explanation": "Root access keys grant unrestricted programmatic access and cannot be scoped by policy.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0215",
+   "q": "Which service encrypts data at rest using keys you control?",
+   "choices": [
+    "AWS KMS",
+    "AWS Shield",
+    "AWS WAF",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "KMS key policies decide who may use a key, which is the control point for encryption at rest.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0216",
+   "q": "Which service keeps secrets out of application code?",
+   "choices": [
+    "AWS CloudTrail",
+    "Secrets Manager",
+    "AWS Config",
+    "Amazon Macie"
+   ],
+   "answer": 1,
+   "explanation": "Applications fetch secrets at run time, so rotation does not require a redeploy.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0217",
+   "q": "Which service records API calls for audit and investigation?",
+   "choices": [
+    "Config",
+    "Inspector",
+    "CloudTrail",
+    "CloudWatch"
+   ],
+   "answer": 2,
+   "explanation": "CloudTrail captures the who, what, when and where of API activity across the account.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0218",
+   "q": "Which service evaluates configuration rules and reports non-compliance?",
+   "choices": [
+    "CloudTrail",
+    "GuardDuty",
+    "Shield",
+    "AWS Config"
+   ],
+   "answer": 3,
+   "explanation": "Config rules such as requiring encrypted volumes produce compliance findings per resource.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0219",
+   "q": "Which service detects threats from logs without agents?",
+   "choices": [
+    "GuardDuty",
+    "Inspector",
+    "Macie",
+    "Config"
+   ],
+   "answer": 0,
+   "explanation": "GuardDuty consumes CloudTrail, flow logs and DNS logs, so it needs no endpoint agent.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0220",
+   "q": "Which service scans EC2 instances for software vulnerabilities?",
+   "choices": [
+    "Config",
+    "Inspector",
+    "Macie",
+    "GuardDuty"
+   ],
+   "answer": 1,
+   "explanation": "Inspector reports CVEs and network exposure findings per instance and container image.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0221",
+   "q": "Which service finds sensitive data in S3 buckets?",
+   "choices": [
+    "GuardDuty",
+    "WAF",
+    "Macie",
+    "Inspector"
+   ],
+   "answer": 2,
+   "explanation": "Macie classifies objects and reports where personal or sensitive data is exposed.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0222",
+   "q": "Which service filters HTTP requests to block injection attacks?",
+   "choices": [
+    "AWS Shield",
+    "Network Firewall",
+    "Security Hub",
+    "AWS WAF"
+   ],
+   "answer": 3,
+   "explanation": "WAF rules inspect request patterns and can block or rate-limit malicious traffic.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0223",
+   "q": "Which service mitigates volumetric DDoS attacks automatically?",
+   "choices": [
+    "AWS Shield",
+    "AWS WAF",
+    "GuardDuty",
+    "Inspector"
+   ],
+   "answer": 0,
+   "explanation": "Shield Standard is applied automatically, and Advanced adds enhanced protections and support.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0224",
+   "q": "Which control is stateful and attached to a network interface?",
+   "choices": [
+    "Prefix list",
+    "Security group",
+    "Network ACL",
+    "Route table"
+   ],
+   "answer": 1,
+   "explanation": "Security groups track connections, so return traffic is allowed without an explicit rule.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0225",
+   "q": "Which control is stateless and applied at the subnet boundary?",
+   "choices": [
+    "NAT gateway",
+    "VPC endpoint",
+    "Network ACL",
+    "Security group"
+   ],
+   "answer": 2,
+   "explanation": "NACLs need explicit rules for both directions because they keep no connection state.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0226",
+   "q": "Which service inspects traffic between VPCs at the network layer?",
+   "choices": [
+    "AWS WAF",
+    "Shield",
+    "Macie",
+    "Network Firewall"
+   ],
+   "answer": 3,
+   "explanation": "Network Firewall applies stateful inspection and intrusion prevention rules to VPC traffic.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0227",
+   "q": "Which log records metadata about traffic to and from an ENI?",
+   "choices": [
+    "VPC flow logs",
+    "CloudTrail",
+    "WAF logs",
+    "Config history"
+   ],
+   "answer": 0,
+   "explanation": "Flow logs show source, destination, port and action, which supports investigation and detection.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0228",
+   "q": "Which service centralises findings from multiple security tools?",
+   "choices": [
+    "Artifact",
+    "Security Hub",
+    "Config",
+    "CloudTrail"
+   ],
+   "answer": 1,
+   "explanation": "Security Hub aggregates and scores findings against standards such as CIS and AWS Foundational.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0229",
+   "q": "Which service builds investigation timelines from logs?",
+   "choices": [
+    "Macie",
+    "Shield",
+    "Detective",
+    "Inspector"
+   ],
+   "answer": 2,
+   "explanation": "Detective visualises relationships and timelines to explain how an event happened.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0230",
+   "q": "Which service provides compliance reports from AWS?",
+   "choices": [
+    "Audit Manager",
+    "Config",
+    "Trusted Advisor",
+    "Artifact"
+   ],
+   "answer": 3,
+   "explanation": "Artifact hosts attestations and agreements, which the customer uses as inherited evidence.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0231",
+   "q": "Which service continuously collects audit evidence against a framework?",
+   "choices": [
+    "Audit Manager",
+    "Artifact",
+    "Config",
+    "Inspector"
+   ],
+   "answer": 0,
+   "explanation": "Audit Manager maps evidence to controls and produces assessment reports.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0232",
+   "q": "Which statement about the root user is correct?",
+   "choices": [
+    "It should be shared",
+    "It cannot be restricted by IAM policy",
+    "It can be scoped by SCP",
+    "It needs access keys"
+   ],
+   "answer": 1,
+   "explanation": "The root user bypasses IAM policy, so MFA and disuse are the only effective protections.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0233",
+   "q": "Which practice limits damage from a compromised access key?",
+   "choices": [
+    "Share keys across teams",
+    "Use root keys",
+    "Rotate keys and scope permissions",
+    "Store keys in code"
+   ],
+   "answer": 2,
+   "explanation": "Rotation shortens the exposure window and scoping limits what the key can do.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0234",
+   "q": "Which practice protects data in transit between services?",
+   "choices": [
+    "Disk encryption",
+    "Bucket versioning",
+    "Object lock",
+    "TLS with certificate validation"
+   ],
+   "answer": 3,
+   "explanation": "TLS encrypts the channel, and validation prevents interception with a false certificate.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0235",
+   "q": "Which practice protects an S3 bucket holding regulated data?",
+   "choices": [
+    "Block public access and encrypt",
+    "Enable public read",
+    "Disable logging",
+    "Use HTTP"
+   ],
+   "answer": 0,
+   "explanation": "Blocking public access prevents accidental exposure, and encryption protects the stored objects.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0236",
+   "q": "Which feature makes objects immutable for a retention period?",
+   "choices": [
+    "S3 lifecycle",
+    "S3 Object Lock",
+    "S3 versioning",
+    "S3 replication"
+   ],
+   "answer": 1,
+   "explanation": "Object Lock enforces write-once retention, which supports regulatory and ransomware requirements.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0237",
+   "q": "Which practice reduces risk from a public AMI sharing secrets?",
+   "choices": [
+    "Store keys in images",
+    "Disable scanning",
+    "Build images without secrets",
+    "Share images widely"
+   ],
+   "answer": 2,
+   "explanation": "Anyone who launches the image inherits whatever it contains, so secrets must come from runtime sources.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0238",
+   "q": "Which practice secures instance metadata against SSRF?",
+   "choices": [
+    "Allow IMDSv1",
+    "Open metadata to all",
+    "Use HTTP only",
+    "Require IMDSv2"
+   ],
+   "answer": 3,
+   "explanation": "IMDSv2 requires a session token, which a simple forged GET cannot obtain.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0239",
+   "q": "Which practice limits a compromised container's reach?",
+   "choices": [
+    "Non-root user and read-only root",
+    "Privileged mode",
+    "Host networking",
+    "Latest tag only"
+   ],
+   "answer": 0,
+   "explanation": "Dropping privileges and making the filesystem read-only reduce what an intruder can change.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0240",
+   "q": "Which service issues and renews TLS certificates?",
+   "choices": [
+    "Artifact",
+    "Certificate Manager",
+    "KMS",
+    "Secrets Manager"
+   ],
+   "answer": 1,
+   "explanation": "ACM handles issuance and renewal, which prevents expiry outages.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0241",
+   "q": "Which practice supports least privilege for a new role?",
+   "choices": [
+    "Copy root",
+    "Use wildcards",
+    "Start with no permissions",
+    "Start with admin"
+   ],
+   "answer": 2,
+   "explanation": "Adding only what is needed keeps the role minimal, which is easier than removing excess later.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0242",
+   "q": "Which practice provides accountability for administrative actions?",
+   "choices": [
+    "Shared admin account",
+    "Disabled logs",
+    "One root user",
+    "Individual identities with logging"
+   ],
+   "answer": 3,
+   "explanation": "Attribution requires unique identities, otherwise logs cannot say who acted.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0243",
+   "q": "Which feature restricts console access to approved networks?",
+   "choices": [
+    "Conditional access by source IP",
+    "Longer passwords",
+    "MFA removal",
+    "Public buckets"
+   ],
+   "answer": 0,
+   "explanation": "Network conditions in the sign-in policy block use of stolen credentials from unapproved locations.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0244",
+   "q": "Which practice reduces risk from an over-broad SCP exception?",
+   "choices": [
+    "Add more exceptions",
+    "Review exceptions with expiry",
+    "Keep them permanent",
+    "Hide them"
+   ],
+   "answer": 1,
+   "explanation": "Exceptions tend to accumulate, so they need an owner, a reason and a review date.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0245",
+   "q": "Which practice protects backups from deletion by an attacker?",
+   "choices": [
+    "No retention policy",
+    "Public bucket",
+    "Separate account with vault lock",
+    "Same account as production"
+   ],
+   "answer": 2,
+   "explanation": "A separate, locked vault means a compromised workload account cannot destroy recovery points.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0246",
+   "q": "Which statement about encryption keys in KMS is correct?",
+   "choices": [
+    "Keys are public",
+    "Keys are stored in code",
+    "Keys cannot be rotated",
+    "Key policies decide who may use a key"
+   ],
+   "answer": 3,
+   "explanation": "Access to the key is the real control, so key policy mistakes defeat encryption.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0247",
+   "q": "Which practice detects unauthorised resource creation?",
+   "choices": [
+    "Config rules and CloudTrail alarms",
+    "Annual audit",
+    "Manual review",
+    "Password rotation"
+   ],
+   "answer": 0,
+   "explanation": "Real-time detection of new resources outside approved patterns catches misuse early.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0248",
+   "q": "Which practice reduces risk from a compromised third-party integration?",
+   "choices": [
+    "Disable logs",
+    "Scope the role to needed actions",
+    "Grant admin",
+    "Share root"
+   ],
+   "answer": 1,
+   "explanation": "A narrowly scoped integration role limits what an attacker can do through the integration.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0249",
+   "q": "Which statement about penetration testing on AWS is correct?",
+   "choices": [
+    "Testing is banned",
+    "Only partners may test",
+    "Some services permit testing without approval",
+    "All testing needs approval"
+   ],
+   "answer": 2,
+   "explanation": "AWS publishes permitted services and prohibited activities, so testing your own resources is allowed within those limits.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0250",
+   "q": "Which practice keeps an audit trail usable after a compromise?",
+   "choices": [
+    "Store logs locally",
+    "Disable validation",
+    "Delete after a week",
+    "Ship logs to a separate account"
+   ],
+   "answer": 3,
+   "explanation": "An attacker with account admin can delete local logs, so copies must live elsewhere.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0251",
+   "q": "Which service helps meet data residency by pinning storage location?",
+   "choices": [
+    "Region selection",
+    "Bucket ACL",
+    "IAM group",
+    "Security group"
+   ],
+   "answer": 0,
+   "explanation": "Region and replication choices determine where data physically resides.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.1)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0252",
+   "q": "Which practice protects a database from credential theft?",
+   "choices": [
+    "Disabled auditing",
+    "Short-lived credentials from IAM",
+    "Static passwords in code",
+    "Shared DB account"
+   ],
+   "answer": 1,
+   "explanation": "Temporary credentials issued by a role remove long-lived passwords that can be stolen and reused.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0253",
+   "q": "Which practice limits exposure from a public-facing load balancer?",
+   "choices": [
+    "No TLS",
+    "Direct database access",
+    "WAF plus restricted backends",
+    "Open security group"
+   ],
+   "answer": 2,
+   "explanation": "Filtering at the edge and keeping backends private removes direct paths to sensitive systems.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0254",
+   "q": "Which practice detects an attacker enumerating IAM permissions?",
+   "choices": [
+    "Ignore denials",
+    "Disable CloudTrail",
+    "Use root",
+    "Alert on access-denied spikes"
+   ],
+   "answer": 3,
+   "explanation": "Repeated denied calls indicate a principal probing for what it can do.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0255",
+   "q": "Which practice reduces risk from an unmonitored region deployment?",
+   "choices": [
+    "SCP restricting Regions",
+    "Longer passwords",
+    "Public buckets",
+    "More users"
+   ],
+   "answer": 0,
+   "explanation": "Limiting Regions prevents shadow deployments that escape existing controls and monitoring.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0256",
+   "q": "Which statement about data classification in AWS is correct?",
+   "choices": [
+    "It is only for storage",
+    "It drives which services and controls are allowed",
+    "It is set by AWS",
+    "It has no policy effect"
+   ],
+   "answer": 1,
+   "explanation": "Classification determines encryption, network and access requirements, which is why tagging supports it.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.1)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0257",
+   "q": "Which practice supports incident response in the cloud?",
+   "choices": [
+    "Single admin account",
+    "Disabled automation",
+    "Pre-built forensic accounts and roles",
+    "No access to logs"
+   ],
+   "answer": 2,
+   "explanation": "Prepared accounts, roles and playbooks let responders investigate without improvising under pressure.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0258",
+   "q": "Which practice prevents a compromised build from deploying to production?",
+   "choices": [
+    "One admin role",
+    "Shared keys",
+    "No pipeline logs",
+    "Separate deploy role with approval"
+   ],
+   "answer": 3,
+   "explanation": "Splitting build from deploy means a build compromise cannot reach production alone.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0259",
+   "q": "Which service records who changed a security group rule?",
+   "choices": [
+    "CloudTrail",
+    "Config only",
+    "WAF",
+    "Shield"
+   ],
+   "answer": 0,
+   "explanation": "CloudTrail records the API call with the identity and source, which is the attribution evidence.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0260",
+   "q": "Which practice reduces risk from dormant IAM users?",
+   "choices": [
+    "Use root",
+    "Disable unused credentials",
+    "Keep them for audit",
+    "Share them"
+   ],
+   "answer": 1,
+   "explanation": "Dormant credentials are unmonitored and often unrotated, which makes them attractive to attackers.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0261",
+   "q": "Which practice keeps secrets out of CloudFormation templates?",
+   "choices": [
+    "Use plain parameters",
+    "Commit templates",
+    "Reference a secret store",
+    "Hardcode values"
+   ],
+   "answer": 2,
+   "explanation": "Dynamic references fetch secrets at deploy time, so the template holds no secret material.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0262",
+   "q": "Which practice reduces exposure from a misconfigured security group?",
+   "choices": [
+    "Manual annual review",
+    "Ignore alerts",
+    "Wider rules",
+    "Automated checks on open ports"
+   ],
+   "answer": 3,
+   "explanation": "Automated detection of world-open ports catches the mistake within minutes rather than at the next audit.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0263",
+   "q": "Which practice supports a defensible audit position?",
+   "choices": [
+    "Continuous evidence collection",
+    "Annual screenshots",
+    "Verbal assurance",
+    "No documentation"
+   ],
+   "answer": 0,
+   "explanation": "Continuous automated evidence shows the control operated throughout the period, not just on one day.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0264",
+   "q": "Which practice limits the impact of a stolen session in the console?",
+   "choices": [
+    "No MFA",
+    "Short session duration",
+    "Longer sessions",
+    "Shared accounts"
+   ],
+   "answer": 1,
+   "explanation": "Short sessions reduce the window in which a stolen token is usable.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-0265",
+   "q": "Which practice keeps a workload compliant after a service update?",
+   "choices": [
+    "Disable checks",
+    "Wait for audit",
+    "Re-run conformance checks",
+    "Assume compliance"
+   ],
+   "answer": 2,
+   "explanation": "Conformance packs re-evaluate resources continuously, so drift and new requirements surface immediately.",
+   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
+   "sh": "ok",
+   "dom": "security"
   }
  ]
 }

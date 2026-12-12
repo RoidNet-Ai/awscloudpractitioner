@@ -1840,6 +1840,906 @@
    "explanation": "Full Trusted Advisor check access requires Business support or higher.",
    "source": "AWS Trusted Advisor documentation; CLF-C02 Domain 4",
    "sh": "ok"
+  },
+  {
+   "id": "aw-b-0137",
+   "q": "Which tool estimates the monthly cost of a planned architecture before deployment?",
+   "choices": [
+    "AWS Cost Explorer",
+    "AWS Budgets",
+    "AWS Trusted Advisor",
+    "AWS Pricing Calculator"
+   ],
+   "answer": 3,
+   "explanation": "The Pricing Calculator builds an estimate from service inputs, which supports comparing designs before spending anything.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0138",
+   "q": "Which tool shows historical spend and forecasts future cost?",
+   "choices": [
+    "AWS Cost Explorer",
+    "AWS Pricing Calculator",
+    "AWS Artifact",
+    "AWS Config"
+   ],
+   "answer": 0,
+   "explanation": "Cost Explorer visualises past usage and cost by service, tag or account, and projects forward from that history.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0139",
+   "q": "Which tool alerts when spend or usage exceeds a threshold you set?",
+   "choices": [
+    "AWS Trusted Advisor",
+    "AWS Budgets",
+    "AWS Cost Explorer",
+    "AWS Cost and Usage Report"
+   ],
+   "answer": 1,
+   "explanation": "Budgets sends notifications or triggers actions when actual or forecast spend crosses a limit.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0140",
+   "q": "Which artifact provides the most granular line-item cost and usage data?",
+   "choices": [
+    "AWS Pricing Calculator",
+    "AWS Billing dashboard",
+    "AWS Cost and Usage Report",
+    "AWS Budgets"
+   ],
+   "answer": 2,
+   "explanation": "The CUR delivers detailed records to S3, which can be queried for per-resource and per-tag analysis.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0141",
+   "q": "Which tag type must be activated before it appears in cost reports?",
+   "choices": [
+    "AWS-generated tag",
+    "Security tag",
+    "Owner tag",
+    "User-defined cost allocation tag"
+   ],
+   "answer": 3,
+   "explanation": "User-defined tags must be activated as cost allocation tags in the billing console before they appear in reports.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0142",
+   "q": "Which AWS Organizations feature combines accounts into one bill with shared volume discounts?",
+   "choices": [
+    "Consolidated billing",
+    "Service control policy",
+    "Control Tower",
+    "Resource Access Manager"
+   ],
+   "answer": 0,
+   "explanation": "Consolidated billing aggregates usage, which can reach pricing tiers sooner and simplifies payment.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0143",
+   "q": "Which benefit do Savings Plans and Reserved Instances share across accounts in an organization?",
+   "choices": [
+    "The discount is not transferable",
+    "The discount is shared across the organization",
+    "Each account buys separately",
+    "The discount applies only to the payer account"
+   ],
+   "answer": 1,
+   "explanation": "With consolidated billing and sharing enabled, unused commitment in one account covers usage in another.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0144",
+   "q": "Which Reserved Instance type can be exchanged for a different instance family?",
+   "choices": [
+    "Zonal",
+    "Regional",
+    "Convertible",
+    "Standard"
+   ],
+   "answer": 2,
+   "explanation": "Convertible Reserved Instances trade some discount for the ability to change attributes during the term.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0145",
+   "q": "Which Savings Plan applies to the widest range of compute services?",
+   "choices": [
+    "EC2 Instance Savings Plan",
+    "SageMaker AI Savings Plan",
+    "Standard Reserved Instance",
+    "Compute Savings Plan"
+   ],
+   "answer": 3,
+   "explanation": "Compute Savings Plans apply to EC2, Lambda and Fargate across families and Regions, which gives the most flexibility.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0146",
+   "q": "Which compute purchasing option has no commitment and the highest unit price?",
+   "choices": [
+    "On-Demand",
+    "Spot",
+    "Savings Plan",
+    "Dedicated Host"
+   ],
+   "answer": 0,
+   "explanation": "On-Demand is fully flexible and priced highest, which makes it the baseline other options discount from.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0147",
+   "q": "Which statement about Spot Instance pricing is correct?",
+   "choices": [
+    "Price includes support",
+    "Price varies with capacity and can be interrupted",
+    "Price is fixed for a year",
+    "Price is higher than On-Demand"
+   ],
+   "answer": 1,
+   "explanation": "Spot uses spare capacity at a variable discount, and instances can be reclaimed with a short warning.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0148",
+   "q": "Which workload is a poor fit for Spot Instances?",
+   "choices": [
+    "A stateless web tier",
+    "A CI test runner",
+    "A single-instance production database",
+    "A batch rendering job"
+   ],
+   "answer": 2,
+   "explanation": "Interruption would take the database down, so non-redundant stateful workloads belong on other purchasing models.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0149",
+   "q": "Which statement about inbound data transfer to AWS is correct?",
+   "choices": [
+    "It is charged per GB",
+    "It is charged per request",
+    "It requires a support plan",
+    "It is generally free of charge"
+   ],
+   "answer": 3,
+   "explanation": "Inbound transfer is normally free, while outbound and inter-Region transfer can be billed, which shapes architecture choices.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0150",
+   "q": "Which cost applies when data moves between Availability Zones in a Region?",
+   "choices": [
+    "Inter-AZ data transfer",
+    "Inbound transfer",
+    "Storage class change",
+    "Request charge only"
+   ],
+   "answer": 0,
+   "explanation": "Cross-AZ traffic is billed, which is why chatty multi-AZ designs can cost more than expected.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0151",
+   "q": "Which service can reduce data transfer cost by caching content near users?",
+   "choices": [
+    "AWS Backup",
+    "Amazon CloudFront",
+    "AWS Direct Connect",
+    "Amazon VPC"
+   ],
+   "answer": 1,
+   "explanation": "Serving from edge caches reduces origin egress and can lower transfer cost as well as latency.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0152",
+   "q": "Which S3 cost component grows with the number of GET requests?",
+   "choices": [
+    "Retrieval charges",
+    "Transfer charges",
+    "Request charges",
+    "Storage charges"
+   ],
+   "answer": 2,
+   "explanation": "S3 bills storage, requests and retrieval separately, so high-request workloads can cost more than their stored size suggests.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0153",
+   "q": "Which charge applies when archive objects are deleted before the minimum storage duration?",
+   "choices": [
+    "A retrieval fee",
+    "A request fee",
+    "No fee at all",
+    "An early deletion fee"
+   ],
+   "answer": 3,
+   "explanation": "Archive classes price for long retention, so early deletion incurs a charge equal to the remaining minimum period.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0154",
+   "q": "Which S3 retrieval option costs the most but returns data fastest?",
+   "choices": [
+    "Expedited",
+    "Standard",
+    "Bulk",
+    "Free tier"
+   ],
+   "answer": 0,
+   "explanation": "Expedited retrieval is priced highest for near-immediate access from archive tiers.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0155",
+   "q": "Which EBS cost component is billed even when an instance is stopped?",
+   "choices": [
+    "Instance store usage",
+    "Provisioned volume storage",
+    "Instance compute hours",
+    "Public IPv4 hours for the instance"
+   ],
+   "answer": 1,
+   "explanation": "Volumes persist and are billed per provisioned GB-month, which is why unused volumes are a common waste.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0156",
+   "q": "Which charge applies to an Elastic IP address that is not attached to a running resource?",
+   "choices": [
+    "A one-time fee",
+    "A support fee",
+    "An hourly charge",
+    "No charge"
+   ],
+   "answer": 2,
+   "explanation": "Unattached public addresses are charged to discourage hoarding, since public IPv4 addresses are scarce.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0157",
+   "q": "Which NAT gateway cost component surprises teams most often?",
+   "choices": [
+    "Fixed monthly fee only",
+    "Storage per GB",
+    "Request count only",
+    "Data processing per GB"
+   ],
+   "answer": 3,
+   "explanation": "NAT gateways bill hourly plus per GB processed, so heavy outbound traffic through them adds up quickly.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0158",
+   "q": "Which free tier type applies for twelve months after account creation?",
+   "choices": [
+    "Twelve-month free tier",
+    "Always-free tier",
+    "Trial period",
+    "Reserved capacity"
+   ],
+   "answer": 0,
+   "explanation": "Twelve-month offers expire a year after signup, while always-free offers continue indefinitely within their limits.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0159",
+   "q": "Which service detects unusual spending patterns automatically?",
+   "choices": [
+    "AWS Artifact",
+    "AWS Cost Anomaly Detection",
+    "AWS Budgets",
+    "AWS Config"
+   ],
+   "answer": 1,
+   "explanation": "Anomaly detection learns normal spend per dimension and alerts when a pattern departs from it, which catches runaway resources.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0160",
+   "q": "Which service recommends instance sizes from actual utilisation data?",
+   "choices": [
+    "AWS Config",
+    "AWS Budgets",
+    "AWS Compute Optimizer",
+    "AWS Trusted Advisor"
+   ],
+   "answer": 2,
+   "explanation": "Compute Optimizer analyses metrics and recommends rightsizing for instances, volumes and functions.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0161",
+   "q": "Which Trusted Advisor category flags idle load balancers and unattached addresses?",
+   "choices": [
+    "Security",
+    "Fault tolerance",
+    "Performance",
+    "Cost optimization"
+   ],
+   "answer": 3,
+   "explanation": "The cost optimization category lists resources that are not providing value, which is a quick saving source.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0162",
+   "q": "Which support plan is included for every AWS customer at no charge?",
+   "choices": [
+    "Basic Support",
+    "Business Support+",
+    "Enterprise Support",
+    "Unified Operations"
+   ],
+   "answer": 0,
+   "explanation": "Basic Support covers account and billing questions plus documentation, Trusted Advisor core checks and the Health Dashboard.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0163",
+   "q": "Which support plan is the minimum AWS recommends for production workloads?",
+   "choices": [
+    "Unified Operations",
+    "Business Support+",
+    "Basic Support",
+    "Enterprise Support"
+   ],
+   "answer": 1,
+   "explanation": "Business Support+ adds 24/7 technical support by phone, chat and email with faster response targets than Basic.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0164",
+   "q": "Which support feature provides a designated technical account manager?",
+   "choices": [
+    "Business Support+",
+    "AWS Marketplace",
+    "Enterprise Support",
+    "Basic Support"
+   ],
+   "answer": 2,
+   "explanation": "Enterprise Support and above include a TAM who provides proactive guidance tied to your business goals.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0165",
+   "q": "Which support plan is aimed at mission-critical workloads needing the fastest incident response?",
+   "choices": [
+    "Business Support+",
+    "Basic Support",
+    "Developer Support",
+    "Unified Operations"
+   ],
+   "answer": 3,
+   "explanation": "Unified Operations adds 24/7 workload monitoring, incident management engineers and the fastest response targets.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0166",
+   "q": "Which resource explains AWS service status that affects your account?",
+   "choices": [
+    "AWS Health Dashboard",
+    "AWS Trusted Advisor",
+    "AWS Artifact",
+    "AWS Config"
+   ],
+   "answer": 0,
+   "explanation": "The Health Dashboard shows service events and account-specific notifications, and the Health API allows automation.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0167",
+   "q": "Which community resource hosts AWS technical questions answered by the community and AWS staff?",
+   "choices": [
+    "AWS Support Center",
+    "AWS re:Post",
+    "AWS Artifact",
+    "AWS Marketplace"
+   ],
+   "answer": 1,
+   "explanation": "re:Post is the public knowledge community, while the Support Center is for private cases under a paid plan.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0168",
+   "q": "Which resource provides step-by-step troubleshooting articles for common issues?",
+   "choices": [
+    "AWS Whitepapers",
+    "AWS Blogs",
+    "AWS Knowledge Center",
+    "AWS Prescriptive Guidance"
+   ],
+   "answer": 2,
+   "explanation": "Knowledge Center articles answer specific how-do-I and error questions, which often resolves an issue without a case.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0169",
+   "q": "Which resource gives AWS-authored migration and architecture guidance by use case?",
+   "choices": [
+    "AWS Knowledge Center",
+    "AWS Marketplace",
+    "AWS Support Center",
+    "AWS Prescriptive Guidance"
+   ],
+   "answer": 3,
+   "explanation": "Prescriptive Guidance collects patterns, strategies and playbooks for common initiatives such as migration.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0170",
+   "q": "Which partner type builds and sells software that runs on AWS?",
+   "choices": [
+    "Independent software vendor",
+    "System integrator",
+    "Managed service provider",
+    "Value-added reseller"
+   ],
+   "answer": 0,
+   "explanation": "ISVs publish products, often through AWS Marketplace, while system integrators deliver projects.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0171",
+   "q": "Which partner type designs and implements solutions for customers?",
+   "choices": [
+    "Training partner",
+    "System integrator",
+    "Independent software vendor",
+    "Distributor"
+   ],
+   "answer": 1,
+   "explanation": "System integrators deliver architecture, migration and implementation services on customer projects.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0172",
+   "q": "Which service lets customers find, buy and deploy third-party software with consolidated billing?",
+   "choices": [
+    "AWS Support Center",
+    "AWS Partner Network",
+    "AWS Marketplace",
+    "AWS Artifact"
+   ],
+   "answer": 2,
+   "explanation": "Marketplace purchases appear on the AWS bill and can include cost management and governance features.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0173",
+   "q": "Which team helps customers plan large migrations with AWS specialists?",
+   "choices": [
+    "AWS Trust and Safety",
+    "AWS Support Center",
+    "AWS Marketplace",
+    "AWS Professional Services"
+   ],
+   "answer": 3,
+   "explanation": "Professional Services delivers paid engagements alongside solutions architects and partners.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0174",
+   "q": "Which billing feature groups costs by business unit for reporting?",
+   "choices": [
+    "AWS Cost Categories",
+    "AWS Budgets",
+    "AWS Config",
+    "AWS Artifact"
+   ],
+   "answer": 0,
+   "explanation": "Cost Categories map accounts, tags or services into business dimensions for reporting and chargeback.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0175",
+   "q": "Which practice reduces cost for a development environment used only on weekdays?",
+   "choices": [
+    "Longer retention",
+    "Scheduling shutdown outside working hours",
+    "Larger instances",
+    "More replicas"
+   ],
+   "answer": 1,
+   "explanation": "Stopping non-production resources when unused removes most of their compute cost, which is often the largest saving.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0176",
+   "q": "Which statement about Reserved Instance scope is correct?",
+   "choices": [
+    "Scope cannot be chosen",
+    "Scope affects only storage",
+    "A regional scope applies the discount across AZs",
+    "A zonal scope applies across Regions"
+   ],
+   "answer": 2,
+   "explanation": "Regional Reserved Instances provide AZ flexibility plus a capacity reservation benefit only when zonal.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0177",
+   "q": "Which statement about Reserved Instances for RDS is correct?",
+   "choices": [
+    "They cover S3 storage",
+    "They cover Lambda invocations",
+    "They cover data transfer",
+    "They cover database instances for a term"
+   ],
+   "answer": 3,
+   "explanation": "RDS, Redshift, ElastiCache and OpenSearch sell reserved capacity, which suits steady database workloads.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0178",
+   "q": "Which statement about the payer account in AWS Organizations is correct?",
+   "choices": [
+    "It receives one bill for all member accounts",
+    "It holds no resources",
+    "It cannot see member costs",
+    "It must be a root user"
+   ],
+   "answer": 0,
+   "explanation": "The management account pays the consolidated bill and can enable cost allocation and sharing settings.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0179",
+   "q": "Which action follows a budget forecast that exceeds the limit?",
+   "choices": [
+    "Disable billing alerts",
+    "Review the drivers in Cost Explorer",
+    "Delete the budget",
+    "Ignore the forecast"
+   ],
+   "answer": 1,
+   "explanation": "Cost Explorer shows which service, account or tag drives the increase, which is the information needed to act.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0180",
+   "q": "Which statement about support plan pricing is correct?",
+   "choices": [
+    "Basic Support is billed hourly",
+    "Support is always free",
+    "Business and Enterprise plans are priced from monthly AWS usage",
+    "All plans are a flat fee"
+   ],
+   "answer": 2,
+   "explanation": "Paid plans are calculated as a percentage of usage with a minimum, so support cost scales with the environment.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0181",
+   "q": "Which statement about Trusted Advisor checks by plan is correct?",
+   "choices": [
+    "All checks are in Basic",
+    "Checks require Enterprise only",
+    "Checks are billing-only",
+    "More checks are available on higher support plans"
+   ],
+   "answer": 3,
+   "explanation": "Basic includes core checks, and Business and Enterprise plans unlock the full set including security and fault tolerance.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0182",
+   "q": "Which tool compares the cost of running a workload on AWS against an on-premises estimate?",
+   "choices": [
+    "AWS Pricing Calculator",
+    "AWS Cost Explorer",
+    "AWS Budgets",
+    "AWS Config"
+   ],
+   "answer": 0,
+   "explanation": "The calculator supports a total cost of ownership comparison by adding on-premises inputs against AWS pricing.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0183",
+   "q": "Which statement about data transfer between Regions is correct?",
+   "choices": [
+    "It is included in storage",
+    "It is billed per GB in each direction of the pair",
+    "It is always free",
+    "It is billed only inbound"
+   ],
+   "answer": 1,
+   "explanation": "Inter-Region transfer has its own per-GB rate, which is why replication design affects the bill.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0184",
+   "q": "Which statement about Savings Plans commitments is correct?",
+   "choices": [
+    "You commit to a Region only",
+    "You commit to a data volume",
+    "You commit to an hourly spend for a term",
+    "You commit to an instance count"
+   ],
+   "answer": 2,
+   "explanation": "The commitment is a dollar-per-hour figure, and any usage above it is billed at On-Demand rates.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0185",
+   "q": "Which statement about the Reserved Instance Marketplace is correct?",
+   "choices": [
+    "Convertible RIs can be resold",
+    "RIs cannot be resold",
+    "Only Spot can be resold",
+    "Unused Standard RIs can be resold"
+   ],
+   "answer": 3,
+   "explanation": "Standard Reserved Instances can be listed for sale, which recovers some value when plans change.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0186",
+   "q": "Which action reduces cost for a workload that must run but is heavily over-provisioned?",
+   "choices": [
+    "Rightsize the instance",
+    "Add more replicas",
+    "Increase retention",
+    "Enable more Regions"
+   ],
+   "answer": 0,
+   "explanation": "Matching instance size to measured demand is usually the fastest saving that does not change the architecture.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0187",
+   "q": "Which statement about free tier usage limits is correct?",
+   "choices": [
+    "Limits apply only to storage",
+    "Exceeding a limit bills at normal rates",
+    "Exceeding a limit is blocked",
+    "Limits never expire"
+   ],
+   "answer": 1,
+   "explanation": "Free tier is an allowance, not a cap, so usage above it is charged and should be monitored.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0188",
+   "q": "Which statement about a billing alarm is correct?",
+   "choices": [
+    "It stops all resources",
+    "It needs Enterprise Support",
+    "It uses CloudWatch to watch estimated charges",
+    "It replaces AWS Budgets"
+   ],
+   "answer": 2,
+   "explanation": "Estimated charges are published as a CloudWatch metric, so an alarm can notify or trigger an action.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0189",
+   "q": "Which statement about tagging strategy is correct?",
+   "choices": [
+    "Any tag names work equally",
+    "Tags cannot be enforced",
+    "Tags only work for EC2",
+    "A consistent scheme is needed for useful cost reporting"
+   ],
+   "answer": 3,
+   "explanation": "Inconsistent keys produce fragmented reports, so a defined scheme with tag policies keeps allocation reliable.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0190",
+   "q": "Which statement about Spot Fleet and interruption handling is correct?",
+   "choices": [
+    "Diversifying instance types and AZs reduces impact",
+    "One instance type is safest",
+    "Interruptions cannot be handled",
+    "Spot cannot scale"
+   ],
+   "answer": 0,
+   "explanation": "Spreading across capacity pools lowers the chance that one reclaim event removes all capacity.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0191",
+   "q": "Which statement about a Dedicated Host's billing is correct?",
+   "choices": [
+    "It is billed per GB",
+    "It is billed per host, not per instance",
+    "It is billed per request",
+    "It is free with Savings Plans"
+   ],
+   "answer": 1,
+   "explanation": "You pay for the whole physical host, so packing instances onto it is the way to control unit cost.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0192",
+   "q": "Which statement about Cost Explorer granularity is correct?",
+   "choices": [
+    "It only shows forecast",
+    "It cannot filter",
+    "It can group by service, account, tag or Region",
+    "It only shows a monthly total"
+   ],
+   "answer": 2,
+   "explanation": "Grouping and filtering is what turns a total into an actionable breakdown of who and what is spending.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0193",
+   "q": "Which statement about credits and refunds is correct?",
+   "choices": [
+    "Credits are cash payments",
+    "Credits cannot be applied to support",
+    "Credits expire at signup",
+    "Credits appear on the bill and reduce amounts due"
+   ],
+   "answer": 3,
+   "explanation": "Promotional and service credits are applied against charges, and their terms govern expiry and eligibility.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0194",
+   "q": "Which statement about a support case severity is correct?",
+   "choices": [
+    "Production down is treated as the highest severity",
+    "All cases are equal",
+    "Severity is set by AWS only",
+    "Severity does not affect response"
+   ],
+   "answer": 0,
+   "explanation": "Severity determines the response target, so accurate classification gets the right urgency without inflating every case.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0195",
+   "q": "Which statement about AWS documentation and whitepapers is correct?",
+   "choices": [
+    "They are not updated",
+    "They are authoritative for service behaviour and limits",
+    "They are marketing only",
+    "They replace support cases"
+   ],
+   "answer": 1,
+   "explanation": "Official documentation states quotas, behaviour and best practice, which makes it the first check before opening a case.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0196",
+   "q": "Which statement about cost allocation in a multi-account setup is correct?",
+   "choices": [
+    "Only accounts work",
+    "Allocation needs Enterprise Support",
+    "Tags and accounts both provide allocation dimensions",
+    "Only tags work"
+   ],
+   "answer": 2,
+   "explanation": "Account structure gives a coarse split and tags refine it, so most organisations use both.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
+   "sh": "ok",
+   "dom": "billing"
   }
  ]
 }

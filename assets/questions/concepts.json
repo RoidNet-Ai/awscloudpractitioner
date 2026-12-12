@@ -3005,6 +3005,891 @@
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
    "sh": "ok",
    "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0217",
+   "q": "Which benefit of the cloud lets a team deploy a new environment in minutes?",
+   "choices": [
+    "Compliance",
+    "Tenancy",
+    "Agility",
+    "Durability"
+   ],
+   "answer": 2,
+   "explanation": "Agility is speed of provisioning and change, which shortens the path from idea to running system.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0218",
+   "q": "Which term describes the ability to recover from a component failure automatically?",
+   "choices": [
+    "Elasticity",
+    "Durability",
+    "Federation",
+    "Fault tolerance"
+   ],
+   "answer": 3,
+   "explanation": "Fault tolerance is designed redundancy so a failure does not stop the service.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0219",
+   "q": "Which AWS design principle says to automate responses to events?",
+   "choices": [
+    "Automate with guardrails",
+    "Manual approval for all",
+    "Single large instance",
+    "One Region only"
+   ],
+   "answer": 0,
+   "explanation": "Automation gives consistent, fast reactions to events while guardrails keep it inside policy.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0220",
+   "q": "Which Well-Architected design principle concerns learning from operational events?",
+   "choices": [
+    "Reduce testing",
+    "Learn from all operational failures",
+    "Avoid change",
+    "Freeze infrastructure"
+   ],
+   "answer": 1,
+   "explanation": "Post-incident review turns failures into improvements in process and design.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0221",
+   "q": "Which pillar would cover choosing Graviton instances for better price performance?",
+   "choices": [
+    "Reliability",
+    "Governance",
+    "Performance efficiency",
+    "Security"
+   ],
+   "answer": 2,
+   "explanation": "Selecting the right technology for the workload is the core of the performance efficiency pillar.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0222",
+   "q": "Which pillar would cover automating backups and testing recovery?",
+   "choices": [
+    "Sustainability",
+    "Cost optimization",
+    "Operational excellence",
+    "Reliability"
+   ],
+   "answer": 3,
+   "explanation": "Recovery planning and testing belong to reliability, alongside scaling and fault handling.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0223",
+   "q": "Which migration strategy moves a workload with minor version changes to a managed service?",
+   "choices": [
+    "Replatform",
+    "Rehost",
+    "Retire",
+    "Retain"
+   ],
+   "answer": 0,
+   "explanation": "Replatform keeps the application but swaps components such as the database for a managed equivalent.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0224",
+   "q": "Which service helps plan and track a migration portfolio?",
+   "choices": [
+    "AWS Artifact",
+    "AWS Migration Hub",
+    "AWS Backup",
+    "AWS Config"
+   ],
+   "answer": 1,
+   "explanation": "Migration Hub consolidates discovery, planning and progress across tools and applications.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0225",
+   "q": "Which service provides continuous replication for disaster recovery of on-premises servers to AWS?",
+   "choices": [
+    "AWS Snowball",
+    "AWS Backup",
+    "AWS Elastic Disaster Recovery",
+    "AWS DataSync"
+   ],
+   "answer": 2,
+   "explanation": "Elastic Disaster Recovery keeps a continuously replicated copy that can be launched in AWS after a failure.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0226",
+   "q": "Which statement about cloud economics is correct?",
+   "choices": [
+    "Costs become fixed",
+    "Hardware is purchased up front",
+    "Capacity is free",
+    "You trade capital expense for variable expense"
+   ],
+   "answer": 3,
+   "explanation": "Pay-as-you-go moves spend into operating cost that follows usage rather than up-front capital.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0227",
+   "q": "Which practice gives the fastest cost saving on idle development servers?",
+   "choices": [
+    "Stop or schedule them off",
+    "Buy Reserved Instances",
+    "Add more storage",
+    "Use larger types"
+   ],
+   "answer": 0,
+   "explanation": "Removing idle compute cost is immediate, while commitments only discount usage that continues.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0228",
+   "q": "Which statement about rightsizing is correct?",
+   "choices": [
+    "It requires a commitment",
+    "It uses measured utilisation to pick a size",
+    "It means buying the biggest type",
+    "It applies only to storage"
+   ],
+   "answer": 1,
+   "explanation": "Rightsizing follows monitoring data, so it works for any purchasing model.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0229",
+   "q": "Which statement about the AWS global network is correct?",
+   "choices": [
+    "It has one data centre",
+    "It serves one country",
+    "It carries traffic between Regions over private links",
+    "It uses the public internet only"
+   ],
+   "answer": 2,
+   "explanation": "AWS operates its own backbone between Regions and edge locations, which is why inter-Region latency is predictable.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0230",
+   "q": "Which statement about Availability Zone design is correct?",
+   "choices": [
+    "AZs share one data hall",
+    "AZs are in different countries",
+    "AZs are only for storage",
+    "AZs have independent power and networking"
+   ],
+   "answer": 3,
+   "explanation": "Independent infrastructure is what makes multi-AZ design meaningful for availability.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0231",
+   "q": "Which benefit does a content delivery network provide?",
+   "choices": [
+    "Lower latency for global users",
+    "Stronger encryption",
+    "Cheaper storage",
+    "Longer retention"
+   ],
+   "answer": 0,
+   "explanation": "Caching content near users reduces round-trip time and offloads the origin.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0232",
+   "q": "Which statement about cloud agility and security is correct?",
+   "choices": [
+    "Guardrails block agility",
+    "Fast provisioning needs guardrails to stay safe",
+    "Agility removes risk",
+    "Security slows provisioning only"
+   ],
+   "answer": 1,
+   "explanation": "Automated guardrails and policy as code let teams move quickly without creating unmanaged exposure.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0233",
+   "q": "Which statement about the CAF security perspective is correct?",
+   "choices": [
+    "It covers billing only",
+    "It covers marketing",
+    "It covers identity, detection and incident response",
+    "It covers hiring only"
+   ],
+   "answer": 2,
+   "explanation": "The security perspective addresses how the organisation secures workloads and responds to events in the cloud.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0234",
+   "q": "Which statement about a pilot light strategy is correct?",
+   "choices": [
+    "Everything runs active-active",
+    "Nothing is prepared",
+    "Only backups exist",
+    "Core data services run and the rest starts on failover"
+   ],
+   "answer": 3,
+   "explanation": "Keeping the data layer live shortens recovery compared with restore-from-backup while costing less than active-active.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0235",
+   "q": "Which statement about elasticity during a traffic spike is correct?",
+   "choices": [
+    "Capacity grows and then shrinks automatically",
+    "Capacity stays fixed",
+    "Capacity must be ordered",
+    "Capacity only shrinks"
+   ],
+   "answer": 0,
+   "explanation": "Elastic scaling handles the peak and then removes the extra capacity so cost follows demand.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0236",
+   "q": "Which statement about the shared responsibility model and managed services is correct?",
+   "choices": [
+    "Responsibility is shared equally in all services",
+    "More managed means more responsibility shifts to AWS",
+    "Managed services shift responsibility to the customer",
+    "Responsibility never changes"
+   ],
+   "answer": 1,
+   "explanation": "As you move from IaaS to serverless, AWS takes on more of the stack and you own less of it.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0237",
+   "q": "Which statement about Reserved Instance sharing is correct?",
+   "choices": [
+    "Sharing needs Enterprise Support",
+    "Sharing applies only to storage",
+    "Unused discount can apply to other accounts",
+    "Sharing is impossible"
+   ],
+   "answer": 2,
+   "explanation": "With Organizations and consolidated billing, unused reservations cover matching usage elsewhere in the organization.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0238",
+   "q": "Which statement about automation and cost is correct?",
+   "choices": [
+    "Automation increases idle time",
+    "Automation needs no monitoring",
+    "Automation replaces rightsizing",
+    "Automation reduces waste from idle and orphaned resources"
+   ],
+   "answer": 3,
+   "explanation": "Scheduled shutdowns and automatic cleanup remove spend that manual processes leave behind.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0239",
+   "q": "Which statement about cloud skills and adoption is correct?",
+   "choices": [
+    "Training is part of the people perspective",
+    "Training is not needed",
+    "Only finance matters",
+    "Only AWS staff need skills"
+   ],
+   "answer": 0,
+   "explanation": "Adoption stalls without new roles and skills, which the people perspective addresses.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0240",
+   "q": "Which statement about a multi-Region architecture is correct?",
+   "choices": [
+    "It has no operational overhead",
+    "It improves resilience but raises cost and complexity",
+    "It always lowers cost",
+    "It removes the need for backups"
+   ],
+   "answer": 1,
+   "explanation": "A second Region protects against a regional event, at the price of duplicated infrastructure and data transfer.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0241",
+   "q": "Which statement about reserved capacity versus on-demand is correct?",
+   "choices": [
+    "On-demand is cheaper long term",
+    "Reserved has no term",
+    "Reserved costs less for steady usage",
+    "Reserved costs more"
+   ],
+   "answer": 2,
+   "explanation": "Commitment in exchange for discount only pays off when the usage actually continues for the term.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0242",
+   "q": "Which statement about the sustainability pillar is correct?",
+   "choices": [
+    "It targets lower latency",
+    "It targets stronger encryption",
+    "It targets more regions",
+    "It targets reducing energy and resource use"
+   ],
+   "answer": 3,
+   "explanation": "Efficient use of resources, managed services and rightsizing reduce the environmental footprint of a workload.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0243",
+   "q": "Which statement about cloud adoption risk is correct?",
+   "choices": [
+    "Governance and cost control need design from the start",
+    "Risk disappears in the cloud",
+    "Cost cannot be controlled",
+    "Governance can wait"
+   ],
+   "answer": 0,
+   "explanation": "Without landing-zone governance, cost, identity and network sprawl appear quickly and are hard to unwind.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0244",
+   "q": "Which statement about durability is correct?",
+   "choices": [
+    "It means cheap storage",
+    "It is about not losing data over time",
+    "It is about uptime only",
+    "It equals elasticity"
+   ],
+   "answer": 1,
+   "explanation": "Durability concerns data persistence, while availability concerns whether the service can be reached.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0245",
+   "q": "Which statement about a total cost of ownership analysis is correct?",
+   "choices": [
+    "It ignores power",
+    "It ignores support",
+    "It includes operational and people costs",
+    "It includes only hardware"
+   ],
+   "answer": 2,
+   "explanation": "Understating operations, power, space and staff is the most common flaw in on-premises comparisons.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0246",
+   "q": "Which statement about Region choice is correct?",
+   "choices": [
+    "It affects only the console language",
+    "It has no cost effect",
+    "It cannot be changed",
+    "It affects latency, cost and compliance"
+   ],
+   "answer": 3,
+   "explanation": "Proximity to users, service availability, price and legal requirements all follow from the Region decision.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0247",
+   "q": "Which statement about the AWS CAF and Well-Architected Framework is correct?",
+   "choices": [
+    "CAF guides organisational change; Well-Architected reviews workloads",
+    "They are the same thing",
+    "CAF reviews workloads",
+    "Well-Architected guides hiring"
+   ],
+   "answer": 0,
+   "explanation": "CAF is about the organisation's adoption journey, while the Well-Architected Framework reviews individual workload design.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0248",
+   "q": "Which statement about a disaster recovery test is correct?",
+   "choices": [
+    "It is a cost exercise only",
+    "It must include data restoration and validation",
+    "It only needs a document review",
+    "It can be skipped"
+   ],
+   "answer": 1,
+   "explanation": "Restoring data and validating the application proves the plan works, which a document review cannot.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0249",
+   "q": "Which statement about fixed versus variable cost is correct?",
+   "choices": [
+    "On-premises spend varies with usage",
+    "Neither varies",
+    "Cloud spend varies with usage",
+    "Cloud spend is fixed"
+   ],
+   "answer": 2,
+   "explanation": "Cloud is largely variable, while owned infrastructure is largely fixed regardless of use.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0250",
+   "q": "Which statement about the role of automation in reliability is correct?",
+   "choices": [
+    "Automation increases recovery time",
+    "Automation needs no testing",
+    "Automation removes monitoring",
+    "Automation reduces human error during recovery"
+   ],
+   "answer": 3,
+   "explanation": "Repeatable automated recovery avoids mistakes made under pressure and shortens outage duration.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0251",
+   "q": "Which statement about scaling horizontally is correct?",
+   "choices": [
+    "It adds instances and needs stateless design",
+    "It enlarges one instance",
+    "It needs no load balancer",
+    "It cannot be automated"
+   ],
+   "answer": 0,
+   "explanation": "Horizontal scaling spreads load across nodes, which works when session state is externalised.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0252",
+   "q": "Which statement about cloud security posture at scale is correct?",
+   "choices": [
+    "Consistency does not matter",
+    "Policy as code keeps many accounts consistent",
+    "Manual review scales better",
+    "Each team should invent controls"
+   ],
+   "answer": 1,
+   "explanation": "Codified policy applies the same rules everywhere and can be tested and versioned.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0253",
+   "q": "Which statement about data transfer between Regions and cost is correct?",
+   "choices": [
+    "Replication reduces cost",
+    "Replication has no effect",
+    "Replication adds transfer cost",
+    "Replication is free"
+   ],
+   "answer": 2,
+   "explanation": "Cross-Region copies incur per-GB transfer charges, which must be part of the design decision.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0254",
+   "q": "Which statement about the AWS Cloud Adoption Framework perspectives is correct?",
+   "choices": [
+    "There are three",
+    "There are twelve",
+    "There is one",
+    "There are six perspectives"
+   ],
+   "answer": 3,
+   "explanation": "Business, people, governance, platform, security and operations make up the six perspectives.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0255",
+   "q": "Which statement about a warm standby strategy is correct?",
+   "choices": [
+    "A scaled-down copy runs and is scaled up on failover",
+    "It needs no data replication",
+    "It is the cheapest option",
+    "It has the longest recovery"
+   ],
+   "answer": 0,
+   "explanation": "Running a reduced copy gives a faster recovery than restore, at a cost lower than active-active.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0256",
+   "q": "Which statement about capacity reservations is correct?",
+   "choices": [
+    "They replace savings plans",
+    "They guarantee capacity in an AZ",
+    "They reduce price only",
+    "They work across Regions"
+   ],
+   "answer": 1,
+   "explanation": "Reservations secure capacity for critical workloads that must launch during a shortage.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0257",
+   "q": "Which statement about cloud governance and innovation is correct?",
+   "choices": [
+    "Innovation needs no controls",
+    "Controls must be manual",
+    "Guardrails let teams move fast safely",
+    "Governance blocks all change"
+   ],
+   "answer": 2,
+   "explanation": "Pre-approved patterns and automated policy remove the approval bottleneck without losing oversight.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0258",
+   "q": "Which statement about monitoring cost after adoption is correct?",
+   "choices": [
+    "One review is enough",
+    "Cost is predictable forever",
+    "Tags are unnecessary",
+    "Usage must be reviewed continuously"
+   ],
+   "answer": 3,
+   "explanation": "Usage drifts, so periodic review and anomaly alerting keep spend aligned with value.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0259",
+   "q": "Which statement about migration order is correct?",
+   "choices": [
+    "Start with low-risk workloads to build experience",
+    "Start with the most critical system",
+    "Order does not matter",
+    "Migrate everything at once"
+   ],
+   "answer": 0,
+   "explanation": "Early low-risk migrations build skills and patterns before critical systems depend on them.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0260",
+   "q": "Which statement about a cloud centre of excellence is correct?",
+   "choices": [
+    "It is a vendor team",
+    "It spreads standards and skills across teams",
+    "It replaces all engineering",
+    "It only handles billing"
+   ],
+   "answer": 1,
+   "explanation": "A CCoE codifies patterns, guardrails and training so teams do not each solve the same problem differently.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0261",
+   "q": "Which statement about elastic IP and public addressing is correct?",
+   "choices": [
+    "Addresses are private only",
+    "Addresses never change",
+    "Public addresses are a limited resource with charges",
+    "Addresses are unlimited and free"
+   ],
+   "answer": 2,
+   "explanation": "Public IPv4 addresses are scarce, so unused ones are charged and should be released.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0262",
+   "q": "Which statement about serverless and idle cost is correct?",
+   "choices": [
+    "Idle still bills hourly",
+    "Idle bills storage only",
+    "Serverless is fixed price",
+    "No requests means no compute charge"
+   ],
+   "answer": 3,
+   "explanation": "Per-invocation billing removes the cost of waiting, which suits spiky or infrequent workloads.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0263",
+   "q": "Which statement about the Well-Architected Tool's output is correct?",
+   "choices": [
+    "It lists risks and improvement recommendations",
+    "It deploys fixes automatically",
+    "It replaces testing",
+    "It certifies compliance"
+   ],
+   "answer": 0,
+   "explanation": "The tool records answers and produces a risk register with suggested improvements per pillar.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0264",
+   "q": "Which statement about a business continuity plan is correct?",
+   "choices": [
+    "It is a security policy",
+    "It covers people, process and technology",
+    "It covers servers only",
+    "It replaces backups"
+   ],
+   "answer": 1,
+   "explanation": "Continuity addresses how the business keeps operating, including staff, suppliers and communications.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0265",
+   "q": "Which statement about the difference between RTO and RPO is correct?",
+   "choices": [
+    "RPO is downtime",
+    "RTO is data loss",
+    "RTO is downtime, RPO is data loss",
+    "They are identical"
+   ],
+   "answer": 2,
+   "explanation": "Recovery time is about duration of outage, recovery point is about how much data may be lost.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0266",
+   "q": "Which statement about automation and compliance is correct?",
+   "choices": [
+    "Manual checks are stronger",
+    "Evidence is optional",
+    "Compliance is one-time",
+    "Automated checks produce continuous evidence"
+   ],
+   "answer": 3,
+   "explanation": "Continuous automated checks show control status at any moment, which is far stronger than an annual snapshot.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0267",
+   "q": "Which statement about cost allocation for shared services is correct?",
+   "choices": [
+    "Shared costs need a documented split method",
+    "Shared costs cannot be allocated",
+    "Shared costs are always free",
+    "Shared costs belong to finance only"
+   ],
+   "answer": 0,
+   "explanation": "A defined split, such as proportional usage, makes chargeback fair and visible to the teams that drive spend.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0268",
+   "q": "Which statement about rightsizing databases is correct?",
+   "choices": [
+    "It requires downtime",
+    "It needs workload-specific metrics",
+    "It uses CPU only",
+    "It is unnecessary for managed databases"
+   ],
+   "answer": 1,
+   "explanation": "Databases are constrained by memory, IOPS and connections as well as CPU, so each must be measured.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0269",
+   "q": "Which statement about cloud-native design is correct?",
+   "choices": [
+    "It forbids automation",
+    "It avoids monitoring",
+    "It favours managed services and loose coupling",
+    "It favours one large server"
+   ],
+   "answer": 2,
+   "explanation": "Managed services and decoupled components reduce operational burden and improve resilience.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0270",
+   "q": "Which statement about the free tier and production workloads is correct?",
+   "choices": [
+    "Free tier covers production",
+    "Free tier never bills",
+    "Free tier includes support",
+    "Free allowances are not a production capacity plan"
+   ],
+   "answer": 3,
+   "explanation": "Allowances are small and can change, so production sizing and budget alerts are still required.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0271",
+   "q": "Which statement about the AWS shared responsibility model and data is correct?",
+   "choices": [
+    "The customer always owns classification and access decisions",
+    "AWS classifies customer data",
+    "AWS decides who may read data",
+    "Neither party is responsible"
+   ],
+   "answer": 0,
+   "explanation": "AWS secures the infrastructure, but classification, access and content remain the customer's responsibility.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0272",
+   "q": "Which statement about a proof of concept in the cloud is correct?",
+   "choices": [
+    "It replaces architecture review",
+    "It can be built cheaply and discarded",
+    "It needs hardware purchase",
+    "It must run for a year"
+   ],
+   "answer": 1,
+   "explanation": "Short-lived environments make experimentation affordable, which supports evidence-based design decisions.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0273",
+   "q": "Which statement about multi-account strategy is correct?",
+   "choices": [
+    "It removes the need for IAM",
+    "It is required by AWS",
+    "It limits blast radius and simplifies billing",
+    "It increases blast radius"
+   ],
+   "answer": 2,
+   "explanation": "Separate accounts isolate environments and workloads, and consolidated billing keeps cost visible.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0274",
+   "q": "Which statement about the relationship between availability and cost is correct?",
+   "choices": [
+    "Availability is free",
+    "Availability needs one AZ",
+    "Availability has no design cost",
+    "Higher availability needs more redundancy and cost"
+   ],
+   "answer": 3,
+   "explanation": "Each additional nine of availability requires more replicated infrastructure and operational effort.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-0275",
+   "q": "Which statement about migrating a database with minimal downtime is correct?",
+   "choices": [
+    "Continuous replication then cut over",
+    "Export and import once",
+    "Copy files manually",
+    "Stop the application for a week"
+   ],
+   "answer": 0,
+   "explanation": "Replication keeps the target current so the cutover window is short and reversible.",
+   "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
+   "sh": "ok",
+   "dom": "concepts"
   }
  ]
 }

@@ -2255,6 +2255,1791 @@
    "explanation": "CodeArtifact hosts private package feeds and proxies public registries for build systems.",
    "source": "AWS CodeArtifact documentation; CLF-C02 Domain 3",
    "sh": "ok"
+  },
+  {
+   "id": "aw-v-0174",
+   "q": "Which EC2 instance family is optimised for machine learning training with GPUs?",
+   "choices": [
+    "Storage optimised",
+    "Accelerated computing",
+    "General purpose",
+    "Memory optimised"
+   ],
+   "answer": 1,
+   "explanation": "Accelerated computing families carry GPUs or custom accelerators for training, inference and graphics work.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0175",
+   "q": "Which EC2 instance family suits a large in-memory database?",
+   "choices": [
+    "Storage optimised",
+    "General purpose",
+    "Memory optimised",
+    "Compute optimised"
+   ],
+   "answer": 2,
+   "explanation": "Memory optimised families provide a high RAM-to-vCPU ratio for caches and in-memory databases.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0176",
+   "q": "Which EC2 purchasing option suits a batch job that can tolerate interruption?",
+   "choices": [
+    "On-Demand Instances",
+    "Dedicated Hosts",
+    "Reserved Instances",
+    "Spot Instances"
+   ],
+   "answer": 3,
+   "explanation": "Spot capacity is discounted because it can be reclaimed with short notice, which suits fault-tolerant and flexible work.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0177",
+   "q": "Which purchasing option gives the deepest discount for a steady workload committed for one or three years?",
+   "choices": [
+    "Savings Plans",
+    "On-Demand",
+    "Spot",
+    "Dedicated Instances"
+   ],
+   "answer": 0,
+   "explanation": "Savings Plans commit to an hourly spend and apply across instance families and Regions, which is more flexible than standard Reserved Instances.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0178",
+   "q": "Which option provides a physically isolated server for licensing or compliance reasons?",
+   "choices": [
+    "Burst capacity",
+    "Dedicated Host",
+    "Spot Instance",
+    "Reserved Instance"
+   ],
+   "answer": 1,
+   "explanation": "A Dedicated Host gives a whole physical server, which supports bring-your-own-licence terms tied to sockets or cores.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0179",
+   "q": "Which service runs code in response to events with no server management?",
+   "choices": [
+    "AWS Fargate",
+    "Amazon Lightsail",
+    "AWS Lambda",
+    "Amazon EC2"
+   ],
+   "answer": 2,
+   "explanation": "Lambda executes functions per invocation, scaling automatically and billing by execution time.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0180",
+   "q": "Which service runs containers without managing the underlying servers?",
+   "choices": [
+    "Amazon EC2",
+    "AWS Batch",
+    "Amazon Lightsail",
+    "AWS Fargate"
+   ],
+   "answer": 3,
+   "explanation": "Fargate is a serverless compute engine for ECS and EKS, so you define the task and AWS runs the capacity.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0181",
+   "q": "Which service provides a managed Kubernetes control plane?",
+   "choices": [
+    "Amazon EKS",
+    "Amazon ECS",
+    "AWS Batch",
+    "AWS Lambda"
+   ],
+   "answer": 0,
+   "explanation": "EKS runs the Kubernetes control plane for you, and worker capacity can come from EC2 or Fargate.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0182",
+   "q": "Which service is a simple virtual private server bundle for small projects?",
+   "choices": [
+    "Amazon EKS",
+    "Amazon Lightsail",
+    "AWS Outposts",
+    "AWS Batch"
+   ],
+   "answer": 1,
+   "explanation": "Lightsail packages compute, storage and networking at a predictable monthly price for simple workloads.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0183",
+   "q": "Which service runs AWS infrastructure in your own data centre?",
+   "choices": [
+    "AWS Wavelength",
+    "AWS Snowball",
+    "AWS Outposts",
+    "AWS Local Zones"
+   ],
+   "answer": 2,
+   "explanation": "Outposts delivers AWS-managed hardware to your site while remaining part of the AWS control plane.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0184",
+   "q": "Which S3 storage class is designed for long-term archives retrieved in minutes?",
+   "choices": [
+    "S3 Standard",
+    "S3 One Zone-IA",
+    "S3 Intelligent-Tiering",
+    "S3 Glacier Flexible Retrieval"
+   ],
+   "answer": 3,
+   "explanation": "Glacier Flexible Retrieval offers minutes-to-hours access at low storage cost, which suits backups and archives.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0185",
+   "q": "Which S3 storage class moves objects between tiers automatically based on access?",
+   "choices": [
+    "S3 Intelligent-Tiering",
+    "S3 Standard",
+    "S3 Glacier Deep Archive",
+    "S3 One Zone-IA"
+   ],
+   "answer": 0,
+   "explanation": "Intelligent-Tiering monitors access patterns and moves objects to cheaper tiers, which avoids manual lifecycle tuning.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0186",
+   "q": "Which S3 feature keeps previous versions of an object after overwrite or delete?",
+   "choices": [
+    "Transfer acceleration",
+    "Versioning",
+    "Replication",
+    "Lifecycle policy"
+   ],
+   "answer": 1,
+   "explanation": "Versioning retains prior copies, which supports recovery from accidental deletion and ransomware overwrites.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0187",
+   "q": "Which S3 feature copies objects to a bucket in another Region automatically?",
+   "choices": [
+    "Event notification",
+    "Object Lock",
+    "Cross-Region Replication",
+    "Lifecycle transition"
+   ],
+   "answer": 2,
+   "explanation": "Replication provides a copy in a second Region for compliance or disaster recovery, and it needs versioning enabled.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0188",
+   "q": "Which S3 feature prevents an object from being deleted for a retention period?",
+   "choices": [
+    "Versioning",
+    "Lifecycle policy",
+    "Bucket policy",
+    "Object Lock"
+   ],
+   "answer": 3,
+   "explanation": "Object Lock enforces write-once retention, which is used for regulatory archives and ransomware resilience.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0189",
+   "q": "Which S3 feature gives temporary access to a private object without making it public?",
+   "choices": [
+    "Presigned URL",
+    "Bucket ACL",
+    "Public access block",
+    "Static website hosting"
+   ],
+   "answer": 0,
+   "explanation": "A presigned URL carries signed, time-limited permission to a specific object.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0190",
+   "q": "Which storage service provides block volumes for EC2 instances?",
+   "choices": [
+    "AWS Storage Gateway",
+    "Amazon EBS",
+    "Amazon EFS",
+    "Amazon S3"
+   ],
+   "answer": 1,
+   "explanation": "EBS volumes attach to a single instance as block devices, which suits operating systems and databases.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0191",
+   "q": "Which storage service provides a shared NFS file system for Linux workloads?",
+   "choices": [
+    "Amazon S3",
+    "Amazon FSx for Windows",
+    "Amazon EFS",
+    "Amazon EBS"
+   ],
+   "answer": 2,
+   "explanation": "EFS is elastic shared file storage that many instances can mount at once, unlike a single-attach EBS volume.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0192",
+   "q": "Which service provides a managed Windows file share with SMB?",
+   "choices": [
+    "Amazon EFS",
+    "Amazon EBS",
+    "Amazon S3",
+    "Amazon FSx for Windows File Server"
+   ],
+   "answer": 3,
+   "explanation": "FSx for Windows File Server supports SMB, Active Directory integration and Windows ACLs.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0193",
+   "q": "Which service connects on-premises applications to cloud storage using cached local gateways?",
+   "choices": [
+    "AWS Storage Gateway",
+    "AWS DataSync",
+    "AWS Snowball",
+    "AWS Backup"
+   ],
+   "answer": 0,
+   "explanation": "Storage Gateway presents file, volume or tape interfaces locally while data lives in AWS.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0194",
+   "q": "Which service migrates data over the network with scheduling and integrity checks?",
+   "choices": [
+    "AWS Transfer Family",
+    "AWS DataSync",
+    "AWS Storage Gateway",
+    "AWS Snowcone"
+   ],
+   "answer": 1,
+   "explanation": "DataSync automates and validates transfers between on-premises storage and AWS storage services.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0195",
+   "q": "Which service provides managed relational databases with automated backups and patching?",
+   "choices": [
+    "Amazon DynamoDB",
+    "Amazon Redshift",
+    "Amazon RDS",
+    "Amazon EC2"
+   ],
+   "answer": 2,
+   "explanation": "RDS handles backups, patching and failover options so the team focuses on schema and data.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0196",
+   "q": "Which database engine is AWS's MySQL and PostgreSQL compatible service with higher performance?",
+   "choices": [
+    "Amazon DynamoDB",
+    "Amazon Redshift",
+    "Amazon Neptune",
+    "Amazon Aurora"
+   ],
+   "answer": 3,
+   "explanation": "Aurora uses a distributed storage layer and supports read replicas and multi-AZ configurations.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0197",
+   "q": "Which RDS feature keeps a standby copy in another Availability Zone for failover?",
+   "choices": [
+    "Multi-AZ deployment",
+    "Read replica",
+    "Snapshot copy",
+    "Automated backup"
+   ],
+   "answer": 0,
+   "explanation": "Multi-AZ provides automatic failover to a synchronous standby. Read replicas scale reads and are not for failover.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0198",
+   "q": "Which RDS feature offloads read traffic to additional database copies?",
+   "choices": [
+    "Point-in-time recovery",
+    "Read replica",
+    "Multi-AZ standby",
+    "Snapshot restore"
+   ],
+   "answer": 1,
+   "explanation": "Read replicas serve read queries asynchronously, which improves read throughput but can lag behind.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0199",
+   "q": "Which database service provides single-digit-millisecond key-value access at any scale?",
+   "choices": [
+    "Amazon Redshift",
+    "Amazon Neptune",
+    "Amazon DynamoDB",
+    "Amazon RDS"
+   ],
+   "answer": 2,
+   "explanation": "DynamoDB is a managed NoSQL key-value and document store with predictable low-latency performance.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0200",
+   "q": "Which service provides an in-memory cache in front of a database?",
+   "choices": [
+    "Amazon S3",
+    "Amazon Athena",
+    "AWS Glue",
+    "Amazon ElastiCache"
+   ],
+   "answer": 3,
+   "explanation": "ElastiCache with Redis or Memcached reduces database load by serving repeated reads from memory.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0201",
+   "q": "Which service stores graph data for relationship queries?",
+   "choices": [
+    "Amazon Neptune",
+    "Amazon RDS",
+    "Amazon Keyspaces",
+    "Amazon Timestream"
+   ],
+   "answer": 0,
+   "explanation": "Neptune is a graph database optimised for connected data such as fraud rings and social graphs.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0202",
+   "q": "Which service runs Apache Cassandra-compatible workloads?",
+   "choices": [
+    "Amazon Aurora",
+    "Amazon Keyspaces",
+    "Amazon Neptune",
+    "Amazon QLDB"
+   ],
+   "answer": 1,
+   "explanation": "Keyspaces provides a managed wide-column store compatible with Cassandra drivers and APIs.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0203",
+   "q": "Which VPC component allows outbound internet access for private subnets?",
+   "choices": [
+    "VPC peering",
+    "Transit gateway",
+    "NAT gateway",
+    "Internet gateway"
+   ],
+   "answer": 2,
+   "explanation": "A NAT gateway translates outbound traffic from private subnets without allowing inbound connections.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0204",
+   "q": "Which VPC component connects a VPC to the public internet for public subnets?",
+   "choices": [
+    "NAT gateway",
+    "Virtual private gateway",
+    "VPC endpoint",
+    "Internet gateway"
+   ],
+   "answer": 3,
+   "explanation": "An internet gateway attaches to the VPC route table and enables two-way traffic for resources with public addresses.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0205",
+   "q": "Which component connects many VPCs and on-premises networks in a hub-and-spoke design?",
+   "choices": [
+    "Transit gateway",
+    "Internet gateway",
+    "NAT instance",
+    "VPC endpoint"
+   ],
+   "answer": 0,
+   "explanation": "Transit Gateway centralises routing between networks, which avoids a mesh of peering connections.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0206",
+   "q": "Which feature keeps traffic to S3 private without an internet gateway?",
+   "choices": [
+    "Elastic IP",
+    "VPC endpoint",
+    "NAT gateway",
+    "Internet gateway"
+   ],
+   "answer": 1,
+   "explanation": "A gateway or interface endpoint routes service traffic over the AWS network, so it never traverses the internet.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0207",
+   "q": "Which service provides DNS with routing policies such as latency and failover?",
+   "choices": [
+    "AWS Global Accelerator",
+    "Amazon VPC",
+    "Amazon Route 53",
+    "AWS CloudFront"
+   ],
+   "answer": 2,
+   "explanation": "Route 53 answers DNS queries and can steer users by latency, geography, health or weighted distribution.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0208",
+   "q": "Which service caches content at edge locations to reduce latency?",
+   "choices": [
+    "AWS Global Accelerator",
+    "Amazon Route 53",
+    "Elastic Load Balancing",
+    "Amazon CloudFront"
+   ],
+   "answer": 3,
+   "explanation": "CloudFront keeps copies of content near users, which lowers latency and offloads the origin.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0209",
+   "q": "Which service improves performance by routing traffic over the AWS global network using anycast?",
+   "choices": [
+    "AWS Global Accelerator",
+    "Amazon CloudFront",
+    "Amazon Route 53",
+    "AWS Direct Connect"
+   ],
+   "answer": 0,
+   "explanation": "Global Accelerator provides static anycast addresses and directs traffic onto AWS's backbone, which helps non-HTTP protocols.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0210",
+   "q": "Which load balancer type handles HTTP and HTTPS with path-based routing?",
+   "choices": [
+    "Classic Load Balancer",
+    "Application Load Balancer",
+    "Network Load Balancer",
+    "Gateway Load Balancer"
+   ],
+   "answer": 1,
+   "explanation": "ALB works at layer 7, so it can route by host, path and header and terminate TLS.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0211",
+   "q": "Which load balancer type handles very high throughput with extreme low latency?",
+   "choices": [
+    "Gateway Load Balancer",
+    "Classic Load Balancer",
+    "Network Load Balancer",
+    "Application Load Balancer"
+   ],
+   "answer": 2,
+   "explanation": "NLB operates at layer 4 and preserves the client source IP, which suits TCP and UDP workloads.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0212",
+   "q": "Which service provides a managed REST and WebSocket API front door?",
+   "choices": [
+    "Elastic Load Balancing",
+    "Amazon CloudFront",
+    "AWS AppSync",
+    "Amazon API Gateway"
+   ],
+   "answer": 3,
+   "explanation": "API Gateway handles authentication, throttling and routing for APIs backed by Lambda or other services.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0213",
+   "q": "Which service provides a managed message queue for decoupling components?",
+   "choices": [
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon EventBridge",
+    "AWS Step Functions"
+   ],
+   "answer": 0,
+   "explanation": "SQS stores messages until a consumer processes them, which decouples producers from consumers.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0214",
+   "q": "Which service sends one message to many subscribers?",
+   "choices": [
+    "AWS Batch",
+    "Amazon SNS",
+    "Amazon SQS",
+    "Amazon Kinesis"
+   ],
+   "answer": 1,
+   "explanation": "SNS is pub/sub fan-out, delivering to every subscription such as email, SMS, SQS or Lambda.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0215",
+   "q": "Which service routes events from AWS services and SaaS apps to targets by rules?",
+   "choices": [
+    "Amazon SQS",
+    "AWS Step Functions",
+    "Amazon EventBridge",
+    "Amazon SNS"
+   ],
+   "answer": 2,
+   "explanation": "EventBridge matches event patterns to rules and can integrate with third-party event sources.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0216",
+   "q": "Which service coordinates multi-step workflows with retries and branching?",
+   "choices": [
+    "Amazon SQS",
+    "AWS Lambda",
+    "Amazon EventBridge",
+    "AWS Step Functions"
+   ],
+   "answer": 3,
+   "explanation": "Step Functions expresses a workflow as a state machine, which makes complex orchestration visible and resilient.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0217",
+   "q": "Which service ingests streaming data for real-time processing?",
+   "choices": [
+    "Amazon Kinesis",
+    "Amazon SQS",
+    "AWS Glue",
+    "Amazon Athena"
+   ],
+   "answer": 0,
+   "explanation": "Kinesis Data Streams handles continuous records for analytics and real-time dashboards.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0218",
+   "q": "Which service runs SQL queries directly against data in S3 without loading it?",
+   "choices": [
+    "Amazon RDS",
+    "Amazon Athena",
+    "Amazon Redshift",
+    "AWS Glue"
+   ],
+   "answer": 1,
+   "explanation": "Athena is serverless and queries S3 data in place, which suits ad hoc analysis of logs and exports.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0219",
+   "q": "Which service builds a data catalog and runs extract-transform-load jobs?",
+   "choices": [
+    "Amazon EMR",
+    "AWS DataSync",
+    "AWS Glue",
+    "Amazon Athena"
+   ],
+   "answer": 2,
+   "explanation": "Glue crawls sources into a catalog and runs serverless Spark jobs to prepare data.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0220",
+   "q": "Which service runs managed Hadoop and Spark clusters?",
+   "choices": [
+    "AWS Glue",
+    "Amazon Athena",
+    "Amazon Redshift",
+    "Amazon EMR"
+   ],
+   "answer": 3,
+   "explanation": "EMR provisions and manages big-data frameworks on EC2, which suits large batch processing.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0221",
+   "q": "Which service provides dashboards and business intelligence from multiple data sources?",
+   "choices": [
+    "Amazon QuickSight",
+    "Amazon Athena",
+    "AWS Glue",
+    "Amazon OpenSearch"
+   ],
+   "answer": 0,
+   "explanation": "QuickSight builds visualisations and dashboards, with SPICE for fast in-memory queries.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0222",
+   "q": "Which service provides a managed search and log analytics engine?",
+   "choices": [
+    "AWS Glue",
+    "Amazon OpenSearch Service",
+    "Amazon Athena",
+    "Amazon Redshift"
+   ],
+   "answer": 1,
+   "explanation": "OpenSearch supports full-text search and log analytics with dashboards, commonly used for operational logs.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0223",
+   "q": "Which service gives foundation models from multiple providers through one API?",
+   "choices": [
+    "Amazon Comprehend",
+    "Amazon Lex",
+    "Amazon Bedrock",
+    "Amazon SageMaker AI"
+   ],
+   "answer": 2,
+   "explanation": "Bedrock offers hosted foundation models with managed fine-tuning and guardrails, without running infrastructure.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0224",
+   "q": "Which service provides an end-to-end platform to build, train and deploy machine learning models?",
+   "choices": [
+    "Amazon Bedrock",
+    "Amazon Rekognition",
+    "AWS Glue",
+    "Amazon SageMaker AI"
+   ],
+   "answer": 3,
+   "explanation": "SageMaker AI covers notebooks, training jobs, tuning and hosting for custom models.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0225",
+   "q": "Which service extracts text and structure from scanned documents?",
+   "choices": [
+    "Amazon Textract",
+    "Amazon Rekognition",
+    "Amazon Comprehend",
+    "Amazon Transcribe"
+   ],
+   "answer": 0,
+   "explanation": "Textract reads forms, tables and handwriting, going beyond simple optical character recognition.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0226",
+   "q": "Which service detects objects and faces in images and video?",
+   "choices": [
+    "Amazon Comprehend",
+    "Amazon Rekognition",
+    "Amazon Textract",
+    "Amazon Polly"
+   ],
+   "answer": 1,
+   "explanation": "Rekognition provides image and video analysis such as labels, moderation and face comparison.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0227",
+   "q": "Which service converts speech to text?",
+   "choices": [
+    "Amazon Translate",
+    "Amazon Lex",
+    "Amazon Transcribe",
+    "Amazon Polly"
+   ],
+   "answer": 2,
+   "explanation": "Transcribe produces transcripts from audio, with options for timestamps and custom vocabularies.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0228",
+   "q": "Which service converts text to lifelike speech?",
+   "choices": [
+    "Amazon Transcribe",
+    "Amazon Lex",
+    "Amazon Comprehend",
+    "Amazon Polly"
+   ],
+   "answer": 3,
+   "explanation": "Polly synthesises speech in multiple voices and languages for applications and accessibility.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0229",
+   "q": "Which service finds sentiment, entities and key phrases in text?",
+   "choices": [
+    "Amazon Comprehend",
+    "Amazon Textract",
+    "Amazon Polly",
+    "Amazon Translate"
+   ],
+   "answer": 0,
+   "explanation": "Comprehend applies natural language processing to classify and extract meaning from documents and messages.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0230",
+   "q": "Which service builds conversational voice and chat interfaces?",
+   "choices": [
+    "Amazon Bedrock",
+    "Amazon Lex",
+    "Amazon Polly",
+    "Amazon Transcribe"
+   ],
+   "answer": 1,
+   "explanation": "Lex provides intent recognition and slot filling for chatbots and voice bots.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0231",
+   "q": "Which service provides managed user directories and sign-up for applications?",
+   "choices": [
+    "AWS Organizations",
+    "AWS Directory Service",
+    "Amazon Cognito",
+    "AWS IAM"
+   ],
+   "answer": 2,
+   "explanation": "Cognito handles customer identity, sign-in and federation for web and mobile apps.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0232",
+   "q": "Which service defines infrastructure as code in templates?",
+   "choices": [
+    "AWS CodeBuild",
+    "AWS Config",
+    "AWS Systems Manager",
+    "AWS CloudFormation"
+   ],
+   "answer": 3,
+   "explanation": "CloudFormation creates and updates resources from templates, which makes environments repeatable and reviewable.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0233",
+   "q": "Which storage is physically attached to the host and lost if the instance stops?",
+   "choices": [
+    "Instance store",
+    "Amazon EBS",
+    "Amazon EFS",
+    "Amazon S3"
+   ],
+   "answer": 0,
+   "explanation": "Instance store is ephemeral local disk, which suits caches and scratch data but not anything that must persist.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0234",
+   "q": "Which feature lets an instance keep its memory state across a stop and start?",
+   "choices": [
+    "Termination protection",
+    "Hibernation",
+    "Reboot",
+    "Snapshot"
+   ],
+   "answer": 1,
+   "explanation": "Hibernation writes memory to the root volume, which speeds recovery of long-initialising applications.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0235",
+   "q": "Which feature automatically adjusts instance count to match demand?",
+   "choices": [
+    "AWS Batch",
+    "Placement group",
+    "EC2 Auto Scaling",
+    "Elastic Load Balancing"
+   ],
+   "answer": 2,
+   "explanation": "Auto Scaling policies add or remove capacity from a launch template based on metrics or schedules.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0236",
+   "q": "Which placement group strategy gives low latency between instances on one host?",
+   "choices": [
+    "Spread",
+    "Partition",
+    "Regional",
+    "Cluster"
+   ],
+   "answer": 3,
+   "explanation": "Cluster placement packs instances close together for high throughput, at the cost of shared failure risk.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0237",
+   "q": "Which placement group strategy separates instances across racks for fault isolation?",
+   "choices": [
+    "Spread",
+    "Cluster",
+    "Partition",
+    "Regional"
+   ],
+   "answer": 0,
+   "explanation": "Spread places instances on distinct hardware, which protects against a single rack failure.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0238",
+   "q": "Which connection type lets two VPCs communicate without a gateway appliance?",
+   "choices": [
+    "Internet gateway",
+    "VPC peering",
+    "Transit gateway",
+    "Virtual private gateway"
+   ],
+   "answer": 1,
+   "explanation": "Peering links two VPCs directly, but it is not transitive, so a mesh or Transit Gateway is needed at scale.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0239",
+   "q": "Which service exposes a private service to other VPCs without peering?",
+   "choices": [
+    "Internet gateway",
+    "NAT gateway",
+    "AWS PrivateLink",
+    "VPC peering"
+   ],
+   "answer": 2,
+   "explanation": "PrivateLink provides one-directional private connectivity to a specific endpoint rather than whole-network access.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0240",
+   "q": "Which connection provides a dedicated private circuit to AWS?",
+   "choices": [
+    "Site-to-site VPN",
+    "Internet gateway",
+    "Client VPN",
+    "AWS Direct Connect"
+   ],
+   "answer": 3,
+   "explanation": "Direct Connect avoids the public internet and gives consistent latency, while VPN is encrypted but internet-based.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0241",
+   "q": "Which Route 53 policy sends traffic to the Region with the lowest latency for the user?",
+   "choices": [
+    "Latency routing",
+    "Weighted routing",
+    "Failover routing",
+    "Geolocation routing"
+   ],
+   "answer": 0,
+   "explanation": "Latency routing measures network distance to each Region rather than the user's physical location.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0242",
+   "q": "Which Route 53 policy splits traffic by percentage for a canary release?",
+   "choices": [
+    "Multivalue answer",
+    "Weighted routing",
+    "Latency routing",
+    "Failover routing"
+   ],
+   "answer": 1,
+   "explanation": "Weights assign a proportion of answers to each target, which enables gradual traffic shifts.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0243",
+   "q": "Which Route 53 policy sends users to a backup endpoint when the primary fails a health check?",
+   "choices": [
+    "Geoproximity routing",
+    "Simple routing",
+    "Failover routing",
+    "Weighted routing"
+   ],
+   "answer": 2,
+   "explanation": "Failover pairs a primary with a secondary and switches when health checks report the primary unhealthy.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0244",
+   "q": "Which CloudFront feature restricts access to private S3 content without public buckets?",
+   "choices": [
+    "Field-level encryption",
+    "Geo restriction",
+    "Invalidation",
+    "Origin access control"
+   ],
+   "answer": 3,
+   "explanation": "Origin access control signs requests from CloudFront to S3, so the bucket stays private.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0245",
+   "q": "Which CloudFront feature gives time-limited access to one file?",
+   "choices": [
+    "Signed URL",
+    "Signed cookie",
+    "Geo restriction",
+    "Cache policy"
+   ],
+   "answer": 0,
+   "explanation": "Signed URLs authorise a single object, while signed cookies cover many files for one user session.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0246",
+   "q": "Which S3 feature simplifies access management across many applications?",
+   "choices": [
+    "Transfer acceleration",
+    "Access points",
+    "Bucket ACLs",
+    "Static hosting"
+   ],
+   "answer": 1,
+   "explanation": "Access points give each application its own policy and network origin, which avoids one giant bucket policy.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0247",
+   "q": "Which EBS feature lets one volume attach to multiple instances in a cluster?",
+   "choices": [
+    "Fast snapshot restore",
+    "Elastic volumes",
+    "Multi-Attach",
+    "Snapshot copy"
+   ],
+   "answer": 2,
+   "explanation": "Multi-Attach supports clustered applications that manage their own write coordination, not ordinary file sharing.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0248",
+   "q": "Which EBS feature automates snapshot creation and retention?",
+   "choices": [
+    "Bucket lifecycle",
+    "Versioning",
+    "Replication",
+    "Data lifecycle manager"
+   ],
+   "answer": 3,
+   "explanation": "Data lifecycle manager creates and expires snapshots on a schedule, which supports recovery and retention rules.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0249",
+   "q": "Which service provides a high-performance file system for compute-intensive workloads?",
+   "choices": [
+    "Amazon FSx for Lustre",
+    "Amazon EFS",
+    "Amazon EBS",
+    "Amazon S3"
+   ],
+   "answer": 0,
+   "explanation": "FSx for Lustre delivers high throughput for analytics and simulation, often linked to S3 data.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0250",
+   "q": "Which Storage Gateway type presents a virtual tape library?",
+   "choices": [
+    "Snowball Edge",
+    "Tape Gateway",
+    "File Gateway",
+    "Volume Gateway"
+   ],
+   "answer": 1,
+   "explanation": "Tape Gateway replaces physical tape infrastructure while storing virtual tapes in AWS.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0251",
+   "q": "Which service supports SFTP and FTPS transfers into S3?",
+   "choices": [
+    "AWS Storage Gateway",
+    "AWS Snowball",
+    "AWS Transfer Family",
+    "AWS DataSync"
+   ],
+   "answer": 2,
+   "explanation": "Transfer Family keeps existing file-transfer clients working while storing data in S3 or EFS.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0252",
+   "q": "Which Snow device is the smallest option for edge collection?",
+   "choices": [
+    "Snowball Edge",
+    "Snowmobile",
+    "Outposts",
+    "Snowcone"
+   ],
+   "answer": 3,
+   "explanation": "Snowcone is a small, portable device for space-constrained or disconnected locations.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0253",
+   "q": "Which service provides a managed backup policy across many AWS services?",
+   "choices": [
+    "AWS Backup",
+    "AWS DataSync",
+    "Amazon S3 Glacier",
+    "AWS Storage Gateway"
+   ],
+   "answer": 0,
+   "explanation": "AWS Backup centralises backup plans, retention and cross-Region copies for supported services.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0254",
+   "q": "Which Aurora feature provides low-latency global reads with a secondary Region?",
+   "choices": [
+    "Read replica",
+    "Aurora Global Database",
+    "Aurora Serverless",
+    "Multi-AZ"
+   ],
+   "answer": 1,
+   "explanation": "Global Database replicates storage to a secondary Region, which supports cross-Region disaster recovery.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0255",
+   "q": "Which Aurora mode scales capacity automatically with load?",
+   "choices": [
+    "Multi-AZ",
+    "Provisioned IOPS",
+    "Aurora Serverless",
+    "Aurora Global"
+   ],
+   "answer": 2,
+   "explanation": "Serverless v2 adjusts capacity in fine increments, which suits variable or unpredictable workloads.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0256",
+   "q": "Which service pools database connections to protect a relational database?",
+   "choices": [
+    "Amazon ElastiCache",
+    "Amazon DAX",
+    "Amazon API Gateway",
+    "Amazon RDS Proxy"
+   ],
+   "answer": 3,
+   "explanation": "RDS Proxy reduces connection churn from serverless and container clients, which protects the database during spikes.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0257",
+   "q": "Which DynamoDB feature captures item changes for downstream processing?",
+   "choices": [
+    "DynamoDB Streams",
+    "DAX",
+    "Global tables",
+    "TTL"
+   ],
+   "answer": 0,
+   "explanation": "Streams emit ordered change records that Lambda or other consumers can process.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0258",
+   "q": "Which DynamoDB feature caches reads in memory to reduce latency?",
+   "choices": [
+    "On-demand capacity",
+    "DAX",
+    "Streams",
+    "Global tables"
+   ],
+   "answer": 1,
+   "explanation": "DAX is an in-memory cache for DynamoDB that serves repeated reads in microseconds.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0259",
+   "q": "Which DynamoDB feature replicates a table across Regions?",
+   "choices": [
+    "Streams",
+    "Backup",
+    "Global tables",
+    "DAX"
+   ],
+   "answer": 2,
+   "explanation": "Global tables provide multi-Region active-active replication for low-latency local reads and writes.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0260",
+   "q": "Which DynamoDB capacity mode suits unpredictable traffic?",
+   "choices": [
+    "Provisioned",
+    "Reserved",
+    "Dedicated",
+    "On-demand"
+   ],
+   "answer": 3,
+   "explanation": "On-demand scales automatically per request, which trades unit price for no capacity planning.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0261",
+   "q": "Which service is a managed MongoDB-compatible document database?",
+   "choices": [
+    "Amazon DocumentDB",
+    "Amazon Neptune",
+    "Amazon Keyspaces",
+    "Amazon Timestream"
+   ],
+   "answer": 0,
+   "explanation": "DocumentDB supports MongoDB workloads with managed backups, scaling and replication.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0262",
+   "q": "Which service stores time-series data for metrics and IoT?",
+   "choices": [
+    "Amazon QLDB",
+    "Amazon Timestream",
+    "Amazon DynamoDB",
+    "Amazon Redshift"
+   ],
+   "answer": 1,
+   "explanation": "Timestream is optimised for high-volume timestamped data with built-in retention tiers.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0263",
+   "q": "Which service delivers streaming data into S3, Redshift or OpenSearch?",
+   "choices": [
+    "AWS Glue",
+    "Amazon MSK",
+    "Amazon Data Firehose",
+    "Amazon Kinesis Data Streams"
+   ],
+   "answer": 2,
+   "explanation": "Firehose buffers and delivers streams to destinations without you managing consumers.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0264",
+   "q": "Which service runs Apache Kafka clusters without managing brokers?",
+   "choices": [
+    "Amazon Kinesis",
+    "Amazon MQ",
+    "Amazon SQS",
+    "Amazon MSK"
+   ],
+   "answer": 3,
+   "explanation": "MSK provides managed Kafka for teams that already build on Kafka APIs and tooling.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0265",
+   "q": "Which service provides managed message brokers for MQTT and AMQP?",
+   "choices": [
+    "Amazon MQ",
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon EventBridge"
+   ],
+   "answer": 0,
+   "explanation": "Amazon MQ supports traditional broker protocols, which helps lift-and-shift existing messaging applications.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0266",
+   "q": "Which service centralises fine-grained data permissions across analytics services?",
+   "choices": [
+    "Amazon QuickSight",
+    "AWS Lake Formation",
+    "AWS Glue",
+    "Amazon Athena"
+   ],
+   "answer": 1,
+   "explanation": "Lake Formation manages a data lake catalog and grants column and row level permissions centrally.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0267",
+   "q": "Which service prepares data for analysis with visual transformation steps?",
+   "choices": [
+    "Amazon EMR",
+    "Amazon Athena",
+    "AWS Glue DataBrew",
+    "AWS Glue"
+   ],
+   "answer": 2,
+   "explanation": "DataBrew offers a visual interface for cleaning and normalising data without writing code.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0268",
+   "q": "Which service provides a no-code visual interface for building machine learning models?",
+   "choices": [
+    "Amazon SageMaker Studio",
+    "Amazon Bedrock",
+    "Amazon Comprehend",
+    "Amazon SageMaker Canvas"
+   ],
+   "answer": 3,
+   "explanation": "Canvas lets business analysts build and evaluate models without code, while Studio targets data scientists.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0269",
+   "q": "Which Bedrock feature filters harmful content in model responses?",
+   "choices": [
+    "Guardrails",
+    "Knowledge bases",
+    "Agents",
+    "Provisioned throughput"
+   ],
+   "answer": 0,
+   "explanation": "Guardrails apply policy filters to inputs and outputs, which supports safe deployment of generative features.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0270",
+   "q": "Which Bedrock feature grounds responses in your own documents?",
+   "choices": [
+    "Fine-tuning",
+    "Knowledge bases",
+    "Guardrails",
+    "Model evaluation"
+   ],
+   "answer": 1,
+   "explanation": "Knowledge bases retrieve from your data sources and pass context to the model, which reduces unsupported answers.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0271",
+   "q": "Which service builds a GraphQL API with real-time subscriptions?",
+   "choices": [
+    "AWS Amplify",
+    "Amazon Cognito",
+    "AWS AppSync",
+    "Amazon API Gateway"
+   ],
+   "answer": 2,
+   "explanation": "AppSync manages GraphQL schemas, resolvers and subscriptions against data sources such as DynamoDB.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0272",
+   "q": "Which service hosts a full-stack web application with build and deploy tooling?",
+   "choices": [
+    "AWS AppSync",
+    "AWS Elastic Beanstalk",
+    "Amazon Lightsail",
+    "AWS Amplify"
+   ],
+   "answer": 3,
+   "explanation": "Amplify provides hosting, CI/CD and client libraries for web and mobile front ends.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0273",
+   "q": "Which service deploys applications without managing servers by uploading code?",
+   "choices": [
+    "AWS Elastic Beanstalk",
+    "Amazon EKS",
+    "AWS Batch",
+    "Amazon ECR"
+   ],
+   "answer": 0,
+   "explanation": "Elastic Beanstalk provisions and manages the environment while you keep control of the application.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0274",
+   "q": "Which service runs containerised web applications with automatic scaling and no cluster management?",
+   "choices": [
+    "Amazon ECS on EC2",
+    "AWS App Runner",
+    "Amazon EKS",
+    "AWS Batch"
+   ],
+   "answer": 1,
+   "explanation": "App Runner builds and runs a container from a source or image and handles scaling, load balancing and TLS.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0275",
+   "q": "Which service stores container images with vulnerability scanning?",
+   "choices": [
+    "AWS CodeArtifact",
+    "Amazon EFS",
+    "Amazon ECR",
+    "Amazon S3"
+   ],
+   "answer": 2,
+   "explanation": "ECR hosts private images and can scan on push, which catches vulnerable base images early.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0276",
+   "q": "Which service manages package repositories for build dependencies?",
+   "choices": [
+    "Amazon ECR",
+    "AWS CodeBuild",
+    "AWS CodeDeploy",
+    "AWS CodeArtifact"
+   ],
+   "answer": 3,
+   "explanation": "CodeArtifact proxies and caches packages, which gives a controlled source for builds.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0277",
+   "q": "Which service compiles source and runs tests in a managed build environment?",
+   "choices": [
+    "AWS CodeBuild",
+    "AWS CodeDeploy",
+    "AWS CodePipeline",
+    "AWS CloudFormation"
+   ],
+   "answer": 0,
+   "explanation": "CodeBuild runs build specs in isolated containers and reports artefacts and test results.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0278",
+   "q": "Which service automates application deployment to instances and containers?",
+   "choices": [
+    "AWS CodeArtifact",
+    "AWS CodeDeploy",
+    "AWS CodeBuild",
+    "AWS CodePipeline"
+   ],
+   "answer": 1,
+   "explanation": "CodeDeploy handles rolling and blue-green deployments with hooks and automatic rollback.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0279",
+   "q": "Which service orchestrates build, test and deploy stages into one pipeline?",
+   "choices": [
+    "AWS CodeDeploy",
+    "AWS CloudFormation",
+    "AWS CodePipeline",
+    "AWS CodeBuild"
+   ],
+   "answer": 2,
+   "explanation": "CodePipeline models the release process as stages, with approvals and integrations to the other services.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0280",
+   "q": "Which tool generates CloudFormation templates from familiar programming languages?",
+   "choices": [
+    "AWS SAM",
+    "AWS Proton",
+    "AWS Config",
+    "AWS CDK"
+   ],
+   "answer": 3,
+   "explanation": "The CDK synthesises templates from code, which gives type checking and reuse for infrastructure definitions.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0281",
+   "q": "Which framework focuses on defining serverless applications in a template?",
+   "choices": [
+    "AWS SAM",
+    "AWS CDK",
+    "AWS Proton",
+    "AWS OpsWorks"
+   ],
+   "answer": 0,
+   "explanation": "SAM extends CloudFormation with shorthand for functions, APIs and event sources, plus local testing.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0282",
+   "q": "Which service provides browser-based shell access to instances without opening SSH ports?",
+   "choices": [
+    "AWS Direct Connect",
+    "AWS Systems Manager Session Manager",
+    "AWS Cloud9",
+    "Amazon WorkSpaces"
+   ],
+   "answer": 1,
+   "explanation": "Session Manager tunnels sessions through the agent, which removes bastions and inbound management ports.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0283",
+   "q": "Which Systems Manager feature applies operating system patches on a schedule?",
+   "choices": [
+    "Parameter Store",
+    "Run Command",
+    "Patch Manager",
+    "Session Manager"
+   ],
+   "answer": 2,
+   "explanation": "Patch Manager uses patch baselines and maintenance windows to keep fleets compliant.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0284",
+   "q": "Which Systems Manager feature runs commands across many instances at once?",
+   "choices": [
+    "Patch Manager",
+    "State Manager",
+    "Inventory",
+    "Run Command"
+   ],
+   "answer": 3,
+   "explanation": "Run Command executes scripts on targets without logging in, which supports routine operations at scale.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0285",
+   "q": "Which CloudWatch feature queries log data with a purpose-built syntax?",
+   "choices": [
+    "Logs Insights",
+    "Metrics Explorer",
+    "Synthetics",
+    "Service Map"
+   ],
+   "answer": 0,
+   "explanation": "Logs Insights runs queries over log groups, which is how specific errors are found quickly during an investigation.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0286",
+   "q": "Which CloudWatch feature monitors endpoints with scripted canaries?",
+   "choices": [
+    "AWS Config",
+    "CloudWatch Synthetics",
+    "CloudWatch Logs",
+    "AWS X-Ray"
+   ],
+   "answer": 1,
+   "explanation": "Synthetics runs canaries on a schedule to test availability and latency from outside the application.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0287",
+   "q": "Which service traces requests across distributed components?",
+   "choices": [
+    "AWS Config",
+    "Amazon EventBridge",
+    "AWS X-Ray",
+    "Amazon CloudWatch Logs"
+   ],
+   "answer": 2,
+   "explanation": "X-Ray builds a service map and traces that show where latency and errors originate.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0288",
+   "q": "Which service provides a governed catalog of approved infrastructure products?",
+   "choices": [
+    "AWS Control Tower",
+    "AWS Organizations",
+    "AWS Config",
+    "AWS Service Catalog"
+   ],
+   "answer": 3,
+   "explanation": "Service Catalog gives users approved templates, which keeps deployments inside standards.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0289",
+   "q": "Which service sets up a multi-account landing zone with guardrails?",
+   "choices": [
+    "AWS Control Tower",
+    "AWS Organizations",
+    "AWS Config",
+    "AWS IAM Identity Center"
+   ],
+   "answer": 0,
+   "explanation": "Control Tower automates account provisioning, logging and guardrails on top of Organizations.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0290",
+   "q": "Which service provides virtual desktops in the cloud?",
+   "choices": [
+    "Amazon Connect",
+    "Amazon WorkSpaces",
+    "Amazon AppStream 2.0",
+    "AWS Outposts"
+   ],
+   "answer": 1,
+   "explanation": "WorkSpaces delivers persistent desktops, while AppStream streams individual applications.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0291",
+   "q": "Which service streams a single application to a browser without a full desktop?",
+   "choices": [
+    "AWS Amplify",
+    "Amazon Connect",
+    "Amazon AppStream 2.0",
+    "Amazon WorkSpaces"
+   ],
+   "answer": 2,
+   "explanation": "AppStream streams the application UI, which avoids installing client software on user devices.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0292",
+   "q": "Which service provides a managed contact centre?",
+   "choices": [
+    "Amazon Pinpoint",
+    "Amazon SES",
+    "Amazon Chime SDK",
+    "Amazon Connect"
+   ],
+   "answer": 3,
+   "explanation": "Connect provides voice, chat and routing for customer service without telephony infrastructure.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }
