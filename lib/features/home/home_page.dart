@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,10 +28,8 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final progress = ref.watch(progressProvider);
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final allAsync = ref.watch(allQuestionsProvider);
-    final total = allAsync.value?.length ?? 0;
 
     return Scaffold(
       appBar: AppBar(
@@ -53,60 +49,16 @@ class HomePage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(context.tr('homeGreeting'),
-              style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(context.tr('homeReadiness'),
-                            style: Theme.of(context).textTheme.titleMedium),
-                      ),
-                      Text(
-                        total == 0
-                            ? '0%'
-                            : '${(progress.answeredCount / total * 100).round()}%',
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  LinearProgressIndicator(
-                    value: total == 0 ? 0 : progress.answeredCount / total,
-                    minHeight: 8,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(context.tr('homeOfBank',
-                      {'done': '${progress.answeredCount}', 'total': '$total'})),
-                  const SizedBox(height: 8),
-                  _PracticeAccuracy(progress: progress, total: total),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 16,
-                    children: [
-                      Text(context.tr('homeDailyProgress', {
-                        'done': '${progress.todayCount}',
-                        'goal': '${progress.dailyGoal}'
-                      })),
-                      Text(context.tr(
-                          progress.streak == 1 ? 'homeStreakOne' : 'homeStreak',
-                          {'n': '${progress.streak}'})),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          _WeakestCard(icons: _icons),
-          const SizedBox(height: 12),
+          const _TodayPlan(),
+          const SizedBox(height: 20),
+          Text(context.tr('homeCategories'),
+              style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (final c in cats) _CategoryTile(category: c, icons: _icons),
+          const SizedBox(height: 20),
+          Text(context.tr('homeMore'),
+              style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
@@ -150,64 +102,80 @@ class HomePage extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 20),
-          Text(context.tr('homeCategories'),
-              style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          for (final c in cats) _CategoryTile(category: c, icons: _icons),
         ],
       ),
     );
   }
 }
 
-/// Weakest-area card: highlights the category with the lowest accuracy
-/// (among those with enough answers) and jumps straight into practicing it.
-class _WeakestCard extends ConsumerWidget {
-  const _WeakestCard({required this.icons});
-  final Map<String, IconData> icons;
+/// One decision for the day: a single button that starts today's mixed set,
+/// drawn from the weakest area first and from unanswered questions first.
+class _TodayPlan extends ConsumerWidget {
+  const _TodayPlan();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
     final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
-    final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final byCat = {for (final q in all) q.id: q.categoryId};
     final weak =
         weakestCategoryId(progress.attempts, progress.correct, byCat);
-    if (weak == null) return const SizedBox.shrink();
-    final tallies = categoryTallies(progress.attempts, progress.correct, byCat);
-    final t = tallies[weak] ?? (0, 0);
-    final pct = t.$1 == 0 ? 0 : (t.$2 / t.$1 * 100).round();
-    final cat = cats.where((c) => c.id == weak).firstOrNull;
-    final title =
-        cat == null ? weak : context.cat(cat.id, cat.title);
-    final questions =
-        ref.watch(categoryQuestionsProvider(weak)).value ?? const <Question>[];
+    final pool = [
+      for (final q in all)
+        if (weak == null || q.categoryId == weak) q
+    ];
+    final fresh =
+        pool.where((q) => !progress.attempts.containsKey(q.id)).toList();
+    final seen =
+        pool.where((q) => progress.attempts.containsKey(q.id)).toList();
+    final goal = progress.dailyGoal;
+    final left = goal - progress.todayCount;
+    final n = left > 0 ? left : goal;
+    final theme = Theme.of(context);
 
     return Card(
-      child: ListTile(
-        leading: Icon(Icons.trending_down,
-            color: Theme.of(context).colorScheme.error),
-        title: Text(context.tr('weakestTitle')),
-        subtitle: Text(
-            '$title  ·  ${context.tr('weakestAccuracy', {'pct': '$pct'})}'),
-        trailing: Icon(icons[cat?.icon ?? 'school'] ?? Icons.school,
-            color: Theme.of(context).colorScheme.primary),
-        onTap: questions.isEmpty
-            ? null
-            : () {
-                ref.read(progressProvider.notifier).setLastCategory(weak);
-                context.push(
-                  '/quiz',
-                  extra: QuizConfig(
-                    title: title,
-                    questions: List.of(questions)..shuffle(),
-                    mode: QuizMode.practice,
-                    categoryId: weak,
-                  ),
-                );
-              },
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(context.tr('homeTodayPlan'),
+                style: theme.textTheme.headlineSmall),
+            const SizedBox(height: 8),
+            Text(context.tr('homeTodayPlanBody', {'n': '$n'}),
+                style: theme.textTheme.bodyLarge),
+            const SizedBox(height: 4),
+            Text(
+                context.tr('homeDailyProgress', {
+                  'done': '${progress.todayCount}',
+                  'goal': '$goal'
+                }),
+                style: theme.textTheme.bodySmall),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: all.isEmpty
+                    ? null
+                    : () {
+                        final picked = <Question>[
+                          ...(fresh..shuffle()),
+                          ...(seen..shuffle()),
+                        ].take(n).toList()
+                          ..shuffle();
+                        context.push('/quiz',
+                            extra: QuizConfig(
+                              title: context.tr('homeTodayPlan'),
+                              questions: picked,
+                              mode: QuizMode.practice,
+                              categoryId: weak ?? 'daily',
+                            ));
+                      },
+                child: Text(context.tr('homeTodayStart')),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -303,41 +271,6 @@ class _CategoryTile extends ConsumerWidget {
                 );
               },
       ),
-    );
-  }
-}
-
-/// Own practice accuracy, scaled down until at least half of the bank has
-/// been tried. It describes past practice only and never predicts a result.
-class _PracticeAccuracy extends StatelessWidget {
-  const _PracticeAccuracy({required this.progress, required this.total});
-  final ProgressData progress;
-  final int total;
-
-  @override
-  Widget build(BuildContext context) {
-    if (progress.answeredCount < 20 || total == 0) {
-      return Text(context.tr('homePassChanceNeed'),
-          style: Theme.of(context).textTheme.bodyMedium);
-    }
-    final coverage = math.min(1.0, progress.answeredCount / (total * 0.5));
-    final pct = (progress.accuracy * coverage * 100).round();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(context.tr('homePassChance'),
-                  style: Theme.of(context).textTheme.titleSmall),
-            ),
-            Text('$pct%', style: Theme.of(context).textTheme.titleMedium),
-          ],
-        ),
-        const SizedBox(height: 2),
-        Text(context.tr('homePassChanceNote'),
-            style: Theme.of(context).textTheme.bodySmall),
-      ],
     );
   }
 }
