@@ -4040,6 +4040,891 @@
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-0293",
+   "q": "Which S3 feature lets a bucket serve a static website directly?",
+   "choices": [
+    "Static website hosting",
+    "Transfer acceleration",
+    "Object Lock",
+    "Access points"
+   ],
+   "answer": 0,
+   "explanation": "Static hosting serves HTML from the bucket endpoint, which removes the need for a web server.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0294",
+   "q": "Which S3 feature speeds uploads over long distances?",
+   "choices": [
+    "Replication",
+    "Transfer acceleration",
+    "Versioning",
+    "Lifecycle"
+   ],
+   "answer": 1,
+   "explanation": "Acceleration uses edge locations to shorten the network path for uploads and downloads.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0295",
+   "q": "Which S3 feature transitions objects to cheaper storage after a set period?",
+   "choices": [
+    "Access point",
+    "Object Lock",
+    "Lifecycle policy",
+    "Bucket policy"
+   ],
+   "answer": 2,
+   "explanation": "Lifecycle rules move or expire objects automatically, which controls cost without manual work.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0296",
+   "q": "Which EC2 feature stores instance launch configuration for reuse?",
+   "choices": [
+    "Placement group",
+    "Elastic IP",
+    "Key pair",
+    "Launch template"
+   ],
+   "answer": 3,
+   "explanation": "A launch template captures the AMI, type, network and user data so scaling groups launch consistently.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0297",
+   "q": "Which EC2 feature keeps a public address fixed across stop and start?",
+   "choices": [
+    "Elastic IP",
+    "Private IP",
+    "Instance store",
+    "Hostname"
+   ],
+   "answer": 0,
+   "explanation": "An Elastic IP is a static public address associated with the account rather than the instance.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0298",
+   "q": "Which EC2 feature runs a script on first boot?",
+   "choices": [
+    "AMI",
+    "User data",
+    "Instance metadata",
+    "Placement group"
+   ],
+   "answer": 1,
+   "explanation": "User data bootstraps configuration at launch, which supports repeatable automated builds.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0299",
+   "q": "Which load balancer type suits third-party security appliances?",
+   "choices": [
+    "Network Load Balancer",
+    "Classic Load Balancer",
+    "Gateway Load Balancer",
+    "Application Load Balancer"
+   ],
+   "answer": 2,
+   "explanation": "Gateway Load Balancer uses GENEVE to insert and scale virtual appliances transparently.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0300",
+   "q": "Which VPC feature shares a subnet between accounts?",
+   "choices": [
+    "VPC peering",
+    "PrivateLink",
+    "Transit Gateway",
+    "VPC sharing"
+   ],
+   "answer": 3,
+   "explanation": "Shared subnets let several accounts run resources in one centrally managed VPC.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0301",
+   "q": "Which Route 53 feature routes users by their country?",
+   "choices": [
+    "Geolocation routing",
+    "Latency routing",
+    "Weighted routing",
+    "Failover routing"
+   ],
+   "answer": 0,
+   "explanation": "Geolocation answers from the user's location, which supports content and legal differences by country.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0302",
+   "q": "Which Route 53 feature keeps DNS answers private inside a VPC?",
+   "choices": [
+    "Health check",
+    "Private hosted zone",
+    "Public hosted zone",
+    "Registrar"
+   ],
+   "answer": 1,
+   "explanation": "A private zone resolves internal names only from associated VPCs, which keeps internal topology hidden.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0303",
+   "q": "Which CloudFront feature blocks viewers from selected countries?",
+   "choices": [
+    "Signed cookies",
+    "Invalidation",
+    "Geo restriction",
+    "Field-level encryption"
+   ],
+   "answer": 2,
+   "explanation": "Geo restriction denies access by country, which is used for licensing and sanctions compliance.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0304",
+   "q": "Which EBS volume type suits high-throughput sequential reads at low cost?",
+   "choices": [
+    "Provisioned IOPS SSD",
+    "General purpose SSD",
+    "Instance store",
+    "Throughput optimised HDD"
+   ],
+   "answer": 3,
+   "explanation": "HDD-backed volumes are cheaper per GB for streaming workloads such as logs and big data.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0305",
+   "q": "Which EBS volume type suits a low-latency transactional database?",
+   "choices": [
+    "Provisioned IOPS SSD",
+    "Throughput optimised HDD",
+    "Cold HDD",
+    "Instance store"
+   ],
+   "answer": 0,
+   "explanation": "Provisioned IOPS volumes deliver consistent high IOPS, which databases depend on.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0306",
+   "q": "Which EFS storage class suits infrequently accessed files?",
+   "choices": [
+    "FSx for Lustre",
+    "EFS Infrequent Access",
+    "EFS Standard",
+    "EFS One Zone"
+   ],
+   "answer": 1,
+   "explanation": "The IA class costs less per GB stored and adds a retrieval fee, which suits cold shared files.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0307",
+   "q": "Which service caches a database read workload in memory?",
+   "choices": [
+    "Athena",
+    "Glue",
+    "ElastiCache",
+    "Redshift"
+   ],
+   "answer": 2,
+   "explanation": "Serving repeated reads from memory reduces database load and latency.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0308",
+   "q": "Which service provides a managed ledger database with an immutable journal?",
+   "choices": [
+    "Amazon Neptune",
+    "Amazon Keyspaces",
+    "Amazon Timestream",
+    "Amazon QLDB"
+   ],
+   "answer": 3,
+   "explanation": "A ledger keeps a verifiable, append-only history, which suits audit trails and provenance.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0309",
+   "q": "Which service ingests video streams for live analysis?",
+   "choices": [
+    "Amazon Kinesis Video Streams",
+    "Amazon IVS",
+    "AWS Elemental MediaConvert",
+    "Amazon Transcribe"
+   ],
+   "answer": 0,
+   "explanation": "Kinesis Video Streams handles ingestion and playback for analytics and machine learning on video.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0310",
+   "q": "Which service transcodes media files into streaming formats?",
+   "choices": [
+    "Amazon Polly",
+    "AWS Elemental MediaConvert",
+    "Amazon Kinesis",
+    "AWS Amplify"
+   ],
+   "answer": 1,
+   "explanation": "MediaConvert converts files to the bitrates and formats needed for playback on different devices.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0311",
+   "q": "Which service sends transactional email at scale?",
+   "choices": [
+    "Amazon Connect",
+    "Amazon Pinpoint",
+    "Amazon SES",
+    "Amazon SNS"
+   ],
+   "answer": 2,
+   "explanation": "SES handles bulk and transactional email with reputation and deliverability tooling.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0312",
+   "q": "Which service engages users across channels with campaigns?",
+   "choices": [
+    "Amazon SES",
+    "Amazon Connect",
+    "AWS Amplify",
+    "Amazon Pinpoint"
+   ],
+   "answer": 3,
+   "explanation": "Pinpoint targets segments with email, SMS and push, and reports engagement.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0313",
+   "q": "Which service manages IoT devices and message routing?",
+   "choices": [
+    "AWS IoT Core",
+    "AWS Greengrass",
+    "Amazon Monitron",
+    "AWS Ground Station"
+   ],
+   "answer": 0,
+   "explanation": "IoT Core connects devices over MQTT and routes messages to AWS services for processing.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0314",
+   "q": "Which service runs compute on IoT devices when connectivity is intermittent?",
+   "choices": [
+    "AWS Wavelength",
+    "AWS IoT Greengrass",
+    "AWS IoT Core",
+    "AWS Outposts"
+   ],
+   "answer": 1,
+   "explanation": "Greengrass runs local processing and caching so devices keep working offline.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0315",
+   "q": "Which service provides low-latency mobile edge computing with a telecom partner?",
+   "choices": [
+    "AWS Outposts",
+    "AWS Snowcone",
+    "AWS Wavelength",
+    "AWS Local Zones"
+   ],
+   "answer": 2,
+   "explanation": "Wavelength places compute inside carrier networks, which reduces latency for mobile users.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0316",
+   "q": "Which service tests mobile applications on real devices?",
+   "choices": [
+    "Amazon AppStream 2.0",
+    "AWS Amplify",
+    "AWS AppSync",
+    "AWS Device Farm"
+   ],
+   "answer": 3,
+   "explanation": "Device Farm provides real handsets for automated and manual testing, which catches device-specific faults.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0317",
+   "q": "Which service provides a managed Apache Flink stream processor?",
+   "choices": [
+    "Amazon Managed Service for Apache Flink",
+    "Amazon MSK",
+    "AWS Glue",
+    "Amazon EMR"
+   ],
+   "answer": 0,
+   "explanation": "Managed Flink runs continuous SQL and Java stream processing without cluster operations.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0318",
+   "q": "Which service provides an ETL-free query layer over a data lake catalog?",
+   "choices": [
+    "Amazon Redshift",
+    "Amazon Athena",
+    "AWS Glue",
+    "Amazon EMR"
+   ],
+   "answer": 1,
+   "explanation": "Athena queries S3 data using the catalog, which avoids loading and transforming first.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0319",
+   "q": "Which service stores and shares machine learning features and datasets?",
+   "choices": [
+    "AWS Lake Formation",
+    "Amazon QuickSight",
+    "Amazon SageMaker Feature Store",
+    "AWS Data Exchange"
+   ],
+   "answer": 2,
+   "explanation": "A feature store keeps consistent, reusable inputs for training and inference.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0320",
+   "q": "Which service provides third-party datasets by subscription?",
+   "choices": [
+    "AWS Marketplace",
+    "AWS Artifact",
+    "AWS Glue",
+    "AWS Data Exchange"
+   ],
+   "answer": 3,
+   "explanation": "Data Exchange distributes commercial datasets inside AWS with billing on the AWS invoice.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0321",
+   "q": "Which service monitors a workload's health with dashboards and alarms?",
+   "choices": [
+    "Amazon CloudWatch",
+    "AWS CloudTrail",
+    "AWS Config",
+    "AWS X-Ray"
+   ],
+   "answer": 0,
+   "explanation": "CloudWatch collects metrics, logs and alarms, which is the basis for operational visibility.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0322",
+   "q": "Which service schedules one-off or recurring tasks without servers?",
+   "choices": [
+    "Amazon SQS",
+    "Amazon EventBridge Scheduler",
+    "AWS Batch",
+    "AWS Step Functions"
+   ],
+   "answer": 1,
+   "explanation": "Scheduler invokes targets at times or on cron expressions without running a scheduler host.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0323",
+   "q": "Which service runs batch computing jobs with managed queues?",
+   "choices": [
+    "Amazon ECS",
+    "AWS Step Functions",
+    "AWS Batch",
+    "AWS Lambda"
+   ],
+   "answer": 2,
+   "explanation": "Batch provisions compute for queued jobs and scales down when the queue drains.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0324",
+   "q": "Which service replicates databases into AWS with minimal downtime?",
+   "choices": [
+    "AWS DataSync",
+    "AWS Backup",
+    "AWS Snowball",
+    "AWS Database Migration Service"
+   ],
+   "answer": 3,
+   "explanation": "DMS replicates continuously so cutover happens with a short outage.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0325",
+   "q": "Which service converts database schemas between engines?",
+   "choices": [
+    "AWS Schema Conversion Tool",
+    "AWS DMS",
+    "AWS Glue",
+    "AWS Config"
+   ],
+   "answer": 0,
+   "explanation": "The conversion tool rewrites schema and code for a different engine before DMS moves the data.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0326",
+   "q": "Which service builds a governed multi-account environment with blueprints?",
+   "choices": [
+    "AWS Organizations",
+    "AWS Control Tower",
+    "AWS Service Catalog",
+    "AWS Config"
+   ],
+   "answer": 1,
+   "explanation": "Control Tower provisions accounts through Account Factory with logging and guardrails applied.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0327",
+   "q": "Which service tracks licence usage for software on AWS?",
+   "choices": [
+    "AWS Config",
+    "AWS Trusted Advisor",
+    "AWS License Manager",
+    "AWS Artifact"
+   ],
+   "answer": 2,
+   "explanation": "License Manager enforces licence rules and reports consumption, which supports compliance.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0328",
+   "q": "Which service shares resources such as subnets across accounts?",
+   "choices": [
+    "AWS Organizations",
+    "AWS Control Tower",
+    "AWS Service Catalog",
+    "AWS Resource Access Manager"
+   ],
+   "answer": 3,
+   "explanation": "RAM shares supported resource types centrally instead of duplicating them per account.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0329",
+   "q": "Which service provides a managed Git repository?",
+   "choices": [
+    "AWS CodeCommit",
+    "AWS CodeArtifact",
+    "Amazon ECR",
+    "AWS CodeBuild"
+   ],
+   "answer": 0,
+   "explanation": "CodeCommit hosts private Git repositories with IAM-based access control.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0330",
+   "q": "Which service provides a cloud IDE for writing and debugging code?",
+   "choices": [
+    "AWS Proton",
+    "AWS Cloud9",
+    "AWS CodeBuild",
+    "AWS Amplify"
+   ],
+   "answer": 1,
+   "explanation": "Cloud9 gives a browser-based development environment with a shared workspace.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0331",
+   "q": "Which service delivers platform templates to development teams?",
+   "choices": [
+    "AWS CodePipeline",
+    "AWS CloudFormation",
+    "AWS Proton",
+    "AWS Service Catalog"
+   ],
+   "answer": 2,
+   "explanation": "Proton manages service templates and their infrastructure so teams deploy inside a standard.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0332",
+   "q": "Which service provides a managed search engine for application data?",
+   "choices": [
+    "Amazon ElastiCache",
+    "Amazon Athena",
+    "Amazon Neptune",
+    "Amazon OpenSearch Service"
+   ],
+   "answer": 3,
+   "explanation": "OpenSearch indexes documents for full-text search and analytics in applications.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0333",
+   "q": "Which service provides a managed Redis-compatible in-memory store with durability?",
+   "choices": [
+    "Amazon MemoryDB",
+    "Amazon ElastiCache",
+    "Amazon DynamoDB",
+    "Amazon Keyspaces"
+   ],
+   "answer": 0,
+   "explanation": "MemoryDB adds a durable transaction log to in-memory speed, which suits primary data stores.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0334",
+   "q": "Which service provides a managed Apache Airflow workflow scheduler?",
+   "choices": [
+    "Amazon EventBridge",
+    "Amazon MWAA",
+    "AWS Step Functions",
+    "AWS Glue"
+   ],
+   "answer": 1,
+   "explanation": "MWAA runs Airflow environments for data pipeline orchestration without managing the cluster.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0335",
+   "q": "Which service scans container images for vulnerabilities during CI?",
+   "choices": [
+    "Amazon Macie",
+    "AWS Shield",
+    "Amazon ECR scanning",
+    "AWS Config"
+   ],
+   "answer": 2,
+   "explanation": "ECR can scan on push, which blocks images with known critical flaws from reaching production.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0336",
+   "q": "Which service provides a private certificate authority for internal TLS?",
+   "choices": [
+    "AWS Certificate Manager",
+    "AWS KMS",
+    "AWS Secrets Manager",
+    "AWS Private CA"
+   ],
+   "answer": 3,
+   "explanation": "A private CA issues certificates for internal services that public CAs cannot validate.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0337",
+   "q": "Which service provides a managed SFTP endpoint backed by S3?",
+   "choices": [
+    "AWS Transfer Family",
+    "AWS DataSync",
+    "AWS Storage Gateway",
+    "Amazon EFS"
+   ],
+   "answer": 0,
+   "explanation": "Transfer Family accepts SFTP clients while storing data in S3, which avoids running file servers.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0338",
+   "q": "Which service copies data between on-premises storage and AWS on a schedule?",
+   "choices": [
+    "AWS Transfer Family",
+    "AWS DataSync",
+    "AWS Backup",
+    "AWS Snowball"
+   ],
+   "answer": 1,
+   "explanation": "DataSync automates incremental transfers with integrity verification and scheduling.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0339",
+   "q": "Which service provides a managed file system for Windows applications needing SMB?",
+   "choices": [
+    "Amazon EBS",
+    "Amazon S3",
+    "Amazon FSx for Windows File Server",
+    "Amazon EFS"
+   ],
+   "answer": 2,
+   "explanation": "FSx for Windows supports SMB, Active Directory and Windows ACLs, which Linux-based EFS does not.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0340",
+   "q": "Which service runs container tasks on a schedule without a cluster?",
+   "choices": [
+    "Amazon EC2",
+    "AWS Lambda",
+    "Amazon Lightsail",
+    "Amazon ECS with Fargate"
+   ],
+   "answer": 3,
+   "explanation": "Fargate runs tasks without managing instances, which suits scheduled container jobs.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.2)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0341",
+   "q": "Which service provides a managed GraphQL data source for mobile apps?",
+   "choices": [
+    "AWS AppSync",
+    "Amazon API Gateway",
+    "AWS Amplify",
+    "Amazon Cognito"
+   ],
+   "answer": 0,
+   "explanation": "AppSync handles schema, resolvers and offline sync for mobile and web clients.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0342",
+   "q": "Which service provides user sign-up and sign-in for a mobile app?",
+   "choices": [
+    "AWS Identity Center",
+    "Amazon Cognito",
+    "AWS IAM",
+    "AWS Directory Service"
+   ],
+   "answer": 1,
+   "explanation": "Cognito user pools manage customer identities, including federation with social providers.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0343",
+   "q": "Which service analyses text for medical entities?",
+   "choices": [
+    "Amazon Transcribe",
+    "Amazon Lex",
+    "Amazon Comprehend Medical",
+    "Amazon Textract"
+   ],
+   "answer": 2,
+   "explanation": "Comprehend Medical extracts conditions, medications and dosages from clinical text.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0344",
+   "q": "Which service provides text translation between languages?",
+   "choices": [
+    "Amazon Transcribe",
+    "Amazon Polly",
+    "Amazon Comprehend",
+    "Amazon Translate"
+   ],
+   "answer": 3,
+   "explanation": "Translate performs neural machine translation, which is used for localising content.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0345",
+   "q": "Which service generates personalised recommendations?",
+   "choices": [
+    "Amazon Personalize",
+    "Amazon Forecast",
+    "Amazon Fraud Detector",
+    "Amazon Bedrock"
+   ],
+   "answer": 0,
+   "explanation": "Personalise trains recommendation models from interaction data without ML expertise.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0346",
+   "q": "Which service forecasts time-series values such as demand?",
+   "choices": [
+    "AWS Glue",
+    "Amazon Forecast",
+    "Amazon Personalize",
+    "Amazon QuickSight"
+   ],
+   "answer": 1,
+   "explanation": "Forecast builds probabilistic predictions from historical time-series data.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0347",
+   "q": "Which service scores transactions for fraud risk?",
+   "choices": [
+    "Amazon GuardDuty",
+    "Amazon Inspector",
+    "Amazon Fraud Detector",
+    "Amazon Macie"
+   ],
+   "answer": 2,
+   "explanation": "Fraud Detector trains models on transaction data and returns a risk score per event.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0348",
+   "q": "Which service extracts text from images of forms and tables?",
+   "choices": [
+    "Amazon Rekognition",
+    "Amazon Comprehend",
+    "Amazon Polly",
+    "Amazon Textract"
+   ],
+   "answer": 3,
+   "explanation": "Textract understands document structure, which plain character recognition cannot.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0349",
+   "q": "Which service runs a managed Elasticsearch-compatible cluster for logs?",
+   "choices": [
+    "Amazon OpenSearch Service",
+    "Amazon CloudWatch",
+    "Amazon Athena",
+    "AWS Glue"
+   ],
+   "answer": 0,
+   "explanation": "OpenSearch is used for log analytics and search dashboards, often alongside CloudWatch.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0350",
+   "q": "Which service provides a managed MySQL-compatible database with read replicas?",
+   "choices": [
+    "Amazon Neptune",
+    "Amazon Aurora",
+    "Amazon DynamoDB",
+    "Amazon Redshift"
+   ],
+   "answer": 1,
+   "explanation": "Aurora is MySQL-compatible and adds replicas, backups and storage that scales automatically.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-0351",
+   "q": "Which service stores objects with eleven nines of durability?",
+   "choices": [
+    "Amazon EFS",
+    "Instance store",
+    "Amazon S3",
+    "Amazon EBS"
+   ],
+   "answer": 2,
+   "explanation": "S3 replicates objects across devices and AZs, which is why durability is quoted at eleven nines.",
+   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }
