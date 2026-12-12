@@ -2740,6 +2740,501 @@
    "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
    "sh": "ok",
    "dom": "billing"
+  },
+  {
+   "id": "aw-b-0197",
+   "q": "Which pricing model charges only for the compute time used, with no long-term commitment?",
+   "choices": [
+    "Reserved pricing for three years",
+    "Dedicated Hosts with upfront payment",
+    "Capacity reservations paid monthly",
+    "On-Demand pricing"
+   ],
+   "answer": 3,
+   "explanation": "On-Demand lets you pay per second or hour with no commitment, which suits unpredictable or short-lived workloads at the highest unit price.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0198",
+   "q": "Which purchasing option offers the deepest discount in exchange for a one or three year commitment to a consistent amount of compute spend across instance families?",
+   "choices": [
+    "Compute Savings Plans",
+    "On-Demand Instances",
+    "Spot Instances",
+    "Dedicated Hosts on demand"
+   ],
+   "answer": 0,
+   "explanation": "Compute Savings Plans trade a spend commitment, in dollars per hour, for lower rates and apply flexibly across instance families, Regions, Fargate, and Lambda.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0199",
+   "q": "Which purchasing option can be interrupted by AWS with a two minute warning but offers the largest discounts?",
+   "choices": [
+    "Dedicated Instances",
+    "Spot Instances",
+    "Reserved Instances",
+    "On-Demand Instances"
+   ],
+   "answer": 1,
+   "explanation": "Spot uses spare capacity at steep discounts, and AWS can reclaim it, so it fits fault tolerant batch or stateless work rather than critical databases.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0200",
+   "q": "Which workload is best suited to Spot Instances?",
+   "choices": [
+    "A license server that cannot restart",
+    "A single instance web store front",
+    "A fault tolerant batch image processing job",
+    "A production primary database"
+   ],
+   "answer": 2,
+   "explanation": "Spot can be reclaimed, so work must tolerate interruption and be able to checkpoint or retry. Batch processing fits that.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0201",
+   "q": "Which AWS tool shows past and current spending and lets you filter by service, tag, and account?",
+   "choices": [
+    "AWS Pricing Calculator",
+    "AWS Trusted Advisor",
+    "AWS Artifact",
+    "AWS Cost Explorer"
+   ],
+   "answer": 3,
+   "explanation": "Cost Explorer visualizes historical cost and usage and offers forecasts, with filtering and grouping to find what is driving spend.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0202",
+   "q": "Which AWS service sends an alert when actual or forecasted spend passes a threshold you set?",
+   "choices": [
+    "AWS Budgets",
+    "AWS Cost Explorer",
+    "AWS Config",
+    "Amazon Inspector"
+   ],
+   "answer": 0,
+   "explanation": "Budgets lets you define cost, usage, or coverage thresholds and notifies you by email or SNS when you cross or are forecasted to cross them.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0203",
+   "q": "Which AWS tool provides the most detailed cost and usage data, delivered to an S3 bucket?",
+   "choices": [
+    "AWS Health Dashboard",
+    "AWS Cost and Usage Report",
+    "AWS Budgets",
+    "AWS Trusted Advisor"
+   ],
+   "answer": 1,
+   "explanation": "The Cost and Usage Report is the most granular billing dataset, usually queried with Athena or loaded into BI tools for deep analysis.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0204",
+   "q": "Which feature lets you combine billing for multiple accounts and share volume discounts?",
+   "choices": [
+    "AWS Control Tower guardrails",
+    "Reserved Instance marketplace",
+    "Consolidated billing in AWS Organizations",
+    "AWS Budgets actions"
+   ],
+   "answer": 2,
+   "explanation": "Consolidated billing creates one bill for the management account and aggregates usage across member accounts for tier pricing and shared savings.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0205",
+   "q": "Which cost allocation feature lets you group spend by project or team after you activate it?",
+   "choices": [
+    "Service control policies",
+    "IAM permission boundaries",
+    "Resource Access Manager shares",
+    "Cost allocation tags"
+   ],
+   "answer": 3,
+   "explanation": "Activated cost allocation tags appear in billing reports so costs can be attributed to teams, projects, or environments.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0206",
+   "q": "Which AWS support plan is the lowest tier to include a technical support through case access to Cloud Support Engineers?",
+   "choices": [
+    "Business Support+",
+    "Basic Support",
+    "Developer Support at no cost",
+    "Free Tier support"
+   ],
+   "answer": 0,
+   "explanation": "Business Support+ is the first plan with 24x7 access to engineers by chat, phone, and case for production workloads. Basic has no technical case access.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0207",
+   "q": "Which support plan is included at no extra charge for every AWS account?",
+   "choices": [
+    "Unified Operations",
+    "Basic Support",
+    "Business Support+",
+    "Enterprise Support"
+   ],
+   "answer": 1,
+   "explanation": "Basic comes with all accounts and covers account and billing questions, documentation, forums, and the Health Dashboard.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0208",
+   "q": "Which AWS support plan includes a designated Technical Account Manager?",
+   "choices": [
+    "Developer Support",
+    "Business Support+",
+    "Enterprise Support",
+    "Basic Support"
+   ],
+   "answer": 2,
+   "explanation": "A Technical Account Manager is a feature of the highest enterprise level plans, giving proactive guidance and operational reviews for large customers.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0209",
+   "q": "Which service gives personalized alerts about AWS events that may affect your own resources?",
+   "choices": [
+    "AWS Service Quotas",
+    "Amazon Detective",
+    "AWS Artifact",
+    "AWS Health Dashboard"
+   ],
+   "answer": 3,
+   "explanation": "The Health Dashboard shows account specific events and planned changes, unlike the public service status view which is general.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0210",
+   "q": "Which tool checks your account against best practices for cost, security, fault tolerance, performance, and service limits?",
+   "choices": [
+    "AWS Trusted Advisor",
+    "AWS Cost Explorer",
+    "AWS CloudFormation",
+    "Amazon Macie"
+   ],
+   "answer": 0,
+   "explanation": "Trusted Advisor inspects an account and recommends improvements across categories. The number of checks available depends on the support plan.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0211",
+   "q": "Which service lets you download AWS compliance reports and agreements on demand?",
+   "choices": [
+    "AWS Shield",
+    "AWS Artifact",
+    "AWS Config",
+    "Amazon Inspector"
+   ],
+   "answer": 1,
+   "explanation": "Artifact is the self service portal for audit reports such as SOC and ISO attestations, which customers use for their own compliance evidence.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0212",
+   "q": "Which tool estimates the cost of a new architecture before you build it?",
+   "choices": [
+    "AWS Budgets",
+    "AWS Cost and Usage Report",
+    "AWS Pricing Calculator",
+    "AWS Cost Explorer"
+   ],
+   "answer": 2,
+   "explanation": "The Pricing Calculator builds an estimate from the services and usage you specify so you can compare designs before spending.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0213",
+   "q": "Which service provides a free monthly allowance for some resources for the first twelve months of a new account on the legacy free tier?",
+   "choices": [
+    "AWS Budgets",
+    "AWS Marketplace",
+    "AWS Organizations",
+    "AWS Free Tier"
+   ],
+   "answer": 3,
+   "explanation": "The Free Tier offers trials, always free usage, and short term offers. Check current terms because the structure for new accounts has changed over time.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0214",
+   "q": "For Amazon S3, which charge is generally free for data coming in from the internet?",
+   "choices": [
+    "Data transfer in",
+    "Data transfer out to the internet",
+    "Cross Region replication transfer",
+    "Requests of any kind"
+   ],
+   "answer": 0,
+   "explanation": "AWS usually does not charge for inbound data transfer from the internet, but outbound transfer, cross Region transfer, and requests carry fees.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0215",
+   "q": "Which cost is incurred when data leaves AWS to the public internet?",
+   "choices": [
+    "Free Tier credits",
+    "Data transfer out charges",
+    "Data transfer in charges",
+    "Support plan credits"
+   ],
+   "answer": 1,
+   "explanation": "Outbound transfer is billed by volume tier, so architectures that move large datasets out of AWS should account for it.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0216",
+   "q": "Which Savings Plans type gives the biggest discount but applies only to a specific instance family in a Region?",
+   "choices": [
+    "Spot Fleet plans",
+    "On-Demand Capacity Reservations",
+    "EC2 Instance Savings Plans",
+    "Compute Savings Plans"
+   ],
+   "answer": 2,
+   "explanation": "EC2 Instance Savings Plans limit flexibility, tied to a family and Region, in return for the highest savings, comparable with Standard Reserved Instances.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0217",
+   "q": "Which AWS offering lets you resell or buy third party software and have charges appear on your AWS bill?",
+   "choices": [
+    "AWS Artifact",
+    "AWS Service Catalog",
+    "AWS Organizations",
+    "AWS Marketplace"
+   ],
+   "answer": 3,
+   "explanation": "Marketplace offers software, data, and services from vendors, with usage billed through your AWS account and subject to your existing agreements.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0218",
+   "q": "Which AWS service lets administrators define approved products that users can launch from a catalog?",
+   "choices": [
+    "AWS Service Catalog",
+    "AWS Marketplace",
+    "AWS Trusted Advisor",
+    "AWS Systems Manager"
+   ],
+   "answer": 0,
+   "explanation": "Service Catalog lets organizations publish pre approved templates so teams can self serve while staying within governance rules.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0219",
+   "q": "Which feature groups accounts in a hierarchy and applies policies that set maximum permissions for those accounts?",
+   "choices": [
+    "Network ACLs",
+    "Service control policies in AWS Organizations",
+    "IAM roles in a single account",
+    "Security groups"
+   ],
+   "answer": 1,
+   "explanation": "SCPs set permission guardrails for member accounts. They limit what is allowed but do not grant permissions by themselves.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0220",
+   "q": "Which AWS program helps customers find certified partners for implementation help?",
+   "choices": [
+    "AWS Trusted Advisor",
+    "AWS Config",
+    "AWS Partner Network",
+    "AWS Artifact"
+   ],
+   "answer": 2,
+   "explanation": "The AWS Partner Network lists consulting and technology partners that can build, migrate, or manage workloads for customers.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0221",
+   "q": "Which resource gives access to prescriptive guidance and reusable architectures from AWS Solutions Architects?",
+   "choices": [
+    "AWS Artifact reports",
+    "AWS Cost Explorer forecasts",
+    "Amazon Detective graphs",
+    "AWS Prescriptive Guidance and the Architecture Center"
+   ],
+   "answer": 3,
+   "explanation": "Architecture resources provide reference diagrams and migration patterns that help teams design on AWS without starting from scratch.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0222",
+   "q": "Which pricing advantage comes from AWS pooling the usage of many customers?",
+   "choices": [
+    "Economies of scale",
+    "Capacity planning",
+    "Fixed monthly licensing",
+    "Mandatory upfront payment"
+   ],
+   "answer": 0,
+   "explanation": "Aggregated usage lets AWS reach lower unit costs, and those savings are passed on through lower prices over time.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0223",
+   "q": "Which cloud benefit replaces a large upfront hardware investment with variable expense?",
+   "choices": [
+    "Increase speed and agility",
+    "Trade capital expense for variable expense",
+    "Stop spending money on running data centers",
+    "Go global in minutes"
+   ],
+   "answer": 1,
+   "explanation": "Cloud turns capital spend on servers into pay for what you use costs, which is a core benefit in the AWS value proposition.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0224",
+   "q": "Which AWS offer lets you commit to using a specific EC2 instance type in a given Availability Zone and reserve that capacity?",
+   "choices": [
+    "Savings Plans compute",
+    "Reserved Instance marketplace",
+    "On-Demand Capacity Reservations",
+    "Spot blocks"
+   ],
+   "answer": 2,
+   "explanation": "Capacity Reservations secure capacity in a chosen AZ for any duration and are billed at On-Demand rates, with Savings Plans applied separately for discounts.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0225",
+   "q": "Which tool is best to compare the cost and usage of two different months across services?",
+   "choices": [
+    "AWS Health Dashboard",
+    "AWS Artifact",
+    "AWS CloudTrail",
+    "AWS Cost Explorer"
+   ],
+   "answer": 3,
+   "explanation": "Cost Explorer lets you choose date ranges and group by service to see where spend changed from one period to the next.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0226",
+   "q": "Which statement describes AWS Budgets actions?",
+   "choices": [
+    "They can apply an IAM policy or stop instances when a threshold is crossed",
+    "They automatically delete all resources at month end",
+    "They remove Savings Plans on demand",
+    "They reduce data transfer prices"
+   ],
+   "answer": 0,
+   "explanation": "Budget actions run a defined response, such as attaching a restrictive policy or stopping resources, once a budget threshold is reached.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0227",
+   "q": "Which AWS service shows suggested rightsizing for underused EC2 instances?",
+   "choices": [
+    "Amazon Cognito",
+    "AWS Compute Optimizer",
+    "AWS Artifact",
+    "AWS Shield Advanced"
+   ],
+   "answer": 1,
+   "explanation": "Compute Optimizer analyzes utilization metrics and recommends better matched instance types, which lowers waste and cost.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0228",
+   "q": "Which cost optimization practice means matching instance size to actual workload demand?",
+   "choices": [
+    "Vertical stacking",
+    "Cross Region copying",
+    "Rightsizing",
+    "Overprovisioning"
+   ],
+   "answer": 2,
+   "explanation": "Rightsizing reviews usage and adjusts size or type so you do not pay for idle capacity, a key part of cost optimization.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-0229",
+   "q": "Which AWS pillar focuses on avoiding unneeded costs and using resources efficiently?",
+   "choices": [
+    "Operational Excellence",
+    "Reliability",
+    "Performance Efficiency",
+    "Cost Optimization"
+   ],
+   "answer": 3,
+   "explanation": "The Cost Optimization pillar covers spend awareness, right sizing, matching supply to demand, and picking the right pricing models.",
+   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
+   "sh": "ok",
+   "dom": "billing"
   }
  ]
 }
