@@ -5,12 +5,12 @@
    "id": "aw-v-001",
    "q": "What is Amazon EC2?",
    "choices": [
+    "Virtual servers (instances) you size and run in the cloud",
     "A DNS service",
     "Object storage",
-    "A managed container orchestration platform for Docker workloads",
-    "Virtual servers (instances) you size and run in the cloud"
+    "A managed container orchestration platform for Docker workloads"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "EC2 provides resizable compute capacity: pick an AMI, instance type, storage and network, and pay per second/second-model pricing.",
    "source": "AWS EC2 documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -19,12 +19,12 @@
    "id": "aw-v-002",
    "q": "Which storage service is object storage with buckets and virtually unlimited scale?",
    "choices": [
+    "Instance store",
     "Amazon S3",
     "EFS",
-    "EBS",
-    "Instance store"
+    "EBS"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "S3 stores objects in buckets with 11 nines durability design, storage classes from Standard to Glacier Deep Archive.",
    "source": "AWS S3 documentation",
    "sh": "ok"
@@ -33,12 +33,12 @@
    "id": "aw-v-003",
    "q": "What is the difference between EBS and instance store?",
    "choices": [
-    "EBS is persistent network block storage surviving stop/start; instance store is ephemeral local disks lost on stop",
-    "EBS is object storage",
     "Instance store persists independently of the instance lifecycle; EBS is deleted automatically whenever the instance stops",
-    "None"
+    "None",
+    "EBS is persistent network block storage surviving stop/start; instance store is ephemeral local disks lost on stop",
+    "EBS is object storage"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Use EBS for durable volumes; instance store only for scratch data you can lose.",
    "source": "AWS EC2 storage documentation",
    "sh": "ok"
@@ -47,12 +47,12 @@
    "id": "aw-v-004",
    "q": "Which service is a managed relational database supporting MySQL, PostgreSQL, Oracle, SQL Server and Aurora?",
    "choices": [
-    "Amazon RDS",
     "Redshift",
     "ElastiCache",
-    "DynamoDB"
+    "DynamoDB",
+    "Amazon RDS"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "RDS automates provisioning, patching, backups and Multi-AZ failover for relational engines.",
    "source": "AWS RDS documentation",
    "sh": "ok"
@@ -61,12 +61,12 @@
    "id": "aw-v-005",
    "q": "What is Amazon DynamoDB?",
    "choices": [
-    "A relational database with automatic sharding that replaces RDS for transactional workloads at scale",
-    "A cache only",
     "A fully managed NoSQL key-value/document database with single-digit-ms latency at any scale",
-    "A relational DB"
+    "A relational DB",
+    "A relational database with automatic sharding that replaces RDS for transactional workloads at scale",
+    "A cache only"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "DynamoDB is serverless NoSQL with on-demand or provisioned capacity and global tables for multi-region.",
    "source": "AWS DynamoDB documentation",
    "sh": "ok"
@@ -75,12 +75,12 @@
    "id": "aw-v-006",
    "q": "What is AWS Lambda?",
    "choices": [
+    "A VPN",
     "Serverless functions that run code in response to events, billed per request and duration",
     "A container hosting platform that keeps warm servers running for each deployed application",
-    "A VM service",
-    "A VPN"
+    "A VM service"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Upload code, set a trigger (S3 event, API call, schedule), and Lambda runs it without servers to manage.",
    "source": "AWS Lambda documentation",
    "sh": "ok"
@@ -89,12 +89,12 @@
    "id": "aw-v-007",
    "q": "Which service distributes content globally with low latency using edge locations?",
    "choices": [
-    "Direct Connect",
     "Global Accelerator only",
     "Route 53",
-    "Amazon CloudFront"
+    "Amazon CloudFront",
+    "Direct Connect"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "CloudFront is the CDN: it caches content at edge locations close to users and integrates with WAF/Shield.",
    "source": "AWS CloudFront documentation",
    "sh": "ok"
@@ -103,12 +103,12 @@
    "id": "aw-v-008",
    "q": "What does Amazon Route 53 provide?",
    "choices": [
-    "DNS domain registration and routing (including health checks and routing policies)",
     "Caching",
     "Email",
-    "A private interconnect service linking customer data centers to AWS over dedicated fiber lines"
+    "A private interconnect service linking customer data centers to AWS over dedicated fiber lines",
+    "DNS domain registration and routing (including health checks and routing policies)"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Route 53 is the highly available DNS service with simple, weighted, latency-based, geolocation and failover routing.",
    "source": "AWS Route 53 documentation",
    "sh": "ok"
@@ -117,12 +117,12 @@
    "id": "aw-v-009",
    "q": "Which service decouples components with message queues?",
    "choices": [
+    "Amazon SQS",
     "SNS",
     "Kinesis",
-    "EventBridge only",
-    "Amazon SQS"
+    "EventBridge only"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "SQS is managed message queuing (standard and FIFO); SNS is pub/sub notifications; EventBridge is an event bus.",
    "source": "AWS SQS documentation",
    "sh": "ok"
@@ -131,12 +131,12 @@
    "id": "aw-v-010",
    "q": "What is Amazon SNS?",
    "choices": [
-    "A durable message queue holding each message until exactly one consumer pulls it, with ordering guarantees",
     "A queue",
     "A pub/sub notification service that pushes messages to subscribers (SMS, email, Lambda, HTTP)",
-    "A firewall"
+    "A firewall",
+    "A durable message queue holding each message until exactly one consumer pulls it, with ordering guarantees"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "SNS fans messages out to many subscribers on topics; SQS consumers pull from queues.",
    "source": "AWS SNS documentation",
    "sh": "ok"
@@ -145,12 +145,12 @@
    "id": "aw-v-011",
    "q": "Which services run containers without managing servers directly?",
    "choices": [
+    "EC2 only",
     "S3",
     "Amazon ECS/EKS on AWS Fargate",
-    "Amazon EC2 Auto Scaling groups",
-    "EC2 only"
+    "Amazon EC2 Auto Scaling groups"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Fargate is serverless compute for containers; ECS is AWS's orchestrator, EKS is managed Kubernetes.",
    "source": "AWS ECS/EKS/Fargate documentation",
    "sh": "ok"
@@ -173,12 +173,12 @@
    "id": "aw-v-013",
    "q": "What is Amazon Aurora?",
    "choices": [
-    "A cache",
     "AWS's MySQL/PostgreSQL-compatible relational database with high performance and availability",
     "A fork of MySQL with a proprietary wire protocol that existing MySQL drivers cannot connect to directly",
-    "A queue"
+    "A queue",
+    "A cache"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Aurora offers up to 5x MySQL/3x PostgreSQL throughput claims, storage auto-scaling and up to 15 read replicas.",
    "source": "AWS Aurora documentation",
    "sh": "ok"
@@ -201,12 +201,12 @@
    "id": "aw-v-015",
    "q": "What does Amazon ElastiCache provide?",
    "choices": [
-    "Block storage",
     "ETL jobs",
     "A durable object store built for infrequently accessed backups and long-term archives",
-    "Managed in-memory caching (Redis/Memcached) to speed reads and offload databases"
+    "Managed in-memory caching (Redis/Memcached) to speed reads and offload databases",
+    "Block storage"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "ElastiCache puts hot data in memory for microsecond reads - sessions, leaderboards, cached queries.",
    "source": "AWS ElastiCache documentation",
    "sh": "ok"
@@ -215,12 +215,12 @@
    "id": "aw-v-016",
    "q": "What is AWS CloudFormation?",
    "choices": [
+    "A continuous delivery service that deploys application code to EC2 instances and on-premises servers",
     "A CDN",
     "A database",
-    "Infrastructure as code: declarative templates that provision stacks of resources repeatably",
-    "A continuous delivery service that deploys application code to EC2 instances and on-premises servers"
+    "Infrastructure as code: declarative templates that provision stacks of resources repeatably"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "CloudFormation turns YAML/JSON templates into provisioned, updateable, delete-clean stacks. CDK generates it from code.",
    "source": "AWS CloudFormation documentation",
    "sh": "ok"
@@ -229,12 +229,12 @@
    "id": "aw-v-017",
    "q": "Which service gives a serverless event bus for connecting SaaS apps and AWS services?",
    "choices": [
-    "SWF",
     "Amazon EventBridge",
     "Amazon Simple Queue Service",
-    "SQS"
+    "SQS",
+    "SWF"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "EventBridge routes events with rules to targets - schedules, SaaS integrations, cross-service eventing.",
    "source": "AWS EventBridge documentation",
    "sh": "ok"
@@ -243,12 +243,12 @@
    "id": "aw-v-018",
    "q": "What is Amazon VPC?",
    "choices": [
-    "A dedicated physical network segment in an AWS data center that only one customer's traffic can traverse",
-    "A VPN client",
     "A database",
-    "Your own isolated virtual network: subnets, route tables, gateways, SGs/NACLs under your control"
+    "Your own isolated virtual network: subnets, route tables, gateways, SGs/NACLs under your control",
+    "A dedicated physical network segment in an AWS data center that only one customer's traffic can traverse",
+    "A VPN client"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "A VPC spans a region's AZs; public subnets reach the internet via an IGW, private subnets egress via NAT.",
    "source": "AWS VPC documentation",
    "sh": "ok"
@@ -271,12 +271,12 @@
    "id": "aw-v-020",
    "q": "What is Amazon API Gateway?",
    "choices": [
+    "A queue",
     "A NAT device",
     "A hosted GraphQL engine with built-in data synchronization for offline mobile applications",
-    "A managed service to create, publish, secure and monitor REST/HTTP/WebSocket APIs",
-    "A queue"
+    "A managed service to create, publish, secure and monitor REST/HTTP/WebSocket APIs"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "API Gateway fronts Lambda/HTTP backends with auth, throttling, caching and usage plans.",
    "source": "AWS API Gateway documentation",
    "sh": "ok"
@@ -285,12 +285,12 @@
    "id": "aw-v-021",
    "q": "Which service runs big-data processing (Spark, Hive, Presto) on managed clusters?",
    "choices": [
-    "Athena",
-    "Glue only",
     "Amazon EMR",
-    "Kinesis Data Firehose"
+    "Kinesis Data Firehose",
+    "Athena",
+    "Glue only"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "EMR manages Hadoop/Spark clusters; Glue is serverless ETL; Athena queries S3 with SQL serverlessly.",
    "source": "AWS EMR documentation",
    "sh": "ok"
@@ -313,12 +313,12 @@
    "id": "aw-v-023",
    "q": "Which Kinesis service collects and processes real-time streaming data?",
    "choices": [
+    "Amazon MQ managed message broker service family",
     "SQS",
     "Kinesis Data Streams/Firehose/Analytics family",
-    "Batch",
-    "Amazon MQ managed message broker service family"
+    "Batch"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Kinesis handles high-throughput streams: producers write shards, consumers process; Firehose loads streams to S3/Redshift.",
    "source": "AWS Kinesis documentation",
    "sh": "ok"
@@ -327,12 +327,12 @@
    "id": "aw-v-024",
    "q": "What is AWS Elastic Beanstalk?",
    "choices": [
-    "A monitoring dashboard that consolidates logs and metrics from every deployed environment",
-    "PaaS: upload your code and it provisions the environment (ELB, EC2, scaling) for you",
     "A database",
-    "A VPN"
+    "A VPN",
+    "A monitoring dashboard that consolidates logs and metrics from every deployed environment",
+    "PaaS: upload your code and it provisions the environment (ELB, EC2, scaling) for you"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Beanstalk is the easy deploy path for web apps while you keep access to the underlying resources.",
    "source": "AWS Elastic Beanstalk documentation",
    "sh": "ok"
@@ -341,12 +341,12 @@
    "id": "aw-v-025",
    "q": "Which service is a graph database for highly connected data?",
    "choices": [
-    "Timestream",
     "Neptune",
     "DocumentDB",
-    "RDS"
+    "RDS",
+    "Timestream"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Amazon Neptune supports property graph and RDF models for social networks, fraud rings, knowledge graphs.",
    "source": "AWS Neptune documentation",
    "sh": "ok"
@@ -355,12 +355,12 @@
    "id": "aw-v-026",
    "q": "What does Amazon S3 Versioning protect against?",
    "choices": [
-    "DDoS",
-    "Latency",
     "S3 Object Lock, which is the only mechanism that can restore previous versions",
-    "Accidental deletes/overwrites: every version is kept and can be restored"
+    "Accidental deletes/overwrites: every version is kept and can be restored",
+    "DDoS",
+    "Latency"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "With versioning, deletes add markers and old versions persist - combine with lifecycle rules to control cost.",
    "source": "AWS S3 documentation",
    "sh": "ok"
@@ -369,12 +369,12 @@
    "id": "aw-v-027",
    "q": "Which S3 storage classes fit rarely-accessed data?",
    "choices": [
-    "Standard only",
     "S3 Standard with lifecycle rules disabled, since transitions add retrieval latency that infrequent workloads cannot tolerate",
     "EBS",
-    "S3 Standard-IA and One Zone-IA for infrequent access; Glacier Instant/Flexible/Deep Archive for archival"
+    "S3 Standard-IA and One Zone-IA for infrequent access; Glacier Instant/Flexible/Deep Archive for archival",
+    "Standard only"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Match retrieval patterns to class: IA tiers trade cheaper storage for retrieval fees; archive tiers are cheapest with minutes-to-hours retrieval.",
    "source": "AWS S3 storage classes",
    "sh": "ok"
@@ -383,12 +383,12 @@
    "id": "aw-v-028",
    "q": "What is AWS Batch for?",
    "choices": [
-    "Running large-scale batch computing jobs with automatic provisioning and scheduling",
     "DNS",
     "Web hosting",
-    "Interactive notebooks for data science teams running short experiments on shared clusters"
+    "Interactive notebooks for data science teams running short experiments on shared clusters",
+    "Running large-scale batch computing jobs with automatic provisioning and scheduling"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Batch queues jobs and spins up the right compute - think rendering, genomics, nightly processing.",
    "source": "AWS Batch documentation",
    "sh": "ok"
@@ -411,12 +411,12 @@
    "id": "aw-v-030",
    "q": "What is the AWS Well-Architected Framework?",
    "choices": [
-    "A certification exam blueprint listing the AWS services an architect must memorize before being allowed to design any production system in an account",
-    "A pricing tier",
     "A certification",
-    "Six pillars of design best practice: operational excellence, security, reliability, performance efficiency, cost optimization, sustainability"
+    "Six pillars of design best practice: operational excellence, security, reliability, performance efficiency, cost optimization, sustainability",
+    "A certification exam blueprint listing the AWS services an architect must memorize before being allowed to design any production system in an account",
+    "A pricing tier"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Well-Architected reviews workloads against the six pillars; the Tool in the console guides reviews.",
    "source": "AWS Well-Architected Framework",
    "sh": "ok"
@@ -439,12 +439,12 @@
    "id": "aw-v-032",
    "q": "What is Amazon SageMaker?",
    "choices": [
-    "A warehouse",
-    "A managed platform to build, train and deploy machine learning models",
     "A labeling workforce service for preparing training data sets manually",
-    "A queue"
+    "A queue",
+    "A warehouse",
+    "A managed platform to build, train and deploy machine learning models"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "SageMaker covers the ML lifecycle: notebooks, training, tuning, endpoints, and now Bedrock offers foundation models as an API.",
    "source": "AWS SageMaker documentation",
    "sh": "ok"
@@ -453,12 +453,12 @@
    "id": "aw-v-033",
    "q": "Which service streams real-time video from devices for analytics/ML?",
    "choices": [
-    "SQS",
     "Kinesis Video Streams",
     "Amazon Interactive Video Service",
-    "EFS"
+    "EFS",
+    "SQS"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Kinesis Video Streams ingests device video for playback, analytics and ML processing.",
    "source": "AWS Kinesis Video Streams documentation",
    "sh": "ok"
@@ -481,12 +481,12 @@
    "id": "aw-v-035",
    "q": "Which service is a managed message broker for RabbitMQ/ActiveMQ?",
    "choices": [
-    "Amazon MQ",
-    "SQS",
     "SNS",
-    "EventBridge"
+    "EventBridge",
+    "Amazon MQ",
+    "SQS"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Amazon MQ runs familiar open brokers for apps that need their protocols; new apps usually pick SQS/SNS/EventBridge.",
    "source": "AWS MQ documentation",
    "sh": "ok"
@@ -523,12 +523,12 @@
    "id": "aw-v-038",
    "q": "What is AWS Systems Manager's best-known feature for operations?",
    "choices": [
+    "A ticketing system for routing operational tasks to the on-call engineer with escalation policies and SLA tracking dashboards",
     "Fleet visibility and management: Session Manager shell access without SSH, Patch Manager, Run Command, Parameter Store",
     "Video",
-    "Email",
-    "A ticketing system for routing operational tasks to the on-call engineer with escalation policies and SLA tracking dashboards"
+    "Email"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Systems Manager is the ops toolbox: manage instances at scale without opening inbound ports.",
    "source": "AWS Systems Manager documentation",
    "sh": "ok"
@@ -537,12 +537,12 @@
    "id": "aw-v-039",
    "q": "Which is the right choice for lift-and-shift server migration to EC2?",
    "choices": [
+    "S3",
     "Lambda",
     "AWS Application Migration Service (MGN)",
-    "AWS Database Migration Service (DMS) tool",
-    "S3"
+    "AWS Database Migration Service (DMS) tool"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "MGN replicates on-prem/VM servers into AWS with minimal downtime - the standard lift-and-shift path.",
    "source": "AWS MGN documentation",
    "sh": "ok"
@@ -551,12 +551,12 @@
    "id": "aw-v-040",
    "q": "What does Amazon Lightsail offer?",
    "choices": [
-    "A message queue",
-    "Simplified bundled VPS (compute+storage+network at a flat monthly price) for simple apps",
     "A data warehouse",
-    "Bare-metal performance with full hypervisor access for specialized licensing requirements"
+    "Bare-metal performance with full hypervisor access for specialized licensing requirements",
+    "A message queue",
+    "Simplified bundled VPS (compute+storage+network at a flat monthly price) for simple apps"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Lightsail is the easy-entry VPS product with predictable monthly pricing - simpler than full EC2.",
    "source": "AWS Lightsail documentation",
    "sh": "ok"
@@ -579,12 +579,12 @@
    "id": "aw-v-042",
    "q": "Which database service is a fully managed relational engine compatible with MySQL and PostgreSQL, designed by AWS for cloud scale?",
    "choices": [
-    "Amazon RDS for Oracle",
     "Amazon DynamoDB",
     "Amazon Aurora",
-    "Amazon Redshift"
+    "Amazon Redshift",
+    "Amazon RDS for Oracle"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Aurora is AWS's cloud-optimized MySQL/PostgreSQL-compatible relational engine; Redshift is a data warehouse, DynamoDB NoSQL.",
    "source": "Amazon Aurora documentation; CLF-C02 guide",
    "sh": "ok"
@@ -593,12 +593,12 @@
    "id": "aw-v-043",
    "q": "What is Amazon S3?",
    "choices": [
-    "A relational database",
     "A block storage service for attaching persistent volumes to compute instances",
     "A message queue",
-    "Object storage with buckets, high durability and lifecycle policies"
+    "Object storage with buckets, high durability and lifecycle policies",
+    "A relational database"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "S3 stores objects in buckets with 11-nines durability design, versioning, lifecycle rules and storage classes.",
    "source": "Amazon S3 documentation; CLF-C02 guide",
    "sh": "ok"
@@ -607,12 +607,12 @@
    "id": "aw-v-044",
    "q": "Which service decouples application components with a durable message queue?",
    "choices": [
-    "Amazon SNS",
-    "Amazon SQS",
     "Amazon Kinesis",
-    "AWS Step Functions"
+    "AWS Step Functions",
+    "Amazon SNS",
+    "Amazon SQS"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "SQS is a pull-based message queue; SNS is pub/sub push, Kinesis is streaming, Step Functions orchestrate workflows.",
    "source": "Amazon SQS documentation; CLF-C02 guide",
    "sh": "ok"
@@ -621,12 +621,12 @@
    "id": "aw-v-045",
    "q": "Which service distributes incoming traffic across multiple targets like EC2 instances?",
    "choices": [
-    "AWS Auto Scaling group policy",
-    "Amazon Route 53",
     "Elastic Load Balancing (ELB)",
-    "Amazon CloudFront"
+    "Amazon CloudFront",
+    "AWS Auto Scaling group policy",
+    "Amazon Route 53"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "ELB (ALB/NLB/GLB) spreads traffic across healthy targets; Route 53 is DNS, CloudFront a CDN.",
    "source": "AWS ELB documentation; CLF-C02 guide",
    "sh": "ok"
@@ -635,12 +635,12 @@
    "id": "aw-v-046",
    "q": "What does Amazon RDS manage for you?",
    "choices": [
-    "Application code",
     "Only the initial installation; everything after that is the customer's responsibility",
     "Provisioning, patching, backups and failover of relational databases",
-    "Schema design"
+    "Schema design",
+    "Application code"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "RDS is a managed relational service: AWS handles undifferentiated database operations while you own schema and data.",
    "source": "Amazon RDS documentation; CLF-C02 guide",
    "sh": "ok"
@@ -649,12 +649,12 @@
    "id": "aw-v-047",
    "q": "Which NoSQL service offers single-digit-millisecond key-value and document access at any scale?",
    "choices": [
+    "Amazon ElastiCache for Memcached",
     "Amazon Aurora",
     "Amazon DynamoDB",
-    "Amazon Redshift",
-    "Amazon ElastiCache for Memcached"
+    "Amazon Redshift"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "DynamoDB is the fully managed NoSQL key-value/document store; ElastiCache is an in-memory cache layer, not a system of record.",
    "source": "Amazon DynamoDB documentation; CLF-C02 guide",
    "sh": "ok"
@@ -663,12 +663,12 @@
    "id": "aw-v-048",
    "q": "What is Amazon Route 53?",
    "choices": [
-    "A global load balancer distributing traffic across Regions with anycast",
-    "A scalable DNS service with domain registration and routing policies",
     "A VPN service",
-    "A firewall"
+    "A firewall",
+    "A global load balancer distributing traffic across Regions with anycast",
+    "A scalable DNS service with domain registration and routing policies"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Route 53 provides DNS hosting, health checks and routing policies (latency, weighted, failover), plus registration.",
    "source": "Amazon Route 53 documentation; CLF-C02 guide",
    "sh": "ok"
@@ -691,12 +691,12 @@
    "id": "aw-v-050",
    "q": "What does AWS CloudFormation provide?",
    "choices": [
+    "A CI/CD pipeline service building and deploying application code automatically on commits",
     "Infrastructure as code: declarative templates that provision stacks of resources",
     "Container orchestration",
-    "Source code hosting",
-    "A CI/CD pipeline service building and deploying application code automatically on commits"
+    "Source code hosting"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "CloudFormation models infrastructure in JSON/YAML templates and provisions it repeatably.",
    "source": "AWS CloudFormation documentation; CLF-C02 guide",
    "sh": "ok"
@@ -705,12 +705,12 @@
    "id": "aw-v-051",
    "q": "Which service provides managed Kubernetes on AWS?",
    "choices": [
-    "Amazon EKS",
-    "Amazon ECS only",
     "AWS Lambda",
-    "AWS Fargate only"
+    "AWS Fargate only",
+    "Amazon EKS",
+    "Amazon ECS only"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "EKS is managed Kubernetes; ECS is AWS's own orchestrator, Fargate is serverless compute for both.",
    "source": "Amazon EKS documentation; CLF-C02 guide",
    "sh": "ok"
@@ -719,12 +719,12 @@
    "id": "aw-v-052",
    "q": "What is Amazon EBS?",
    "choices": [
-    "A DNS service",
-    "Network-attached block storage volumes for EC2 instances",
     "A CDN",
-    "Ephemeral local storage physically attached to the host server"
+    "Ephemeral local storage physically attached to the host server",
+    "A DNS service",
+    "Network-attached block storage volumes for EC2 instances"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "EBS provides persistent block volumes attached to instances, with snapshots to S3.",
    "source": "Amazon EBS documentation; CLF-C02 guide",
    "sh": "ok"
@@ -761,12 +761,12 @@
    "id": "aw-v-055",
    "q": "Which service helps migrate databases to AWS with minimal downtime?",
    "choices": [
+    "AWS Site-to-Site VPN",
     "AWS Schema Conversion Tool alone (SCT)",
     "AWS Database Migration Service (DMS)",
-    "AWS Snowball",
-    "AWS Site-to-Site VPN"
+    "AWS Snowball"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "DMS replicates databases continuously for low-downtime migrations; Snowball moves bulk data physically.",
    "source": "AWS DMS documentation; CLF-C02 guide",
    "sh": "ok"
@@ -775,12 +775,12 @@
    "id": "aw-v-056",
    "q": "What does Amazon CloudWatch provide?",
    "choices": [
-    "Metrics, logs, alarms and dashboards for AWS resources and applications",
     "A long-term log archive with fixed 7-year retention for compliance audits",
     "Managed databases",
-    "DDoS mitigation"
+    "DDoS mitigation",
+    "Metrics, logs, alarms and dashboards for AWS resources and applications"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "CloudWatch is the monitoring/observability service: metrics, logs, alarms, dashboards.",
    "source": "Amazon CloudWatch documentation; CLF-C02 guide",
    "sh": "ok"
@@ -789,12 +789,12 @@
    "id": "aw-v-057",
    "q": "Which S3 feature automatically moves objects between storage classes based on access patterns?",
    "choices": [
+    "S3 Intelligent-Tiering",
     "S3 Lifecycle transition rules",
     "S3 Versioning",
-    "S3 Select",
-    "S3 Intelligent-Tiering"
+    "S3 Select"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Intelligent-Tiering shifts objects between access tiers per usage without retrieval fees; lifecycle policies move on fixed schedules.",
    "source": "Amazon S3 storage classes documentation; CLF-C02 guide",
    "sh": "ok"
@@ -803,12 +803,12 @@
    "id": "aw-v-058",
    "q": "What is AWS IAM Identity Center (formerly SSO)?",
    "choices": [
-    "A consumer-facing identity service for app sign-up and social login flows",
-    "A secrets store",
     "A VPN gateway",
-    "Central workforce identity with SSO to AWS accounts and business apps"
+    "Central workforce identity with SSO to AWS accounts and business apps",
+    "A consumer-facing identity service for app sign-up and social login flows",
+    "A secrets store"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "IAM Identity Center provides workforce SSO/federation across accounts and apps.",
    "source": "AWS IAM Identity Center documentation; CLF-C02 guide",
    "sh": "ok"
@@ -817,12 +817,12 @@
    "id": "aw-v-059",
    "q": "Which service provides file storage accessible via NFS across many EC2 instances?",
    "choices": [
+    "Amazon S3",
     "Amazon EBS",
     "Amazon EFS",
-    "AWS Storage Gateway Tape",
-    "Amazon S3"
+    "AWS Storage Gateway Tape"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "EFS is managed NFS file storage mountable by many instances; EBS attaches to one (or few with Multi-Attach).",
    "source": "Amazon EFS documentation; CLF-C02 guide",
    "sh": "ok"
@@ -831,12 +831,12 @@
    "id": "aw-v-060",
    "q": "Which tool flags cost, performance, security and fault-tolerance improvements against AWS best practices?",
    "choices": [
-    "A tool that flags cost, performance, security and fault-tolerance improvements against best practices",
     "A VPN checker",
     "A hiring service",
-    "A billing console page that only lists cost-saving recommendations for underutilized EC2 instances in the account"
+    "A billing console page that only lists cost-saving recommendations for underutilized EC2 instances in the account",
+    "A tool that flags cost, performance, security and fault-tolerance improvements against best practices"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Trusted Advisor inspects your environment against AWS best practices across five categories (checks vary by support plan).",
    "source": "AWS Trusted Advisor documentation; CLF-C02 guide",
    "sh": "ok"
@@ -845,12 +845,12 @@
    "id": "aw-v-061",
    "q": "How does Amazon SQS FIFO differ from SQS Standard?",
    "choices": [
-    "FIFO is cheaper",
     "FIFO guarantees exactly-once processing and message ordering within a group",
     "Standard guarantees ordering",
-    "FIFO only works with Lambda"
+    "FIFO only works with Lambda",
+    "FIFO is cheaper"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "FIFO queues preserve order and deduplicate messages; standard queues offer higher throughput with at-least-once delivery and best-effort ordering.",
    "source": "AWS SQS documentation; CLF-C02 domain 2"
   },
@@ -871,12 +871,12 @@
    "id": "aw-v-063",
    "q": "What does AWS Storage Gateway provide?",
    "choices": [
+    "A database engine",
     "Object storage buckets that replace Amazon S3 for on-premises applications and have no connection to local servers",
     "Hybrid storage integration: on-premises apps access cloud storage via file, volume or tape interfaces",
-    "A CDN",
-    "A database engine"
+    "A CDN"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Storage Gateway bridges on-premises environments to S3/EBS/Glacier through file gateway, volume gateway and tape gateway modes.",
    "source": "AWS Storage Gateway documentation; CLF-C02 domain 2"
   },
@@ -897,12 +897,12 @@
    "id": "aw-v-065",
    "q": "Which AWS service extracts text, sentiment, entities and language from documents?",
    "choices": [
-    "Amazon Rekognition",
     "Amazon Comprehend",
     "Amazon Polly",
-    "Amazon Textract only"
+    "Amazon Textract only",
+    "Amazon Rekognition"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Amazon Comprehend is the NLP service for sentiment, entities, key phrases and language detection in text.",
    "source": "AWS Comprehend documentation; CLF-C02 domain 2"
   },
@@ -923,12 +923,12 @@
    "id": "aw-v-067",
    "q": "Which service is a serverless ETL (extract, transform, load) tool with a data catalog?",
    "choices": [
-    "AWS Glue",
-    "AWS Batch",
     "Amazon EMR only",
-    "Amazon QuickSight"
+    "Amazon QuickSight",
+    "AWS Glue",
+    "AWS Batch"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "AWS Glue discovers, catalogs and transforms data serverlessly; its crawlers populate the Data Catalog used by Athena and Redshift Spectrum.",
    "source": "AWS Glue documentation; CLF-C02 domain 2"
   },
@@ -936,12 +936,12 @@
    "id": "aw-v-068",
    "q": "Which service builds interactive business-intelligence dashboards from AWS data sources?",
    "choices": [
-    "Amazon QuickSight",
     "Amazon CloudWatch",
     "AWS Config",
-    "Amazon Athena"
+    "Amazon Athena",
+    "Amazon QuickSight"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "QuickSight is the serverless BI service for dashboards and ML-powered insights; Athena queries, QuickSight visualizes.",
    "source": "AWS QuickSight documentation; CLF-C02 domain 2"
   },
@@ -949,12 +949,12 @@
    "id": "aw-v-069",
    "q": "What does AWS Step Functions orchestrate?",
    "choices": [
-    "EC2 hardware racks and the physical servers that host the virtual machines in every Availability Zone",
     "Multi-step workflows as state machines coordinating Lambda and other services",
     "DNS routing",
-    "VPN tunnels"
+    "VPN tunnels",
+    "EC2 hardware racks and the physical servers that host the virtual machines in every Availability Zone"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Step Functions models workflows (retries, branching, parallel steps, human approval) as visual state machines across services.",
    "source": "AWS Step Functions documentation; CLF-C02 domain 2"
   },
@@ -975,12 +975,12 @@
    "id": "aw-v-071",
    "q": "Which services form AWS's native CI/CD toolchain?",
    "choices": [
-    "CodeCommit, CodeBuild, CodeDeploy and CodePipeline",
-    "Jenkins only",
     "S3 and Glacier",
-    "ECS and EKS only, together with Fargate for running container workloads"
+    "ECS and EKS only, together with Fargate for running container workloads",
+    "CodeCommit, CodeBuild, CodeDeploy and CodePipeline",
+    "Jenkins only"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "CodePipeline orchestrates pipelines using CodeCommit (source), CodeBuild (build/test) and CodeDeploy (deployment) - the AWS-native CI/CD set.",
    "source": "AWS developer tools documentation; CLF-C02 domain 2"
   },
@@ -1001,12 +1001,12 @@
    "id": "aw-v-073",
    "q": "What does AWS Global Accelerator improve?",
    "choices": [
-    "Storage durability",
     "Availability and performance by routing user traffic over AWS's global network to the nearest healthy endpoint",
     "Billing consolidation",
-    "DNS registration"
+    "DNS registration",
+    "Storage durability"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Global Accelerator gives two static anycast IPs that route users onto AWS's backbone, cutting latency and failing over between regions/AZs.",
    "source": "AWS Global Accelerator documentation; CLF-C02 domain 2"
   },
@@ -1014,12 +1014,12 @@
    "id": "aw-v-074",
    "q": "Which service runs containerized web apps and APIs from source code with no infrastructure management at all?",
    "choices": [
+    "AWS Batch",
     "AWS App Runner",
     "Amazon EC2",
-    "AWS Outposts rack",
-    "AWS Batch"
+    "AWS Outposts rack"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "App Runner builds and runs containerized web services directly from source or images, handling load balancing and scaling fully.",
    "source": "AWS App Runner documentation; CLF-C02 domain 2"
   },
@@ -1027,12 +1027,12 @@
    "id": "aw-v-075",
    "q": "What does Amazon FSx for Windows File Server provide?",
    "choices": [
+    "Archival tape",
     "Object storage",
     "Fully managed Windows file shares (SMB) with Active Directory integration",
-    "A block device attached to one instance at a time in a single Availability Zone, formatted with NTFS",
-    "Archival tape"
+    "A block device attached to one instance at a time in a single Availability Zone, formatted with NTFS"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "FSx for Windows delivers managed SMB file shares with AD integration; FSx for Lustre serves HPC workloads from S3.",
    "source": "AWS FSx documentation; CLF-C02 domain 2"
   },
@@ -1040,12 +1040,12 @@
    "id": "aw-v-076",
    "q": "Which service provides object storage designed for 99.999999999% (11 nines) durability?",
    "choices": [
+    "Amazon FSx",
     "Amazon EBS",
     "Amazon EFS",
-    "Amazon S3",
-    "Amazon FSx"
+    "Amazon S3"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "S3 stores objects redundantly across at least three AZs and is designed for eleven nines of durability.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1053,12 +1053,12 @@
    "id": "aw-v-077",
    "q": "A company needs a managed relational database without administering the underlying OS. Which service fits?",
    "choices": [
-    "Amazon EC2 with a self-installed database engine configured and patched by the company's own team",
     "Amazon RDS, which handles provisioning, patching, backups and scaling for supported database engines",
     "Amazon S3, because objects can be queried in place and therefore replace a relational database entirely",
-    "Amazon DynamoDB, because its key-value model is a drop-in replacement for every relational workload"
+    "Amazon DynamoDB, because its key-value model is a drop-in replacement for every relational workload",
+    "Amazon EC2 with a self-installed database engine configured and patched by the company's own team"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "RDS is the managed relational service; the customer manages schema and queries, AWS manages the platform.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1066,12 +1066,12 @@
    "id": "aw-v-078",
    "q": "Which service should deliver cached content to users worldwide with low latency?",
    "choices": [
+    "AWS Global Accelerator only",
     "Amazon CloudFront",
     "AWS Direct Connect",
-    "Amazon Route 53",
-    "AWS Global Accelerator only"
+    "Amazon Route 53"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "CloudFront is the CDN with global edge locations caching content close to users.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1092,12 +1092,12 @@
    "id": "aw-v-081",
    "q": "What does Amazon EC2 Auto Scaling do?",
    "choices": [
+    "It reinstalls the operating system on unhealthy instances using the most recent marketplace AMI available",
     "It vertically upgrades each instance to a larger type automatically whenever CPU utilization stays high",
     "It moves instances between regions automatically to follow the lowest spot prices around the world",
-    "It adds or removes instances based on demand or a schedule, maintaining the desired capacity of the group",
-    "It reinstalls the operating system on unhealthy instances using the most recent marketplace AMI available"
+    "It adds or removes instances based on demand or a schedule, maintaining the desired capacity of the group"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Auto Scaling groups keep capacity at the desired count by launching or terminating instances per policies.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1118,12 +1118,12 @@
    "id": "aw-v-083",
    "q": "A firm wants a private, dedicated network connection from its data center into AWS. What should it use?",
    "choices": [
+    "A public S3 endpoint, because transferring all data through S3 avoids exposing any private network range",
     "AWS Direct Connect, which establishes a dedicated physical link between the premises and an AWS location",
     "An internet-facing NAT gateway, because its traffic is encrypted and therefore effectively a private line",
-    "Amazon CloudFront, because its edge locations can reverse-proxy private traffic into any VPC securely",
-    "A public S3 endpoint, because transferring all data through S3 avoids exposing any private network range"
+    "Amazon CloudFront, because its edge locations can reverse-proxy private traffic into any VPC securely"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Direct Connect bypasses the public internet with consistent bandwidth and lower, predictable latency.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1131,12 +1131,12 @@
    "id": "aw-v-084",
    "q": "Which messaging service is a fully managed pub/sub topic service for fan-out notifications?",
    "choices": [
+    "AWS Step Functions",
     "Amazon SQS",
     "Amazon SNS",
-    "Amazon MQ",
-    "AWS Step Functions"
+    "Amazon MQ"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "SNS publishes messages to many subscribers (email, SMS, Lambda, SQS); SQS is point-to-point queuing.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1144,12 +1144,12 @@
    "id": "aw-v-085",
    "q": "What is Amazon SQS used for in an architecture?",
    "choices": [
+    "Storing static website assets durably, with built-in versioning and lifecycle expiration rules applied per object prefix",
     "Storing static website assets with built-in versioning and lifecycle rules applied per object prefix",
     "Distributing traffic across instances by terminating TLS and routing requests based on URL paths",
-    "Decoupling components with a durable queue so producers and consumers work independently at their own pace",
-    "Storing static website assets durably, with built-in versioning and lifecycle expiration rules applied per object prefix"
+    "Decoupling components with a durable queue so producers and consumers work independently at their own pace"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "SQS queues buffer messages between producers and consumers, absorbing spikes and isolating failures.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1170,12 +1170,12 @@
    "id": "aw-v-087",
    "q": "What does Amazon Elastic Kubernetes Service (EKS) provide?",
    "choices": [
+    "A continuous integration service that builds container images from source and pushes them to a registry",
     "A managed Kubernetes control plane, so customers run container workloads without operating the masters",
     "A serverless container engine that requires no cluster, no node groups and no capacity planning at all",
-    "A virtual machine image marketplace where preconfigured Kubernetes appliances can be purchased hourly",
-    "A continuous integration service that builds container images from source and pushes them to a registry"
+    "A virtual machine image marketplace where preconfigured Kubernetes appliances can be purchased hourly"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "EKS runs the Kubernetes control plane; ECS is AWS's own orchestrator, and Fargate is the serverless compute option.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1183,12 +1183,12 @@
    "id": "aw-v-088",
    "q": "Which service would a team use to define AWS infrastructure as reusable templates?",
    "choices": [
-    "AWS CloudFormation",
-    "AWS Elastic Beanstalk",
     "AWS OpsWorks",
-    "Amazon Lightsail"
+    "Amazon Lightsail",
+    "AWS CloudFormation",
+    "AWS Elastic Beanstalk"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "CloudFormation provisions stacks from declarative JSON/YAML templates; Beanstalk deploys apps with less control.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1196,12 +1196,12 @@
    "id": "aw-v-089",
    "q": "What is the purpose of an Elastic Load Balancer?",
    "choices": [
-    "It caches database query results in memory so repeated reads avoid hitting the database engine",
-    "It distributes incoming application traffic across multiple targets, such as EC2 instances in several AZs",
     "It translates private IP addresses to public ones so instances can reach the internet for software updates",
-    "It converts inbound HTTPS traffic to HTTP so that application servers never need to handle certificates"
+    "It converts inbound HTTPS traffic to HTTP so that application servers never need to handle certificates",
+    "It caches database query results in memory so repeated reads avoid hitting the database engine",
+    "It distributes incoming application traffic across multiple targets, such as EC2 instances in several AZs"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "ELB spreads load across healthy targets across AZs; caching is ElastiCache, outbound NAT is the NAT gateway.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1209,12 +1209,12 @@
    "id": "aw-v-090",
    "q": "Which S3 storage class is designed for long-term archival at the lowest cost, with retrieval in hours?",
    "choices": [
-    "S3 Standard",
-    "S3 Glacier Instant Retrieval with expedited retrieval permanently enabled",
     "S3 Glacier Deep Archive",
-    "S3 One Zone-IA"
+    "S3 One Zone-IA",
+    "S3 Standard",
+    "S3 Glacier Instant Retrieval with expedited retrieval permanently enabled"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "Glacier Deep Archive is the cheapest class for rarely accessed archives with retrieval times up to 12 hours.",
    "source": "AWS service documentation; CLF-C02 domain 3"
   },
@@ -1222,12 +1222,12 @@
    "id": "aw-v-079",
    "q": "A developer wants code to run in response to image uploads to S3 without provisioning or managing any servers. Which service is designed for this?",
    "choices": [
+    "Amazon ECS on EC2, keeping a container running around the clock just to wait for upload events",
     "AWS Lambda, invoked directly by S3 event notifications each time a new object lands in the bucket",
     "Amazon EC2, running a polling loop on a small instance that checks the bucket every few seconds",
-    "AWS Batch, which is designed for large scheduled computing jobs rather than lightweight event triggers",
-    "Amazon ECS on EC2, keeping a container running around the clock just to wait for upload events"
+    "AWS Batch, which is designed for large scheduled computing jobs rather than lightweight event triggers"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Lambda is event-driven and serverless: S3 emits an event per upload and Lambda runs the code with no servers to manage.",
    "source": "AWS Lambda documentation; CLF-C02 domain 3"
   },
@@ -1235,12 +1235,12 @@
    "id": "aw-v-091",
    "q": "Which AWS service provides resizable virtual servers in the cloud?",
    "choices": [
-    "Amazon EC2",
-    "Amazon ECS",
     "AWS Lambda",
-    "Amazon Lightsail only"
+    "Amazon Lightsail only",
+    "Amazon EC2",
+    "Amazon ECS"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "EC2 is the core virtual server service; Lambda is serverless functions and ECS runs containers.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1248,12 +1248,12 @@
    "id": "aw-v-094",
    "q": "What is Amazon RDS?",
    "choices": [
-    "Managed relational databases such as MySQL and PostgreSQL, with AWS handling patching and backups",
     "A fully managed NoSQL key-value database designed for single-digit millisecond latency at any scale",
     "An in-memory caching layer that accelerates read-heavy workloads in front of a primary database",
-    "A petabyte-scale data warehouse optimized for analytical queries over structured datasets"
+    "A petabyte-scale data warehouse optimized for analytical queries over structured datasets",
+    "Managed relational databases such as MySQL and PostgreSQL, with AWS handling patching and backups"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "RDS is the managed relational service; DynamoDB is NoSQL, ElastiCache is caching, Redshift is warehousing.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1274,12 +1274,12 @@
    "id": "aw-v-096",
    "q": "What does Amazon CloudFront do?",
    "choices": [
+    "Distributes DNS queries across the AWS Regions to keep name resolution highly available regardless of the current load on each name server",
     "Delivers content through a global edge network, caching copies close to viewers for lower latency",
     "Balances incoming application traffic across targets in multiple Availability Zones",
-    "Provides a private dedicated connection from customer premises into the AWS backbone",
-    "Distributes DNS queries across the AWS Regions to keep name resolution highly available regardless of the current load on each name server"
+    "Provides a private dedicated connection from customer premises into the AWS backbone"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "CloudFront is the CDN; ELB balances traffic, Direct Connect is private connectivity, Route 53 is DNS.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1287,12 +1287,12 @@
    "id": "aw-v-097",
    "q": "Which service decouples application components using message queues?",
    "choices": [
-    "Amazon SQS",
-    "Amazon SNS",
     "AWS Step Functions",
-    "Amazon EventBridge"
+    "Amazon EventBridge",
+    "Amazon SQS",
+    "Amazon SNS"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "SQS is the managed message queue; SNS is pub/sub notification rather than queued pull.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1300,12 +1300,12 @@
    "id": "aw-v-098",
    "q": "What is the difference between Amazon SNS and Amazon SQS?",
    "choices": [
-    "SNS pushes messages to many subscribers at once, while SQS queues messages for one consumer to pull",
     "SNS stores messages until deleted, while SQS deletes every message after a single delivery attempt unless the consumer explicitly extends the visibility",
     "SNS is for email only, while SQS is for SMS and push notifications to mobile devices",
-    "SNS encrypts messages by default, while SQS transmits all payloads in plaintext between services"
+    "SNS encrypts messages by default, while SQS transmits all payloads in plaintext between services",
+    "SNS pushes messages to many subscribers at once, while SQS queues messages for one consumer to pull"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "SNS is fan-out publish/subscribe; SQS is a pull-based queue for point-to-point decoupling.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1326,12 +1326,12 @@
    "id": "aw-v-101",
    "q": "Which storage service provides file storage mountable by many EC2 Linux instances at once?",
    "choices": [
+    "AWS Storage Gateway",
     "Amazon EFS",
     "Amazon EBS",
-    "Amazon S3",
-    "AWS Storage Gateway"
+    "Amazon S3"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "EFS is the shared NFS file system; EBS volumes attach to a single instance.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1339,12 +1339,12 @@
    "id": "aw-v-102",
    "q": "What is Amazon VPC's internet gateway used for?",
    "choices": [
-    "Allowing instances in public subnets to communicate between the VPC and the internet",
-    "Translating private addresses so instances without public IPs can initiate outbound connections",
     "Connecting two VPCs in different Regions with encrypted tunnels over the AWS backbone",
-    "Filtering inbound traffic to the VPC based on destination port and protocol rules"
+    "Filtering inbound traffic to the VPC based on destination port and protocol rules",
+    "Allowing instances in public subnets to communicate between the VPC and the internet",
+    "Translating private addresses so instances without public IPs can initiate outbound connections"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "The internet gateway is the VPC's door to the internet; NAT gateways handle outbound-only private instances.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1352,12 +1352,12 @@
    "id": "aw-v-104",
    "q": "What does AWS Auto Scaling do for an EC2 fleet?",
    "choices": [
-    "Adds or removes instances according to demand policies so capacity follows the load",
     "Migrates instances to newer hardware generations during scheduled maintenance windows",
     "Rebalances instances across Regions so each geography carries an equal share of traffic",
-    "Hibernates instances at night and restores their exact memory state each morning"
+    "Hibernates instances at night and restores their exact memory state each morning",
+    "Adds or removes instances according to demand policies so capacity follows the load"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Auto Scaling adjusts instance counts against policies; it works within a Region's AZs.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1378,12 +1378,12 @@
    "id": "aw-v-108",
    "q": "What is AWS IAM used for?",
    "choices": [
+    "Detecting anomalies in network traffic that may indicate compromised credentials",
     "Controlling who can authenticate and what actions they may perform on which resources",
     "Encrypting data at rest across all storage services with centrally managed keys",
-    "Logging every API call in the account for security auditing and compliance review and for tracing activity during security investigations",
-    "Detecting anomalies in network traffic that may indicate compromised credentials"
+    "Logging every API call in the account for security auditing and compliance review and for tracing activity during security investigations"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "IAM governs authentication and authorization; KMS handles keys, CloudTrail logs calls.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1391,12 +1391,12 @@
    "id": "aw-v-109",
    "q": "Which service sends event notifications when AWS resources change state?",
    "choices": [
-    "Amazon EventBridge",
-    "Amazon SNS topics only",
     "AWS CloudFormation",
-    "Amazon CloudWatch Logs"
+    "Amazon CloudWatch Logs",
+    "Amazon EventBridge",
+    "Amazon SNS topics only"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "EventBridge is the event bus routing resource state changes to targets.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1404,12 +1404,12 @@
    "id": "aw-v-110",
    "q": "What is AWS CloudFormation's change set feature used for?",
    "choices": [
-    "Previewing the modifications a template update will make before any resource is touched",
     "Rolling back the last deployment automatically when any resource fails its health check",
     "Tracking which engineer changed each template parameter over the stack's lifetime",
-    "Copying a stack's resources into another Region for disaster recovery purposes"
+    "Copying a stack's resources into another Region for disaster recovery purposes",
+    "Previewing the modifications a template update will make before any resource is touched"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Change sets show exactly which resources CloudFormation will add, change or replace before you execute, so a risky update (like one that replaces a database) is caught in review instead of in production.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1430,12 +1430,12 @@
    "id": "aw-v-112",
    "q": "What is the purpose of AWS Direct Connect?",
    "choices": [
+    "A content transfer acceleration option that speeds uploads to S3 over long distances",
     "A dedicated private network link from on-premises to AWS that bypasses the public internet",
     "A managed site-to-site VPN that encrypts traffic between the office and the VPC over internet",
-    "A peering service that joins two VPCs in the same Region with private connectivity",
-    "A content transfer acceleration option that speeds uploads to S3 over long distances"
+    "A peering service that joins two VPCs in the same Region with private connectivity"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Direct Connect is private physical connectivity; site-to-site VPN rides the public internet encrypted.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1443,12 +1443,12 @@
    "id": "aw-v-115",
    "q": "Which service converts and synchronizes data between on-premises storage and S3 over the network?",
    "choices": [
-    "AWS DataSync",
-    "AWS Snowcone",
     "AWS Storage Gateway volumes only",
-    "AWS Transfer Family"
+    "AWS Transfer Family",
+    "AWS DataSync",
+    "AWS Snowcone"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "DataSync automates scheduled network transfers; Snow devices move data physically, Transfer Family handles SFTP.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1456,12 +1456,12 @@
    "id": "aw-v-116",
    "q": "Which service orchestrates multi-step application workflows as state machines?",
    "choices": [
-    "AWS Step Functions",
     "Amazon EventBridge",
     "AWS App Runner",
-    "Amazon SWF only"
+    "Amazon SWF only",
+    "AWS Step Functions"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Step Functions coordinates workflows as visual state machines with retries and branching.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1482,12 +1482,12 @@
    "id": "aw-v-118",
    "q": "Which service provides managed message brokers for RabbitMQ and ActiveMQ?",
    "choices": [
+    "Amazon MSK",
     "Amazon MQ",
     "Amazon SQS",
-    "Amazon SNS",
-    "Amazon MSK"
+    "Amazon SNS"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Amazon MQ runs managed RabbitMQ/ActiveMQ brokers; MSK is managed Kafka.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1495,12 +1495,12 @@
    "id": "aw-v-119",
    "q": "What is AWS Outposts?",
    "choices": [
-    "AWS infrastructure and services installed in the customer's own data center for low-latency or residency needs",
-    "A program that ships ruggedized portable devices for offline data collection at remote sites and then synchronize the results once back online",
     "An extension of CloudFront that caches dynamic application logic at the edge locations",
-    "A disaster recovery service that keeps a warm copy of the workload in a second Region"
+    "A disaster recovery service that keeps a warm copy of the workload in a second Region",
+    "AWS infrastructure and services installed in the customer's own data center for low-latency or residency needs",
+    "A program that ships ruggedized portable devices for offline data collection at remote sites and then synchronize the results once back online"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Outposts extends AWS hardware and services into customer premises; Snow devices are the portable edge family.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1508,12 +1508,12 @@
    "id": "aw-v-120",
    "q": "Which service offers fully managed file storage for Windows workloads over SMB?",
    "choices": [
-    "Amazon FSx for Windows File Server",
     "Amazon EFS with Windows drivers",
     "Amazon S3 with the SMB gateway",
-    "AWS Storage Gateway file shares only"
+    "AWS Storage Gateway file shares only",
+    "Amazon FSx for Windows File Server"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "FSx for Windows is the native SMB/Active Directory file service; EFS is NFS for Linux.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1534,12 +1534,12 @@
    "id": "aw-v-122",
    "q": "Which service helps build data lakes by discovering, cataloging, and transforming data with crawlers and ETL jobs?",
    "choices": [
+    "AWS Lake Formation permissions only",
     "AWS Glue",
     "Amazon EMR",
-    "Amazon Kinesis Data Firehose",
-    "AWS Lake Formation permissions only"
+    "Amazon Kinesis Data Firehose"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Glue provides the data catalog and serverless ETL; Lake Formation manages lake security.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1547,12 +1547,12 @@
    "id": "aw-v-123",
    "q": "What is Amazon Kinesis primarily used for?",
    "choices": [
-    "Collecting, processing, and analyzing streaming data such as logs, events, and telemetry in real time",
-    "Storing infrequently accessed backups at the lowest cost with retrieval in hours",
     "Converting relational schemas so heterogeneous database migrations can proceed automatically before the migration cutover window even begins",
-    "Serving cached database query results with microsecond latency to high-traffic applications"
+    "Serving cached database query results with microsecond latency to high-traffic applications",
+    "Collecting, processing, and analyzing streaming data such as logs, events, and telemetry in real time",
+    "Storing infrequently accessed backups at the lowest cost with retrieval in hours"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Kinesis is the streaming data platform for real-time ingestion and analytics.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
@@ -1560,12 +1560,12 @@
    "id": "aw-v-124",
    "q": "A workload is memory-bound: a large in-memory analytics job. Which EC2 instance family is built for this?",
    "choices": [
+    "M (general purpose)",
     "T (burstable)",
     "C (compute optimized)",
-    "R (memory optimized)",
-    "M (general purpose)"
+    "R (memory optimized)"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "R-family instances carry high memory-to-CPU ratios for in-memory databases and analytics. C optimizes CPU, T is low-cost burstable baseline and M is balanced.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EC2 instance families)",
    "sh": "ok"
@@ -1574,12 +1574,12 @@
    "id": "aw-v-125",
    "q": "Which EC2 purchasing option offers the deepest discounts for interruptible, flexible batch work?",
    "choices": [
-    "On-Demand",
     "Spot Instances",
     "Dedicated Hosts",
-    "Reserved Instances"
+    "Reserved Instances",
+    "On-Demand"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Spot buys spare EC2 capacity at up to 90% off, but AWS can reclaim it with a two-minute warning, so it fits fault-tolerant, interruptible workloads like batch rendering or CI fleets.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EC2 purchasing: Spot)",
    "sh": "ok"
@@ -1602,12 +1602,12 @@
    "id": "aw-v-127",
    "q": "What does an Amazon Machine Image (AMI) contain?",
    "choices": [
+    "A snapshot of the VPC settings",
     "Only the instance's user data script and the SSH key pair used to log in to it for the first time",
     "A template: OS, pre-installed software and configuration used to launch instances",
-    "The instance's live memory state",
-    "A snapshot of the VPC settings"
+    "The instance's live memory state"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "An AMI bundles the root volume template (OS and software), launch permissions and block device mapping. Launching from one AMI produces identical instances, which is what makes fleets reproducible.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EC2: AMIs)",
    "sh": "ok"
@@ -1616,12 +1616,12 @@
    "id": "aw-v-128",
    "q": "Which EBS volume type should back a latency-critical database needing sustained 20,000+ IOPS?",
    "choices": [
-    "gp3 (general purpose SSD) at its default 3,000 IOPS baseline",
-    "io2 Block Express (provisioned IOPS SSD)",
     "st1 (throughput HDD)",
-    "sc1 (cold HDD)"
+    "sc1 (cold HDD)",
+    "gp3 (general purpose SSD) at its default 3,000 IOPS baseline",
+    "io2 Block Express (provisioned IOPS SSD)"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Provisioned IOPS SSD (io2/io1) is the only EBS family engineered for sustained tens of thousands of IOPS per volume. gp3 caps at 16,000 IOPS and HDD types are throughput, not IOPS, oriented.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EBS volume types)",
    "sh": "ok"
@@ -1630,12 +1630,12 @@
    "id": "aw-v-129",
    "q": "How do EBS snapshots stored in S3 keep backup costs down?",
    "choices": [
-    "They compress data with a proprietary codec",
-    "They delete blocks older than 30 days automatically, keeping only the most recent month of changes in S3",
     "Only the first snapshot is full; later snapshots store just the blocks changed since the previous one",
-    "They store only metadata"
+    "They store only metadata",
+    "They compress data with a proprietary codec",
+    "They delete blocks older than 30 days automatically, keeping only the most recent month of changes in S3"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "EBS snapshots are incremental: each new snapshot copies only blocks modified since the last one, while still presenting a complete point-in-time volume for restores.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EBS snapshots)",
    "sh": "ok"
@@ -1658,12 +1658,12 @@
    "id": "aw-v-131",
    "q": "What does S3 Cross-Region Replication (CRR) provide?",
    "choices": [
+    "Cheaper storage than Standard-IA",
     "Faster uploads from anywhere",
     "Automatic, asynchronous copying of objects to a bucket in another Region",
-    "A global namespace for all buckets so that every Region shares the same bucket names and objects",
-    "Cheaper storage than Standard-IA"
+    "A global namespace for all buckets so that every Region shares the same bucket names and objects"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "CRR continuously replicates new objects to a destination bucket in a different Region, used for compliance distance, latency and disaster recovery. Versioning must be enabled on both buckets.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (S3 replication)",
    "sh": "ok"
@@ -1686,12 +1686,12 @@
    "id": "aw-v-133",
    "q": "Which S3 Glacier retrieval option brings an archive back in minutes at the highest per-GB retrieval cost?",
    "choices": [
-    "Bulk",
-    "Standard",
     "Expedited",
-    "Instant"
+    "Instant",
+    "Bulk",
+    "Standard"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "Glacier retrievals trade speed for price: Expedited returns data in 1-5 minutes, Standard in 3-5 hours and Bulk in 5-12 hours at the lowest cost.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (S3 Glacier retrievals)",
    "sh": "ok"
@@ -1714,12 +1714,12 @@
    "id": "aw-v-135",
    "q": "How do RDS Multi-AZ and read replicas differ in purpose?",
    "choices": [
+    "Multi-AZ works only for Aurora",
     "They are identical features with two names",
     "Multi-AZ is for disaster recovery (synchronous standby, automatic failover); read replicas scale read traffic (asynchronous, promotable)",
-    "Read replicas protect against AZ failure with automatic failover; Multi-AZ speeds reads by serving queries from the standby instance in the second AZ",
-    "Multi-AZ works only for Aurora"
+    "Read replicas protect against AZ failure with automatic failover; Multi-AZ speeds reads by serving queries from the standby instance in the second AZ"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Multi-AZ keeps a synchronous standby in another AZ purely for availability; it never serves traffic. Read replicas are asynchronous copies that answer read queries and can be promoted to standalone instances.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (RDS: Multi-AZ vs read replicas)",
    "sh": "ok"
@@ -1728,12 +1728,12 @@
    "id": "aw-v-136",
    "q": "A startup's traffic is spiky and unpredictable; some hours see 10 requests, others 10,000. Which DynamoDB capacity mode avoids both throttling and over-provisioning?",
    "choices": [
-    "Provisioned with fixed WCU/RCU",
-    "On-demand",
     "Reserved capacity",
-    "Warm standby"
+    "Warm standby",
+    "Provisioned with fixed WCU/RCU",
+    "On-demand"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "On-demand mode scales read/write capacity instantly with traffic and charges per request, ideal for unknown or spiky workloads. Provisioned mode with auto scaling fits steadier, predictable traffic at lower unit cost.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (DynamoDB capacity modes)",
    "sh": "ok"
@@ -1742,12 +1742,12 @@
    "id": "aw-v-137",
    "q": "A leaderboard service reads the same hot keys from DynamoDB millions of times per second and needs microsecond response. What should be added?",
    "choices": [
-    "A read replica of the table",
     "DynamoDB Accelerator (DAX)",
     "A global table",
-    "An SQS buffer"
+    "An SQS buffer",
+    "A read replica of the table"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "DAX is the fully managed, write-through in-memory cache for DynamoDB, cutting read latency from milliseconds to microseconds and offloading hot-key traffic without application changes.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (DynamoDB: DAX)",
    "sh": "ok"
@@ -1756,12 +1756,12 @@
    "id": "aw-v-138",
    "q": "An application load balancer and a network load balancer both front services. What is the core difference?",
    "choices": [
+    "NLB terminates TLS only",
     "ALB routes on HTTP content (paths, hosts, headers) at layer 7; NLB forwards TCP/UDP at layer 4 with ultra-low latency and static IPs",
     "NLB only works for databases and cannot route to web servers, while ALB is limited to static content on S3 and does not support HTTP routing rules",
-    "ALB is cheaper for raw TCP",
-    "NLB terminates TLS only"
+    "ALB is cheaper for raw TCP"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "ALB understands HTTP and can route /api to one target group and /img to another. NLB operates at connection level, preserving source IPs and handling millions of connections with static IPs per AZ.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (ELB: ALB vs NLB)",
    "sh": "ok"
@@ -1784,12 +1784,12 @@
    "id": "aw-v-140",
    "q": "In SQS, what does the visibility timeout control?",
    "choices": [
-    "How long a message stays in the queue",
-    "How long a message stays hidden from other consumers after one consumer picks it up",
     "The maximum message size",
-    "How long the queue retains deleted messages before they are permanently removed from storage by SQS"
+    "How long the queue retains deleted messages before they are permanently removed from storage by SQS",
+    "How long a message stays in the queue",
+    "How long a message stays hidden from other consumers after one consumer picks it up"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "After a ReceiveMessage, the message becomes invisible for the visibility timeout so other consumers do not duplicate work; if it is not deleted in time it reappears for redelivery.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (SQS: visibility timeout)",
    "sh": "ok"
@@ -1798,12 +1798,12 @@
    "id": "aw-v-141",
    "q": "Messages keep failing processing after five attempts. Where should they go so they stop blocking the queue but stay available for inspection?",
    "choices": [
-    "Back to the front of the queue",
     "A dead-letter queue",
     "An SNS topic",
-    "CloudWatch Events only"
+    "CloudWatch Events only",
+    "Back to the front of the queue"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "A dead-letter queue receives messages that exceed their maximum receive count, isolating poison messages so the main queue keeps flowing while engineers analyze the failures.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (SQS: dead-letter queues)",
    "sh": "ok"
@@ -1826,12 +1826,12 @@
    "id": "aw-v-143",
    "q": "Which AWS service builds a cloud-based customer contact center with phone, chat and routing, without telephony infrastructure?",
    "choices": [
-    "Amazon Connect",
-    "Amazon WorkSpaces",
     "Amazon Pinpoint",
-    "AWS Direct Connect"
+    "AWS Direct Connect",
+    "Amazon Connect",
+    "Amazon WorkSpaces"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Amazon Connect is the omnichannel cloud contact center: flows for calls and chat, queues, agent workspaces and integrations, priced per minute of use with no PBX hardware.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (Amazon Connect)",
    "sh": "ok"
@@ -1840,12 +1840,12 @@
    "id": "aw-v-144",
    "q": "A microservices app has a latency problem but logs show healthy components. Which service traces one request end to end across all services?",
    "choices": [
-    "Amazon CloudWatch metrics",
-    "AWS X-Ray",
     "AWS CloudTrail",
-    "VPC Flow Logs"
+    "VPC Flow Logs",
+    "Amazon CloudWatch metrics",
+    "AWS X-Ray"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "X-Ray instruments requests as they cross services, producing a service map and trace timeline that exposes which hop adds latency or errors, something per-component metrics cannot show.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (observability: X-Ray)",
    "sh": "ok"
@@ -1854,12 +1854,12 @@
    "id": "aw-v-145",
    "q": "Auditors ask: what did this S3 bucket's policy look like on March 3, and what changed since? Which service answers it?",
    "choices": [
-    "AWS CloudTrail",
     "AWS Config",
     "Amazon Inspector",
-    "AWS Artifact"
+    "AWS Artifact",
+    "AWS CloudTrail"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "AWS Config records resource configuration history and timeline, so you can diff a resource's state between dates and evaluate rules like 'buckets must not be public'. CloudTrail records API calls, not full state history.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (governance: AWS Config)",
    "sh": "ok"
@@ -1896,12 +1896,12 @@
    "id": "aw-v-148",
    "q": "A product team wants to add a generative-AI feature using foundation models from several providers through one managed API, without training models. Which service?",
    "choices": [
-    "Amazon SageMaker",
-    "Amazon Bedrock",
     "Amazon Lex",
-    "AWS Glue"
+    "AWS Glue",
+    "Amazon SageMaker",
+    "Amazon Bedrock"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Bedrock is the serverless gateway to foundation models (Amazon and partners) via one API, with fine-tuning, knowledge bases (RAG) and agents. SageMaker is the full ML build/train/deploy platform instead.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (AI services: Bedrock)",
    "sh": "ok"
@@ -1910,12 +1910,12 @@
    "id": "aw-v-149",
    "q": "What is Amazon ECR?",
    "choices": [
-    "A container orchestrator that schedules tasks and manages the cluster nodes for your applications",
     "A managed registry that stores, scans and serves container images",
     "A VM service",
-    "A CDN"
+    "A CDN",
+    "A container orchestrator that schedules tasks and manages the cluster nodes for your applications"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "ECR hosts Docker/OCI images that ECS, EKS and App Runner pull from.",
    "source": "AWS ECR documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -1938,12 +1938,12 @@
    "id": "aw-v-151",
    "q": "What does Lambda SnapStart (for Java) improve?",
    "choices": [
+    "Timeouts",
     "Deployment size, by compressing the function package before it is uploaded to the service",
     "Cold-start latency by restoring a pre-initialized snapshot of the function",
-    "Billing",
-    "Timeouts"
+    "Billing"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "SnapStart initializes the function ahead of time and resumes from a snapshot, cutting cold starts up to 10x.",
    "source": "AWS Lambda SnapStart documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -1952,12 +1952,12 @@
    "id": "aw-v-152",
    "q": "Which API Gateway feature throttles a partner's usage and meters it with API keys?",
    "choices": [
-    "Stages",
-    "Usage plans",
     "Authorizers",
-    "Models"
+    "Models",
+    "Stages",
+    "Usage plans"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Usage plans tie API keys to per-client throttling and quota limits.",
    "source": "AWS API Gateway documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -1966,12 +1966,12 @@
    "id": "aw-v-153",
    "q": "Which API Gateway API type supports persistent two-way connections for chat apps?",
    "choices": [
-    "REST",
-    "HTTP",
     "WebSocket",
-    "SOAP"
+    "SOAP",
+    "REST",
+    "HTTP"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "WebSocket APIs keep connections open for server-push patterns like chat and live dashboards.",
    "source": "AWS API Gateway documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -1994,12 +1994,12 @@
    "id": "aw-v-155",
    "q": "Why configure SQS long polling instead of short polling?",
    "choices": [
+    "It adds ordering of messages so that consumers always receive them in the sequence sent by producers",
     "It is newer",
     "It waits (up to 20s) for messages, cutting empty responses, cost and latency",
-    "It is required",
-    "It adds ordering of messages so that consumers always receive them in the sequence sent by producers"
+    "It is required"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Long polling reduces ReceiveMessage calls on quiet queues, lowering API costs.",
    "source": "AWS SQS documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2008,12 +2008,12 @@
    "id": "aw-v-156",
    "q": "What does an SQS delay queue do?",
    "choices": [
-    "Deletes messages",
-    "Postpones delivery of new messages for a set number of seconds",
     "Speeds messages",
-    "Encrypts messages with a customer-managed key before they are delivered to consumers"
+    "Encrypts messages with a customer-managed key before they are delivered to consumers",
+    "Deletes messages",
+    "Postpones delivery of new messages for a set number of seconds"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Delay queues hold messages invisible for the delay period, useful for scheduled work.",
    "source": "AWS SQS documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2022,12 +2022,12 @@
    "id": "aw-v-157",
    "q": "How does SNS FIFO differ from SNS Standard?",
    "choices": [
-    "It is cheaper",
     "It guarantees ordering and exactly-once delivery to SQS FIFO subscribers",
     "It has no topics, so publishers send messages directly to each subscriber's queue",
-    "It is email only"
+    "It is email only",
+    "It is cheaper"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "SNS FIFO preserves strict ordering and deduplication, pairing with SQS FIFO queues.",
    "source": "AWS SNS documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2050,12 +2050,12 @@
    "id": "aw-v-159",
    "q": "Which Kinesis service loads streaming data directly into S3, Redshift or OpenSearch without code?",
    "choices": [
+    "Video Streams",
     "Data Streams",
     "Data Firehose",
-    "Data Analytics",
-    "Video Streams"
+    "Data Analytics"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Kinesis Data Firehose buffers, optionally transforms, and delivers streams to destinations near-real-time.",
    "source": "AWS Kinesis documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2064,12 +2064,12 @@
    "id": "aw-v-160",
    "q": "What is Amazon MSK?",
    "choices": [
-    "A managed Kubernetes distribution for containers",
-    "Fully managed Apache Kafka clusters on AWS",
     "A monitoring tool",
-    "A NoSQL DB"
+    "A NoSQL DB",
+    "A managed Kubernetes distribution for containers",
+    "Fully managed Apache Kafka clusters on AWS"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "MSK runs Kafka for teams that want the Kafka API without operating brokers.",
    "source": "AWS MSK documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2078,12 +2078,12 @@
    "id": "aw-v-161",
    "q": "What is Amazon OpenSearch Service used for?",
    "choices": [
-    "File storage for documents and media that supports NFS mounts from many Linux instances at once",
     "Log analytics, full-text search and observability dashboards on the OpenSearch engine",
     "Email",
-    "DNS"
+    "DNS",
+    "File storage for documents and media that supports NFS mounts from many Linux instances at once"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "OpenSearch (successor to Elasticsearch service) powers search boxes and log analytics (ELK-style stacks).",
    "source": "AWS OpenSearch documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2106,12 +2106,12 @@
    "id": "aw-v-163",
    "q": "Which database fits time-series data from IoT sensors and metrics?",
    "choices": [
+    "Amazon QLDB",
     "Amazon RDS",
     "Amazon Timestream",
-    "Amazon Neptune",
-    "Amazon QLDB"
+    "Amazon Neptune"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Timestream is purpose-built for time-series with automatic tiering and time-based queries.",
    "source": "AWS Timestream documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2120,12 +2120,12 @@
    "id": "aw-v-164",
    "q": "What is Amazon QLDB designed for?",
    "choices": [
-    "Graph queries over highly connected data using Gremlin or SPARQL on managed clusters",
-    "An immutable, cryptographically verifiable ledger of application data changes",
     "Caching",
-    "Blob storage"
+    "Blob storage",
+    "Graph queries over highly connected data using Gremlin or SPARQL on managed clusters",
+    "An immutable, cryptographically verifiable ledger of application data changes"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "QLDB keeps a complete, tamper-evident history (like a bank ledger) with SQL-like queries.",
    "source": "AWS QLDB documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2134,12 +2134,12 @@
    "id": "aw-v-165",
    "q": "What does RDS Proxy provide for Lambda-heavy architectures?",
    "choices": [
-    "Free connections to the database that bypass the instance's maximum connection limit entirely",
     "Connection pooling so thousands of functions do not exhaust database connections",
     "Faster queries",
-    "Backups"
+    "Backups",
+    "Free connections to the database that bypass the instance's maximum connection limit entirely"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "RDS Proxy multiplexes many application connections onto few database connections, protecting RDS from Lambda storms.",
    "source": "AWS RDS Proxy documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2162,12 +2162,12 @@
    "id": "aw-v-167",
    "q": "Which DynamoDB feature serves single-region data at multi-Region low latency with conflict handling?",
    "choices": [
+    "TTL",
     "DAX",
     "Global tables",
-    "Streams",
-    "TTL"
+    "Streams"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Global tables replicate tables across Regions active-active with last-writer-wins conflict resolution.",
    "source": "AWS DynamoDB documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2176,12 +2176,12 @@
    "id": "aw-v-168",
    "q": "What do DynamoDB Streams capture?",
    "choices": [
-    "CloudTrail events recorded for every API call made against the table's control plane",
-    "An ordered record of item-level changes, triggerable by Lambda",
     "Slow queries",
-    "Backups"
+    "Backups",
+    "CloudTrail events recorded for every API call made against the table's control plane",
+    "An ordered record of item-level changes, triggerable by Lambda"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Streams power change-data-capture patterns: updates invoke Lambda for search indexing, replication or notifications.",
    "source": "AWS DynamoDB Streams documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2190,12 +2190,12 @@
    "id": "aw-v-169",
    "q": "What does CloudWatch metric filters on a log group enable?",
    "choices": [
-    "Free logs",
     "Alarms on patterns in log data, like counting 'ERROR' lines",
     "Log deletion once a pattern is found, so that matching lines stop being stored",
-    "VPC flow"
+    "VPC flow",
+    "Free logs"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Metric filters turn log patterns into metrics, which alarms can watch (e.g., page on 10 errors/minute).",
    "source": "AWS CloudWatch Logs documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2218,12 +2218,12 @@
    "id": "aw-v-171",
    "q": "What do CloudFormation StackSets deploy?",
    "choices": [
+    "AMIs",
     "Single stacks inside one account and one Region, one operation per stack and per template version",
     "The same stack across multiple accounts and Regions from one operation",
-    "DNS zones",
-    "AMIs"
+    "DNS zones"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "StackSets push infrastructure templates org-wide, a staple for baselining member accounts.",
    "source": "AWS CloudFormation StackSets documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2232,12 +2232,12 @@
    "id": "aw-v-172",
    "q": "What is the AWS CDK?",
    "choices": [
-    "A CLI theme",
-    "Define infrastructure in TypeScript/Python/etc. that synthesizes to CloudFormation",
     "A monitoring agent that collects metrics and logs from instances and sends them to CloudWatch",
-    "A database client"
+    "A database client",
+    "A CLI theme",
+    "Define infrastructure in TypeScript/Python/etc. that synthesizes to CloudFormation"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "CDK lets developers write real code (loops, conditions, tests) that compiles into CloudFormation templates.",
    "source": "AWS CDK documentation; CLF-C02 Domain 3",
    "sh": "ok"
@@ -2246,12 +2246,12 @@
    "id": "aw-v-173",
    "q": "What is AWS CodeArtifact?",
    "choices": [
-    "A code editor",
     "A managed artifact repository for package dependencies (npm, Maven, pip)",
     "A CI runner",
-    "A container registry that stores and scans Docker images for deployment on ECS and EKS clusters"
+    "A container registry that stores and scans Docker images for deployment on ECS and EKS clusters",
+    "A code editor"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "CodeArtifact hosts private package feeds and proxies public registries for build systems.",
    "source": "AWS CodeArtifact documentation; CLF-C02 Domain 3",
    "sh": "ok"
