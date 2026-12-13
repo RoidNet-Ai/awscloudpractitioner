@@ -16,6 +16,18 @@ import '../paywall/paywall_page.dart';
 import '../../core/state/app_state.dart';
 
 import '../../core/widgets/roidnet_settings_section.dart';
+
+/// The version string, or an empty one when the platform channel is not there.
+/// Reading it straight in build() left an unhandled async error whenever the
+/// plugin was missing, which is exactly the case in a widget test.
+Future<String> _appVersion() async {
+  try {
+    return (await PackageInfo.fromPlatform()).version;
+  } catch (_) {
+    return '';
+  }
+}
+
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
@@ -69,6 +81,21 @@ class SettingsPage extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.language),
                   title: Text(context.tr('settingsLanguage')),
+                  // The language is changed here as well as at first launch, so
+                  // the notice that the questions stay in English belongs here
+                  // too: otherwise a reader who switches later only finds out
+                  // when they open a quiz.
+                  subtitle:
+                      Localizations.localeOf(context).languageCode == 'en'
+                          ? null
+                          : Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Text(
+                                  context.tr('questionsEnglishNote'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall),
+                            ),
                   trailing: DropdownButton<String>(
                     value: progress.localeCode,
                     underline: const SizedBox.shrink(),
@@ -282,11 +309,11 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 16),
-          FutureBuilder<PackageInfo>(
-            future: PackageInfo.fromPlatform(),
+          FutureBuilder<String>(
+            future: _appVersion(),
             builder: (context, snap) => Center(
               child: Text(
-                context.tr('version', {'v': snap.data?.version ?? ''}),
+                context.tr('version', {'v': snap.data ?? ''}),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),

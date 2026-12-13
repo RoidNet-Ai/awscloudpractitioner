@@ -67,6 +67,16 @@ Future<void> _roidnetLaunch(String url) async {
 /// Standard RoidNet settings items. Items the page already has are skipped
 /// through [skip] (keys: rate, feedback, share, apps, channel, privacy,
 /// terms, developer).
+
+/// See settings_page: a missing platform channel must not throw into the zone.
+Future<String> _appVersion() async {
+  try {
+    return (await PackageInfo.fromPlatform()).version;
+  } catch (_) {
+    return '';
+  }
+}
+
 class RoidnetSettingsSection extends StatelessWidget {
   const RoidnetSettingsSection({super.key, this.skip = const {}});
 
@@ -146,10 +156,10 @@ class RoidnetSettingsSection extends StatelessWidget {
       tiles.add(ListTile(
         leading: const Icon(Icons.info_outline),
         title: Text(t('dev')),
-        subtitle: FutureBuilder<PackageInfo>(
-          future: PackageInfo.fromPlatform(),
+        subtitle: FutureBuilder<String>(
+          future: _appVersion(),
           builder: (c, snap) =>
-              Text('${t('version')}: ${snap.data?.version ?? ''}'),
+              Text('${t('version')}: ${snap.data ?? ''}'),
         ),
       ));
     }
