@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../../core/billing/billing.dart';
+import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 
@@ -184,7 +185,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       selected: _selected == k,
                       onTap: () => setState(() => _selected = k),
                       title: context.tr('plan_$k'),
-                      price: pk[k]!.storeProduct.priceString,
+                      // The store's code stays as returned; the amount follows
+                      // the reader's digits (rule in lib/core/l10n/digits.dart).
+                      price: localizeDigits(
+                          pk[k]!.storeProduct.priceString,
+                          Localizations.localeOf(context).languageCode),
                       note: switch (k) {
                         BillingConfig.yearly =>
                           '${_perWeek(context, pk[k]!)}  ·  ${_perMonth(context, pk[k]!)}',
