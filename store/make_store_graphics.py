@@ -114,24 +114,24 @@ def save(base, name):
 
 T = {
  "en": {
-  "h": [("Pass your", "CDL exam"), ("Every answer", "explained"), ("Practice like", "exam day"), ("Track your", "readiness"), ("Real sources.", "Real prep.")],
-  "c1": [("190+", "original questions"), ("Class A · B", "and all endorsements")],
-  "c2": [("49 CFR §383.91", "official source shown")],
+  "h": [("Pass your", "CLF-C02 exam"), ("Every answer", "explained"), ("Practice like", "exam day"), ("Track your", "readiness"), ("Real sources.", "Real prep.")],
+  "c1": [("1,107", "original questions"), ("Four domains", "and all endorsements")],
+  "c2": [("CLF-C02", "official source shown")],
   "c3": [("80% to pass", "like the real test")],
   "c4": [("74%", "accuracy"), ("42/50", "exam passed")],
-  "t5": [("190+", "original practice questions"), ("49 CFR · FMCSA", "a source for every answer"), ("Works offline", "no account needed"), ("Class A · B", "plus all endorsements")],
+  "t5": [("1,107", "original practice questions"), ("AWS exam guide", "a source for every answer"), ("Works offline", "no account needed"), ("Four domains", "plus all endorsements")],
   "note": "Original practice questions. Not official exam questions.",
-  "fg1": "Pass your CDL exam", "fg2": "190+ original questions",
+  "fg1": "Pass your AWS Cloud Practitioner exam", "fg2": "1,107 original questions",
  },
  "ar": {
-  "h": [("اجتز اختبار", "CDL بثقة"), ("كل إجابة", "مع شرحها"), ("تدرّب كأنه", "يوم الامتحان"), ("تابع", "جاهزيتك"), ("مصادر حقيقية.", "تحضير حقيقي.")],
-  "c1": [("190+", "سؤال تدريب أصلي"), ("A · B", "الفئتان وكل الاختصاصات")],
-  "c2": [("49 CFR §383.91", "المصدر الرسمي لكل إجابة")],
+  "h": [("اجتز اختبار", "CLF-C02 بثقة"), ("كل إجابة", "مع شرحها"), ("تدرّب كأنه", "يوم الامتحان"), ("تابع", "جاهزيتك"), ("مصادر حقيقية.", "تحضير حقيقي.")],
+  "c1": [("1,107", "سؤال تدريب أصلي"), ("المجالات الأربعة", "الفئتان وكل الاختصاصات")],
+  "c2": [("CLF-C02", "المصدر الرسمي لكل إجابة")],
   "c3": [("80%", "نسبة النجاح مثل الامتحان")],
   "c4": [("74%", "نسبة الدقة"), ("42/50", "اجتزت الامتحان")],
-  "t5": [("190+", "سؤال تدريب أصلي"), ("49 CFR · FMCSA", "مصدر لكل إجابة"), ("بدون إنترنت", "ولا حاجة لحساب"), ("A · B", "الفئتان وكل الاختصاصات")],
+  "t5": [("1,107", "سؤال تدريب أصلي"), ("AWS exam guide", "مصدر لكل إجابة"), ("بدون إنترنت", "ولا حاجة لحساب"), ("المجالات الأربعة", "الفئتان وكل الاختصاصات")],
   "note": "أسئلة تدريب أصلية وليست أسئلة الامتحان الرسمية.",
-  "fg1": "اجتز اختبار CDL", "fg2": "190+ سؤال تدريب أصلي",
+  "fg1": "اجتز اختبار AWS Cloud Practitioner", "fg2": "1,107 سؤال تدريب أصلي",
  },
 }
 
