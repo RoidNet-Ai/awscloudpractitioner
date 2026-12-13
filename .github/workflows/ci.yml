@@ -27,6 +27,8 @@ jobs:
       - run: flutter analyze
       - run: flutter test test/widget_test.dart
       - run: flutter build apk --release --target-platform android-arm64
+        env:
+          ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
       - uses: actions/upload-artifact@v4
         with:
           name: awscloudpractitioner-ci-apk
