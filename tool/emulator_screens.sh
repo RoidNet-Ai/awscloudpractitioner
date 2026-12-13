@@ -63,11 +63,15 @@ PY
 }
 
 seed() {
-  local locale="$1"
-  local json xml b64
+  local locale="$1" clock_sec="${2:-}"
+  local json xml b64 extra
+  extra=""
+  if [ -n "$clock_sec" ]; then
+    extra=$(printf '  <int name="flutter.debug_exam_clock_sec" value="%s" />\n' "$clock_sec")
+  fi
   json=$(printf '{"onboarded":true,"disclaimerAccepted":true,"welcomeShown":true,"firstPaywallShown":true,"themeCode":"dark","localeCode":"%s","dailyGoal":20}' "$locale")
-  xml=$(printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n  <string name="flutter.progress_v1">%s</string>\n</map>\n' \
-    "$(printf '%s' "$json" | sed 's/&/\&amp;/g; s/"/\&quot;/g')")
+  xml=$(printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n  <string name="flutter.progress_v1">%s</string>\n%s</map>\n' \
+    "$(printf '%s' "$json" | sed 's/&/\&amp;/g; s/"/\&quot;/g')" "$extra")
   b64=$(printf '%s' "$xml" | base64 -w0)
   adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && echo $b64 | base64 -d > shared_prefs/FlutterSharedPreferences.xml'" || true
   adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
@@ -77,13 +81,7 @@ seed() {
 # countdown and the auto-submit without sitting the full paper. The app reads
 # this key only under kDebugMode.
 seed_progress_shortclock() {
-  local locale="$1" seconds="$2"
-  seed "$locale"
-  local xml b64
-  xml=$(printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n  <int name="flutter.debug_exam_clock_sec" value="%s" />\n</map>\n' "$seconds")
-  b64=$(printf '%s' "$xml" | base64 -w0)
-  adb shell "run-as $PKG sh -c 'echo $b64 | base64 -d | tail -n +2 >> shared_prefs/FlutterSharedPreferences.xml'" >/dev/null 2>&1 || true
-  adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
+  seed "$1" "$2"
 }
 
 launch() {
