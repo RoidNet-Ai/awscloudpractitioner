@@ -26,6 +26,10 @@ Future<void> _pumpWith(WidgetTester tester, String localeCode) async {
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
     ProviderScope(
+  // A key per language: pumpWidget reuses State when the widget type matches, so without this the
+  // second language would be read through the first one's state and the case would pass without
+  // ever running in its own locale. Keep it when you add a third locale.
+      key: ValueKey(localeCode),
       overrides: [prefsProvider.overrideWithValue(prefs)],
       child: const CdlPrepApp(),
     ),
