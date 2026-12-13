@@ -225,12 +225,17 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                     : () => ref.read(billingProvider.notifier).restore(),
                 child: Text(context.tr('restorePurchases')),
               ),
-              Text(
-                sel != null && _kind(sel) != BillingConfig.lifetime
-                    ? context.tr('legalSub')
-                    : context.tr('legalOneOff'),
-                style: theme.textTheme.bodySmall,
-              ),
+              // Nothing selectable means nothing is being offered, so no legal
+              // line belongs on the screen. It used to fall through to the
+              // one-off wording, which told a user looking at an error message
+              // that they were being charged once.
+              if (sel != null)
+                Text(
+                  _kind(sel) != BillingConfig.lifetime
+                      ? context.tr('legalSub')
+                      : context.tr('legalOneOff'),
+                  style: theme.textTheme.bodySmall,
+                ),
             ],
           ),
         ),
