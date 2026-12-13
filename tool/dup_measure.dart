@@ -128,11 +128,16 @@ class DuplicatePair {
 ///
 /// Candidate pairs come from an inverted index over content words, so every pair
 /// sharing a word is examined rather than every pair in the bank.
+///
+/// [honourKept] is false only in the test that checks every kept entry still
+/// describes a pair this measure flags, so an exception cannot outlive the pair it
+/// excused and quietly widen the gate.
 List<DuplicatePair> nearDuplicates(
   List<QuestionRow> rows, {
   double containmentFloor = 0.9,
   double ratioFloor = 0.65,
   double answerFloor = 0.8,
+  bool honourKept = true,
 }) {
   final words = <String, Set<String>>{};
   final answers = <String, Set<String>>{};
@@ -162,7 +167,7 @@ List<DuplicatePair> nearDuplicates(
         final key = pairKey(a, b);
         if (!seen.add(key)) continue;
         if (masked[a] == masked[b]) continue;
-        if (keptAfterReading.containsKey(key)) continue;
+        if (keptAfterReading.containsKey(key) && honourKept) continue;
         final c = containment(words[a]!, words[b]!);
         if (c < containmentFloor) continue;
         final r = charRatio(flat[a]!, flat[b]!);

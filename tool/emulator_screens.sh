@@ -112,11 +112,36 @@ tap_text "Exam" && shot 02_exam_tab_en
 tap_text "Full-length mock" && { sleep 4; shot 03_full_mock_paper_en; }
 tap_text "Start" && { sleep 5; shot 04_full_mock_running_en; }
 
+# ---- Search results: the frame that shows which way an English stem runs ----
+# The frame this script used to take here was the empty search screen, and an
+# empty screen cannot show the direction of text that is not in it. Typing a
+# query puts English stems on the screen, which is the layout the direction fix
+# is about: each run of English text laid out in its own direction, so a question
+# that ends in a question mark keeps the mark at the end of the line.
+launch
+if tap_text "Search"; then
+  sleep 2
+  adb shell input text "which"
+  sleep 3
+  shot 07_search_results_en
+fi
+
 # ---- Arabic: the same two screens in the other language -------------------
 seed ar
 launch
 shot 05_home_ar
 tap_text "الاختبار" && shot 06_exam_tab_ar
+
+# Same search, inside the Arabic screen: the same English stems have to keep
+# their own direction there, which is where a trailing question mark used to move
+# to the start of the line.
+launch
+if tap_text "بحث"; then
+  sleep 2
+  adb shell input text "which"
+  sleep 3
+  shot 08_search_results_ar
+fi
 
 # ---- Exam clock: the constant at t=0, then the wiring under a short clock ----
 # Frame 1 proves the clock starts at the configured limit: the full-mock tile is

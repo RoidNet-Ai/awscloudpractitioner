@@ -78,6 +78,46 @@ void main() {
     expect(nearDuplicates(rows), isEmpty);
   });
 
+  test('a kept pair must still be a pair the measure flags', () {
+    // keptAfterReading is the only way a flagged pair is allowed to stay, so a
+    // stale entry is a hole: it would excuse a pair that no longer exists while
+    // looking like a considered decision. Checked against the bank, so an entry
+    // that stops being needed fails here instead of sitting there forever.
+    final rows = readBank();
+    final flagged = nearDuplicates(rows, honourKept: false)
+        .map((p) => pairKey(p.a, p.b))
+        .toSet();
+    for (final entry in keptAfterReading.entries) {
+      expect(flagged, contains(entry.key),
+          reason: 'keptAfterReading excuses ${entry.key}, but the measure no '
+              'longer flags that pair. Delete the entry, or the list stops '
+              'meaning what it says.');
+    }
+  });
+
+  test('an exception covers its own pair and not the shape around it', () {
+    // The kept entry names two ids. The same shape arriving under two new ids has
+    // to fail, or the exception would be a hole the size of a question pattern.
+    final rows = <QuestionRow>[
+      QuestionRow('aw-v-030', 'What is the AWS Well-Architected Framework?',
+          'Six pillars of design best practice: operational excellence, security, '
+              'reliability, performance efficiency, cost optimization, sustainability'),
+      QuestionRow('aw-c-0168',
+          'How many pillars does the AWS Well-Architected Framework have?', 'Six'),
+      QuestionRow('new-1', 'What is the AWS Well-Architected Framework?',
+          'Six pillars of design best practice: operational excellence, security, '
+              'reliability, performance efficiency, cost optimization, sustainability'),
+      QuestionRow('new-2',
+          'How many pillars does the AWS Well-Architected Framework have?', 'Six'),
+    ];
+    final pairs = nearDuplicates(rows);
+    final keys = pairs.map((p) => pairKey(p.a, p.b)).toSet();
+    expect(keys, isNot(contains('aw-c-0168|aw-v-030')),
+        reason: 'the pair a person read and kept is excused');
+    expect(keys, contains('new-1|new-2'),
+        reason: 'the same shape under new ids is still a flagged pair');
+  });
+
   test('no two questions in the bank are near-duplicates', () {
     final rows = readBank();
     expect(rows.length, greaterThan(1000),
