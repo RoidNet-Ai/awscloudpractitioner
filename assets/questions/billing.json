@@ -3340,6 +3340,51 @@
    "source": "Amazon S3 User Guide: S3 Storage Lens; CLF-C02 Domain 4",
    "sh": "ok",
    "dom": "billing"
+  },
+  {
+   "id": "aw-b-238",
+   "q": "A reseller must show each of its own customers a cost report that reflects the rates it charges them, not the rates AWS charges the reseller. Which feature does that?",
+   "choices": [
+    "Billing Conformance in AWS Billing Conductor",
+    "Cost allocation tags",
+    "AWS Cost Explorer saved reports",
+    "Consolidated billing"
+   ],
+   "answer": 0,
+   "explanation": "Billing Conductor's billing groups apply the reseller's own pricing rules and credits, so the pro forma report matches what the reseller invoices rather than AWS's charge to them.",
+   "source": "AWS Billing Conductor User Guide: Billing groups and pricing rules; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-239",
+   "q": "A platform team needs to see the cost of each containerised workload that shares a cluster, split by the CPU and memory it actually reserved. Which capability provides that?",
+   "choices": [
+    "Split cost allocation data for Amazon ECS and Amazon EKS",
+    "Cost allocation tags on the cluster",
+    "AWS Compute Optimizer",
+    "A Savings Plan purchase"
+   ],
+   "answer": 0,
+   "explanation": "Split cost allocation data divides the cluster's shared EC2 cost across the tasks and pods by their resource requests, so each workload's share of the bill is visible. Tags on the cluster only attribute cost to the cluster.",
+   "source": "AWS Cost Management User Guide: Split cost allocation data; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-240",
+   "q": "A finance team wants its cost and usage data in S3 with nested columns it can query directly, refreshed automatically. Which format does that?",
+   "choices": [
+    "The AWS Cost and Usage Report in CUR 2.0 format",
+    "A Cost Explorer CSV export",
+    "An AWS Budgets report",
+    "The Billing and Cost Management home page"
+   ],
+   "answer": 0,
+   "explanation": "CUR 2.0 writes the report as Parquet with nested structures such as resource tags as a map, so Athena or Redshift can query it without flattening hundreds of tag columns first.",
+   "source": "AWS Data Exports User Guide: Cost and Usage Report 2.0; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
   }
  ]
 }

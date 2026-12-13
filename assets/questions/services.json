@@ -5169,6 +5169,141 @@
    "source": "AWS Backup Developer Guide: Backup plans and resource assignments; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-373",
+   "q": "Microservices must find each other by name as instances come and go, with health checks and no load balancer in front. Which service provides that registry?",
+   "choices": [
+    "AWS Cloud Map",
+    "Amazon Route 53 public hosted zones",
+    "AWS App Mesh",
+    "Amazon ECS service discovery through an ALB"
+   ],
+   "answer": 0,
+   "explanation": "Cloud Map is a service registry: instances register themselves with health checks and callers resolve a name to healthy endpoints, which is what dynamic service discovery needs.",
+   "source": "AWS Cloud Map Developer Guide: What is AWS Cloud Map; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-374",
+   "q": "A service mesh must give every service mutual TLS and per-route traffic shifting without changing application code. Which service does that?",
+   "choices": [
+    "AWS App Mesh",
+    "AWS Cloud Map",
+    "An Application Load Balancer with two target groups",
+    "Amazon API Gateway with canary releases"
+   ],
+   "answer": 0,
+   "explanation": "App Mesh injects a proxy alongside each service and enforces mTLS, retries and traffic routing in the mesh, so the application keeps making plain calls.",
+   "source": "AWS App Mesh User Guide: What is AWS App Mesh; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-375",
+   "q": "A small team wants an HTTPS endpoint for a single Lambda function without API Gateway in front of it. Which feature does that?",
+   "choices": [
+    "A Lambda function URL",
+    "A Lambda layer",
+    "An Application Load Balancer target",
+    "An API Gateway HTTP API"
+   ],
+   "answer": 0,
+   "explanation": "A function URL gives the function its own HTTPS endpoint with an auth type you choose, which is enough for a webhook or a small internal call and avoids an API Gateway stage.",
+   "source": "AWS Lambda Developer Guide: Lambda function URLs; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-376",
+   "q": "Several consumers each need to read the same Kinesis stream with their own throughput and no contention on the shared shard limit. Which feature provides that?",
+   "choices": [
+    "Enhanced fan-out with a registered consumer per application",
+    "A larger shard count",
+    "Kinesis Data Firehose delivery streams",
+    "Long polling on the stream"
+   ],
+   "answer": 0,
+   "explanation": "Enhanced fan-out gives each registered consumer its own 2 MiB/s read throughput per shard over a push connection, so consumers do not compete for the 2 MiB/s shared read limit of a shard.",
+   "source": "Amazon Kinesis Data Streams Developer Guide: Enhanced fan-out consumers; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-377",
+   "q": "A custom application must publish its own metrics to CloudWatch without writing a JSON log line and a metric filter for each one. Which approach is designed for that?",
+   "choices": [
+    "The CloudWatch embedded metric format in a log event",
+    "A CloudWatch Logs subscription filter",
+    "A CloudWatch dashboard widget",
+    "An EventBridge rule on the log group"
+   ],
+   "answer": 0,
+   "explanation": "Embedded metric format lets the application write structured log events that CloudWatch extracts metrics from, so a Lambda function can emit metrics without extra API calls and without a filter per metric.",
+   "source": "Amazon CloudWatch User Guide: Embedding metrics within logs; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-378",
+   "q": "EC2 instances must send memory and disk-usage metrics, which the hypervisor cannot see, to CloudWatch. What has to be installed?",
+   "choices": [
+    "The CloudWatch agent on each instance",
+    "The CloudWatch Logs subscription",
+    "An AWS Systems Manager patch baseline",
+    "The X-Ray daemon"
+   ],
+   "answer": 0,
+   "explanation": "Metrics visible to the hypervisor arrive automatically; memory, disk usage and swap come from inside the guest and need the CloudWatch agent, which can also collect logs.",
+   "source": "Amazon CloudWatch User Guide: Collecting metrics and logs from Amazon EC2 instances with the CloudWatch agent; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-379",
+   "q": "An event bus must be able to replay events from last week to a new consumer that was deployed late. Which EventBridge feature stores them?",
+   "choices": [
+    "An event archive with replay",
+    "A dead-letter queue",
+    "A scheduled rule",
+    "An API destination"
+   ],
+   "answer": 0,
+   "explanation": "EventBridge archives keep events on the bus for a retention period you set, and replay sends a chosen time range to the bus or to a target, which is how a late consumer catches up.",
+   "source": "Amazon EventBridge User Guide: Archiving and replaying events; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-380",
+   "q": "A search workload must scale capacity without clusters to manage and be billed for the compute it uses. Which option is that?",
+   "choices": [
+    "Amazon OpenSearch Serverless",
+    "Amazon OpenSearch Service with dedicated master nodes",
+    "Amazon Athena over a data lake",
+    "Amazon ElastiCache for Redis"
+   ],
+   "answer": 0,
+   "explanation": "OpenSearch Serverless removes cluster sizing and scales search and indexing capacity with the workload, charging for the resources used.",
+   "source": "Amazon OpenSearch Service Developer Guide: Amazon OpenSearch Serverless; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-381",
+   "q": "Two companies want to analyse their overlapping customer lists together without either seeing the other's raw records. Which service is built for that?",
+   "choices": [
+    "AWS Clean Rooms",
+    "AWS Data Exchange",
+    "Amazon Macie",
+    "AWS Lake Formation"
+   ],
+   "answer": 0,
+   "explanation": "Clean Rooms lets collaborators run queries over their combined data inside a protected environment with configured analysis rules, so neither party receives the other's raw rows.",
+   "source": "AWS Clean Rooms User Guide: What is AWS Clean Rooms; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }
