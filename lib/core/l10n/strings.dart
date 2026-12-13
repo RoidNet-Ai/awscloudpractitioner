@@ -51,6 +51,11 @@ class Strings {
       'homeTodayPlan': 'Today\'s plan',
       'homeTodayPlanBody': 'Answer {n} questions, starting with your weakest area.',
       'homeTodayStart': 'Start today\'s plan',
+      // Unused since 2026-12-13: the home page dropped the two quick actions that
+      // pointed at the exam simulator and the missed questions list, because both
+      // are bottom-navigation destinations on the same screen. Kept so the three
+      // locale tables stay aligned; remove all three keys together if a later
+      // pass is sure nothing wants them.
       'homeMore': 'More practice',
       'homeReadiness': 'Readiness',
       'homeOfBank': '{done} of {total} questions answered',
