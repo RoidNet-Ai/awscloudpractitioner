@@ -3985,6 +3985,36 @@
    "source": "Amazon Verified Permissions User Guide: What is Amazon Verified Permissions; CLF-C02 Domain 2",
    "sh": "ok",
    "dom": "security"
+  },
+  {
+   "id": "aw-s-288",
+   "q": "A company wants AWS to surface the findings that matter most to its own workloads, ranked and explained, rather than the full public check list. Which support feature does that?",
+   "choices": [
+    "Trusted Advisor Priority",
+    "The Trusted Advisor public checks page",
+    "AWS Health Dashboard",
+    "AWS Config conformance packs"
+   ],
+   "answer": 0,
+   "explanation": "Trusted Advisor Priority, available with Business, Enterprise On-Ramp and Enterprise support, gives a prioritised, curated list of recommendations from AWS for the account's own architecture.",
+   "source": "AWS Support User Guide: Trusted Advisor Priority; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-289",
+   "q": "An operational event should trigger a defined sequence of remediation steps automatically, with the steps versioned and auditable. Which capability does that?",
+   "choices": [
+    "AWS Support automation workflows (runbooks) triggered by AWS Health events",
+    "A CloudWatch dashboard",
+    "An SNS topic subscribed by email",
+    "AWS Trusted Advisor checks"
+   ],
+   "answer": 0,
+   "explanation": "Support automation workflows attach a runbook to an AWS Health event, so the remediation runs when the event occurs and the runbook is versioned in the account.",
+   "source": "AWS Support User Guide: Support automation workflows; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
   }
  ]
 }

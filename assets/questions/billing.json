@@ -3445,6 +3445,51 @@
    "source": "AWS Billing User Guide: Billing transfer for AWS partners; CLF-C02 Domain 4",
    "sh": "ok",
    "dom": "billing"
+  },
+  {
+   "id": "aw-b-245",
+   "q": "A procurement team must let its staff buy only from an approved set of Marketplace products at approved prices. Which feature does that?",
+   "choices": [
+    "AWS Private Marketplace",
+    "A Savings Plan",
+    "AWS Budgets actions",
+    "Consolidated billing"
+   ],
+   "answer": 0,
+   "explanation": "Private Marketplace presents a curated catalogue of approved products and prices to the organisation's accounts, so purchases outside it are blocked.",
+   "source": "AWS Marketplace Buyer Guide: Private Marketplace; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-246",
+   "q": "A finance team wants to be told about an unusual cost increase in a specific service within days, not at the end of the month. Which tool does that?",
+   "choices": [
+    "Cost Anomaly Detection with a subscription to alerts",
+    "A monthly budget with a fixed threshold",
+    "The Cost Explorer forecast",
+    "A CUR query"
+   ],
+   "answer": 0,
+   "explanation": "Cost Anomaly Detection learns each cost monitor's normal pattern and alerts when spend departs from it, with a subscription that names who is notified. A fixed budget threshold cannot tell normal growth from an anomaly.",
+   "source": "AWS Cost Management User Guide: Detecting unusual spend with AWS Cost Anomaly Detection; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-247",
+   "q": "Before committing to a one-year Reserved Instance, a team wants to see how much of its existing commitment it is actually using. Which report answers that?",
+   "choices": [
+    "The Reserved Instance utilisation and coverage reports in Cost Explorer",
+    "The billing home page's month-to-date spend",
+    "A Cost Anomaly Detection alert",
+    "The AWS Pricing Calculator estimate"
+   ],
+   "answer": 0,
+   "explanation": "Utilisation shows how much of the commitment is being consumed and coverage shows what share of eligible usage it covers, which together tell you whether another commitment would be used or wasted.",
+   "source": "AWS Cost Management User Guide: Reserved Instance reports; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
   }
  ]
 }

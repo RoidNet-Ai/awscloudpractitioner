@@ -5769,6 +5769,111 @@
    "source": "AWS Private 5G User Guide: What is AWS Private 5G; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-413",
+   "q": "A company must keep its own registered IPv4 range and use it in AWS without NAT. Which feature does that?",
+   "choices": [
+    "Bring Your Own IP (BYOIP)",
+    "An Elastic IP address",
+    "A public NAT gateway",
+    "AWS Global Accelerator"
+   ],
+   "answer": 0,
+   "explanation": "BYOIP advertises an address range the company already owns from its AWS resources, so addresses stay the same across migrations and reputation carries over. An Elastic IP is an AWS-provided address.",
+   "source": "Amazon Virtual Private Cloud User Guide: Bring your own IP addresses; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-414",
+   "q": "An SD-WAN appliance must connect to a Transit Gateway over BGP, but the appliance cannot run a full IPsec tunnel. Which attachment does that?",
+   "choices": [
+    "A Transit Gateway Connect attachment over GRE",
+    "A site-to-site VPN attachment",
+    "A VPC peering connection",
+    "A Direct Connect gateway"
+   ],
+   "answer": 0,
+   "explanation": "Transit Gateway Connect carries BGP over a GRE tunnel to a third-party appliance, which suits SD-WAN devices that speak BGP but not IPsec.",
+   "source": "Amazon Virtual Private Cloud User Guide: Transit Gateway Connect attachments; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-415",
+   "q": "A team must roll out a configuration change to its applications gradually, with validation and automatic rollback if it fails. Which service does that?",
+   "choices": [
+    "AWS AppConfig",
+    "AWS Config rules",
+    "A CloudFormation stack update",
+    "Systems Manager Parameter Store"
+   ],
+   "answer": 0,
+   "explanation": "AppConfig deploys configuration with validators and a rollback on a failed validation, and can roll out gradually to a percentage of callers. Config rules evaluate resources; they do not deliver configuration.",
+   "source": "AWS AppConfig User Guide: What is AWS AppConfig; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-416",
+   "q": "A compliance check is specific to the company's own process and cannot be written as a managed rule. Which AWS Config option does that?",
+   "choices": [
+    "A custom rule backed by a Lambda function",
+    "A conformance pack",
+    "An AWS Config aggregator",
+    "A managed rule with a tag filter"
+   ],
+   "answer": 0,
+   "explanation": "A custom rule invokes a Lambda function you own, which evaluates the resource and returns compliance, so the check can express anything the function can.",
+   "source": "AWS Config Developer Guide: Developing custom rules; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-417",
+   "q": "Operators need one place to track the investigation and remediation of an operational issue, with the related resources attached. Which construct is that?",
+   "choices": [
+    "An OpsItem in OpsCenter",
+    "A CloudWatch alarm",
+    "An AWS Health event",
+    "A Service Catalog product"
+   ],
+   "answer": 0,
+   "explanation": "An OpsItem is the unit of operational work in OpsCenter: it holds the status, the related resources and the runbook, and it can be created from an alarm or an event.",
+   "source": "AWS Systems Manager User Guide: OpsCenter; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-418",
+   "q": "A team must see which resources make up one application across services and accounts, so changes can be traced together. Which service records that grouping?",
+   "choices": [
+    "AWS Service Catalog AppRegistry",
+    "AWS Resource Groups with a tag query",
+    "AWS Config aggregator",
+    "AWS Organizations"
+   ],
+   "answer": 0,
+   "explanation": "AppRegistry defines an application and associates its resources across services and accounts, which is what gives a single view of the application's resources and their changes.",
+   "source": "AWS Service Catalog AppRegistry Administrator Guide: What is AppRegistry; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-419",
+   "q": "A company needs to know in advance about an AWS-side maintenance event that will affect its instances, and separately about an issue only in its own account. Which service reports both?",
+   "choices": [
+    "AWS Health, through scheduled change and account-specific events",
+    "The AWS Service Health Dashboard for all Regions",
+    "Amazon CloudWatch alarms",
+    "AWS Trusted Advisor"
+   ],
+   "answer": 0,
+   "explanation": "AWS Health is account-aware: it reports events that affect the specific account, including scheduled changes and issues, while the public Service Health Dashboard only shows broad, Region-level status.",
+   "source": "AWS Health User Guide: AWS Health events; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }
