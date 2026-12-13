@@ -464,20 +464,6 @@
    "sh": "ok"
   },
   {
-   "id": "aw-c-034",
-   "q": "Which Well-Architected pillar focuses on recovering from failure and meeting demand?",
-   "choices": [
-    "Sustainability",
-    "Reliability",
-    "Performance efficiency",
-    "Cost optimization"
-   ],
-   "answer": 1,
-   "explanation": "Reliability covers recovery, resiliency and scaling to demand; sustainability is a separate sixth pillar.",
-   "source": "AWS Well-Architected Framework; CLF-C02 guide",
-   "sh": "ok"
-  },
-  {
    "id": "aw-c-035",
    "q": "What does 'elasticity' mean in cloud computing?",
    "choices": [
@@ -503,20 +489,6 @@
    "answer": 3,
    "explanation": "Cloud replaces upfront capex and capacity guesses with pay-as-you-go opex; compliance remains a customer responsibility.",
    "source": "AWS cloud economics documentation; CLF-C02 guide",
-   "sh": "ok"
-  },
-  {
-   "id": "aw-c-037",
-   "q": "What is an Availability Zone?",
-   "choices": [
-    "One or more discrete data centers with independent power/networking within a Region",
-    "A CDN cache",
-    "A caching site at the network edge that serves CloudFront content close to end users",
-    "A DNS record"
-   ],
-   "answer": 0,
-   "explanation": "AZs are physically separated facilities with independent utilities, connected by low-latency links inside a Region.",
-   "source": "AWS global infrastructure documentation; CLF-C02 guide",
    "sh": "ok"
   },
   {
@@ -977,19 +949,6 @@
    ],
    "answer": 2,
    "explanation": "Elasticity means capacity follows demand in both directions automatically; it is distinct from simple scalability.",
-   "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
-  },
-  {
-   "id": "aw-c-072",
-   "q": "What is an AWS Availability Zone?",
-   "choices": [
-    "A content caching location that serves static files to end users with the lowest possible latency",
-    "A single rack of servers inside a data center that is isolated for maintenance purposes only",
-    "A geographic area that contains exactly one data center operated jointly with a local telecom partner",
-    "One or more discrete data centers with independent power, cooling and networking within a region"
-   ],
-   "answer": 3,
-   "explanation": "AZs are physically separated, fault-isolated groups of data centers within a region, linked by low-latency networks.",
    "source": "AWS Cloud Concepts / Well-Architected whitepapers; CLF-C02 domain 1"
   },
   {

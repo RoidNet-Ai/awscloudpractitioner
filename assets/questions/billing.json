@@ -1842,21 +1842,6 @@
    "sh": "ok"
   },
   {
-   "id": "aw-b-0137",
-   "q": "Which tool estimates the monthly cost of a planned architecture before deployment?",
-   "choices": [
-    "AWS Cost Explorer",
-    "AWS Budgets",
-    "AWS Trusted Advisor",
-    "AWS Pricing Calculator"
-   ],
-   "answer": 3,
-   "explanation": "The Pricing Calculator builds an estimate from service inputs, which supports comparing designs before spending anything.",
-   "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.2)",
-   "sh": "ok",
-   "dom": "billing"
-  },
-  {
    "id": "aw-b-0138",
    "q": "Which tool shows historical spend and forecasts future cost?",
    "choices": [

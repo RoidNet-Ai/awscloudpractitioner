@@ -114,20 +114,6 @@
    "sh": "ok"
   },
   {
-   "id": "aw-v-009",
-   "q": "Which service decouples components with message queues?",
-   "choices": [
-    "Amazon SQS",
-    "SNS",
-    "Kinesis",
-    "EventBridge only"
-   ],
-   "answer": 0,
-   "explanation": "SQS is managed message queuing (standard and FIFO); SNS is pub/sub notifications; EventBridge is an event bus.",
-   "source": "AWS SQS documentation",
-   "sh": "ok"
-  },
-  {
    "id": "aw-v-010",
    "q": "What is Amazon SNS?",
    "choices": [
@@ -688,20 +674,6 @@
    "sh": "ok"
   },
   {
-   "id": "aw-v-050",
-   "q": "What does AWS CloudFormation provide?",
-   "choices": [
-    "A CI/CD pipeline service building and deploying application code automatically on commits",
-    "Infrastructure as code: declarative templates that provision stacks of resources",
-    "Container orchestration",
-    "Source code hosting"
-   ],
-   "answer": 1,
-   "explanation": "CloudFormation models infrastructure in JSON/YAML templates and provisions it repeatably.",
-   "source": "AWS CloudFormation documentation; CLF-C02 guide",
-   "sh": "ok"
-  },
-  {
    "id": "aw-v-051",
    "q": "Which service provides managed Kubernetes on AWS?",
    "choices": [
@@ -1255,19 +1227,6 @@
    ],
    "answer": 3,
    "explanation": "RDS is the managed relational service; DynamoDB is NoSQL, ElastiCache is caching, Redshift is warehousing.",
-   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
-  },
-  {
-   "id": "aw-v-095",
-   "q": "Which service provides a fully managed NoSQL key-value database?",
-   "choices": [
-    "Amazon DynamoDB",
-    "Amazon Aurora",
-    "Amazon DocumentDB",
-    "Amazon Neptune"
-   ],
-   "answer": 0,
-   "explanation": "DynamoDB is the serverless key-value and document NoSQL database.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
   {
@@ -3062,21 +3021,6 @@
    ],
    "answer": 2,
    "explanation": "Transcribe produces transcripts from audio, with options for timestamps and custom vocabularies.",
-   "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
-   "sh": "ok",
-   "dom": "services"
-  },
-  {
-   "id": "aw-v-0228",
-   "q": "Which service converts text to lifelike speech?",
-   "choices": [
-    "Amazon Transcribe",
-    "Amazon Lex",
-    "Amazon Comprehend",
-    "Amazon Polly"
-   ],
-   "answer": 3,
-   "explanation": "Polly synthesises speech in multiple voices and languages for applications and accessibility.",
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
    "sh": "ok",
    "dom": "services"

@@ -131,14 +131,14 @@ def save(base, name):
     base.convert("RGB").save(p, "PNG"); print("wrote", p)
 
 T = {'en': {'h': [('Pass your', 'CLF-C02 exam'), ('Every answer', 'explained'), ('Practice like', 'exam day'), ('Track your', 'readiness'), ('Real sources.', 'Real prep.')],
-        'c1': [('1,107', 'original questions'), ('Four domains', 'and all endorsements')],
+        'c1': [('1,092', 'original questions'), ('Four domains', 'and all endorsements')],
         'c2': [('CLF-C02', 'official source shown')],
         'c3': [('700/1000', 'the real pass mark')],
         'c4': [('73%', 'accuracy'), ('51/65', 'full mock passed')],
-        't5': [('1,107', 'original practice questions'), ('AWS exam guide', 'a source for every answer'), ('Works offline', 'no account needed'), ('Four domains', 'plus all endorsements')],
+        't5': [('1,092', 'original practice questions'), ('AWS exam guide', 'a source for every answer'), ('Works offline', 'no account needed'), ('Four domains', 'plus all endorsements')],
         'note': 'Original practice questions. Not official exam questions.',
         'fg1': 'Pass your AWS Cloud Practitioner exam',
-        'fg2': '1,107 original questions'},
+        'fg2': '1,092 original questions'},
  'ar': {'h': [('اجتز اختبار', 'CLF-C02 بثقة'), ('كل إجابة', 'مع شرحها'), ('تدرّب كأنه', 'يوم الامتحان'), ('تابع', 'جاهزيتك'), ('مصادر حقيقية.', 'تحضير حقيقي.')],
         'c1': [('١٬١٠٧', 'سؤال تدريب أصلي'), ('المجالات الأربعة', 'الفئتان وكل الاختصاصات')],
         'c2': [('CLF-C02', 'المصدر الرسمي لكل إجابة')],
@@ -149,14 +149,14 @@ T = {'en': {'h': [('Pass your', 'CLF-C02 exam'), ('Every answer', 'explained'), 
         'fg1': 'اجتز اختبار AWS Cloud Practitioner',
         'fg2': '١٬١٠٧ سؤال تدريب أصلي'},
  'es': {'h': [('Pasa tu', 'examen CLF-C02'), ('Cada respuesta', 'explicada'), ('Practica como', 'el día del examen'), ('Sigue tu', 'preparación'), ('Fuentes reales.', 'Preparación real.')],
-        'c1': [('1,107', 'preguntas originales'), ('Cuatro dominios', 'todos cubiertos')],
+        'c1': [('1,092', 'preguntas originales'), ('Cuatro dominios', 'todos cubiertos')],
         'c2': [('CLF-C02', 'guía del examen')],
         'c3': [('700/1000', 'la nota real de aprobado')],
         'c4': [('73%', 'de acierto'), ('51/65', 'simulacro aprobado')],
-        't5': [('1,107', 'preguntas originales'), ('CLF-C02', 'una fuente por respuesta'), ('Sin conexión', 'sin cuenta')],
+        't5': [('1,092', 'preguntas originales'), ('CLF-C02', 'una fuente por respuesta'), ('Sin conexión', 'sin cuenta')],
         'note': 'Preguntas originales. No son preguntas oficiales. Las preguntas están en inglés.',
         'fg1': 'Pasa tu examen AWS Cloud Practitioner',
-        'fg2': '1,107 preguntas originales'}}
+        'fg2': '1,092 preguntas originales'}}
 
 def frames(lang):
     t = T[lang]; sfx = lang

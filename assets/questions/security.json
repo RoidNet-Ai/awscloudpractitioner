@@ -128,20 +128,6 @@
    "sh": "ok"
   },
   {
-   "id": "aw-s-010",
-   "q": "Which service records API calls made in your account for auditing?",
-   "choices": [
-    "CloudWatch",
-    "AWS CloudTrail",
-    "AWS Config",
-    "AWS Config Timeline"
-   ],
-   "answer": 1,
-   "explanation": "CloudTrail logs who called which API, when and from where - the core audit trail. Config tracks resource configuration history; Flow Logs capture network metadata.",
-   "source": "AWS CloudTrail documentation",
-   "sh": "ok"
-  },
-  {
    "id": "aw-s-011",
    "q": "What does AWS Config do?",
    "choices": [
@@ -884,19 +870,6 @@
    "source": "AWS Security documentation; CLF-C02 domain 2"
   },
   {
-   "id": "aw-s-065",
-   "q": "Which IAM policy element defines whether the statement allows or denies access?",
-   "choices": [
-    "Effect",
-    "Condition",
-    "Action",
-    "Resource"
-   ],
-   "answer": 0,
-   "explanation": "Effect is Allow or Deny; Action names the API calls, Resource the targets, Condition optional constraints.",
-   "source": "AWS Security documentation; CLF-C02 domain 2"
-  },
-  {
    "id": "aw-s-066",
    "q": "A company must prove to auditors that its AWS environment meets standards like PCI DSS and ISO 27001. Where should it look?",
    "choices": [
@@ -998,19 +971,6 @@
    ],
    "answer": 0,
    "explanation": "KMS manages encryption keys; Secrets Manager stores secrets and Certificate Manager issues certificates.",
-   "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
-  },
-  {
-   "id": "aw-s-074",
-   "q": "Which service records API calls made in an AWS account for auditing?",
-   "choices": [
-    "AWS Trusted Advisor",
-    "AWS CloudTrail",
-    "Amazon CloudWatch",
-    "AWS Config"
-   ],
-   "answer": 1,
-   "explanation": "CloudTrail logs account API activity; CloudWatch monitors metrics, Config tracks resource state.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers"
   },
   {
@@ -1987,21 +1947,6 @@
    "sh": "ok"
   },
   {
-   "id": "aw-s-0148",
-   "q": "Under the shared responsibility model, who patches the guest operating system of an EC2 instance?",
-   "choices": [
-    "Neither party",
-    "The customer",
-    "AWS",
-    "Both equally"
-   ],
-   "answer": 1,
-   "explanation": "For IaaS the customer manages the guest OS and above. AWS manages the virtualisation layer, hardware and facilities.",
-   "source": "CLF-C02 domain 2: Security and Compliance (task 2.1)",
-   "sh": "ok",
-   "dom": "security"
-  },
-  {
    "id": "aw-s-0149",
    "q": "Under the shared responsibility model, who patches the underlying database engine of Amazon RDS?",
    "choices": [
@@ -2087,21 +2032,6 @@
    ],
    "answer": 3,
    "explanation": "Inspector scans workloads for CVEs and exposure findings, which feeds patching priorities.",
-   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
-   "sh": "ok",
-   "dom": "security"
-  },
-  {
-   "id": "aw-s-0155",
-   "q": "Which service discovers and protects sensitive data such as personal information in S3?",
-   "choices": [
-    "Amazon Macie",
-    "Amazon Inspector",
-    "AWS WAF",
-    "AWS KMS"
-   ],
-   "answer": 0,
-   "explanation": "Macie uses pattern and machine learning detection to find sensitive data and reports exposure risk.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
    "sh": "ok",
    "dom": "security"
@@ -3337,21 +3267,6 @@
    "dom": "security"
   },
   {
-   "id": "aw-s-0238",
-   "q": "Which practice secures instance metadata against SSRF?",
-   "choices": [
-    "Allow IMDSv1",
-    "Open metadata to all",
-    "Use HTTP only",
-    "Require IMDSv2"
-   ],
-   "answer": 3,
-   "explanation": "IMDSv2 requires a session token, which a simple forged GET cannot obtain.",
-   "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
-   "sh": "ok",
-   "dom": "security"
-  },
-  {
    "id": "aw-s-0239",
    "q": "Which practice limits a compromised container's reach?",
    "choices": [
@@ -3498,21 +3413,6 @@
    "answer": 1,
    "explanation": "A narrowly scoped integration role limits what an attacker can do through the integration.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
-   "sh": "ok",
-   "dom": "security"
-  },
-  {
-   "id": "aw-s-0249",
-   "q": "Which statement about penetration testing on AWS is correct?",
-   "choices": [
-    "Testing is banned",
-    "Only partners may test",
-    "Some services permit testing without approval",
-    "All testing needs approval"
-   ],
-   "answer": 2,
-   "explanation": "AWS publishes permitted services and prohibited activities, so testing your own resources is allowed within those limits.",
-   "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
    "sh": "ok",
    "dom": "security"
   },
