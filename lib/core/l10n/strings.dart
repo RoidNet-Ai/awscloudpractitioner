@@ -96,6 +96,8 @@ class Strings {
       'smartDiagnosticSub': '30 mixed questions, timed, no feedback until the end',
       'smartEmpty': 'Nothing here yet. Answer some questions first.',
       'homePassChance': 'Your practice accuracy',
+      // Unused: no widget reads this key today. Kept rather than deleted, and
+      // marked here so the next reader does not treat it as live copy.
       'homePassChanceNeed': 'Answer 20 questions to see your practice accuracy',
       'homePassChanceNote': 'Your own accuracy from your practice, scaled by how much of the bank you covered. It does not predict any real exam result.',
       'practiceStart': 'Start practice',
@@ -219,8 +221,12 @@ class Strings {
       'translatedNote': 'The app and the explanations are translated. Questions and answer choices stay in English, like the real test.',
       'dateTitle': 'When is your test?',
       'dateSub': 'We use this to set your study pace.',
+      // Unused: no widget reads this key today. Kept rather than deleted, and
+      // marked here so the next reader does not treat it as live copy.
       'date_soon': 'Within 2 weeks',
       'date_month': 'Within a month',
+      // Unused: no widget reads this key today. Kept rather than deleted, and
+      // marked here so the next reader does not treat it as live copy.
       'date_later': 'In 1 to 3 months',
       'date_none': 'No date yet',
       'goalTitle': 'Pick a daily goal',
