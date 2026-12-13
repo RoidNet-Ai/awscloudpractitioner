@@ -392,9 +392,10 @@ class _ExplanationCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Text(context.tr('explanation'),
-                style: Theme.of(context).textTheme.labelLarge),
-            const SizedBox(height: 4),
+            // No "Explanation" heading. The card already says Correct or Incorrect
+            // one line above, so the heading named the thing the reader had already
+            // worked out, and it sat between them and the sentence they came for.
+            // Judged as a person answering forty questions at eleven at night.
             ExplanationText(question),
             const SizedBox(height: 10),
             // A bordered row rather than a Chip: a Chip truncates its label, and
