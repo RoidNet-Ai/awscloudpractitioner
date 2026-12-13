@@ -232,12 +232,6 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       ),
                     ],
                   ),
-                  if (Localizations.localeOf(context).languageCode != 'en')
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Text(context.tr('questionsEnglishNote'),
-                          style: Theme.of(context).textTheme.bodySmall),
-                    ),
                   const SizedBox(height: 16),
                   for (var i = 0; i < q.choices.length; i++)
                     _ChoiceTile(
