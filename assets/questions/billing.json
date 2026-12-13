@@ -3400,6 +3400,51 @@
    "source": "AWS Marketplace Buyer Guide: Private offers; CLF-C02 Domain 4",
    "sh": "ok",
    "dom": "billing"
+  },
+  {
+   "id": "aw-b-242",
+   "q": "A company wants one place that recommends the specific cost-saving actions across its accounts, already ranked and deduplicated. Which tool does that?",
+   "choices": [
+    "AWS Cost Optimization Hub",
+    "AWS Cost Explorer",
+    "AWS Trusted Advisor",
+    "AWS Budgets"
+   ],
+   "answer": 0,
+   "explanation": "Cost Optimization Hub collects the recommendations from the various cost tools into one ranked list with estimated savings and effort, across accounts and Regions. Cost Explorer reports what was spent.",
+   "source": "AWS Cost Management User Guide: Cost Optimization Hub; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-243",
+   "q": "A company's cost report mixes shared platform charges with product teams, and tagging alone cannot express the split. Which feature lets it define its own grouping rules?",
+   "choices": [
+    "Cost categories",
+    "Cost allocation tags",
+    "A CUR query in Athena",
+    "Budget actions"
+   ],
+   "answer": 0,
+   "explanation": "Cost categories define rules that map accounts, tags, services or charge types into the grouping the business uses, and the rules can be inherited and applied consistently in reports.",
+   "source": "AWS Cost Management User Guide: Managing costs with cost categories; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-244",
+   "q": "An AWS partner must take over the billing for a customer's account, paying AWS for the customer's usage and invoicing the customer itself. Which capability does that?",
+   "choices": [
+    "Billing transfer",
+    "Consolidated billing inside the partner's organization",
+    "A Marketplace private offer",
+    "A Savings Plan shared across accounts"
+   ],
+   "answer": 0,
+   "explanation": "Billing transfer moves the responsibility for paying an account's AWS charges to the partner while the customer keeps ownership of the account, which consolidated billing cannot do because it requires the account to join the organization.",
+   "source": "AWS Billing User Guide: Billing transfer for AWS partners; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
   }
  ]
 }

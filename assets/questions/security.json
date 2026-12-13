@@ -3940,6 +3940,36 @@
    "source": "AWS Systems Manager User Guide: Session Manager; CLF-C02 Domain 2",
    "sh": "ok",
    "dom": "security"
+  },
+  {
+   "id": "aw-s-285",
+   "q": "Code that handles card data must run in an isolated environment with no network access, no persistent storage and no interactive login, on the same instance as the parent application. Which EC2 capability provides that?",
+   "choices": [
+    "AWS Nitro Enclaves",
+    "A Dedicated Host",
+    "AWS Fargate",
+    "An EC2 instance store volume"
+   ],
+   "answer": 0,
+   "explanation": "A Nitro Enclave is an isolated virtual machine carved out of the instance with no network, no persistent storage and no interactive access, and the parent communicates with it only through a local channel.",
+   "source": "AWS Nitro Enclaves User Guide: What is AWS Nitro Enclaves; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-286",
+   "q": "A security team must send copies of production traffic to its own inspection appliances without touching the instances. Which capability does that?",
+   "choices": [
+    "VPC Traffic Mirroring",
+    "VPC flow logs",
+    "AWS Network Firewall in the same subnet",
+    "An Application Load Balancer access log"
+   ],
+   "answer": 0,
+   "explanation": "Traffic Mirroring copies packet data from an elastic network interface to a target such as a Network Load Balancer in front of inspection appliances. Flow logs record metadata about connections, not packet contents.",
+   "source": "Amazon Virtual Private Cloud User Guide: Traffic Mirroring; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
   }
  ]
 }

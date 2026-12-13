@@ -5454,6 +5454,141 @@
    "source": "Amazon Route 53 Developer Guide: Route 53 Profiles; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-392",
+   "q": "Two instances cannot reach each other and the network team needs to know which security group, route table or network ACL is blocking the path. Which tool answers that?",
+   "choices": [
+    "VPC Reachability Analyzer",
+    "VPC flow logs",
+    "AWS Trusted Advisor network checks",
+    "Amazon Inspector"
+   ],
+   "answer": 0,
+   "explanation": "Reachability Analyzer evaluates the configuration along a path between a source and a destination and names the component that blocks it, which is faster than reading flow logs for a connection that never opened.",
+   "source": "Amazon Virtual Private Cloud User Guide: Reachability Analyzer; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-393",
+   "q": "A company with hundreds of VPCs and several data centres wants one view of its global network, including site-to-site links, with change events. Which service does that?",
+   "choices": [
+    "AWS Network Manager with Cloud WAN",
+    "AWS Transit Gateway alone",
+    "A Direct Connect gateway",
+    "VPC peering in each Region"
+   ],
+   "answer": 0,
+   "explanation": "Network Manager gives a global view of networks, links and devices, monitors the site-to-site connections, and reports topology changes. Transit Gateway connects networks but does not provide that view.",
+   "source": "AWS Network Manager User Guide: What is AWS Network Manager; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-394",
+   "q": "A container host operating system must be minimal, immutable and updated as a whole image rather than patched package by package. Which AWS option is built that way?",
+   "choices": [
+    "Bottlerocket",
+    "Amazon Linux 2023",
+    "Ubuntu on EC2",
+    "Windows Server Core"
+   ],
+   "answer": 0,
+   "explanation": "Bottlerocket ships only what a container host needs and is replaced wholesale for updates, with no package manager to drift. General-purpose distributions are patched in place.",
+   "source": "Bottlerocket Documentation: What is Bottlerocket; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-395",
+   "q": "An instance's network stack is misconfigured and SSH no longer answers. Which access path still reaches the instance's console?",
+   "choices": [
+    "The EC2 serial console",
+    "AWS Systems Manager Session Manager",
+    "EC2 Instance Connect",
+    "A bastion host in another subnet"
+   ],
+   "answer": 0,
+   "explanation": "The serial console attaches to the instance's serial port out of band, so it works when the network stack is broken. Session Manager and Instance Connect both need the instance reachable over the network.",
+   "source": "Amazon Elastic Compute Cloud User Guide: EC2 Serial Console; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-396",
+   "q": "An operations team needs an inventory of the software, patches and network configuration on every managed instance, queryable in one place. Which service collects that?",
+   "choices": [
+    "AWS Systems Manager Inventory",
+    "AWS Config resource timeline",
+    "Amazon Inspector findings",
+    "AWS Trusted Advisor"
+   ],
+   "answer": 0,
+   "explanation": "Inventory collects the installed applications, patches, services and network configuration from managed nodes on a schedule and makes them queryable across the fleet.",
+   "source": "AWS Systems Manager User Guide: Systems Manager Inventory; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-397",
+   "q": "A research team needs GPU instances for a training run next month, for a fixed number of days, with a reservation that guarantees the capacity. Which purchase option is built for that?",
+   "choices": [
+    "Capacity Blocks for ML",
+    "Spot Instances with a capacity-optimised strategy",
+    "On-Demand Instances",
+    "A Savings Plan"
+   ],
+   "answer": 0,
+   "explanation": "Capacity Blocks reserve GPU capacity for a defined future window, so the run is not interrupted and the capacity is guaranteed for its duration. Savings Plans discount usage but reserve nothing.",
+   "source": "Amazon Elastic Compute Cloud User Guide: Capacity Blocks for ML; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-398",
+   "q": "A workload's traffic follows a predictable weekly peak, and the team wants capacity ahead of the curve instead of reacting to the load. Which Auto Scaling feature does that?",
+   "choices": [
+    "Predictive scaling",
+    "Step scaling policies",
+    "Target tracking policies",
+    "Scheduled scaling"
+   ],
+   "answer": 0,
+   "explanation": "Predictive scaling forecasts the pattern from history and provisions capacity ahead of it. Step and target tracking react to metrics as they move, and scheduled scaling needs you to state the times.",
+   "source": "Amazon EC2 Auto Scaling User Guide: Predictive scaling; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-399",
+   "q": "An instance must finish the work in flight before it leaves an Auto Scaling group during a scale-in. Which feature gives it that time?",
+   "choices": [
+    "A lifecycle hook",
+    "A longer health check grace period",
+    "Instance scale-in protection with no hook",
+    "A termination protection flag"
+   ],
+   "answer": 0,
+   "explanation": "A lifecycle hook holds the instance in a wait state during scale-in or launch, so a script can drain connections or finish a job before the instance terminates.",
+   "source": "Amazon EC2 Auto Scaling User Guide: Amazon EC2 Auto Scaling lifecycle hooks; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-400",
+   "q": "A fleet mixes On-Demand and Spot capacity, and an instance chosen for Spot needs time to checkpoint before it is reclaimed. How much warning does AWS give?",
+   "choices": [
+    "A two-minute interruption notice delivered to the instance",
+    "Thirty minutes by email",
+    "No warning, the instance is terminated at once",
+    "One hour through the Health Dashboard"
+   ],
+   "answer": 0,
+   "explanation": "The Spot service delivers an interruption notice two minutes before reclaiming the instance, and it appears in the instance metadata, which is the window a checkpoint or drain has to use.",
+   "source": "Amazon Elastic Compute Cloud User Guide: Spot Instance interruptions; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }
