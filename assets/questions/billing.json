@@ -3385,6 +3385,21 @@
    "source": "AWS Data Exports User Guide: Cost and Usage Report 2.0; CLF-C02 Domain 4",
    "sh": "ok",
    "dom": "billing"
+  },
+  {
+   "id": "aw-b-241",
+   "q": "A software vendor offers a customer negotiated pricing that is not on the public Marketplace listing. How is that delivered?",
+   "choices": [
+    "A private offer on AWS Marketplace",
+    "A support plan upgrade",
+    "A Savings Plan purchase",
+    "A consolidated billing family"
+   ],
+   "answer": 0,
+   "explanation": "A private offer carries the negotiated price, terms and payment schedule for one buyer, and the purchase is billed through the buyer's AWS account like any Marketplace subscription.",
+   "source": "AWS Marketplace Buyer Guide: Private offers; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
   }
  ]
 }

@@ -3910,6 +3910,36 @@
    "source": "Amazon Relational Database Service User Guide: Working with Amazon RDS Custom; CLF-C02 Domain 2",
    "sh": "ok",
    "dom": "security"
+  },
+  {
+   "id": "aw-s-283",
+   "q": "Data in one S3 bucket must be shared with hundreds of external identities, each limited to its own prefix, without a bucket policy per partner. Which feature does that?",
+   "choices": [
+    "S3 Access Grants",
+    "S3 bucket ACLs",
+    "S3 Object Lock",
+    "A pre-signed URL per object"
+   ],
+   "answer": 0,
+   "explanation": "Access Grants maps directory identities to S3 prefixes with a grant, so one bucket serves many partners and each is limited to its own location without a growing bucket policy or a URL per object.",
+   "source": "Amazon S3 User Guide: Managing access with S3 Access Grants; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-284",
+   "q": "Administrators must open a shell on private instances with no bastion host and no inbound security group rule. Which service does that?",
+   "choices": [
+    "AWS Systems Manager Session Manager",
+    "AWS Client VPN",
+    "EC2 Instance Connect over a public address",
+    "A network load balancer with SSH"
+   ],
+   "answer": 0,
+   "explanation": "Session Manager reaches the instance through the agent's outbound connection to the service, so no inbound port is opened and no bastion exists. Sessions can be logged and recorded.",
+   "source": "AWS Systems Manager User Guide: Session Manager; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
   }
  ]
 }

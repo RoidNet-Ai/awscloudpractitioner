@@ -3954,6 +3954,21 @@
    "source": "AWS Cloud Development Kit (AWS CDK) Developer Guide: What is the AWS CDK; CLF-C02 Domain 1",
    "sh": "ok",
    "dom": "concepts"
+  },
+  {
+   "id": "aw-c-283",
+   "q": "A new business unit needs its own AWS account, created from the company's approved template with logging and guardrails already in place. Which Control Tower capability does that?",
+   "choices": [
+    "Account Factory",
+    "A CloudFormation StackSet on its own",
+    "AWS Organizations consolidated billing",
+    "A service control policy attached to the root"
+   ],
+   "answer": 0,
+   "explanation": "Account Factory provisions a new account from a template that carries the network, logging and guardrail configuration, so the account starts compliant. A StackSet and an SCP are parts of what it applies, not the provisioning path.",
+   "source": "AWS Control Tower User Guide: Account Factory; CLF-C02 Domain 1",
+   "sh": "ok",
+   "dom": "concepts"
   }
  ]
 }

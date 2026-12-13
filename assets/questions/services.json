@@ -5304,6 +5304,156 @@
    "source": "AWS Clean Rooms User Guide: What is AWS Clean Rooms; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-382",
+   "q": "An application must keep working if the event bus in its primary Region is impaired, by sending events to a healthy Region instead. Which feature provides that?",
+   "choices": [
+    "An EventBridge global endpoint with health-based failover",
+    "An EventBridge archive in the primary Region",
+    "A dead-letter queue on the primary bus",
+    "A second rule on the same bus"
+   ],
+   "answer": 0,
+   "explanation": "A global endpoint gives the application one endpoint name, and EventBridge routes events to the healthy Region's bus when the primary fails its health check. Archives and DLQs keep events, they do not move traffic.",
+   "source": "Amazon EventBridge User Guide: Global endpoints; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-383",
+   "q": "A distribution's origin must not be hit once per edge location for the same object. Which CloudFront feature collapses those requests?",
+   "choices": [
+    "Origin Shield",
+    "A cache policy with a longer TTL",
+    "Field-level encryption",
+    "Signed URLs"
+   ],
+   "answer": 0,
+   "explanation": "Origin Shield adds a regional caching layer in front of the origin, so requests from many edge locations collapse into one request to the origin per object.",
+   "source": "Amazon CloudFront Developer Guide: Using Amazon CloudFront Origin Shield; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-384",
+   "q": "A Lambda function's code can end up invoking itself through the queue it also writes to. What does Lambda do about that by default?",
+   "choices": [
+    "It detects the recursive loop and stops the invocations",
+    "It doubles the concurrency limit",
+    "It disables the function's role",
+    "Nothing, the loop runs until the account limit is hit"
+   ],
+   "answer": 0,
+   "explanation": "Lambda's recursive loop detection stops invocations when it sees a function triggering itself through supported services in a loop, which is what keeps a mistake from consuming the account's concurrency.",
+   "source": "AWS Lambda Developer Guide: Recursive loop detection; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-385",
+   "q": "Before a launch, a team must show which failures its workload can survive and what to fix first. Which service assesses that against its recovery objectives?",
+   "choices": [
+    "AWS Resilience Hub",
+    "AWS Trusted Advisor",
+    "AWS Well-Architected Tool",
+    "AWS Compute Optimizer"
+   ],
+   "answer": 0,
+   "explanation": "Resilience Hub takes the application's components, tests them against the recovery time and recovery point objectives you set, and reports the gaps in order of impact.",
+   "source": "AWS Resilience Hub User Guide: What is AWS Resilience Hub; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-386",
+   "q": "A team wants to prove its failover works by injecting a network latency fault in a controlled experiment. Which service is built for that?",
+   "choices": [
+    "AWS Fault Injection Service",
+    "Amazon CloudWatch Synthetics",
+    "AWS Config remediation",
+    "A chaos runbook in Systems Manager"
+   ],
+   "answer": 0,
+   "explanation": "Fault Injection Service runs controlled experiments that introduce latency, errors or resource stress on a defined target with a stop condition, so the recovery path is tested rather than assumed.",
+   "source": "AWS Fault Injection Service User Guide: What is AWS Fault Injection Service; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-387",
+   "q": "A team needs real user monitoring from the browser, with page load times and JavaScript errors tied to real sessions. Which service collects that?",
+   "choices": [
+    "CloudWatch RUM",
+    "CloudWatch Synthetics canaries",
+    "AWS X-Ray traces",
+    "CloudWatch Logs Insights"
+   ],
+   "answer": 0,
+   "explanation": "RUM runs a small script in the browser and reports real user session performance and errors to CloudWatch. Synthetics runs scripted journeys, and X-Ray traces the server-side request path.",
+   "source": "Amazon CloudWatch User Guide: CloudWatch RUM; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-388",
+   "q": "An operations team wants anomalies found in metrics and logs across its resources, with recommendations, without writing alarms for each one. Which service does that?",
+   "choices": [
+    "Amazon DevOps Guru",
+    "CloudWatch anomaly detection on one metric",
+    "AWS Health Dashboard",
+    "AWS Trusted Advisor checks"
+   ],
+   "answer": 0,
+   "explanation": "DevOps Guru learns normal behaviour across the resources it covers and raises insights with likely causes and suggested fixes, which is broader than an anomaly band on a single metric.",
+   "source": "Amazon DevOps Guru User Guide: What is Amazon DevOps Guru; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-389",
+   "q": "Producers and consumers of events need a discoverable definition of each event's structure. Which EventBridge feature publishes that?",
+   "choices": [
+    "The EventBridge Schema Registry",
+    "An event archive",
+    "A dead-letter queue",
+    "An API destination"
+   ],
+   "answer": 0,
+   "explanation": "The schema registry discovers schemas from events on the bus, keeps versions, and lets consumers generate code bindings from them.",
+   "source": "Amazon EventBridge User Guide: EventBridge schema registry; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-390",
+   "q": "Two teams each own a Redshift cluster and need to query each other's live data without copying it. Which feature does that?",
+   "choices": [
+    "Redshift data sharing",
+    "UNLOAD to S3 and a Spectrum table",
+    "A database migration task",
+    "Snapshot sharing across Regions"
+   ],
+   "answer": 0,
+   "explanation": "Data sharing gives a consumer cluster live read access to a producer's data through the same namespace, so nothing is copied and the producer's changes are visible immediately.",
+   "source": "Amazon Redshift Management Guide: Sharing data across clusters; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-391",
+   "q": "An organisation wants one DNS configuration, resolver rules included, shared consistently across many accounts. Which Route 53 capability does that?",
+   "choices": [
+    "Route 53 Profiles",
+    "A public hosted zone per account",
+    "Route 53 Resolver endpoints per VPC",
+    "Health checks with failover records"
+   ],
+   "answer": 0,
+   "explanation": "A Route 53 Profile groups hosted zone associations and Resolver rules and is shared through AWS Resource Access Manager, so accounts and VPCs inherit the same DNS behaviour.",
+   "source": "Amazon Route 53 Developer Guide: Route 53 Profiles; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }
