@@ -14,8 +14,8 @@ the string table twice, once for English and again for Spanish and Arabic.
 
 Each such claim has a test that reads the real value and fails when a sentence
 disagrees, in the digits and wording that language uses: `exam_paper_claims_test`,
-`practice_sizes_test`, `paywall_claims_test`, `whats_new_claim_test`,
-`store_answers_match_code_test`. A claim without one is not
+`domain_percent_claims_test`, `practice_sizes_test`, `paywall_claims_test`,
+`locale_script_test`, `store_answers_match_code_test`. A claim without one is not
 guarded, however right it looks today.
 
 ## 3. A new number in copy without a binding is the defect
@@ -25,3 +25,15 @@ in the same commit, or do not add it. One of these was already wrong when it was
 found, the bank size in the what-is-new note, which said 600 while the bank held
 1,107 in all three languages; the rest were right by luck rather than by
 construction, which is why they have tests now.
+
+## 4. A check that only failed because something moved
+
+Four faults in one day were found by a render or a run, never by reading a diff,
+and each was invisible because nothing that could fail pointed at it: a string
+table the tests read from the same place the screen does, a generator that
+compares nothing, a seeding helper whose broken output nobody opened, and a plugin
+call that threw only when a layout change brought its row into view.
+
+The rule that follows: when a screen or a script changes, look at what it
+produces, and when a test is meant to guard something, break the thing once and
+watch it go red. A guard nobody has seen fail is a comment with a schedule.
