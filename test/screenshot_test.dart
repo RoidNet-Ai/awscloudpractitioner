@@ -8,6 +8,7 @@ import 'dart:io';
 
 import 'package:awscloudpractitioner/features/exam/exam_page.dart';
 import 'package:awscloudpractitioner/features/home/home_page.dart';
+import 'package:awscloudpractitioner/features/paywall/paywall_page.dart';
 import 'package:awscloudpractitioner/features/quiz/quiz_page.dart';
 import 'package:awscloudpractitioner/features/quiz/session.dart';
 import 'package:awscloudpractitioner/features/stats/stats_page.dart';
@@ -205,6 +206,16 @@ void main() {
       await _pumpScreen(tester, QuizPage(config: quiz), prefs);
       await answered(qs, 'concepts', false);
       await shot('02_quiz');
+      // The paywall is the one screen that sells, and it had no frame at all: it
+      // appeared only in device captures, so no change to it could be looked at
+      // before it shipped. This is the state it shows when the store does not
+      // answer, which is what a build with no RevenueCat key does, and it is worth
+      // seeing because that is also what a user offline sees.
+      await _pumpScreen(
+          tester,
+          const PaywallPage(args: PaywallArgs(source: PaywallSource.limit)),
+          prefs);
+      await shot('03_paywall');
       await _pumpScreen(tester, const ExamPage(), prefs);
       await shot('04_exam');
       await _pumpScreen(tester, const StatsPage(), prefs);
