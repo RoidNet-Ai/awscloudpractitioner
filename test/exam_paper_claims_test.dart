@@ -13,6 +13,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:awscloudpractitioner/core/config/app_config.dart';
 import 'package:awscloudpractitioner/core/l10n/digits.dart';
 import 'package:awscloudpractitioner/core/l10n/strings.dart';
@@ -103,5 +106,31 @@ void main() {
     // Drain the page's timers so the harness does not report them as pending.
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  test('the notes name as many domains as the bank has', () {
+    final manifest = jsonDecode(
+        File('assets/questions/manifest.json').readAsStringSync()) as Map;
+    final domains = (manifest['categories'] as List).length;
+    expect(domains, AppConfig.domainWeights.length,
+        reason: 'the manifest has $domains categories and the app weights '
+            '${AppConfig.domainWeights.length}');
+    expect(AppConfig.domainWeights.reduce((a, b) => a + b), closeTo(1.0, 0.001),
+        reason: 'the domain weights no longer add up to the whole paper');
+
+    // How each language writes the domain count. If a domain is added or
+    // removed, this map and the three sentences change together.
+    const words = {
+      4: {'en': 'four', 'es': 'cuatro', 'ar': 'الأربعة'},
+    };
+    final w = words[domains];
+    expect(w, isNotNull,
+        reason: 'the bank has $domains domains and no language in this test '
+            'writes that number: update the notes and the map together');
+    for (final locale in ['en', 'es', 'ar']) {
+      expect(Strings(locale).t('whatsNewBody'), contains(w![locale]!),
+          reason: '$locale what-is-new note does not say there are $domains '
+              'domains');
+    }
   });
 }
