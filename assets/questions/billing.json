@@ -3280,6 +3280,51 @@
    "source": "AWS CLF-C02 guide, Domain 4: Billing, Pricing and Support",
    "sh": "ok",
    "dom": "billing"
+  },
+  {
+   "id": "aw-b-234",
+   "q": "Finance wants spend on a project to stop automatically, not just alert, when a monthly budget threshold is crossed. Which AWS Budgets feature does that?",
+   "choices": [
+    "Budget actions",
+    "A budget alert with an Amazon SNS topic",
+    "Cost Anomaly Detection",
+    "The Cost Explorer forecast"
+   ],
+   "answer": 0,
+   "explanation": "Budget actions run a response you configure when a threshold is breached, such as applying an IAM policy or stopping instances. An SNS alert only tells someone, it does not act.",
+   "source": "AWS Budgets User Guide: Configuring budget actions; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-235",
+   "q": "A research group publishes a large public dataset in S3 and wants downloaders, not the group, to pay for the requests and data transfer. Which S3 setting does that?",
+   "choices": [
+    "Requester Pays",
+    "S3 Intelligent-Tiering",
+    "S3 Object Ownership",
+    "A bucket policy that denies GetObject"
+   ],
+   "answer": 0,
+   "explanation": "With Requester Pays enabled, the requester is charged for requests and data transfer and must send an authenticated request, while the bucket owner keeps paying for storage.",
+   "source": "Amazon S3 User Guide: Requester Pays buckets; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-236",
+   "q": "A team activated a new cost allocation tag on its resources an hour ago and the tag is still missing from the cost report. What is the expected behaviour?",
+   "choices": [
+    "Activated cost allocation tags take up to 24 hours to appear in cost and usage data",
+    "Tags appear in the report within 15 minutes",
+    "Tags never appear until the next billing period",
+    "Tags only appear for resources tagged before the month started"
+   ],
+   "answer": 0,
+   "explanation": "AWS takes up to 24 hours to activate a cost allocation tag, and the tag shows in cost and usage data only from the time it became active, not retroactively.",
+   "source": "AWS Billing User Guide: Activating user-defined cost allocation tags; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
   }
  ]
 }

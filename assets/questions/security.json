@@ -3745,6 +3745,81 @@
    "source": "AWS CLF-C02 guide, Domain 2: Security and Compliance",
    "sh": "ok",
    "dom": "security"
+  },
+  {
+   "id": "aw-s-272",
+   "q": "A company needs its on-premises servers, which have no long-lived AWS credentials, to call AWS APIs using short-lived credentials obtained from a certificate. Which service is designed for that?",
+   "choices": [
+    "AWS IAM Roles Anywhere",
+    "AWS Directory Service",
+    "AWS Security Token Service root credentials",
+    "Amazon Cognito identity pools"
+   ],
+   "answer": 0,
+   "explanation": "IAM Roles Anywhere lets workloads outside AWS obtain temporary AWS credentials by presenting an X.509 certificate issued by a trust anchor you control, so no long-term access keys are stored on the server.",
+   "source": "AWS Identity and Access Management: IAM Roles Anywhere; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-273",
+   "q": "Employees should reach internal web applications without a VPN client, with access decided per application by an identity provider. Which service provides that?",
+   "choices": [
+    "AWS Verified Access",
+    "AWS Client VPN",
+    "AWS Site-to-Site VPN",
+    "Amazon API Gateway with API keys"
+   ],
+   "answer": 0,
+   "explanation": "Verified Access evaluates each request against policies from your identity provider and grants application-level access, so the user does not need a network-level VPN tunnel.",
+   "source": "AWS Verified Access User Guide: What is AWS Verified Access; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-274",
+   "q": "An auditor needs to run SQL queries over years of API activity events, including events from accounts that have since been closed, from one managed store. Which service holds that data for querying?",
+   "choices": [
+    "AWS CloudTrail Lake",
+    "Amazon CloudWatch Logs Insights",
+    "AWS Config aggregator",
+    "Amazon Athena over VPC flow logs"
+   ],
+   "answer": 0,
+   "explanation": "CloudTrail Lake is a managed event data store that keeps CloudTrail events for a retention period you choose and queries them with SQL, which is what an audit trail across accounts and time needs.",
+   "source": "AWS CloudTrail User Guide: CloudTrail Lake; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-275",
+   "q": "A developer must be allowed to create IAM roles, but must never be able to grant more permission than the team's own policy allows. Which IAM feature caps what an identity-based policy can grant?",
+   "choices": [
+    "A permissions boundary",
+    "A service control policy",
+    "An IAM access advisor entry",
+    "A resource-based policy"
+   ],
+   "answer": 0,
+   "explanation": "A permissions boundary sets the maximum permissions an identity-based policy can give a user or role. It never grants anything by itself, which is why it can cap a developer who is allowed to create roles.",
+   "source": "AWS Identity and Access Management User Guide: Permissions boundaries for IAM entities; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-276",
+   "q": "A compliance team wants a packaged set of AWS Config rules and remediation actions that can be deployed to many accounts as one unit. What is that package called?",
+   "choices": [
+    "A conformance pack",
+    "An AWS Config aggregator",
+    "A CloudFormation StackSet",
+    "A Security Hub standard"
+   ],
+   "answer": 0,
+   "explanation": "A conformance pack bundles Config rules and the remediation actions that go with them, so the same compliance check can be deployed across accounts and Regions as one artefact.",
+   "source": "AWS Config Developer Guide: Conformance packs; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
   }
  ]
 }

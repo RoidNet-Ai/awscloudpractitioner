@@ -4959,6 +4959,96 @@
    "source": "AWS CLF-C02 guide, Domain 3: Cloud Technology and Services",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-359",
+   "q": "A hybrid network needs on-premises servers to resolve names in a private hosted zone and EC2 instances to resolve on-premises names. Which Route 53 capability provides that?",
+   "choices": [
+    "Route 53 Resolver inbound and outbound endpoints",
+    "Route 53 public hosted zones",
+    "Route 53 health checks",
+    "Route 53 domain registration"
+   ],
+   "answer": 0,
+   "explanation": "Resolver endpoints make the VPC resolver reachable from the data centre (inbound) and forward queries from the VPC to on-premises DNS (outbound), which is what two-way name resolution needs.",
+   "source": "Amazon Route 53 Developer Guide: Resolver forwarding inbound and outbound DNS queries; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-360",
+   "q": "A company replicates objects to a second Region and needs a service level for how quickly they arrive, with metrics to prove it. Which S3 feature provides that?",
+   "choices": [
+    "S3 Replication Time Control",
+    "S3 Cross-Region Replication with no options set",
+    "S3 Transfer Acceleration",
+    "S3 Same-Region Replication"
+   ],
+   "answer": 0,
+   "explanation": "Replication Time Control commits to replicating 99.99% of objects within 15 minutes and publishes replication metrics and notifications. Plain Cross-Region Replication has no time commitment and no SLA.",
+   "source": "Amazon S3 User Guide: Replicating objects within and across Regions (S3 Replication Time Control); CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-361",
+   "q": "Snapshots of a retired database must be kept for audit at the lowest storage cost, and a restore within three days is acceptable. Which EBS snapshot storage option fits?",
+   "choices": [
+    "Archive tier",
+    "Standard tier",
+    "A gp3 volume copy",
+    "An EBS fast snapshot restore enabled snapshot"
+   ],
+   "answer": 0,
+   "explanation": "The archive tier is for snapshots that are kept for months or years and restored rarely, at roughly a quarter of the standard tier's price, with a restore that takes up to 72 hours.",
+   "source": "Amazon Elastic Compute Cloud User Guide: Archive Amazon EBS snapshots; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-362",
+   "q": "A team wants an analytics warehouse it does not have to size or manage, that scales capacity automatically between queries. Which service is that?",
+   "choices": [
+    "Amazon Redshift Serverless",
+    "Amazon Redshift provisioned clusters",
+    "Amazon RDS for PostgreSQL",
+    "Amazon EMR on EC2"
+   ],
+   "answer": 0,
+   "explanation": "Redshift Serverless runs the warehouse without a cluster you size and adjusts capacity for the workload, billing for the compute used. A provisioned cluster is yours to size and keep running.",
+   "source": "Amazon Redshift Management Guide: Amazon Redshift Serverless; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-363",
+   "q": "A company needs to move data between SaaS applications such as Salesforce and S3 on a schedule without writing code. Which service does that?",
+   "choices": [
+    "Amazon AppFlow",
+    "AWS DataSync",
+    "AWS Database Migration Service",
+    "AWS Glue DataBrew"
+   ],
+   "answer": 0,
+   "explanation": "AppFlow moves data between SaaS applications and AWS services with a configured flow, filtering and transformation included. DataSync moves files between storage systems, not SaaS APIs.",
+   "source": "Amazon AppFlow User Guide: What is Amazon AppFlow; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-364",
+   "q": "A manufacturer must run Kubernetes on its own hardware inside the factory, using the same tooling as its AWS clusters. Which option is built for that?",
+   "choices": [
+    "Amazon EKS Anywhere",
+    "Amazon EKS on Fargate",
+    "AWS Outposts with EKS on the parent Region",
+    "Amazon ECS on EC2"
+   ],
+   "answer": 0,
+   "explanation": "EKS Anywhere runs the EKS distribution on customer-managed infrastructure, so the same Kubernetes tooling works on-premises without an AWS Region connection for the control plane.",
+   "source": "Amazon EKS Anywhere Documentation: What is Amazon EKS Anywhere; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }

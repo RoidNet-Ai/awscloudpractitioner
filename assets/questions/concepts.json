@@ -3924,6 +3924,36 @@
    "source": "AWS CLF-C02 guide, Domain 1: Cloud Concepts",
    "sh": "ok",
    "dom": "concepts"
+  },
+  {
+   "id": "aw-c-281",
+   "q": "A media company serves a subscription video library as many short segment files through CloudFront. What lets a subscriber's browser fetch every segment without a new signed URL for each one?",
+   "choices": [
+    "A CloudFront signed cookie",
+    "An S3 bucket ACL",
+    "A CloudFront origin access control",
+    "An S3 pre-signed POST"
+   ],
+   "answer": 0,
+   "explanation": "A signed cookie carries the authorization once and the browser sends it with every request for that domain, so a player can fetch hundreds of segments. A signed URL authorizes one path, which suits a single download but not a segment stream.",
+   "source": "Amazon CloudFront Developer Guide: Serving private content with signed URLs and signed cookies; CLF-C02 Domain 1",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-282",
+   "q": "A team wants to define its AWS infrastructure in TypeScript and have it synthesised into CloudFormation templates. Which tool is built for that?",
+   "choices": [
+    "AWS Cloud Development Kit (AWS CDK)",
+    "AWS CloudFormation change sets",
+    "AWS Service Catalog",
+    "AWS OpsWorks Stacks"
+   ],
+   "answer": 0,
+   "explanation": "The CDK is an infrastructure-as-code framework that lets you define resources in a general-purpose language and synthesises CloudFormation templates from it. Change sets preview an existing template's update; they do not author one.",
+   "source": "AWS Cloud Development Kit (AWS CDK) Developer Guide: What is the AWS CDK; CLF-C02 Domain 1",
+   "sh": "ok",
+   "dom": "concepts"
   }
  ]
 }
