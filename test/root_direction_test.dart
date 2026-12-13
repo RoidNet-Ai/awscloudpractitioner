@@ -17,8 +17,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:awscloudpractitioner/app.dart';
 import 'package:awscloudpractitioner/core/state/app_state.dart';
 
-/// The direction a route opened from here would inherit: the Navigator's own context.
-Future<TextDirection> _rootDirection(WidgetTester tester, String localeCode) async {
+/// Right-to-left languages, as a set rather than a single case: the guard derives the expected
+/// direction from the locale, so it never has to be edited when the app's language list changes.
+const _rtl = {'ar', 'fa', 'he', 'ur'};
+
+Future<void> _pumpWith(WidgetTester tester, String localeCode) async {
   SharedPreferences.setMockInitialValues({
     'progress_v1': jsonEncode({
       'onboarded': true,
@@ -34,23 +37,32 @@ Future<TextDirection> _rootDirection(WidgetTester tester, String localeCode) asy
     ),
   );
   await tester.pumpAndSettle();
-  return Directionality.of(tester.element(find.byType(Navigator).first));
 }
 
 void main() {
-  testWidgets('the app root sets the direction above the navigator', (tester) async {
-    expect(
-      await _rootDirection(tester, 'ar'),
-      TextDirection.rtl,
-      reason: 'Arabic must reach the Navigator, not only the home screen',
-    );
-  });
+  testWidgets('the root resolves every locale it declares to that locale\'s direction',
+      (tester) async {
+    await _pumpWith(tester, 'en');
+    // The premise comes from the app, not from this file: whatever the app says it supports is
+    // what gets checked. A product decision to drop or add a language cannot leave this test
+    // asserting a language the app no longer ships.
+    final declared = tester
+        .widget<MaterialApp>(find.byType(MaterialApp))
+        .supportedLocales
+        .map((l) => l.languageCode)
+        .toSet();
+    expect(declared, isNotEmpty,
+        reason: 'the app declares no supported locale, so there is nothing to hold it to');
 
-  testWidgets('the same root gives English its own direction', (tester) async {
-    expect(
-      await _rootDirection(tester, 'en'),
-      TextDirection.ltr,
-      reason: 'a root that always answers RTL would pass the Arabic case by accident',
-    );
+    for (final code in declared) {
+      await _pumpWith(tester, code);
+      final direction = Directionality.of(tester.element(find.byType(Navigator).first));
+      expect(
+        direction,
+        _rtl.contains(code) ? TextDirection.rtl : TextDirection.ltr,
+        reason: 'locale $code must reach the Navigator: a pushed route and a dialog both read '
+            'their direction from there, not from the screen that opens them',
+      );
+    }
   });
 }
