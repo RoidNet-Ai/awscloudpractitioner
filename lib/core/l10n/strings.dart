@@ -757,7 +757,7 @@ Atencion a: que agrupa la facturacion consolidada, los precios de transferencia 
       'cat_security': 'الأمان والامتثال',
       'cat_services': 'التقنية والخدمات',
       'cat_billing': 'الفوترة والأسعار والدعم',
-      'questionsEnglishNote': 'الأسئلة والشروح بالإنجليزية، كما في الاختبار الحقيقي. التطبيق وحده بلغتك.',
+      'questionsEnglishNote': 'الأسئلة والشروح بالإنجليزية، كما في الاختبار الحقيقي. أما التطبيق فواجهته بلغتك.',
       'settingsWhatsNew': '''ما الجديد''',
       'whatsNewTitle': '''ما الجديد''',
       'whatsNewBody': '''يوسع هذا الإصدار بنك الأسئلة إلى 1107 سؤال تدريبي أصلي عبر مجالات CLF-C02 الأربعة: مفاهيم السحابة، والأمان والامتثال، والتقنية والخدمات، والفوترة والتسعير.
