@@ -3970,6 +3970,21 @@
    "source": "Amazon Virtual Private Cloud User Guide: Traffic Mirroring; CLF-C02 Domain 2",
    "sh": "ok",
    "dom": "security"
+  },
+  {
+   "id": "aw-s-287",
+   "q": "An application's authorisation rules must live outside its code, be readable by an auditor, and be evaluated the same way from an API and from a UI. Which AWS service does that?",
+   "choices": [
+    "Amazon Verified Permissions",
+    "AWS Identity and Access Management policies on the role",
+    "Amazon Cognito user pool groups",
+    "AWS WAF rules"
+   ],
+   "answer": 0,
+   "explanation": "Verified Permissions stores and evaluates policies written in Cedar, so the rules are a separate, reviewable artefact that any caller can query. IAM policies authorise API actions, not application-level decisions about a user's own data.",
+   "source": "Amazon Verified Permissions User Guide: What is Amazon Verified Permissions; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
   }
  ]
 }

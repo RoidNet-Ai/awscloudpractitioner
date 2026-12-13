@@ -5589,6 +5589,186 @@
    "source": "Amazon Elastic Compute Cloud User Guide: Spot Instance interruptions; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-401",
+   "q": "Services in several VPCs and accounts must call each other over private addresses with authentication and per-route policies, without a load balancer per service or VPC peering mesh. Which service does that?",
+   "choices": [
+    "Amazon VPC Lattice",
+    "AWS Transit Gateway with a route table per VPC",
+    "An Application Load Balancer in each VPC",
+    "VPC peering between every pair of VPCs"
+   ],
+   "answer": 0,
+   "explanation": "VPC Lattice provides a service network that connects services across VPCs and accounts, with IAM authentication and traffic policies per route, so the caller does not need to be in the same network.",
+   "source": "Amazon VPC Lattice User Guide: What is Amazon VPC Lattice; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-402",
+   "q": "Two Transit Gateways in different Regions must carry traffic between them. What connects them?",
+   "choices": [
+    "A Transit Gateway peering attachment",
+    "A VPC peering connection between their VPCs",
+    "A Direct Connect gateway",
+    "An internet gateway on each side"
+   ],
+   "answer": 0,
+   "explanation": "A peering attachment joins two Transit Gateways, including across Regions, so their attached VPCs and networks route to each other without a mesh of VPC peerings.",
+   "source": "Amazon Virtual Private Cloud User Guide: Transit gateway peering attachments; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-403",
+   "q": "One SQS queue serves many tenants, and a busy tenant must not delay the others' messages. Which queue behaviour addresses that?",
+   "choices": [
+    "Fair queues, which give each message group a turn",
+    "A longer visibility timeout",
+    "A larger dead-letter queue",
+    "FIFO ordering with a single message group"
+   ],
+   "answer": 0,
+   "explanation": "Fair queues interleave message groups so one tenant's backlog cannot starve the rest, while still preserving order within a group. A longer visibility timeout changes how long a message is hidden, not how turns are shared.",
+   "source": "Amazon Simple Queue Service Developer Guide: Fair queues; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-404",
+   "q": "A mobile app must receive notifications on iOS and Android devices registered with the service. Which SNS construct represents one device?",
+   "choices": [
+    "A platform endpoint",
+    "A topic subscription with an email protocol",
+    "An SQS queue per device",
+    "An EventBridge rule per device"
+   ],
+   "answer": 0,
+   "explanation": "A platform endpoint is the address of one device for one push service, and publishing to it delivers the notification through APNs or FCM. Topics fan out to subscriptions, which is a different shape.",
+   "source": "Amazon Simple Notification Service Developer Guide: Mobile push notifications; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-405",
+   "q": "A sender's email reputation is being hurt by other tenants of the shared IP pool. What isolates it?",
+   "choices": [
+    "Dedicated IP addresses for the sending domain",
+    "A larger daily sending quota",
+    "A DMARC policy of p=none",
+    "A dedicated configuration set with its own event destination"
+   ],
+   "answer": 0,
+   "explanation": "Dedicated IPs give the sender its own reputation, so another tenant's complaints do not follow it. A configuration set controls how events are published, not whose reputation is used.",
+   "source": "Amazon Simple Email Service Developer Guide: Dedicated IP addresses; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-406",
+   "q": "A trading partner sends purchase orders over AS2 and expects the files in S3. Which service terminates that protocol?",
+   "choices": [
+    "AWS Transfer Family with an AS2-enabled server",
+    "Amazon AppFlow with a Salesforce connector",
+    "AWS DataSync over SFTP",
+    "An API Gateway REST API"
+   ],
+   "answer": 0,
+   "explanation": "Transfer Family runs AS2 servers that receive or send EDI documents over the AS2 protocol and deliver them to S3 or EFS, with the receipts the protocol requires.",
+   "source": "AWS Transfer Family User Guide: AS2 support; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-407",
+   "q": "A model must be approved and versioned before it can be deployed, with an audit trail of who approved which version. Which SageMaker feature holds that record?",
+   "choices": [
+    "The SageMaker Model Registry",
+    "SageMaker JumpStart",
+    "A SageMaker notebook instance",
+    "SageMaker Data Wrangler"
+   ],
+   "answer": 0,
+   "explanation": "The Model Registry stores model versions in model groups with approval status and metadata, which is what a deployment pipeline and an auditor read.",
+   "source": "Amazon SageMaker Developer Guide: Model Registry; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-408",
+   "q": "A team wants a pre-trained model and a one-click deployment environment to try an idea before writing any training code. Which SageMaker feature is that?",
+   "choices": [
+    "SageMaker JumpStart",
+    "SageMaker Pipelines",
+    "SageMaker Debugger",
+    "SageMaker Feature Store"
+   ],
+   "answer": 0,
+   "explanation": "JumpStart offers pre-trained models, solution templates and notebooks that deploy with a few clicks, which is the fastest path from an idea to a running endpoint.",
+   "source": "Amazon SageMaker Developer Guide: SageMaker JumpStart; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-409",
+   "q": "Employees need answers from the company's own documents in a chat interface, with the source cited. Which service is built for that?",
+   "choices": [
+    "Amazon Q Business",
+    "Amazon Comprehend",
+    "Amazon Kendra only",
+    "Amazon Polly"
+   ],
+   "answer": 0,
+   "explanation": "Q Business connects to the organisation's data sources, answers questions with citations and respects the user's existing permissions. Comprehend extracts entities and sentiment; Kendra is the search service underneath.",
+   "source": "Amazon Q Business User Guide: What is Amazon Q Business; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-410",
+   "q": "An assistant must decide when to call a backend function to look up an order and then answer in natural language. Which Bedrock feature is that?",
+   "choices": [
+    "Agents for Amazon Bedrock",
+    "Bedrock Guardrails",
+    "A Bedrock knowledge base",
+    "Bedrock model evaluation"
+   ],
+   "answer": 0,
+   "explanation": "An agent plans the steps, calls the actions you expose as functions, and composes the answer. A knowledge base retrieves documents, and guardrails filter inputs and outputs.",
+   "source": "Amazon Bedrock User Guide: Agents for Amazon Bedrock; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-411",
+   "q": "A business wants an alert when its revenue metric departs from its normal pattern, without defining thresholds. Which service does that?",
+   "choices": [
+    "Amazon Lookout for Metrics",
+    "Amazon CloudWatch anomaly detection on one metric",
+    "AWS Budgets",
+    "Amazon QuickSight"
+   ],
+   "answer": 0,
+   "explanation": "Lookout for Metrics learns each metric's pattern, including seasonality, and flags departures with a severity, across many metrics and dimensions at once.",
+   "source": "Amazon Lookout for Metrics Developer Guide: What is Amazon Lookout for Metrics; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-412",
+   "q": "A factory floor needs its own private cellular network, managed by AWS, for sensors and machines. Which service is that?",
+   "choices": [
+    "AWS Private 5G",
+    "AWS Outposts",
+    "AWS Wavelength",
+    "AWS IoT Greengrass"
+   ],
+   "answer": 0,
+   "explanation": "Private 5G delivers a private cellular core and radio kit that AWS operates, so devices connect over licensed or CBRS spectrum on the customer's site.",
+   "source": "AWS Private 5G User Guide: What is AWS Private 5G; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }
