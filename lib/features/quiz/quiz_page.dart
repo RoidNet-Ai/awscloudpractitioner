@@ -208,6 +208,14 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
                   const SizedBox(height: 8),
+                  // The app is translated; the questions are not. Say it above
+                  // every question, in the user's own language.
+                  if (Localizations.localeOf(context).languageCode != 'en')
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(context.tr('questionsEnglishNote'),
+                          style: Theme.of(context).textTheme.bodySmall),
+                    ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

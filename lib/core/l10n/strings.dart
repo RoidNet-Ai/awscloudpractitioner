@@ -260,7 +260,7 @@ class Strings {
       'cat_security': 'Security & Compliance',
       'cat_services': 'Technology & Services',
       'cat_billing': 'Billing, Pricing & Support',
-      'questionsEnglishNote': 'Questions are in English, like the real test. Explanations are translated.',
+      'questionsEnglishNote': 'Questions and explanations are in English, as on the real exam. Only the app itself is in your language.',
       'settingsWhatsNew': '''What's new''',
       'whatsNewTitle': '''What's new''',
       'whatsNewBody': '''This release grows the question bank to 600 original practice questions across the four CLF-C02 domains: cloud concepts, security & compliance, technology & services, and billing & pricing.
@@ -507,7 +507,7 @@ Watch for: what consolidated billing pools, data-transfer pricing (inbound free,
       'cat_security': 'Seguridad y cumplimiento',
       'cat_services': 'Tecnología y servicios',
       'cat_billing': 'Facturación, precios y soporte',
-      'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
+      'questionsEnglishNote': 'Las preguntas y las explicaciones están en inglés, como en el examen real. Solo la aplicación está en tu idioma.',
       'settingsWhatsNew': '''Novedades''',
       'whatsNewTitle': '''Novedades''',
       'whatsNewBody': '''Esta version amplia el banco a 600 preguntas de practica originales en los cuatro dominios CLF-C02: conceptos de nube, seguridad y cumplimiento, tecnologia y servicios, y facturacion y precios.
@@ -754,7 +754,7 @@ Atencion a: que agrupa la facturacion consolidada, los precios de transferencia 
       'cat_security': 'الأمان والامتثال',
       'cat_services': 'التقنية والخدمات',
       'cat_billing': 'الفوترة والأسعار والدعم',
-      'questionsEnglishNote': 'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
+      'questionsEnglishNote': 'الأسئلة والشروح بالإنجليزية، كما في الاختبار الحقيقي. التطبيق وحده بلغتك.',
       'settingsWhatsNew': '''ما الجديد''',
       'whatsNewTitle': '''ما الجديد''',
       'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 600 سؤال تدريبي اصلي عبر مجالات CLF-C02 الاربعة: مفاهيم السحابة، والامان والامتثال، والتقنية والخدمات، والفوترة والتسعير.
