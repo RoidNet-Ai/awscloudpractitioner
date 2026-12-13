@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/l10n/direction.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
@@ -222,7 +223,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       Expanded(
                         child: Text(q.question,
                             style: Theme.of(context).textTheme.titleLarge,
-                            textDirection: TextDirection.ltr),
+                            textDirection: directionFor(q.question)),
                       ),
                       ReadAloudButton(
                         text: '${q.question}. ${[
@@ -343,7 +344,8 @@ class _ChoiceTile extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Expanded(child: Text(text, textDirection: TextDirection.ltr)),
+                Expanded(
+                    child: Text(text, textDirection: directionFor(text))),
                 if (icon != null) ...[
                   const SizedBox(width: 8),
                   Icon(icon,
@@ -397,9 +399,22 @@ class _ExplanationCard extends StatelessWidget {
             const SizedBox(height: 10),
             Chip(
               avatar: const Icon(Icons.menu_book_outlined, size: 16),
-              label: Text(
-                '${context.tr('sourceLabel')}: ${question.source}',
-                style: Theme.of(context).textTheme.labelSmall,
+              // Label and reference are different scripts, so each takes its
+              // own direction: joined into one string the colon between them
+              // lands on the wrong side of the line.
+              label: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('${context.tr('sourceLabel')}: ',
+                      style: Theme.of(context).textTheme.labelSmall),
+                  Flexible(
+                    child: Text(
+                      question.source,
+                      textDirection: directionFor(question.source),
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
