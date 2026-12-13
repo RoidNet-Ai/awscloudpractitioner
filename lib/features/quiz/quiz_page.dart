@@ -118,9 +118,9 @@ class _QuizPageState extends ConsumerState<QuizPage> {
       await notifier.recordExam(ExamResult(
         categoryId: config.categoryId,
         correct: outcome.correctCount,
-        total: config.questions.length,
+        total: outcome.scoredTotal,
         passed: outcome.correctCount >=
-            (config.questions.length * AppConfig.passScore).ceil(),
+            (outcome.scoredTotal * AppConfig.passScore).ceil(),
         secondsUsed: outcome.secondsUsed,
         dateIso: DateTime.now().toIso8601String(),
       ));

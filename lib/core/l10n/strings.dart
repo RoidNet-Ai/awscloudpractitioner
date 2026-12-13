@@ -125,6 +125,11 @@ class Strings {
       'examMinutes': '~{n} min',
       'examStart': 'Start exam',
       'examAllMixed': 'All categories mixed',
+      'examFullMock': 'Full-length mock',
+      'examFullMockNote':
+          'The real paper is 65 questions in 90 minutes, and 15 of the 65 do not count. This mock has the same length, clock and unscored padding, split across the four domains the way the exam splits them.',
+      'resultsUnscored':
+          '{n} of these questions did not count, as on the real exam.',
 
       // Results
       'resultsPassed': 'You passed',
@@ -385,6 +390,11 @@ Watch for: what consolidated billing pools, data-transfer pricing (inbound free,
       'examMinutes': '~{n} min',
       'examStart': 'Empezar examen',
       'examAllMixed': 'Todas las categorías mezcladas',
+      'examFullMock': 'Simulacro completo',
+      'examFullMockNote':
+          'El examen real tiene 65 preguntas en 90 minutos, y 15 de las 65 no cuentan. Este simulacro tiene la misma duración, reloj y relleno no puntuado, repartido entre los cuatro dominios como en el examen.',
+      'resultsUnscored':
+          '{n} de estas preguntas no contaron, como en el examen real.',
       'resultsPassed': 'Aprobaste',
       'resultsFailed': 'Sigue practicando',
       'resultsScore': '{correct} / {total} correctas',
@@ -627,6 +637,11 @@ Atencion a: que agrupa la facturacion consolidada, los precios de transferencia 
       'examMinutes': '~{n} دقيقة',
       'examStart': 'ابدأ الاختبار',
       'examAllMixed': 'كل الأقسام مختلطة',
+      'examFullMock': 'المحاكاة الكاملة',
+      'examFullMockNote':
+          'الورقة الحقيقية 65 سؤالًا في 90 دقيقة، و15 من الـ65 لا تُحتسب. هذه المحاكاة بالطول والمدة والحشو غير المحتسب نفسها، موزعة على المجالات الأربعة كما يوزعها الاختبار.',
+      'resultsUnscored':
+          '{n} من هذه الأسئلة لم تُحتسب، كما في الاختبار الحقيقي.',
       'resultsPassed': 'لقد نجحت',
       'resultsFailed': 'واصل التدريب',
       'resultsScore': '{correct} / {total} صحيحة',

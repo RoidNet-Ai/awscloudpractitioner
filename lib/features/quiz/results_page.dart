@@ -17,8 +17,9 @@ class ResultsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final total = outcome.config.questions.length;
+    final total = outcome.scoredTotal;
     final correct = outcome.correctCount;
+    final unscoredCount = outcome.config.unscored.length;
     final pct = total == 0 ? 0 : (correct / total * 100).round();
     final passed = correct >= (total * AppConfig.passScore).ceil();
     final isExam = outcome.config.mode == QuizMode.exam;
@@ -58,6 +59,14 @@ class ResultsPage extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(context.tr('resultsTime', {'time': _fmt(outcome.secondsUsed)})),
+                  if (unscoredCount > 0) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      context.tr('resultsUnscored', {'n': '$unscoredCount'}),
+                      style: Theme.of(context).textTheme.bodySmall,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   LinearProgressIndicator(
                     value: total == 0 ? 0 : correct / total,

@@ -29,6 +29,19 @@ class AppConfig {
   static const double passScore = 0.7; // study bar near the real 700/1000 scaled score
   static const int examTimePerQuestionSec = 83;
 
+  /// The published shape of the real paper: 65 questions in 90 minutes, of
+  /// which 50 are scored and 15 are unscored and never identified
+  /// (aws.amazon.com/certification/certified-cloud-practitioner/ and the CLF-C02
+  /// exam guide). The short mocks stay for daily practice; this one is the
+  /// paper a student has to sit before the exam.
+  static const int fullMockQuestionCount = 65;
+  static const int fullMockScoredCount = 50;
+  static const int fullMockUnscoredCount = 15;
+  static const int fullMockDurationSec = 90 * 60;
+
+  /// Domain share of the scored content, in manifest order: 24/30/34/12.
+  static const List<double> domainWeights = [0.24, 0.30, 0.34, 0.12];
+
   // Daily goal options (questions/day)
   static const List<int> dailyGoalOptions = [10, 20, 30];
   static const int defaultDailyGoal = 20;
