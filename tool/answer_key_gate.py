@@ -1,7 +1,7 @@
 
 # Bump when this gate learns a shape it could not judge before: every declaration
 # naming the old value goes STALE and has to be re-checked.
-GATE_VERSION = '5'
+GATE_VERSION = '7'
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Answer-key gate.
@@ -98,6 +98,62 @@ def _option_problems(qid, where, opts):
     return out
 
 
+_SINGLE_KINDS = ('', 'single', 'mcq', 'single_choice', 'single-choice')
+
+
+def _sequence_problems(qid, where, q):
+    """An ordering row: the choices are authored in the correct order, and that order is the key.
+
+    Six of these shipped in securityplusprep on Dec 13 2026 with 4, 5 and 7 steps. Read as a
+    single-choice row, each one had the wrong number of choices and no answer index, so the gate
+    reported 21 problems over 12 rows that were well formed. A duplicate step does make the
+    order ambiguous, which is a real defect, so that is still checked here.
+    """
+    out = []
+    ch = q.get('choices')
+    if not isinstance(ch, list) or len(ch) < 3:
+        out.append('%s (%s) is a sequence row with %s steps; an ordering needs at least three'
+                   % (qid, where, len(ch) if isinstance(ch, list) else 'no'))
+        return out
+    for i, step in enumerate(ch):
+        if not isinstance(step, str) or not step.strip():
+            out.append('%s (%s) sequence step %d is empty' % (qid, where, i + 1))
+    out.extend(_option_problems(qid, where + ' sequence', ch))
+    if q.get('answer') is not None:
+        out.append('%s (%s) is a sequence row that also records answer %r; the authored order is the '
+                   'key, so an answer index here means the row was meant to be single-choice'
+                   % (qid, where, q.get('answer')))
+    return out
+
+
+def _match_problems(qid, where, q):
+    """A matching row: [left, right] pairs. Both sides must be unique, because a repeated left or
+    right makes the pairing ambiguous for the student, not just for this gate."""
+    out = []
+    pr = q.get('pairs')
+    if not isinstance(pr, list) or len(pr) < 3:
+        out.append('%s (%s) is a match row with %s pairs; a matching needs at least three'
+                   % (qid, where, len(pr) if isinstance(pr, list) else 'no'))
+        return out
+    lefts, rights = [], []
+    for i, pair in enumerate(pr):
+        if (not isinstance(pair, list) or len(pair) != 2
+                or not all(isinstance(x, str) and x.strip() for x in pair)):
+            out.append('%s (%s) pair %d is not two non-empty strings: %r' % (qid, where, i + 1, pair))
+            continue
+        lefts.append(' '.join(pair[0].split()))
+        rights.append(' '.join(pair[1].split()))
+    for side, vals in (('left', lefts), ('right', rights)):
+        for v in sorted({x for x in vals if vals.count(x) > 1}):
+            out.append('%s (%s) repeats %r on the %s side, so the pairing is ambiguous'
+                       % (qid, where, v[:60], side))
+    if q.get('answer') is not None:
+        out.append('%s (%s) is a match row that also records answer %r; the pairs are the key, so an '
+                   'answer index here means the row was meant to be single-choice'
+                   % (qid, where, q.get('answer')))
+    return out
+
+
 def _json_bank(app):
     """Read a bank that ships as JSON assets under assets/questions.
 
@@ -109,6 +165,15 @@ def _json_bank(app):
 
     Read before the scripts/ path: a repo that ships JSON has no *_quiz.py, and checking for
     the module first made this gate report "nothing to judge" over a 124-question bank.
+
+    Three row shapes ship in these banks, and each one is judged on its own key:
+      single-choice (no type, or single/mcq)  the answer index must point into four choices
+      sequence                                the authored order IS the key, so the steps must be
+                                              distinct and at least three
+      match                                   the pairs ARE the key, so both sides must be unique
+    A row whose type this gate does not know is a failure, not a pass: reading an unknown shape
+    as single-choice is what produced 21 false problems over 12 good rows on Dec 13 2026, and a
+    gate that reports a number it did not measure is worse than no gate at all.
     """
     import glob as _g
     import json as _j
@@ -132,7 +197,7 @@ def _json_bank(app):
     for c in sorted(files):
         if c not in cats:
             problems.append('assets/questions/%s.json is not listed in the manifest' % c)
-    nq = checked = 0
+    nq = checked = n_seq = n_match = 0
     seen_ids, seen_text = {}, {}
     for c in sorted(files):
         try:
@@ -145,16 +210,29 @@ def _json_bank(app):
         for q in (bank.get('questions') or []):
             nq += 1
             qid = q.get('id') or ('<no id in %s>' % c)
-            ch = q.get('choices') or []
-            a = q.get('answer')
-            if len(ch) != 4:
-                problems.append('%s (%s) has %d choices' % (qid, c, len(ch)))
-            problems.extend(_option_problems(qid, c, ch))
-            if not isinstance(a, int) or isinstance(a, bool) or not (0 <= a < max(len(ch), 1)):
-                problems.append('%s (%s) records answer %r, which is not an index into its %d choices'
-                                % (qid, c, a, len(ch)))
+            kind = q.get('type')
+            kind = kind.strip().lower() if isinstance(kind, str) else ''
+            if kind in _SINGLE_KINDS:
+                ch = q.get('choices') or []
+                a = q.get('answer')
+                if len(ch) != 4:
+                    problems.append('%s (%s) has %d choices' % (qid, c, len(ch)))
+                problems.extend(_option_problems(qid, c, ch))
+                if not isinstance(a, int) or isinstance(a, bool) or not (0 <= a < max(len(ch), 1)):
+                    problems.append('%s (%s) records answer %r, which is not an index into its %d choices'
+                                    % (qid, c, a, len(ch)))
+                else:
+                    checked += 1
+            elif kind == 'sequence':
+                n_seq += 1
+                problems.extend(_sequence_problems(qid, c, q))
+            elif kind == 'match':
+                n_match += 1
+                problems.extend(_match_problems(qid, c, q))
             else:
-                checked += 1
+                problems.append('%s (%s) records type %r, which this gate cannot judge: a shape it '
+                                'does not know is not a pass, so either teach the gate or fix the row'
+                                % (qid, c, q.get('type')))
             if not (q.get('q') or '').strip():
                 problems.append('%s (%s) has no question text' % (qid, c))
             if not (q.get('explanation') or '').strip():
@@ -168,7 +246,8 @@ def _json_bank(app):
                 problems.append('%s (%s) repeats the question asked at %s' % (qid, c, seen_text[txt]))
             elif txt:
                 seen_text[txt] = qid
-    return ('assets/questions: %d categories, %d files' % (len(cats), len(files)), nq, checked, problems)
+    shapes = 'single %d, sequence %d, match %d' % (nq - n_seq - n_match, n_seq, n_match)
+    return ('assets/questions: %d categories, %d files; %s' % (len(cats), len(files), shapes), nq, checked, problems)
 
 
 def _dart_scan(text, start, openers='([', closers=')]'):
@@ -240,11 +319,187 @@ def _dart_value(body, name):
     return int(m2.group(0)) if m2 else None
 
 
-def _dart_bank(app):
-    """Read a bank authored as Dart `Question(...)` consts.
+def _dart_args(body):
+    """Split a positional argument list at top-level commas, keeping literals whole."""
+    out, cur, depth, quote, k = [], [], 0, None, 0
+    while k < len(body):
+        ch = body[k]
+        if quote:
+            cur.append(ch)
+            if ch == '\\':
+                cur.append(body[k + 1]); k += 2; continue
+            if ch == quote:
+                quote = None
+            k += 1
+            continue
+        if ch in ('"', "'"):
+            quote = ch; cur.append(ch); k += 1; continue
+        if ch in '([{':
+            depth += 1
+        elif ch in ')]}':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            out.append(''.join(cur).strip()); cur = []; k += 1; continue
+        cur.append(ch); k += 1
+    if ''.join(cur).strip():
+        out.append(''.join(cur).strip())
+    return out
 
-    One app keeps its questions in lib/data/questions.dart rather than in JSON assets or a
-    Python module. The row shape records which choice is correct, so the key can be checked.
+
+def _dart_literal(src):
+    """A Dart literal as a Python value: a string, a list of them, or an int."""
+    s = (src or '').strip()
+    if not s:
+        return None
+    if s[0] in ('"', "'"):
+        q, out, k = s[0], [], 1
+        while k < len(s):
+            c = s[k]
+            if c == '\\':
+                out.append({'n': '\n', 't': '\t', "'": "'", '"': '"', '\\': '\\', '$': '$'}.get(s[k + 1], s[k + 1]))
+                k += 2
+                continue
+            if c == q:
+                break
+            out.append(c); k += 1
+        return ''.join(out)
+    if s[0] == '[':
+        inner, _end = _dart_scan(s, 1)
+        return [_dart_literal(x) for x in _dart_args(inner)]
+    if re.match(r'-?\d+$', s):
+        return int(s)
+    return None
+
+
+def _dart_ctor_names(text, cls):
+    """The positional parameter names of `const <cls>(...)`, in order."""
+    m = re.search(r'const\s+' + re.escape(cls) + r'\s*\(([^)]*)\)', text, re.S)
+    if not m:
+        return None
+    names = re.findall(r'this\.([A-Za-z_]\w*)', m.group(1))
+    return names or None
+
+
+def _dart_role(names):
+    """Which constructor parameter carries the id, the question, the options, the key, the reason."""
+    role = {}
+    for i, n in enumerate(names):
+        ln = n.lower()
+        if ln == 'id':
+            role['id'] = i
+        elif ln in ('q', 'question', 'text', 'qtext', 'prompt'):
+            role['q'] = i
+        elif ln in ('options', 'choices', 'opts', 'answers'):
+            role['options'] = i
+        elif ln in ('answer', 'correct', 'key', 'answerindex', 'correctindex'):
+            role['answer'] = i
+        elif ln in ('why', 'explanation', 'exp', 'reason'):
+            role['explanation'] = i
+    return role
+
+
+def _dart_parts(path, text):
+    """The file plus every `part` it declares, because a bank can be split across them."""
+    out, d = [text], os.path.dirname(path)
+    for m in re.finditer(r"^\s*part\s+'([^']+)'\s*;", text, re.M):
+        sub = os.path.join(d, m.group(1))
+        if os.path.exists(sub):
+            out.append(io.open(sub, encoding='utf-8').read())
+    return out
+
+
+def _dart_positional_rows(texts, cls):
+    """Rows written as positional `Cls(...)` consts, one value list each."""
+    rows = []
+    pat = cls + '('
+    for text in texts:
+        i = 0
+        while True:
+            i = text.find(pat, i)
+            if i < 0:
+                break
+            before = text[max(0, i - 14):i]
+            if re.search(r'(class|const)\s*$', before) or (i and (text[i - 1].isalnum() or text[i - 1] == '_')):
+                i += len(pat)
+                continue
+            body, end = _dart_scan(text, i + len(pat))
+            rows.append(([_dart_literal(a) for a in _dart_args(body)], body))
+            i = end
+    return rows
+
+
+def _dart_positional_bank(path, text):
+    """A bank authored as positional consts, judged on the field the constructor puts the key in.
+
+    islamicquiz keeps 518 reviewed rows and 589 generated rows this way, split across a `part`
+    file. The named-Question reader found the file, found no rows, and reported 0 questions, so
+    that app shipped with no key check at all. A shape the gate cannot read is not a pass: it is
+    a bank nobody is judging.
+    """
+    texts = _dart_parts(path, text)
+    m = re.search(r'class\s+([A-Z]\w*)\s*\{', text)
+    if not m:
+        return None
+    cls = m.group(1)
+    names = _dart_ctor_names(text, cls)
+    if not names:
+        return None
+    role = _dart_role(names)
+    rows = _dart_positional_rows(texts, cls)
+    if not rows:
+        return None
+    rel = os.path.relpath(path, os.path.dirname(os.path.dirname(os.path.dirname(path))))
+    problems = []
+    missing = [r for r in ('options', 'answer') if r not in role]
+    if missing:
+        problems.append('the %s(...) constructor does not name a %s field, so this gate cannot find '
+                        'the key in %d rows and will not pretend they passed'
+                        % (cls, ' or '.join(missing), len(rows)))
+    seen_ids, seen_q = {}, {}
+    checked = 0
+    for n, (vals, body) in enumerate(rows, 1):
+        if len(vals) != len(names):
+            problems.append('row %d has %d arguments; %s(...) takes %d, so at least one value is '
+                            'missing or extra and the row cannot be read'
+                            % (n, len(vals), cls, len(names)))
+            continue
+        def get(r):
+            return vals[role[r]] if r in role else None
+        qid = get('id') or ('<row %d without id>' % n)
+        opts = get('options')
+        if not isinstance(opts, list) or len(opts) != 4:
+            problems.append('%s has %s choices' % (qid, len(opts) if isinstance(opts, list) else 'no'))
+        else:
+            problems.extend(_option_problems(qid, rel, opts))
+        a = get('answer')
+        if not isinstance(a, int) or isinstance(a, bool) or not (0 <= a < max(len(opts or []), 1)):
+            problems.append('%s records answer %r, which is not an index into its %s choices'
+                            % (qid, a, len(opts) if isinstance(opts, list) else 'no'))
+        else:
+            checked += 1
+        if not (get('q') or '').strip():
+            problems.append('%s has no question text' % qid)
+        if 'explanation' in role and not (get('explanation') or '').strip():
+            problems.append('%s has no explanation' % qid)
+        if qid in seen_ids:
+            problems.append('%s appears twice' % qid)
+        seen_ids[qid] = True
+        qt = (get('q') or '').strip()
+        if qt and qt in seen_q:
+            problems.append('%s repeats the question asked at %s' % (qid, seen_q[qt]))
+        elif qt:
+            seen_q[qt] = qid
+    label = '%s; positional %s(...) rows %d' % (rel, cls, len(rows))
+    return (label, len(rows), checked, problems)
+
+
+def _dart_bank(app):
+    """Read a bank authored as Dart consts, named `Question(...)` or positional `Q(...)`.
+
+    Two shapes ship. One app keeps named `Question(...)` rows in lib/data/questions.dart and
+    records the correct index per row. islamicquiz keeps positional rows across
+    lib/core/questions.dart and the `part` file it declares. Both are judged here, and a file
+    whose shape neither reader understands is a failure, never a silent zero.
     """
     import glob as _g
     hits = _g.glob(os.path.join(app, '**', 'lib', '**', 'questions.dart'), recursive=True)
@@ -270,7 +525,13 @@ def _dart_bank(app):
         rows.append(row)
         i = end
     if not rows:
-        return (os.path.relpath(path, app), 0, 0, ['no Question(...) rows found in %s' % os.path.relpath(path, app)])
+        pos = _dart_positional_bank(path, text)
+        if pos is not None:
+            return pos
+        return (os.path.relpath(path, app), 0, 0,
+                ['no Question(...) or positional rows found in %s, so this gate read none of its '
+                 'questions: an unreadable shape is a bank nobody is judging'
+                 % os.path.relpath(path, app)])
     seen_ids, seen_q = {}, {}
     checked = 0
     for r in rows:
@@ -299,7 +560,7 @@ def _dart_bank(app):
             problems.append('%s repeats the question asked at %s' % (qid, seen_q[q]))
         elif q:
             seen_q[q] = qid
-    return (os.path.relpath(path, app), len(rows), checked, problems)
+    return (os.path.relpath(path, app) + '; named Question(...) rows %d' % len(rows), len(rows), checked, problems)
 
 
 def _quiz_module(app):
@@ -483,13 +744,17 @@ def main():
         if len(problems) > 12:
             print('  ... %d more' % (len(problems) - 12))
         return 1
+    if 'positional' in name:
+        print('ok %s: %d questions, %d with a correct index into four choices, no repeated id or '
+              'question, no empty text or explanation (%s)' % (label, nq, checked, name))
+        return 0
     if name.endswith('questions.dart'):
         print('ok %s: %d questions, %d with a correct index into four choices, four English and '
               'four Arabic choices each, no repeated id or question, no empty text or explanation (%s)'
               % (label, nq, checked, name))
         return 0
     if name.startswith('assets/questions'):
-        print('ok %s: %d questions, %d with a recorded answer index, four choices each, no repeated '
+        print('ok %s: %d questions, %d with a recorded answer index and four choices, no repeated '
               'id or question, no empty text, manifest and folder agree (%s)'
               % (label, nq, checked, name))
         return 0
