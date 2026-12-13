@@ -5,6 +5,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../../core/billing/billing.dart';
 import '../../core/l10n/digits.dart';
+import '../../core/l10n/money.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 
@@ -80,17 +81,22 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     if (mounted) context.pop();
   }
 
-  String _perWeek(BuildContext context, Package p) {
+  /// A per-period figure the app works out itself, so it is marked approximate and
+  /// formatted through the currency: the decimals come from the currency (yen has
+  /// none, the Kuwaiti dinar has three) and the digits from the locale. See
+  /// lib/core/l10n/money.dart.
+  String _derived(BuildContext context, Package p, int periods) {
     final sp = p.storeProduct;
-    return context.tr('perWeek',
-        {'price': '${sp.currencyCode} ${(sp.price / 52).toStringAsFixed(2)}'});
+    return formatMoney(sp.price / periods, sp.currencyCode,
+        Localizations.localeOf(context).toString(),
+        approximate: true);
   }
 
-  String _perMonth(BuildContext context, Package p) {
-    final sp = p.storeProduct;
-    return context.tr('perMonth',
-        {'price': '${sp.currencyCode} ${(sp.price / 12).toStringAsFixed(2)}'});
-  }
+  String _perWeek(BuildContext context, Package p) =>
+      context.tr('perWeek', {'price': _derived(context, p, 52)});
+
+  String _perMonth(BuildContext context, Package p) =>
+      context.tr('perMonth', {'price': _derived(context, p, 12)});
 
   @override
   Widget build(BuildContext context) {
