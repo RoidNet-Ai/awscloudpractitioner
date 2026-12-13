@@ -95,6 +95,14 @@ adb shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
 adb shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || true
 adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 
+# ---- Capturing --------------------------------------------------------------
+# The lane has a 25 minute cap and the whole walk has to fit inside it. The
+# frames that prove something go first and the pretty screens can be the part
+# that gets cut: a step that can silently not happen, behind a limit nobody
+# sees, is the same as a step that does not exist. The clock section below is
+# still last here because this run already captured it in time; the next time
+# this script changes for another reason, move it up the same way the sibling
+# script does.
 # ---- English: home, the exam tab, and the full-length mock paper ----------
 seed en
 launch
