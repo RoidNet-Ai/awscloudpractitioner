@@ -3220,6 +3220,66 @@
    "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.1)",
    "sh": "ok",
    "dom": "billing"
+  },
+  {
+   "id": "aw-b-230",
+   "q": "A workload will run continuously for three years with steady usage. Which purchase option gives the largest discount for that commitment?",
+   "choices": [
+    "On-Demand Instances",
+    "Spot Instances",
+    "A three-year Compute Savings Plan",
+    "Dedicated Hosts billed on demand"
+   ],
+   "answer": 2,
+   "explanation": "A three-year commitment is the deepest discount for steady usage. On-Demand has no commitment, Spot suits interruptible work, and Dedicated Hosts are chosen for licensing or isolation rather than price.",
+   "source": "AWS CLF-C02 guide, Domain 4: Billing, Pricing and Support",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-231",
+   "q": "Which feature alerts the account team when forecast spend is going to exceed a set amount?",
+   "choices": [
+    "AWS Budgets with a forecasted cost alert",
+    "AWS Cost Explorer's monthly report",
+    "The AWS Pricing Calculator",
+    "AWS Trusted Advisor's cost optimization checks"
+   ],
+   "answer": 0,
+   "explanation": "Budgets evaluates actual and forecasted spend against a threshold and can notify or act. Cost Explorer reports history, the Pricing Calculator estimates a design before it runs, and Trusted Advisor makes recommendations.",
+   "source": "AWS CLF-C02 guide, Domain 4: Billing, Pricing and Support",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-232",
+   "q": "Which support plan provides a one-hour response for a production system that is down?",
+   "choices": [
+    "Basic Support",
+    "Business Support",
+    "Developer Support",
+    "Enterprise Support"
+   ],
+   "answer": 1,
+   "explanation": "Business Support gives a one-hour response when a production system is down. Basic and Developer have no such commitment, and Enterprise goes further with a 15-minute response for business-critical systems.",
+   "source": "AWS CLF-C02 guide, Domain 4: Billing, Pricing and Support",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-233",
+   "q": "What does the AWS Free Tier provide for EC2 in an account's first twelve months?",
+   "choices": [
+    "Unlimited use of any instance type",
+    "A fixed monthly credit that can be spent on any service",
+    "Free Reserved Instances for one year",
+    "750 hours per month of a micro instance, within the usage limits"
+   ],
+   "answer": 3,
+   "explanation": "The twelve-month EC2 allowance is 750 hours per month of a qualifying micro instance. It is capped usage of a small instance type, not unlimited capacity, a general credit or free Reserved Instances.",
+   "source": "AWS CLF-C02 guide, Domain 4: Billing, Pricing and Support",
+   "sh": "ok",
+   "dom": "billing"
   }
  ]
 }

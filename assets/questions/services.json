@@ -4869,6 +4869,96 @@
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.5)",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-352",
+   "q": "Which service provides a managed Kubernetes control plane while the customer runs the worker nodes?",
+   "choices": [
+    "Amazon EKS",
+    "AWS Fargate",
+    "Amazon ECS with the EC2 launch type",
+    "AWS Batch"
+   ],
+   "answer": 0,
+   "explanation": "EKS is managed Kubernetes: AWS operates the control plane and the customer manages nodes and workloads. Fargate runs containers without managing servers but is not Kubernetes, ECS is a different orchestrator, and Batch schedules batch jobs.",
+   "source": "AWS CLF-C02 guide, Domain 3: Cloud Technology and Services",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-353",
+   "q": "Which service runs code in response to an event without a server for the customer to manage?",
+   "choices": [
+    "Amazon EC2 Auto Scaling",
+    "AWS Lambda",
+    "AWS Elastic Beanstalk",
+    "Amazon Lightsail"
+   ],
+   "answer": 1,
+   "explanation": "Lambda runs a function per event and charges for the compute used, with no server to patch. The other three all leave servers, instances or environments under the customer's care.",
+   "source": "AWS CLF-C02 guide, Domain 3: Cloud Technology and Services",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-355",
+   "q": "Which service caches and delivers content from edge locations close to users?",
+   "choices": [
+    "Amazon CloudFront",
+    "AWS Global Accelerator",
+    "Amazon Route 53",
+    "AWS Direct Connect"
+   ],
+   "answer": 0,
+   "explanation": "CloudFront is the content delivery network and serves cached objects from edge locations. Global Accelerator improves routing to endpoints rather than caching, Route 53 answers DNS queries, and Direct Connect is a private link to on-premises.",
+   "source": "AWS CLF-C02 guide, Domain 3: Cloud Technology and Services",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-356",
+   "q": "A company needs a private, dedicated network connection between its data centre and a VPC that does not traverse the public internet. Which service meets this?",
+   "choices": [
+    "AWS Direct Connect",
+    "AWS Site-to-Site VPN over the internet",
+    "Amazon CloudFront with an origin access control",
+    "AWS Transit Gateway with no attachment"
+   ],
+   "answer": 0,
+   "explanation": "Direct Connect is a dedicated private circuit into AWS. A site-to-site VPN is encrypted but still runs over the public internet, and the other two do not provide a private link to on-premises.",
+   "source": "AWS CLF-C02 guide, Domain 3: Cloud Technology and Services",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-357",
+   "q": "Which compute option runs containers without the customer provisioning or managing any servers, and without Kubernetes?",
+   "choices": [
+    "Amazon EKS with managed node groups",
+    "AWS Fargate",
+    "Amazon EC2 with a container-optimised AMI",
+    "AWS Lambda with container images"
+   ],
+   "answer": 1,
+   "explanation": "Fargate is serverless compute for containers with ECS or EKS. Managed node groups still leave nodes, EC2 leaves instances to patch, and Lambda runs functions rather than long-lived container services.",
+   "source": "AWS CLF-C02 guide, Domain 3: Cloud Technology and Services",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-358",
+   "q": "Which database option is compatible with MySQL and PostgreSQL and scales storage automatically?",
+   "choices": [
+    "Amazon RDS for Oracle",
+    "Amazon DocumentDB",
+    "Amazon Aurora",
+    "Amazon Keyspaces"
+   ],
+   "answer": 2,
+   "explanation": "Aurora is MySQL and PostgreSQL compatible with storage that grows automatically. RDS for Oracle is a different engine, DocumentDB is MongoDB compatible, and Keyspaces is Cassandra compatible.",
+   "source": "AWS CLF-C02 guide, Domain 3: Cloud Technology and Services",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }

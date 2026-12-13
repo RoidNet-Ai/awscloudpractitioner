@@ -3849,6 +3849,81 @@
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
    "sh": "ok",
    "dom": "concepts"
+  },
+  {
+   "id": "aw-c-276",
+   "q": "A team deletes its development environment each Friday and rebuilds it on Monday. Which cloud benefit does this rely on?",
+   "choices": [
+    "Paying only for the resources in use",
+    "A fixed monthly fee that covers any capacity the team consumes",
+    "A dedicated data centre reserved for the team's workloads",
+    "A hardware purchase plan spread over five years"
+   ],
+   "answer": 0,
+   "explanation": "Pay-as-you-go means the bill follows usage, so resources that are released stop costing money. The other three are all forms of paying for capacity whether or not it is used.",
+   "source": "AWS CLF-C02 guide, Domain 1: Cloud Concepts",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-277",
+   "q": "A retailer wants the same application served from Sydney and Frankfurt with low latency for local users. Which cloud advantage is this?",
+   "choices": [
+    "Economies of scale from shared hardware",
+    "Going global in minutes by deploying to multiple Regions",
+    "Removing the need for a disaster recovery plan",
+    "Trading operational expense for capital expense"
+   ],
+   "answer": 1,
+   "explanation": "Regions and edge locations let a team place workloads close to users quickly. It does not remove the need for recovery planning, and it is not a cost model.",
+   "source": "AWS CLF-C02 guide, Domain 1: Cloud Concepts",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-278",
+   "q": "Which description matches a hybrid cloud deployment?",
+   "choices": [
+    "All workloads run in a single AWS Region with no external systems",
+    "Workloads run only on hardware inside the company's own data centre",
+    "Workloads run across cloud resources and on-premises infrastructure that are connected",
+    "Workloads run on several public cloud providers at the same time"
+   ],
+   "answer": 2,
+   "explanation": "Hybrid means cloud and on-premises together, joined by a connection such as VPN or Direct Connect. Several public clouds at once is multi-cloud; the other two are single-environment designs.",
+   "source": "AWS CLF-C02 guide, Domain 1: Cloud Concepts",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-279",
+   "q": "Which statement describes the cloud advantage of trading capital expense for variable expense?",
+   "choices": [
+    "Hardware is bought up front and depreciated over its useful life",
+    "Capacity is purchased in advance at a discount in exchange for a commitment",
+    "Costs are fixed by a contract regardless of how much is consumed",
+    "Costs move from large upfront purchases to charges that follow actual consumption"
+   ],
+   "answer": 3,
+   "explanation": "The advantage is that no large upfront purchase is needed: spend follows use. Buying in advance for a discount is the opposite trade, and a fixed contract fee removes the variability.",
+   "source": "AWS CLF-C02 guide, Domain 1: Cloud Concepts",
+   "sh": "ok",
+   "dom": "concepts"
+  },
+  {
+   "id": "aw-c-280",
+   "q": "Why does a production workload spread its instances across several Availability Zones in one Region?",
+   "choices": [
+    "To reduce the price of compute in that Region",
+    "To survive the failure of a single data centre location",
+    "To remove the need for backups of the data",
+    "To make the application available in a second country"
+   ],
+   "answer": 1,
+   "explanation": "Availability Zones are separate locations with independent power and networking. Spreading across them keeps the workload running when one zone fails. It does not change price, replace backups or change country.",
+   "source": "AWS CLF-C02 guide, Domain 1: Cloud Concepts",
+   "sh": "ok",
+   "dom": "concepts"
   }
  ]
 }

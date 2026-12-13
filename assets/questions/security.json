@@ -3655,6 +3655,96 @@
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
    "sh": "ok",
    "dom": "security"
+  },
+  {
+   "id": "aw-s-266",
+   "q": "An application running on EC2 needs to read from an S3 bucket. Which approach avoids storing long-term credentials on the instance?",
+   "choices": [
+    "Embedding an access key in the application configuration file",
+    "Attaching an IAM role to the instance so it receives temporary credentials",
+    "Creating an IAM user and copying its secret key onto the instance",
+    "Sharing one administrator access key across the fleet"
+   ],
+   "answer": 1,
+   "explanation": "An instance profile delivers rotating temporary credentials from IAM, so nothing long-lived sits on disk. Embedded or copied keys and a shared administrator key are the patterns least privilege exists to replace.",
+   "source": "AWS CLF-C02 guide, Domain 2: Security and Compliance",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-267",
+   "q": "A company must encrypt objects at rest in S3 with keys it creates, controls and rotates itself. Which option meets this?",
+   "choices": [
+    "SSE-S3, where Amazon S3 manages the keys",
+    "Client-side encryption with keys held in the application",
+    "SSE-KMS with a customer managed key",
+    "No encryption, because bucket policies restrict access"
+   ],
+   "answer": 2,
+   "explanation": "A customer managed key in KMS gives the account control of the key policy, rotation and audit trail while S3 still encrypts server side. SSE-S3 hides the key from the customer, and client-side encryption moves the work but not the S3-level control asked for.",
+   "source": "AWS CLF-C02 guide, Domain 2: Security and Compliance",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-268",
+   "q": "Which AWS service provides managed protection against distributed denial of service attacks?",
+   "choices": [
+    "Amazon GuardDuty",
+    "AWS Config",
+    "Amazon Inspector",
+    "AWS Shield"
+   ],
+   "answer": 3,
+   "explanation": "Shield is the managed DDoS protection service, with the Advanced tier adding response support. GuardDuty finds threats from logs and network activity, Config evaluates resource configuration, and Inspector scans for vulnerabilities.",
+   "source": "AWS CLF-C02 guide, Domain 2: Security and Compliance",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-269",
+   "q": "A Lambda function only needs to write to one DynamoDB table. Which configuration follows least privilege?",
+   "choices": [
+    "An execution role whose policy allows PutItem on that table only",
+    "An execution role with the AdministratorAccess managed policy attached",
+    "A user access key stored in an environment variable with full database rights",
+    "No role at all, relying on the table being in the same account"
+   ],
+   "answer": 0,
+   "explanation": "Least privilege means granting the specific action on the specific resource. An execution role is the mechanism Lambda uses, and it should carry only the permission the function needs.",
+   "source": "AWS CLF-C02 guide, Domain 2: Security and Compliance",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-270",
+   "q": "Which service stores database credentials and can rotate them on a schedule?",
+   "choices": [
+    "AWS Systems Manager Parameter Store (standard)",
+    "AWS Secrets Manager",
+    "Amazon S3 with bucket encryption",
+    "AWS CloudTrail"
+   ],
+   "answer": 1,
+   "explanation": "Secrets Manager stores secrets and rotates them with built-in support for several databases. Parameter Store can hold values but does not rotate them, and the other two do not store secrets for this purpose.",
+   "source": "AWS CLF-C02 guide, Domain 2: Security and Compliance",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-271",
+   "q": "A team must know when a security group is opened to the internet and keep a history of that change. Which service answers both?",
+   "choices": [
+    "AWS Config, with a rule that flags noncompliant security groups",
+    "Amazon CloudWatch, with a dashboard of network metrics",
+    "AWS Trusted Advisor, with its cost checks",
+    "Amazon Inspector, with its network reachability findings"
+   ],
+   "answer": 0,
+   "explanation": "Config records resource configuration over time and evaluates it against rules, which gives both the history and the alert. CloudWatch holds metrics, Trusted Advisor gives best-practice checks, and Inspector reports vulnerabilities.",
+   "source": "AWS CLF-C02 guide, Domain 2: Security and Compliance",
+   "sh": "ok",
+   "dom": "security"
   }
  ]
 }
