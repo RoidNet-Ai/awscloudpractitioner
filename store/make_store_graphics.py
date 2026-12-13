@@ -140,14 +140,14 @@ T = {'en': {'h': [('Pass your', 'CLF-C02 exam'), ('Every answer', 'explained'), 
         'fg1': 'Pass your AWS Cloud Practitioner exam',
         'fg2': '1,107 original questions'},
  'ar': {'h': [('اجتز اختبار', 'CLF-C02 بثقة'), ('كل إجابة', 'مع شرحها'), ('تدرّب كأنه', 'يوم الامتحان'), ('تابع', 'جاهزيتك'), ('مصادر حقيقية.', 'تحضير حقيقي.')],
-        'c1': [('1,107', 'سؤال تدريب أصلي'), ('المجالات الأربعة', 'الفئتان وكل الاختصاصات')],
+        'c1': [('١٬١٠٧', 'سؤال تدريب أصلي'), ('المجالات الأربعة', 'الفئتان وكل الاختصاصات')],
         'c2': [('CLF-C02', 'المصدر الرسمي لكل إجابة')],
         'c3': [('700/1000', 'درجة النجاح الحقيقية')],
         'c4': [('77%', 'نسبة الدقة'), ('51/65', 'محاكاة كاملة ناجحة')],
-        't5': [('1,107', 'سؤال تدريب أصلي'), ('AWS exam guide', 'مصدر لكل إجابة'), ('بدون إنترنت', 'ولا حاجة لحساب'), ('المجالات الأربعة', 'الفئتان وكل الاختصاصات')],
+        't5': [('١٬١٠٧', 'سؤال تدريب أصلي'), ('AWS exam guide', 'مصدر لكل إجابة'), ('بدون إنترنت', 'ولا حاجة لحساب'), ('المجالات الأربعة', 'الفئتان وكل الاختصاصات')],
         'note': 'أسئلة تدريب أصلية وليست أسئلة الامتحان الرسمية.',
         'fg1': 'اجتز اختبار AWS Cloud Practitioner',
-        'fg2': '1,107 سؤال تدريب أصلي'},
+        'fg2': '١٬١٠٧ سؤال تدريب أصلي'},
  'es': {'h': [('Pasa tu', 'examen CLF-C02'), ('Cada respuesta', 'explicada'), ('Practica como', 'el día del examen'), ('Sigue tu', 'preparación'), ('Fuentes reales.', 'Preparación real.')],
         'c1': [('1,107', 'preguntas originales'), ('Cuatro dominios', 'todos cubiertos')],
         'c2': [('CLF-C02', 'guía del examen')],
@@ -201,7 +201,8 @@ def feature(lang):
         d.line([(x, 0), (x, FH)], fill=tuple(int(NAVY[i] + (BRIGHT[i] - NAVY[i]) * u) for i in range(3)))
     img = img.convert("RGBA")
     # phone on the right (LTR) or left (AR)
-    s = Image.open(shot_path("02_quiz.png", lang)).convert("RGB").crop((0, 285, 1170, 2532))
+    top = 265 if lang == "ar" else 285  # crop inside the blank band above the notice, so the bezel corner cannot clip it
+    s = Image.open(shot_path("02_quiz.png", lang)).convert("RGB").crop((0, top, 1170, 2532))
     pw = 330; r = pw / s.width; s = s.resize((pw, int(s.height * r)), Image.LANCZOS)
     px = FW - 70 - pw - 14 if lang == "en" else 70 + 14
     py = 60
