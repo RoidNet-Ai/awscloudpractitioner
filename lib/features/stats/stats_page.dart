@@ -75,7 +75,7 @@ class StatsPage extends ConsumerWidget {
                     : e.categoryId == 'challenge'
                         ? context.tr('smartChallenge')
                         : catTitle(e.categoryId)),
-                subtitle: Text(localizeDigits(e.dateIso.substring(0, 10),
+                subtitle: Text(formatDate(e.dateIso,
                     Localizations.localeOf(context).languageCode)),
                 trailing: Text(localizeDigits(
                     '${e.correct}/${e.total}  ·  ${context.tr(e.passed ? 'statsPassed' : 'statsFailed')}',

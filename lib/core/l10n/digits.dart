@@ -79,3 +79,35 @@ String withoutLatinNames(String s) =>
 /// elsewhere.
 String localizeDigits(String s, String languageCode) =>
     languageCode == 'ar' ? toArabicDigits(s) : s;
+
+/// A date a user reads, spelled out rather than numeric. A slash or ISO date in
+/// a right-to-left line is ambiguous: ١٣/١٢/٢٠٢٦ can be read as either day or
+/// month first, and the reader has no way to tell. A month name cannot be
+/// misread, so every language gets one.
+const _monthsAr = [
+  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+];
+const _monthsEn = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+const _monthsEs = [
+  'ene', 'feb', 'mar', 'abr', 'may', 'jun',
+  'jul', 'ago', 'sep', 'oct', 'nov', 'dic',
+];
+
+/// [iso] (yyyy-mm-dd, or a longer ISO timestamp) as a date with a month name.
+String formatDate(String iso, String languageCode) {
+  final d = DateTime.tryParse(iso.length > 10 ? iso.substring(0, 10) : iso);
+  if (d == null) return localizeDigits(iso, languageCode);
+  switch (languageCode) {
+    case 'ar':
+      final text = '${d.day} ${_monthsAr[d.month - 1]} ${d.year}';
+      return localizeDigits(text, languageCode);
+    case 'es':
+      return '${d.day} ${_monthsEs[d.month - 1]} ${d.year}';
+    default:
+      return '${_monthsEn[d.month - 1]} ${d.day}, ${d.year}';
+  }
+}
