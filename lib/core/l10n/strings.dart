@@ -266,7 +266,7 @@ class Strings {
       'questionsEnglishNote': 'Questions and explanations are in English, as on the real exam. Only the app itself is in your language.',
       'settingsWhatsNew': '''What's new''',
       'whatsNewTitle': '''What's new''',
-      'whatsNewBody': '''This release grows the question bank to 600 original practice questions across the four CLF-C02 domains: cloud concepts, security & compliance, technology & services, and billing & pricing.
+      'whatsNewBody': '''This release grows the question bank to 1,107 original practice questions across the four CLF-C02 domains: cloud concepts, security & compliance, technology & services, and billing & pricing.
 
 Every question carries its own explanation and a source reference to the exam domain or AWS documentation it aligns with.
 
@@ -513,7 +513,7 @@ Watch for: what consolidated billing pools, data-transfer pricing (inbound free,
       'questionsEnglishNote': 'Las preguntas y las explicaciones están en inglés, como en el examen real. Solo la aplicación está en tu idioma.',
       'settingsWhatsNew': '''Novedades''',
       'whatsNewTitle': '''Novedades''',
-      'whatsNewBody': '''Esta version amplia el banco a 600 preguntas de practica originales en los cuatro dominios CLF-C02: conceptos de nube, seguridad y cumplimiento, tecnologia y servicios, y facturacion y precios.
+      'whatsNewBody': '''Esta version amplia el banco a 1107 preguntas de practica originales en los cuatro dominios CLF-C02: conceptos de nube, seguridad y cumplimiento, tecnologia y servicios, y facturacion y precios.
 
 Cada pregunta incluye su explicacion y una referencia al dominio del examen o a la documentacion de AWS con la que se alinea.
 
@@ -760,7 +760,7 @@ Atencion a: que agrupa la facturacion consolidada, los precios de transferencia 
       'questionsEnglishNote': 'الأسئلة والشروح بالإنجليزية، كما في الاختبار الحقيقي. التطبيق وحده بلغتك.',
       'settingsWhatsNew': '''ما الجديد''',
       'whatsNewTitle': '''ما الجديد''',
-      'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 600 سؤال تدريبي اصلي عبر مجالات CLF-C02 الاربعة: مفاهيم السحابة، والامان والامتثال، والتقنية والخدمات، والفوترة والتسعير.
+      'whatsNewBody': '''يوسع هذا الإصدار بنك الأسئلة إلى 1107 سؤال تدريبي أصلي عبر مجالات CLF-C02 الاربعة: مفاهيم السحابة، والامان والامتثال، والتقنية والخدمات، والفوترة والتسعير.
 
 كل سؤال يحمل شرحه الخاص ومرجعا الى مجال الامتحان او توثيق AWS الذي يتوافق معه.
 
