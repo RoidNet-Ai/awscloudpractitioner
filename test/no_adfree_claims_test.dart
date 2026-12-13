@@ -29,6 +29,7 @@ void main() {
           .where((f) => exts.any(f.path.endsWith)));
     }
     if (File('README.md').existsSync()) files.add(File('README.md'));
+    expect(files, isNotEmpty, reason: 'the subject of this test must not be empty, or it passes over nothing');
     for (final f in files) {
       final m = banned.firstMatch(f.readAsStringSync());
       expect(m, isNull, reason: '${f.path} contains "${m?.group(0)}"');
