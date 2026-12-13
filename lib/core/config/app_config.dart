@@ -48,6 +48,14 @@ class AppConfig {
   /// Domain share of the scored content, in manifest order: 24/30/34/12.
   static const List<double> domainWeights = [0.24, 0.30, 0.34, 0.12];
 
+  // Smart practice sizes. Each tile names its number in three languages, so the
+  // count lives here and a test keeps those sentences honest: change a size and
+  // the sentence that quotes it has to change with it.
+  static const int randomMixCount = 20;
+  static const int challengeCount = 20;
+  static const int diagnosticCount = 30;
+  static const int hardestCount = 20;
+
   // Daily goal options (questions/day)
   static const List<int> dailyGoalOptions = [10, 20, 30];
   static const int defaultDailyGoal = 20;
