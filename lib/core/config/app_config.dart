@@ -39,6 +39,12 @@ class AppConfig {
   static const int fullMockUnscoredCount = 15;
   static const int fullMockDurationSec = 90 * 60;
 
+  /// Debug-only clock override, set from the seeded preferences so an emulator
+  /// run can prove the countdown and the auto-submit without sitting ninety
+  /// minutes. Read under kDebugMode only, in main(), and never written in a
+  /// release build: the production constant above is what ships.
+  static int? debugExamClockSec;
+
   /// Domain share of the scored content, in manifest order: 24/30/34/12.
   static const List<double> domainWeights = [0.24, 0.30, 0.34, 0.12];
 

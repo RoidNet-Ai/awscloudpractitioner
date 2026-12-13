@@ -52,7 +52,8 @@ class ExamPage extends ConsumerWidget {
                       questions: paper.questions,
                       mode: QuizMode.exam,
                       categoryId: 'fullmock',
-                      timeLimitSec: AppConfig.fullMockDurationSec,
+                      timeLimitSec: AppConfig.debugExamClockSec ??
+                          AppConfig.fullMockDurationSec,
                       unscored: paper.unscored,
                     ));
               },

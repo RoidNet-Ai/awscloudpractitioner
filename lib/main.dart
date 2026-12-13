@@ -15,6 +15,13 @@ import 'core/state/app_state.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
+  // Debug-only exam clock: an emulator run can shorten the clock through the
+  // seeded preferences, so the countdown and the auto-submit are provable on a
+  // device without sitting the full paper. Guarded by kDebugMode, so a release
+  // build cannot reach it and keeps AppConfig.fullMockDurationSec.
+  if (kDebugMode) {
+    AppConfig.debugExamClockSec = prefs.getInt('debug_exam_clock_sec');
+  }
 
   // Smart review prompt: on the 2nd open, 3 seconds after launch.
   final opens = (prefs.getInt('open_count') ?? 0) + 1;
