@@ -14,9 +14,9 @@ app="${1:-.}"
 out="$app/tool/TEMPLATE_VERSION"
 {
   echo "template ${TPL_COMMIT:-unknown} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  for f in "$app"/tool/answer_key_gate.py "$app"/tool/block_owner_gate.py \
-           "$app"/tool/dup_defs_gate.py "$app"/tool/sources_gate.py \
-           "$app"/tool/gate_pin_check.py; do
+  for f in "$app"/tool/answer_key_gate.py "$app"/tool/count_claims_gate.py \
+           "$app"/tool/block_owner_gate.py "$app"/tool/dup_defs_gate.py \
+           "$app"/tool/sources_gate.py "$app"/tool/gate_pin_check.py; do
     [ -f "$f" ] || continue
     v=$(grep -m1 -o "GATE_VERSION = '[^']*'" "$f" | sed "s/.*'\(.*\)'/\1/" || true)
     [ -n "$v" ] && echo "$(basename "$f" .py) $v"
