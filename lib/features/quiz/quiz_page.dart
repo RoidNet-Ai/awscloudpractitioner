@@ -397,17 +397,28 @@ class _ExplanationCard extends StatelessWidget {
             const SizedBox(height: 4),
             ExplanationText(question),
             const SizedBox(height: 10),
-            Chip(
-              avatar: const Icon(Icons.menu_book_outlined, size: 16),
-              // Label and reference are different scripts, so each takes its
-              // own direction: joined into one string the colon between them
-              // lands on the wrong side of the line.
-              label: Row(
-                mainAxisSize: MainAxisSize.min,
+            // A bordered row rather than a Chip: a Chip truncates its label, and
+            // a long objective reference was being cut off mid-word.
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                border: Border.all(
+                    color: Theme.of(context).colorScheme.outlineVariant),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Icon(Icons.menu_book_outlined,
+                      size: 15,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  const SizedBox(width: 6),
+                  // Label and reference are different scripts, so each takes its
+                  // own direction: joined into one string the colon between them
+                  // lands on the wrong side of the line.
                   Text('${context.tr('sourceLabel')}: ',
                       style: Theme.of(context).textTheme.labelSmall),
-                  Flexible(
+                  Expanded(
                     child: Text(
                       question.source,
                       textDirection: directionFor(question.source),
