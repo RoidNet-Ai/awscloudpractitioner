@@ -48,14 +48,17 @@ void main() {
     for (final code in declared) {
       await _pumpWith(tester, code);
       final context = tester.element(find.byType(Navigator).first);
-      final framework = MaterialLocalizations.of(context);
+      // The resolved locale the framework reads, and a string it supplies. MaterialLocalizations
+      // has no localeName getter in this Flutter version, so the resolved locale comes from
+      // Localizations itself.
+      final resolved = Localizations.localeOf(context).languageCode;
       expect(
-        framework.localeName,
+        resolved,
         code,
-        reason: 'inside a $code app the framework resolved its own strings to '
-            '${framework.localeName}: a delegate is missing or is falling back',
+        reason: 'inside a $code app the framework resolved its own strings to $resolved: '
+            'a delegate is missing or is falling back',
       );
-      okLabels[code] = framework.okButtonLabel;
+      okLabels[code] = MaterialLocalizations.of(context).okButtonLabel;
     }
 
     if (declared.length > 1) {
