@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/data/question_repository.dart';
+import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
@@ -33,7 +34,9 @@ class StatsPage extends ConsumerWidget {
               Expanded(
                 child: _StatCard(
                   label: context.tr('statsAnswered'),
-                  value: '${progress.answeredCount}/${all.length}',
+                  value: localizeDigits(
+                      '${progress.answeredCount}/${all.length}',
+                      Localizations.localeOf(context).languageCode),
                 ),
               ),
               const SizedBox(width: 8),
@@ -42,7 +45,8 @@ class StatsPage extends ConsumerWidget {
                   label: context.tr('statsAccuracy'),
                   value: progress.totalAttempts == 0
                       ? '-'
-                      : '${(progress.accuracy * 100).round()}%',
+                      : localizeDigits('${(progress.accuracy * 100).round()}%',
+                          Localizations.localeOf(context).languageCode),
                 ),
               ),
             ],
@@ -71,9 +75,11 @@ class StatsPage extends ConsumerWidget {
                     : e.categoryId == 'challenge'
                         ? context.tr('smartChallenge')
                         : catTitle(e.categoryId)),
-                subtitle: Text(e.dateIso.substring(0, 10)),
-                trailing: Text(
-                    '${e.correct}/${e.total}  ·  ${context.tr(e.passed ? 'statsPassed' : 'statsFailed')}'),
+                subtitle: Text(localizeDigits(e.dateIso.substring(0, 10),
+                    Localizations.localeOf(context).languageCode)),
+                trailing: Text(localizeDigits(
+                    '${e.correct}/${e.total}  ·  ${context.tr(e.passed ? 'statsPassed' : 'statsFailed')}',
+                    Localizations.localeOf(context).languageCode)),
               ),
             ),
         ],
@@ -130,7 +136,10 @@ class _CategoryStatTile extends ConsumerWidget {
             Row(
               children: [
                 Expanded(child: Text(context.cat(category.id, category.title))),
-                Text(attempts == 0 ? '-' : '${(acc * 100).round()}%'),
+                Text(attempts == 0
+                    ? '-'
+                    : localizeDigits('${(acc * 100).round()}%',
+                        Localizations.localeOf(context).languageCode)),
               ],
             ),
             const SizedBox(height: 6),
