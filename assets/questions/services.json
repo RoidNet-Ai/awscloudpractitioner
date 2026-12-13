@@ -5049,6 +5049,126 @@
    "source": "Amazon EKS Anywhere Documentation: What is Amazon EKS Anywhere; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-365",
+   "q": "An analytics application must never see the account numbers stored in objects, while the storage team keeps the original objects unchanged. Which S3 feature transforms the data as it is read?",
+   "choices": [
+    "S3 Object Lambda",
+    "S3 Object Lock",
+    "S3 Intelligent-Tiering",
+    "S3 Cross-Region Replication"
+   ],
+   "answer": 0,
+   "explanation": "Object Lambda runs a Lambda function on the read path, so the caller receives a redacted or reshaped version while the stored object stays as it is.",
+   "source": "Amazon S3 User Guide: Transforming objects with S3 Object Lambda; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-366",
+   "q": "A team must add a retention tag and a legal hold to two million existing objects, and restore archived ones, in one operation. Which S3 feature does that?",
+   "choices": [
+    "S3 Batch Operations",
+    "S3 Lifecycle rules",
+    "S3 Replication",
+    "S3 Event Notifications"
+   ],
+   "answer": 0,
+   "explanation": "Batch Operations applies one action to a list of existing objects taken from a manifest, which is how you retag, copy, restore or invoke a Lambda over millions of objects. Lifecycle rules act on age, not on a chosen list.",
+   "source": "Amazon S3 User Guide: Performing object operations in bulk with Batch Operations; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-367",
+   "q": "A company needs a second file system protocol for its existing NetApp estate, with the same snapshots and multi-protocol access, inside AWS. Which service fits?",
+   "choices": [
+    "Amazon FSx for NetApp ONTAP",
+    "Amazon EFS",
+    "Amazon FSx for Windows File Server",
+    "Amazon S3 with File Gateway"
+   ],
+   "answer": 0,
+   "explanation": "FSx for ONTAP runs ONTAP, so NFS and SMB clients, snapshots, clones and the existing NetApp tooling carry over. EFS is NFS only and does not give ONTAP semantics.",
+   "source": "Amazon FSx for NetApp ONTAP User Guide: What is Amazon FSx for NetApp ONTAP; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-368",
+   "q": "Two teams share one Athena table but must keep their query output separate and cap how much data each team's queries can scan. Which Athena feature does that?",
+   "choices": [
+    "Workgroups with a per-query data limit and their own output location",
+    "Athena federated query",
+    "Partition projection on the table",
+    "An Athena notebook"
+   ],
+   "answer": 0,
+   "explanation": "A workgroup isolates a team's queries, sets where results are written, and can enforce a bytes-scanned limit per query, which is how you stop one team's queries from consuming the other's budget.",
+   "source": "Amazon Athena User Guide: Using workgroups to control query access and costs; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-369",
+   "q": "A workflow must handle thousands of short executions a second and can tolerate at-least-once delivery. Which Step Functions workflow type is built for that?",
+   "choices": [
+    "An Express workflow",
+    "A Standard workflow",
+    "A Map state inside a Standard workflow",
+    "A callback pattern task token"
+   ],
+   "answer": 0,
+   "explanation": "Express workflows are priced for high-volume, short-duration work and run at-least-once, while Standard workflows are exactly-once and suited to long-running processes.",
+   "source": "AWS Step Functions Developer Guide: Standard versus Express workflows; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-370",
+   "q": "A platform team wants chosen pods to run on managed compute with no nodes to size, selected by namespace and labels. Which EKS setting does that?",
+   "choices": [
+    "A Fargate profile",
+    "A managed node group",
+    "A self-managed node group with Cluster Autoscaler",
+    "Karpenter provisioner"
+   ],
+   "answer": 0,
+   "explanation": "A Fargate profile names the namespaces and labels whose pods run on Fargate, so those pods get compute without any node in the cluster's account being sized or patched.",
+   "source": "Amazon EKS User Guide: AWS Fargate profiles; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-371",
+   "q": "A research group needs a defined recovery posture across two Regions with readiness checks and switches it can flip during an event, without changing DNS itself. Which service is built for that?",
+   "choices": [
+    "Amazon Route 53 Application Recovery Controller",
+    "Route 53 latency-based routing",
+    "AWS Elastic Disaster Recovery",
+    "An Application Load Balancer with health checks"
+   ],
+   "answer": 0,
+   "explanation": "Application Recovery Controller provides readiness checks and routing controls for cluster and Regional failover, with a data plane designed to work when the primary Region is impaired. Routing policies choose a target; they do not manage a failover posture.",
+   "source": "Amazon Route 53 Application Recovery Controller Developer Guide; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-372",
+   "q": "A company wants one policy that schedules backups, moves recovery points to cold storage after 90 days and keeps them seven years, applied to resources by tag. Which AWS Backup construct is that?",
+   "choices": [
+    "A backup plan with lifecycle rules and a tag-based resource selection",
+    "An S3 lifecycle rule on each bucket",
+    "An EBS snapshot schedule on each volume",
+    "A CloudFormation stack that creates snapshots"
+   ],
+   "answer": 0,
+   "explanation": "A backup plan holds the schedule and lifecycle rules, and its resource selection assigns protected resources by tag, so one policy covers resources across services instead of per-resource scripts.",
+   "source": "AWS Backup Developer Guide: Backup plans and resource assignments; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }

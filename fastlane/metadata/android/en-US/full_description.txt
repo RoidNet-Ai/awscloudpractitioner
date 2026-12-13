@@ -1,4 +1,4 @@
-AWS Certified Cloud Practitioner (CLF-C02) exam prep: 1,129 original questions with explanations.
+AWS Certified Cloud Practitioner (CLF-C02) exam prep: 1,142 original questions with explanations.
 
 - Practice by category: cloud concepts, security, services and billing
 - Timed exam mode

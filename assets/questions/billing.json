@@ -3325,6 +3325,21 @@
    "source": "AWS Billing User Guide: Activating user-defined cost allocation tags; CLF-C02 Domain 4",
    "sh": "ok",
    "dom": "billing"
+  },
+  {
+   "id": "aw-b-237",
+   "q": "A finance team wants a single dashboard of storage usage, activity and cost across every account and bucket in its organization, without building queries. Which S3 feature does that?",
+   "choices": [
+    "S3 Storage Lens",
+    "S3 server access logs in Athena",
+    "AWS Cost Explorer with a storage filter",
+    "S3 Inventory reports"
+   ],
+   "answer": 0,
+   "explanation": "Storage Lens aggregates usage and activity metrics into dashboards across accounts, Regions and buckets, with recommendations. Access logs and inventory are raw inputs you would have to query yourself.",
+   "source": "Amazon S3 User Guide: S3 Storage Lens; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
   }
  ]
 }

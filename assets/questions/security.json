@@ -3820,6 +3820,66 @@
    "source": "AWS Config Developer Guide: Conformance packs; CLF-C02 Domain 2",
    "sh": "ok",
    "dom": "security"
+  },
+  {
+   "id": "aw-s-277",
+   "q": "A security team wants EC2 instances scanned for malware without installing an agent or running a scan on the host. Which GuardDuty capability does that?",
+   "choices": [
+    "Malware Protection for EC2, which scans attached EBS volumes",
+    "GuardDuty finding suppression rules",
+    "AWS Config managed rules",
+    "Amazon Inspector network reachability"
+   ],
+   "answer": 0,
+   "explanation": "GuardDuty Malware Protection scans the EBS volumes attached to an instance from snapshots taken for the scan, so it finds malware without an agent on the host and without a scan competing for the instance's CPU.",
+   "source": "Amazon GuardDuty User Guide: Malware Protection for EC2; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-278",
+   "q": "An investigator needs to see how a compromised role's API calls relate to unusual VPC flows and DNS queries over the past weeks. Which service builds that relationship graph?",
+   "choices": [
+    "Amazon Detective",
+    "AWS CloudTrail Lake",
+    "Amazon Inspector",
+    "AWS Security Hub"
+   ],
+   "answer": 0,
+   "explanation": "Detective builds a behavior graph from CloudTrail, VPC flow logs, DNS logs and GuardDuty findings, so an investigator can pivot from one indicator to the activity connected to it. It investigates; it does not block.",
+   "source": "Amazon Detective User Guide: What is Amazon Detective; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-279",
+   "q": "A company must be able to decrypt data in a second Region after a failover, using the same key material, without re-encrypting anything. Which KMS feature provides that?",
+   "choices": [
+    "A multi-Region key",
+    "A customer managed key in one Region with a grant",
+    "An AWS managed key",
+    "A key imported with imported key material"
+   ],
+   "answer": 0,
+   "explanation": "A multi-Region key is a set of keys in different Regions with the same key material and key ID, so ciphertext produced with the primary can be decrypted by a replica in the other Region.",
+   "source": "AWS Key Management Service Developer Guide: Multi-Region keys; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-280",
+   "q": "A sign-in page should block credentials found in known breach lists and step up authentication when a request looks risky. Which Cognito feature does that?",
+   "choices": [
+    "Advanced security features with threat protection",
+    "Cognito identity pools with IAM roles",
+    "A user pool password policy",
+    "Federating with a SAML identity provider"
+   ],
+   "answer": 0,
+   "explanation": "Advanced security features add compromised-credential detection, adaptive authentication and risk-based step-up, on top of the user pool's password policy, which only sets complexity rules.",
+   "source": "Amazon Cognito Developer Guide: Advanced security features; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
   }
  ]
 }
