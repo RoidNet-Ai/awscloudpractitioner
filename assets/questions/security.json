@@ -1313,7 +1313,7 @@
     "Password policy"
    ],
    "answer": 2,
-   "explanation": "MFA means a stolen password alone cannot complete a sign-in.",
+   "explanation": "MFA means a stolen password alone cannot complete a sign-in. Access key is a long-term credential for programmatic calls rather than a second factor, Boundary caps permissions instead of adding a factor, and Password policy sets password rules without requiring anything at sign-in.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
    "sh": "ok",
    "dom": "security"
@@ -1838,7 +1838,7 @@
     "Individual identities with logging"
    ],
    "answer": 3,
-   "explanation": "Attribution requires unique identities, otherwise logs cannot say who acted.",
+   "explanation": "Attribution requires unique identities, otherwise logs cannot say who acted. Shared admin account removes attribution because several people share one identity, Disabled logs leave nothing to attribute, and One root user concentrates activity on an account nobody should use day to day.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
    "sh": "ok",
    "dom": "security"
@@ -2183,7 +2183,7 @@
     "Shared accounts"
    ],
    "answer": 1,
-   "explanation": "Short sessions reduce the window in which a stolen token is usable.",
+   "explanation": "Short sessions reduce the window in which a stolen token is usable. No MFA removes the second factor rather than bounding the window, Longer sessions extends the window a stolen token stays valid, and Shared accounts make the token's owner unattributable.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
    "sh": "ok",
    "dom": "security"

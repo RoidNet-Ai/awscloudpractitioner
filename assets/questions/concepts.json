@@ -1121,7 +1121,7 @@
     "Freeze infrastructure"
    ],
    "answer": 1,
-   "explanation": "Post-incident review turns failures into improvements in process and design.",
+   "explanation": "Post-incident review turns failures into improvements in process and design. Reduce testing removes the feedback that reveals failure modes, Avoid change prevents the improvement this principle is about, and Freeze infrastructure stops the evolution that operational learning drives.",
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
    "sh": "ok",
    "dom": "concepts"
@@ -1286,7 +1286,7 @@
     "Longer retention"
    ],
    "answer": 0,
-   "explanation": "Caching content near users reduces round-trip time and offloads the origin.",
+   "explanation": "Caching content near users reduces round-trip time and offloads the origin. Stronger encryption is a TLS and cipher decision rather than a delivery one, Cheaper storage is a storage class choice, and Longer retention is a backup policy.",
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
    "sh": "ok",
    "dom": "concepts"
@@ -2607,7 +2607,7 @@
     "Deploying the application to additional Regions for geographic redundancy"
    ],
    "answer": 0,
-   "explanation": "Horizontal scaling adds instances; vertical scaling enlarges one instance.",
+   "explanation": "Horizontal scaling adds instances; vertical scaling enlarges one instance. Increasing the memory and CPU of the existing instance describes vertical scaling, Extending storage volumes to hold more data adds capacity without adding instances, and Deploying the application to additional Regions addresses geography rather than tier size.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "concepts"
   },

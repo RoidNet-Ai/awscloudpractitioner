@@ -2294,7 +2294,7 @@
     "Immediate shutdown of the most expensive running instance in the affected account"
    ],
    "answer": 2,
-   "explanation": "Budgets alerts and can attach actions; it never terminates compute directly.",
+   "explanation": "Budgets alerts and can attach actions; it never terminates compute directly. A support case with the billing team opened automatically is not something a budget does, Conversion of On-Demand instances into Spot instances would interrupt workloads and is not a budget action, and Immediate shutdown of the most expensive running instance is not a budget action either.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "billing"
   },
@@ -2308,7 +2308,7 @@
     "The most detailed billing dataset, delivering line-item usage and cost data to an S3 bucket"
    ],
    "answer": 3,
-   "explanation": "The CUR is the granular line-item export to S3 used for deep cost analysis.",
+   "explanation": "The CUR is the granular line-item export to S3 used for deep cost analysis. A monthly PDF summary is the invoice rather than line-item data, A real-time dashboard describes Cost Explorer, and An audit log of every pricing change records price list changes rather than your own usage.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "billing"
   },
@@ -2406,7 +2406,7 @@
     "Tagged resources receive an automatic five percent discount on their monthly usage charges"
    ],
    "answer": 2,
-   "explanation": "Cost allocation tags turn the bill into per-team and per-project reporting.",
+   "explanation": "Cost allocation tags turn the bill into per-team and per-project reporting. Tags prevent accidental deletion describes a deletion protection control, Tags let AWS Support identify resources shortens support handling without splitting cost, and Tagged resources receive an automatic five percent discount is not a benefit AWS offers.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "billing"
   },
@@ -3171,7 +3171,7 @@
     "Only same instance"
    ],
    "answer": 2,
-   "explanation": "Same-AZ private-IP traffic is free; cross-AZ traffic bills both directions.",
+   "explanation": "Same-AZ private-IP traffic is free; cross-AZ traffic bills both directions. Only with a NAT gateway placed in the same Availability Zone adds a hop the traffic does not need, Never ignores the private-address case, and Only same instance confuses instance-local traffic with same-AZ traffic.",
    "source": "AWS EC2 data transfer pricing; CLF-C02 Domain 4",
    "sh": "ok",
    "dom": "billing"

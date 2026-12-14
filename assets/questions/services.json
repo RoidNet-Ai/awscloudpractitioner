@@ -3154,7 +3154,7 @@
     "Amazon Pinpoint"
    ],
    "answer": 3,
-   "explanation": "Pinpoint targets segments with email, SMS and push, and reports engagement.",
+   "explanation": "Pinpoint targets segments with email, SMS and push, and reports engagement. Amazon SES sends email but runs no multi-channel campaign and reports no engagement, Amazon Connect is the contact centre, and AWS Amplify hosts frontend applications.",
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.7)",
    "sh": "ok",
    "dom": "services"
@@ -3709,7 +3709,7 @@
     "Amazon QuickSight"
    ],
    "answer": 1,
-   "explanation": "Forecast builds probabilistic predictions from historical time-series data.",
+   "explanation": "Forecast builds probabilistic predictions from historical time-series data. AWS Glue prepares and catalogs data rather than predicting it, Amazon Personalize recommends items to users instead of forecasting a series, and Amazon QuickSight visualises data rather than forecasting it.",
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.6)",
    "sh": "ok",
    "dom": "services"
@@ -4648,7 +4648,7 @@
     "Amazon S3"
    ],
    "answer": 1,
-   "explanation": "EFS is the shared NFS file system; EBS volumes attach to a single instance.",
+   "explanation": "EFS is the shared NFS file system; EBS volumes attach to a single instance. AWS Storage Gateway bridges on-premises storage to AWS rather than mounting inside EC2, Amazon EBS attaches a volume to one instance at a time, and Amazon S3 is object storage reached over the API rather than mounted as a filesystem.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "services"
   },
@@ -4802,7 +4802,7 @@
     "Amazon SNS"
    ],
    "answer": 1,
-   "explanation": "Amazon MQ runs managed RabbitMQ/ActiveMQ brokers; MSK is managed Kafka.",
+   "explanation": "Amazon MQ runs managed RabbitMQ/ActiveMQ brokers; MSK is managed Kafka. Amazon MSK runs Kafka rather than RabbitMQ or ActiveMQ, Amazon SQS is a queue AWS operates rather than a broker you connect to, and Amazon SNS pushes notifications to subscribers.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "services"
   },
@@ -5516,7 +5516,7 @@
     "Fully managed Apache Kafka clusters on AWS"
    ],
    "answer": 3,
-   "explanation": "MSK runs Kafka for teams that want the Kafka API without operating brokers.",
+   "explanation": "MSK runs Kafka for teams that want the Kafka API without operating brokers. A monitoring tool describes CloudWatch, A NoSQL DB describes DynamoDB, and A managed Kubernetes distribution for containers describes EKS.",
    "source": "AWS MSK documentation; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
