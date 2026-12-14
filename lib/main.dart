@@ -1,13 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
-import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:flutter/foundation.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
-import 'core/ads/ad_config.dart';
+import 'core/ads/ads_init.dart';
 import 'core/config/app_config.dart';
 import 'core/reminders/reminders.dart';
 import 'core/state/app_state.dart';
@@ -42,35 +43,13 @@ Future<void> main() async {
     await Reminders.refresh(prefs);
   } catch (_) {}
 
-  if (AppConfig.adsEnabled && !kIsWeb) {
-    // Ask for consent where required (EEA/UK), then start the ads SDK.
-    // Never block app start on it.
-    ConsentInformation.instance.requestConsentInfoUpdate(
-      ConsentRequestParameters(),
-      () async {
-        await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
-        if (await ConsentInformation.instance.canRequestAds()) {
-          // iOS: ask for tracking permission before the ads SDK starts.
-          // If it is not granted, only non-personalized ads are requested.
-          if (defaultTargetPlatform == TargetPlatform.iOS) {
-            try {
-              var status =
-                  await AppTrackingTransparency.trackingAuthorizationStatus;
-              if (status == TrackingStatus.notDetermined) {
-                status =
-                    await AppTrackingTransparency.requestTrackingAuthorization();
-              }
-              AdConfig.nonPersonalized = status != TrackingStatus.authorized;
-            } catch (_) {
-              AdConfig.nonPersonalized = true;
-            }
-          }
-          await MobileAds.instance.initialize();
-          AdConfig.adsReady.value = true;
-        }
-      },
-      (_) {},
-    );
+  // Consent and the ads SDK run beside the first frame, never in front of it.
+  // start() awaits every step and does not throw: a build that cannot
+  // initialise ads runs with them off instead of taking the app down.
+  // The SDK is named here and nowhere else: one place starts it, behind the
+  // flag, and AdsInit owns the consent, the await and the failure states.
+  if (AppConfig.adsEnabled) {
+    unawaited(AdsInit.start(initialize: () => MobileAds.instance.initialize()));
   }
 
   runApp(ProviderScope(
