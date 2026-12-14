@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
-import '../../core/l10n/digits.dart';
+import '../../core/l10n/duration.dart';
 import '../../core/l10n/explanation_text.dart';
 import '../../core/theme/app_theme.dart';
 import '../paywall/paywall_page.dart';
@@ -13,38 +13,6 @@ import 'session.dart';
 class ResultsPage extends ConsumerWidget {
   const ResultsPage({super.key, required this.outcome});
   final QuizOutcome outcome;
-
-  /// The elapsed time as words, not as a code-built "1m 35s".
-  ///
-  /// The old helper produced Latin units, and a translated string cannot fix
-  /// them: tr() converts the digits of what it is handed, but it cannot read
-  /// "m" and "s" as words to translate, so an Arabic card carried Latin units
-  /// under an Arabic label. Arabic counts its nouns with the number, so the
-  /// forms for one, two, few and many are spelled out here rather than
-  /// concatenated.
-  String _duration(int sec, String lang) {
-    final minutes = sec ~/ 60;
-    final seconds = sec % 60;
-    final parts = <String>[
-      if (minutes > 0) _count(minutes, lang, 'minute', 'minuto'),
-      if (seconds > 0 || minutes == 0) _count(seconds, lang, 'second', 'segundo'),
-    ];
-    return parts.join(lang == 'ar' ? ' و' : ' ');
-  }
-
-  String _count(int n, String lang, String en, String es) {
-    if (lang == 'ar') {
-      final d = localizeDigits('$n', 'ar');
-      if (n == 1) return en == 'minute' ? 'دقيقة واحدة' : 'ثانية واحدة';
-      if (n == 2) return en == 'minute' ? 'دقيقتان' : 'ثانيتان';
-      if (n >= 3 && n <= 10) {
-        return en == 'minute' ? '$d دقائق' : '$d ثوانٍ';
-      }
-      return en == 'minute' ? '$d دقيقة' : '$d ثانية';
-    }
-    if (lang == 'es') return n == 1 ? '1 $es' : '$n ${es}s';
-    return n == 1 ? '1 $en' : '$n ${en}s';
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -90,7 +58,7 @@ class ResultsPage extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(context.tr('resultsTime', {
-                    'time': _duration(
+                    'time': durationText(
                         outcome.secondsUsed,
                         Localizations.localeOf(context).languageCode),
                   })),
