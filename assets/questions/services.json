@@ -236,7 +236,7 @@
     "A site closer to users that caches content to reduce latency"
    ],
    "answer": 3,
-   "explanation": "Edge locations are the CDN points of presence distinct from Regions/AZs. A warm second copy of the Region describes a disaster recovery strategy, an IAM boundary describes a permissions limit, and a government region describes a separate partition, not a cache point.",
+   "explanation": "Edge locations are the CDN points of presence distinct from Regions/AZs. A second copy of the Region kept warm describes a disaster recovery strategy, an IAM boundary describes a permissions limit, and a government region describes a separate partition, not a cache point.",
    "source": "AWS CloudFront documentation; CLF-C02 guide",
    "sh": "ok",
    "dom": "services"
@@ -1489,7 +1489,7 @@
     "Glue only"
    ],
    "answer": 0,
-   "explanation": "EMR manages Hadoop/Spark clusters; Glue is serverless ETL; Athena queries S3 with SQL serverlessly.",
+   "explanation": "EMR manages Hadoop/Spark clusters; Glue is serverless ETL; Athena queries S3 with SQL serverlessly. Kinesis Data Firehose delivers streaming data to destinations rather than running Spark jobs, and Glue only is serverless ETL, which manages no clusters for you.",
    "source": "AWS EMR documentation",
    "sh": "ok",
    "dom": "services"
@@ -1939,7 +1939,7 @@
     "Virtual private gateway"
    ],
    "answer": 1,
-   "explanation": "Peering links two VPCs directly, but it is not transitive, so a mesh or Transit Gateway is needed at scale.",
+   "explanation": "Peering links two VPCs directly, but it is not transitive, so a mesh or Transit Gateway is needed at scale. Internet gateway connects a VPC to the internet, and Virtual private gateway terminates VPN or Direct Connect links into one VPC.",
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
    "sh": "ok",
    "dom": "services"
@@ -2059,7 +2059,7 @@
     "Cache policy"
    ],
    "answer": 0,
-   "explanation": "Signed URLs authorise a single object, while signed cookies cover many files for one user session.",
+   "explanation": "Signed URLs authorise a single object, while signed cookies cover many files for one user session. Geo restriction blocks countries rather than granting access to one file, and Cache policy controls what CloudFront stores, not who may fetch it.",
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.4)",
    "sh": "ok",
    "dom": "services"
@@ -4844,7 +4844,7 @@
     "Authenticating mobile app users against social identity providers with hosted sign-in pages without writing any custom backend code at all"
    ],
    "answer": 0,
-   "explanation": "API Gateway fronts and manages APIs; Cognito handles app user sign-in. Routing DNS queries to the healthiest regional endpoint describes Route 53, terminating TCP connections across containers describes a network load balancer, and authenticating app users against social identity providers describes Cognito.",
+   "explanation": "API Gateway fronts and manages APIs; Cognito handles app user sign-in. Routing DNS queries to the healthiest regional endpoint describes Route 53, terminating TCP connections across containers describes a network load balancer, and Authenticating mobile app users against social identity providers describes Cognito.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "services"
   },
@@ -5006,7 +5006,7 @@
     "R (memory optimized)"
    ],
    "answer": 3,
-   "explanation": "R-family instances carry high memory-to-CPU ratios for in-memory databases and analytics. C optimizes CPU, T is low-cost burstable baseline and M is balanced.",
+   "explanation": "R-family instances carry high memory-to-CPU ratios for in-memory databases and analytics. C optimizes CPU, T is low-cost burstable baseline and M is balanced. M (general purpose) balances memory and CPU rather than favouring memory, and C (compute optimized) spends its budget on CPU per dollar.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EC2 instance families)",
    "sh": "ok",
    "dom": "services"
@@ -5846,7 +5846,7 @@
     "An EBS fast snapshot restore enabled snapshot"
    ],
    "answer": 0,
-   "explanation": "The archive tier is for snapshots that are kept for months or years and restored rarely, at roughly a quarter of the standard tier's price, with a restore that takes up to 72 hours.",
+   "explanation": "The archive tier is for snapshots that are kept for months or years and restored rarely, at roughly a quarter of the standard tier's price, with a restore that takes up to 72 hours. A gp3 volume copy bills as provisioned storage rather than as an archive-priced snapshot, and An EBS fast snapshot restore enabled snapshot adds a per-AZ charge for instant restores this workload does not need.",
    "source": "Amazon Elastic Compute Cloud User Guide: Archive Amazon EBS snapshots; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
@@ -6056,7 +6056,7 @@
     "An API Gateway HTTP API"
    ],
    "answer": 0,
-   "explanation": "A function URL gives the function its own HTTPS endpoint with an auth type you choose, which is enough for a webhook or a small internal call and avoids an API Gateway stage.",
+   "explanation": "A function URL gives the function its own HTTPS endpoint with an auth type you choose, which is enough for a webhook or a small internal call and avoids an API Gateway stage. A Lambda layer packages shared code rather than exposing an endpoint, and An Application Load Balancer target needs a load balancer in front, which the question rules out.",
    "source": "AWS Lambda Developer Guide: Lambda function URLs; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
@@ -6401,7 +6401,7 @@
     "Scheduled scaling"
    ],
    "answer": 0,
-   "explanation": "Predictive scaling forecasts the pattern from history and provisions capacity ahead of it. Step and target tracking react to metrics as they move, and scheduled scaling needs you to state the times.",
+   "explanation": "Predictive scaling forecasts the pattern from history and provisions capacity ahead of it. Step and target tracking react to metrics as they move, and scheduled scaling needs you to state the times. Step scaling policies react after a threshold is breached, and Target tracking policies chase a metric target once it moves.",
    "source": "Amazon EC2 Auto Scaling User Guide: Predictive scaling; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
@@ -6476,7 +6476,7 @@
     "FIFO ordering with a single message group"
    ],
    "answer": 0,
-   "explanation": "Fair queues interleave message groups so one tenant's backlog cannot starve the rest, while still preserving order within a group. A longer visibility timeout changes how long a message is hidden, not how turns are shared.",
+   "explanation": "Fair queues interleave message groups so one tenant's backlog cannot starve the rest, while still preserving order within a group. A longer visibility timeout changes how long a message is hidden, not how turns are shared. A larger dead-letter queue stores messages that failed rather than sharing turns, and FIFO ordering with a single message group serialises every tenant behind one group.",
    "source": "Amazon Simple Queue Service Developer Guide: Fair queues; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
@@ -6626,7 +6626,7 @@
     "AWS Global Accelerator"
    ],
    "answer": 0,
-   "explanation": "BYOIP advertises an address range the company already owns from its AWS resources, so addresses stay the same across migrations and reputation carries over. An Elastic IP is an AWS-provided address.",
+   "explanation": "BYOIP advertises an address range the company already owns from its AWS resources, so addresses stay the same across migrations and reputation carries over. An Elastic IP is an AWS-provided address. A public NAT gateway translates outbound traffic rather than keeping your own range, and AWS Global Accelerator routes to your endpoints over the AWS network without moving the address range into your account.",
    "source": "Amazon Virtual Private Cloud User Guide: Bring your own IP addresses; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
@@ -6776,7 +6776,7 @@
     "QuickSight"
    ],
    "answer": 0,
-   "explanation": "OpenSearch Dashboards is the visualisation front end for OpenSearch. Kibana is the equivalent for Elasticsearch, a different distribution, and the two names are often used interchangeably by mistake.",
+   "explanation": "OpenSearch Dashboards is the visualisation front end for OpenSearch. Kibana is the equivalent for Elasticsearch, a different distribution, and the two names are often used interchangeably by mistake. Grafana is a separate dashboard tool you connect yourself, and QuickSight is the business intelligence service rather than the layer that ships with OpenSearch.",
    "source": "Amazon OpenSearch Service Developer Guide: OpenSearch Dashboards; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"

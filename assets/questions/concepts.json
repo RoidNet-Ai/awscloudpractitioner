@@ -161,7 +161,7 @@
     "Agility"
    ],
    "answer": 3,
-   "explanation": "Agility is the speed of provisioning. Durability concerns data persistence, and compliance concerns meeting regulatory rules.",
+   "explanation": "Agility is the speed of provisioning. Durability concerns data persistence, and compliance concerns meeting regulatory rules. Portability is about moving workloads between environments, not the speed of adding capacity.",
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
    "sh": "ok",
    "dom": "concepts"
@@ -356,7 +356,7 @@
     "People"
    ],
    "answer": 3,
-   "explanation": "People covers culture, roles, training and change management. Platform covers architecture and provisioning.",
+   "explanation": "People covers culture, roles, training and change management. Platform covers architecture and provisioning. Governance covers portfolio and programme management, and Operations runs the workloads rather than developing the people who run them.",
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
    "sh": "ok",
    "dom": "concepts"
@@ -401,7 +401,7 @@
     "Refactor"
    ],
    "answer": 2,
-   "explanation": "Rehost, often called lift and shift, moves the workload as it is. Refactor changes the architecture.",
+   "explanation": "Rehost, often called lift and shift, moves the workload as it is. Refactor changes the architecture. Repurchase replaces the application with a SaaS product, and Retire decommissions it.",
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.3)",
    "sh": "ok",
    "dom": "concepts"
@@ -746,7 +746,7 @@
     "Local Zone"
    ],
    "answer": 1,
-   "explanation": "A Region groups AZs in one geographic area. Local Zones and Outposts extend a Region closer to specific sites.",
+   "explanation": "A Region groups AZs in one geographic area. Local Zones and Outposts extend a Region closer to specific sites. Edge location is a single caching point of presence, not a container for Availability Zones.",
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.1)",
    "sh": "ok",
    "dom": "concepts"
@@ -2156,7 +2156,7 @@
     "Rehost (lift and shift)"
    ],
    "answer": 3,
-   "explanation": "Rehost moves as-is; refactor redesigns, repurchase swaps products (e.g. to SaaS), retire decommissions.",
+   "explanation": "Rehost moves as-is; refactor redesigns, repurchase swaps products (e.g. to SaaS), retire decommissions. Replatform (lift-tinker-shift) changes the platform or moves to a managed service while keeping the application, so it is not a move without changes.",
    "source": "AWS migration strategies (7 Rs); CLF-C02 guide",
    "sh": "ok",
    "dom": "concepts"
@@ -2677,7 +2677,7 @@
     "Multi-site active-active"
    ],
    "answer": 1,
-   "explanation": "Backup and restore keeps only backups off-site and rebuilds everything at recovery time: cheapest option, but the slowest RTO. Pilot light at least keeps minimal core components (like databases) running.",
+   "explanation": "Backup and restore keeps only backups off-site and rebuilds everything at recovery time: cheapest option, but the slowest RTO. Pilot light at least keeps minimal core components (like databases) running. Warm standby keeps a scaled-down but running copy of the whole environment, and Multi-site active-active serves traffic from more than one site at once.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (DR strategies)",
    "sh": "ok",
    "dom": "concepts"
@@ -2767,7 +2767,7 @@
     "Mutable infrastructure"
    ],
    "answer": 0,
-   "explanation": "Immutable infrastructure never modifies running servers: changes ship as new images/instances, making deployments repeatable, drift impossible and rollback a redeploy of the old artifact.",
+   "explanation": "Immutable infrastructure never modifies running servers: changes ship as new images/instances, making deployments repeatable, drift impossible and rollback a redeploy of the old artifact. Hot patching modifies running servers in place, which is the practice this one replaces, and Configuration drift is the divergence immutability prevents rather than the practice itself.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (deployment: immutable infrastructure)",
    "sh": "ok",
    "dom": "concepts"

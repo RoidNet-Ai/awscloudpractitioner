@@ -85,7 +85,7 @@
     "Amazon Elastic Kubernetes Service"
    ],
    "answer": 1,
-   "explanation": "With Lambda (serverless) AWS manages the OS, runtime and scaling; the customer manages code and IAM. EC2 leaves the guest OS to the customer.",
+   "explanation": "With Lambda (serverless) AWS manages the OS, runtime and scaling; the customer manages code and IAM. EC2 leaves the guest OS to the customer. Self-managed Kubernetes on EC2 leaves the OS and the control plane to the customer, and Amazon Elastic Kubernetes Service leaves node patching to the customer even with managed node groups, so neither moves as much to AWS as Lambda.",
    "source": "AWS shared responsibility model; CLF-C02 domain 3",
    "dom": "security"
   },
@@ -218,7 +218,7 @@
     "Security groups"
    ],
    "answer": 1,
-   "explanation": "AWS WAF filters HTTP(S) with managed/custom rules on CloudFront, ALB, API Gateway. Shield is DDoS protection; SGs/NACLs are network-layer filters.",
+   "explanation": "AWS WAF filters HTTP(S) with managed/custom rules on CloudFront, ALB, API Gateway. Shield is DDoS protection; SGs/NACLs are network-layer filters. AWS Shield Standard absorbs DDoS traffic rather than inspecting HTTP requests, and Security groups filter at the network layer where a SQL injection payload is not visible.",
    "source": "AWS WAF documentation; CLF-C02 Domain 2",
    "sh": "ok",
    "dom": "security"
@@ -338,7 +338,7 @@
     "The customer"
    ],
    "answer": 2,
-   "explanation": "RDS is managed, so AWS patches the engine and OS while the customer owns data, schema and access.",
+   "explanation": "RDS is managed, so AWS patches the engine and OS while the customer owns data, schema and access. Both parties would split a duty that RDS does not split, and The database vendor is not a party to the shared responsibility model.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.1)",
    "sh": "ok",
    "dom": "security"
@@ -548,7 +548,7 @@
     "Policy"
    ],
    "answer": 3,
-   "explanation": "Policies are JSON documents attached to users, groups or roles that state allowed and denied actions.",
+   "explanation": "Policies are JSON documents attached to users, groups or roles that state allowed and denied actions. Alias is an account or email alias, and Tag is a label on a resource; neither grants or denies an action.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
    "sh": "ok",
    "dom": "security"
@@ -653,7 +653,7 @@
     "Security group"
    ],
    "answer": 2,
-   "explanation": "Network ACLs are stateless subnet-level filters. Security groups are stateful and attached to resources.",
+   "explanation": "Network ACLs are stateless subnet-level filters. Security groups are stateful and attached to resources. Route table decides where traffic goes rather than whether it is allowed, and Internet gateway attaches a VPC to the internet without filtering between subnets.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.4)",
    "sh": "ok",
    "dom": "security"
@@ -1283,7 +1283,7 @@
     "SCP"
    ],
    "answer": 0,
-   "explanation": "Identity-based policies are attached to a principal. Resource-based policies sit on the resource itself.",
+   "explanation": "Identity-based policies are attached to a principal. Resource-based policies sit on the resource itself. Session policy is passed when a role is assumed rather than attached to a principal, and SCP sets the maximum permissions for an organisation.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.3)",
    "sh": "ok",
    "dom": "security"
@@ -2288,7 +2288,7 @@
     "The customer"
    ],
    "answer": 3,
-   "explanation": "On EC2, AWS manages the physical host and hypervisor; the guest OS and everything above is the customer's duty under shared responsibility.",
+   "explanation": "On EC2, AWS manages the physical host and hypervisor; the guest OS and everything above is the customer's duty under shared responsibility. The instance vendor is not a party to the shared responsibility model, and Nobody leaves the guest OS unpatched.",
    "source": "AWS shared responsibility model; CLF-C02 guide",
    "sh": "ok",
    "dom": "security"
@@ -3250,7 +3250,7 @@
     "Customer-managed keys are the only ones that encrypt data at rest, since AWS-managed keys leave data in plaintext"
    ],
    "answer": 0,
-   "explanation": "Customer-managed CMKs give full control: custom key policy, enable/disable, optional rotation and auditable grants. AWS-managed keys are free and automatic but their policies are fixed by the service.",
+   "explanation": "Customer-managed CMKs give full control: custom key policy, enable/disable, optional rotation and auditable grants. AWS-managed keys are free and automatic but their policies are fixed by the service. Only for on-premises encryption is wrong because KMS keys are used by AWS services, and Customer-managed keys are the only ones that encrypt data at rest, since AWS-managed keys leave data in plaintext is false, because AWS-managed keys do encrypt at rest without giving you the policy.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (KMS key types)",
    "sh": "ok",
    "dom": "security"
@@ -3295,7 +3295,7 @@
     "SSE-C"
    ],
    "answer": 3,
-   "explanation": "SSE-C uses a customer-provided key sent per request; AWS encrypts/decrypts but never stores the key, only a salted HMAC for verification. SSE-S3 and SSE-KMS keep keys inside AWS.",
+   "explanation": "SSE-C uses a customer-provided key sent per request; AWS encrypts/decrypts but never stores the key, only a salted HMAC for verification. SSE-S3 and SSE-KMS keep keys inside AWS. Client-side encryption encrypts before upload so AWS never sees plaintext, which is not what SSE-C does.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (S3 encryption options)",
    "sh": "ok",
    "dom": "security"
@@ -3940,7 +3940,7 @@
     "No encryption, because bucket policies restrict access"
    ],
    "answer": 2,
-   "explanation": "A customer managed key in KMS gives the account control of the key policy, rotation and audit trail while S3 still encrypts server side. SSE-S3 hides the key from the customer, and client-side encryption moves the work but not the S3-level control asked for.",
+   "explanation": "A customer managed key in KMS gives the account control of the key policy, rotation and audit trail while S3 still encrypts server side. SSE-S3 hides the key from the customer, and client-side encryption moves the work but not the S3-level control asked for. SSE-S3, where Amazon S3 manages the keys keeps the key out of the customer's control, and No encryption, because bucket policies restrict access confuses access control with encryption at rest.",
    "source": "AWS CLF-C02 guide, Domain 2: Security and Compliance",
    "sh": "ok",
    "dom": "security"
@@ -3970,7 +3970,7 @@
     "No role at all, relying on the table being in the same account"
    ],
    "answer": 0,
-   "explanation": "Least privilege means granting the specific action on the specific resource. An execution role is the mechanism Lambda uses, and it should carry only the permission the function needs.",
+   "explanation": "Least privilege means granting the specific action on the specific resource. An execution role is the mechanism Lambda uses, and it should carry only the permission the function needs. A user access key stored in an environment variable with full database rights grants far more than PutItem and puts a long-term credential inside the function, and No role at all, relying on the table being in the same account grants nothing, because same-account placement does not authorise access.",
    "source": "AWS CLF-C02 guide, Domain 2: Security and Compliance",
    "sh": "ok",
    "dom": "security"

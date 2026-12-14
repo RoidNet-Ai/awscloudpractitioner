@@ -86,7 +86,7 @@
     "Business"
    ],
    "answer": 1,
-   "explanation": "Enterprise Support adds a TAM, 15-minute response for critical workloads and proactive programs; Business adds 24/7 phone/chat and full Trusted Advisor checks.",
+   "explanation": "Enterprise Support adds a TAM, 15-minute response for critical workloads and proactive programs; Business adds 24/7 phone/chat and full Trusted Advisor checks. Enterprise On-Ramp is not the plan the comparison page names for a designated Technical Account Manager, and Basic carries none.",
    "source": "AWS Support plans comparison",
    "sh": "ok",
    "dom": "billing"
@@ -101,7 +101,7 @@
     "Developer or Enterprise Support"
    ],
    "answer": 2,
-   "explanation": "Developer is email-only with business-hours response; Business and up give 24/7 phone/chat.",
+   "explanation": "Developer is email-only with business-hours response; Business and up give 24/7 phone/chat. Basic carries no technical support by phone or chat, and Developer or Enterprise Support pairs a plan without phone support with one that has it.",
    "source": "AWS Support plans comparison",
    "sh": "ok",
    "dom": "billing"
@@ -176,7 +176,7 @@
     "AWS Pricing Calculator"
    ],
    "answer": 3,
-   "explanation": "The Pricing Calculator models future architectures; Cost Explorer and CUR analyze actual past spend.",
+   "explanation": "The Pricing Calculator models future architectures; Cost Explorer and CUR analyze actual past spend. AWS Migration Evaluator models a migration business case rather than a new architecture's cost, and AWS Budgets tracks spend once resources exist.",
    "source": "AWS Pricing Calculator; CLF-C02 Domain 4",
    "sh": "ok",
    "dom": "billing"
@@ -191,7 +191,7 @@
     "On-Demand Instances with a stop-start schedule managed by an Instance Scheduler"
    ],
    "answer": 0,
-   "explanation": "Predictable steady usage should be covered by RI/Savings Plans; keep On-Demand for the variable remainder.",
+   "explanation": "Predictable steady usage should be covered by RI/Savings Plans; keep On-Demand for the variable remainder. Spot can be interrupted, which a production database cannot accept, and On-Demand Instances with a stop-start schedule managed by an Instance Scheduler saves hours but still costs more per hour than a commitment for steady use.",
    "source": "AWS cost optimization guidance",
    "sh": "ok",
    "dom": "billing"
@@ -746,7 +746,7 @@
     "Value-added reseller"
    ],
    "answer": 0,
-   "explanation": "ISVs publish products, often through AWS Marketplace, while system integrators deliver projects.",
+   "explanation": "ISVs publish products, often through AWS Marketplace, while system integrators deliver projects. Managed service provider runs environments on a customer's behalf rather than building software, and Value-added reseller resells other vendors' products.",
    "source": "CLF-C02 domain 4: Billing, Pricing, and Support (task 4.3)",
    "sh": "ok",
    "dom": "billing"
@@ -1391,7 +1391,7 @@
     "On-Demand"
    ],
    "answer": 0,
-   "explanation": "Committing to usage for 1-3 years (Savings Plans, RIs) yields the biggest discounts; Spot is cheaper but interruptible, On-Demand has no discount.",
+   "explanation": "Committing to usage for 1-3 years (Savings Plans, RIs) yields the biggest discounts; Spot is cheaper but interruptible, On-Demand has no discount. Spot Instances with a defined duration caps how long the interruption can come but commits to nothing for a year, and Spot Instances are interruptible at any time.",
    "source": "AWS CLF-C02 exam guide (billing/pricing); AWS pricing pages",
    "sh": "ok",
    "dom": "billing"
@@ -2476,7 +2476,7 @@
     "Business or Enterprise"
    ],
    "answer": 3,
-   "explanation": "Basic and Developer get a limited check set; the full library needs Business or Enterprise.",
+   "explanation": "Basic and Developer get a limited check set; the full library needs Business or Enterprise. Any plan including Basic would make the limited Basic check set the full library, which it is not.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "billing"
   },
@@ -2631,7 +2631,7 @@
     "SageMaker Savings Plans"
    ],
    "answer": 2,
-   "explanation": "Compute Savings Plans apply to EC2 regardless of Region, family, size, OS or tenancy, and also to Fargate and Lambda. EC2 Instance Savings Plans are cheaper but locked to one instance family in one Region.",
+   "explanation": "Compute Savings Plans apply to EC2 regardless of Region, family, size, OS or tenancy, and also to Fargate and Lambda. EC2 Instance Savings Plans are cheaper but locked to one instance family in one Region. Standard Reserved Instances lock to one instance family and Region, and SageMaker Savings Plans cover SageMaker usage rather than general compute.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (Savings Plans types)",
    "sh": "ok",
    "dom": "billing"
@@ -3186,7 +3186,7 @@
     "Unified Operations"
    ],
    "answer": 1,
-   "explanation": "The Support plan comparison page describes Business Support+ as the minimum recommended plan for production workloads, with Enterprise and Unified Operations aimed at business-critical and mission-critical workloads.",
+   "explanation": "The Support plan comparison page describes Business Support+ as the minimum recommended plan for production workloads, with Enterprise and Unified Operations aimed at business-critical and mission-critical workloads. Basic Support is free and carries no plan commitment, and Enterprise Support is the business-critical tier rather than the minimum for production.",
    "source": "AWS Support plan comparison (aws.amazon.com/premiumsupport/plans), fetched 2026-12-14; CLF-C02 guide Task 4.3",
    "sh": "ok",
    "dom": "billing"
@@ -3201,7 +3201,7 @@
     "Developer Support"
    ],
    "answer": 2,
-   "explanation": "Only Unified Operations commits to under 5 minutes for a business or mission-critical system down, delivered by an Incident Management Engineer. Business Support+ commits to under 30 minutes and Enterprise to under 15.",
+   "explanation": "Only Unified Operations commits to under 5 minutes for a business or mission-critical system down, delivered by an Incident Management Engineer. Business Support+ commits to under 30 minutes and Enterprise to under 15. Enterprise Support commits to under 15 minutes, and Developer Support is email-only in business hours.",
    "source": "AWS Support plan comparison (aws.amazon.com/premiumsupport/plans), fetched 2026-12-14; CLF-C02 guide Task 4.3",
    "sh": "ok",
    "dom": "billing"
@@ -3456,7 +3456,7 @@
     "750 hours per month of a micro instance, within the usage limits"
    ],
    "answer": 3,
-   "explanation": "The twelve-month EC2 allowance is 750 hours per month of a qualifying micro instance. It is capped usage of a small instance type, not unlimited capacity, a general credit or free Reserved Instances.",
+   "explanation": "The twelve-month EC2 allowance is 750 hours per month of a qualifying micro instance. It is capped usage of a small instance type, not unlimited capacity, a general credit or free Reserved Instances. Unlimited use of any instance type is not an offer the Free Tier makes, and A fixed monthly credit that can be spent on any service describes promotional credits rather than the EC2 allowance.",
    "source": "AWS CLF-C02 guide, Domain 4: Billing, Pricing and Support",
    "sh": "ok",
    "dom": "billing"
@@ -3785,7 +3785,7 @@
     "Business"
    ],
    "answer": 2,
-   "explanation": "The Enterprise plan adds a Technical Account Manager; Business has 24x7 support but no TAM.",
+   "explanation": "The Enterprise plan adds a Technical Account Manager; Business has 24x7 support but no TAM. Developer with annual upgrade is still email-only and adds no Technical Account Manager, and Basic carries no Technical Account Manager either.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "billing"
   },
@@ -3799,7 +3799,7 @@
     "One hour"
    ],
    "answer": 3,
-   "explanation": "Business support targets under one hour for production system-down; fifteen minutes requires Enterprise.",
+   "explanation": "Business support targets under one hour for production system-down; fifteen minutes requires Enterprise. Four hours is the production-impaired target, and Thirty minutes is faster than Business commits to.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "billing"
   },
@@ -3976,7 +3976,7 @@
     "Standard"
    ],
    "answer": 0,
-   "explanation": "Glacier retrievals trade speed for price: Expedited returns data in 1-5 minutes, Standard in 3-5 hours and Bulk in 5-12 hours at the lowest cost.",
+   "explanation": "Glacier retrievals trade speed for price: Expedited returns data in 1-5 minutes, Standard in 3-5 hours and Bulk in 5-12 hours at the lowest cost. Instant describes S3 Glacier Instant Retrieval, which is a storage class rather than one of these three retrieval options.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (S3 Glacier retrievals)",
    "sh": "ok",
    "dom": "billing"
