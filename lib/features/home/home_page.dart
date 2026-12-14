@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/ads/banner_ad_bar.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -46,14 +45,15 @@ class HomePage extends ConsumerWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const BannerAdBar(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const _TodayPlan(),
           const SizedBox(height: 20),
-          Text(context.tr('homeCategories'),
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            context.tr('homeCategories'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           for (final c in cats) _CategoryTile(category: c, icons: _icons),
           const SizedBox(height: 20),
@@ -71,16 +71,22 @@ class HomePage extends ConsumerWidget {
               // Same question all day: index from the calendar date.
               final now = DateTime.now();
               final day =
-                  DateTime(now.year, now.month, now.day).millisecondsSinceEpoch ~/
-                      86400000;
+                  DateTime(
+                    now.year,
+                    now.month,
+                    now.day,
+                  ).millisecondsSinceEpoch ~/
+                  86400000;
               final q = all[(day * 7919) % all.length];
-              context.push('/quiz',
-                  extra: QuizConfig(
-                    title: context.tr('homeQuickDaily'),
-                    questions: [q],
-                    mode: QuizMode.practice,
-                    categoryId: 'daily',
-                  ));
+              context.push(
+                '/quiz',
+                extra: QuizConfig(
+                  title: context.tr('homeQuickDaily'),
+                  questions: [q],
+                  mode: QuizMode.practice,
+                  categoryId: 'daily',
+                ),
+              );
             },
           ),
         ],
@@ -99,16 +105,17 @@ class _TodayPlan extends ConsumerWidget {
     final progress = ref.watch(progressProvider);
     final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
     final byCat = {for (final q in all) q.id: q.categoryId};
-    final weak =
-        weakestCategoryId(progress.attempts, progress.correct, byCat);
+    final weak = weakestCategoryId(progress.attempts, progress.correct, byCat);
     final pool = [
       for (final q in all)
-        if (weak == null || q.categoryId == weak) q
+        if (weak == null || q.categoryId == weak) q,
     ];
-    final fresh =
-        pool.where((q) => !progress.attempts.containsKey(q.id)).toList();
-    final seen =
-        pool.where((q) => progress.attempts.containsKey(q.id)).toList();
+    final fresh = pool
+        .where((q) => !progress.attempts.containsKey(q.id))
+        .toList();
+    final seen = pool
+        .where((q) => progress.attempts.containsKey(q.id))
+        .toList();
     final goal = progress.dailyGoal;
     final left = goal - progress.todayCount;
     final n = left > 0 ? left : goal;
@@ -120,18 +127,23 @@ class _TodayPlan extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(context.tr('homeTodayPlan'),
-                style: theme.textTheme.headlineSmall),
+            Text(
+              context.tr('homeTodayPlan'),
+              style: theme.textTheme.headlineSmall,
+            ),
             const SizedBox(height: 8),
-            Text(context.tr('homeTodayPlanBody', {'n': '$n'}),
-                style: theme.textTheme.bodyLarge),
+            Text(
+              context.tr('homeTodayPlanBody', {'n': '$n'}),
+              style: theme.textTheme.bodyLarge,
+            ),
             const SizedBox(height: 4),
             Text(
-                context.tr('homeDailyProgress', {
-                  'done': '${progress.todayCount}',
-                  'goal': '$goal'
-                }),
-                style: theme.textTheme.bodySmall),
+              context.tr('homeDailyProgress', {
+                'done': '${progress.todayCount}',
+                'goal': '$goal',
+              }),
+              style: theme.textTheme.bodySmall,
+            ),
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
@@ -142,15 +154,16 @@ class _TodayPlan extends ConsumerWidget {
                         final picked = <Question>[
                           ...(fresh..shuffle()),
                           ...(seen..shuffle()),
-                        ].take(n).toList()
-                          ..shuffle();
-                        context.push('/quiz',
-                            extra: QuizConfig(
-                              title: context.tr('homeTodayPlan'),
-                              questions: picked,
-                              mode: QuizMode.practice,
-                              categoryId: weak ?? 'daily',
-                            ));
+                        ].take(n).toList()..shuffle();
+                        context.push(
+                          '/quiz',
+                          extra: QuizConfig(
+                            title: context.tr('homeTodayPlan'),
+                            questions: picked,
+                            mode: QuizMode.practice,
+                            categoryId: weak ?? 'daily',
+                          ),
+                        );
                       },
                 child: Text(context.tr('homeTodayStart')),
               ),
@@ -163,8 +176,11 @@ class _TodayPlan extends ConsumerWidget {
 }
 
 class _QuickAction extends StatelessWidget {
-  const _QuickAction(
-      {required this.icon, required this.label, required this.onTap});
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
   final IconData icon;
   final String label;
   final VoidCallback onTap;
@@ -181,9 +197,11 @@ class _QuickAction extends StatelessWidget {
             children: [
               Icon(icon, color: Theme.of(context).colorScheme.primary),
               const SizedBox(height: 6),
-              Text(label,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.labelLarge),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
             ],
           ),
         ),
@@ -202,17 +220,20 @@ class _CategoryTile extends ConsumerWidget {
     final questions =
         ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
     final progress = ref.watch(progressProvider);
-    final answered =
-        questions.where((q) => progress.attempts.containsKey(q.id)).length;
+    final answered = questions
+        .where((q) => progress.attempts.containsKey(q.id))
+        .length;
     final empty = questions.isEmpty;
     final allSample = questions.isNotEmpty && questions.every((q) => q.sample);
 
     return Card(
       child: ListTile(
-        leading: Icon(icons[category.icon] ?? Icons.school,
-            color: empty
-                ? Theme.of(context).disabledColor
-                : Theme.of(context).colorScheme.primary),
+        leading: Icon(
+          icons[category.icon] ?? Icons.school,
+          color: empty
+              ? Theme.of(context).disabledColor
+              : Theme.of(context).colorScheme.primary,
+        ),
         title: Row(
           children: [
             Flexible(child: Text(context.cat(category.id, category.title))),
@@ -225,18 +246,21 @@ class _CategoryTile extends ConsumerWidget {
             ],
           ],
         ),
-        subtitle: Text(empty
-            ? context.tr('comingSoon')
-            : context.tr('questionsCount', {'n': '${questions.length}'}) +
-                (answered > 0
-                    ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
-                    : '')),
+        subtitle: Text(
+          empty
+              ? context.tr('comingSoon')
+              : context.tr('questionsCount', {'n': '${questions.length}'}) +
+                    (answered > 0
+                        ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
+                        : ''),
+        ),
         trailing: empty
             ? null
             : _AccuracyBadge(questions: questions, progress: progress),
         onTap: empty
-            ? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content: Text(context.tr('emptyCategoryBody'))))
+            ? () => ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(context.tr('emptyCategoryBody'))),
+              )
             : () {
                 ref
                     .read(progressProvider.notifier)
@@ -290,8 +314,10 @@ class _AccuracyBadge extends StatelessWidget {
       children: [
         Icon(icon, size: 18, color: color),
         const SizedBox(width: 4),
-        Text(localizeDigits('$pct%', Localizations.localeOf(context).languageCode),
-            style: TextStyle(fontWeight: FontWeight.bold, color: color)),
+        Text(
+          localizeDigits('$pct%', Localizations.localeOf(context).languageCode),
+          style: TextStyle(fontWeight: FontWeight.bold, color: color),
+        ),
         const Icon(Icons.chevron_right),
       ],
     );

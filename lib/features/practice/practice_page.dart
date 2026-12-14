@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/ads/banner_ad_bar.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -19,7 +18,6 @@ class PracticePage extends ConsumerWidget {
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('practiceTitle'))),
-      bottomNavigationBar: const BannerAdBar(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -262,8 +260,11 @@ class _SmartModes extends ConsumerWidget {
           Icons.shuffle,
           context.tr('smartRandom'),
           context.tr('smartRandomSub'),
-          () => _go(context, context.tr('smartRandom'),
-              _take(all, AppConfig.randomMixCount)),
+          () => _go(
+            context,
+            context.tr('smartRandom'),
+            _take(all, AppConfig.randomMixCount),
+          ),
         ),
         const SizedBox(height: 8),
         tile(
