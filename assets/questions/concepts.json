@@ -86,7 +86,7 @@
     "Performance efficiency"
    ],
    "answer": 0,
-   "explanation": "Reliability = ability to recover from failures and scale to meet demand; performance efficiency = using resources optimally.",
+   "explanation": "Reliability = ability to recover from failures and scale to meet demand; performance efficiency = using resources optimally. Sustainability covers environmental impact, and Operational excellence covers running and improving the workload rather than recovering from failure.",
    "source": "AWS Well-Architected Framework, Reliability pillar",
    "sh": "ok",
    "dom": "concepts"
@@ -251,7 +251,7 @@
     "Cost optimization"
    ],
    "answer": 0,
-   "explanation": "Reliability is about designing for failure, recovery and capacity. Sustainability is about environmental impact.",
+   "explanation": "Reliability is about designing for failure, recovery and capacity. Sustainability is about environmental impact. Operational excellence covers running and improving the workload, and Cost optimization covers spend rather than recovery from failure.",
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
    "sh": "ok",
    "dom": "concepts"
@@ -836,7 +836,7 @@
     "Security"
    ],
    "answer": 2,
-   "explanation": "Idle resources are a cost optimization concern, and removing them usually improves the sustainability pillar too.",
+   "explanation": "Idle resources are a cost optimization concern, and removing them usually improves the sustainability pillar too. Operational excellence covers how the workload is run and improved, and Security covers protection rather than wasted spend.",
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.2)",
    "sh": "ok",
    "dom": "concepts"

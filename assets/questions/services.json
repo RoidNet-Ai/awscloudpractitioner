@@ -56,7 +56,7 @@
     "Serverless"
    ],
    "answer": 0,
-   "explanation": "Private cloud dedicates infrastructure to one organization (on-prem or hosted); hybrid combines it with public cloud.",
+   "explanation": "Private cloud dedicates infrastructure to one organization (on-prem or hosted); hybrid combines it with public cloud. Public cloud on dedicated hardware is still a provider's cloud with dedicated tenancy rather than infrastructure kept for one organisation, and Serverless describes a consumption model rather than a deployment model.",
    "source": "AWS CLF-C02 guide, Domain 1: deployment models",
    "sh": "ok",
    "dom": "services"
@@ -1279,7 +1279,7 @@
     "Automated backup"
    ],
    "answer": 0,
-   "explanation": "Multi-AZ provides automatic failover to a synchronous standby. Read replicas scale reads and are not for failover.",
+   "explanation": "Multi-AZ provides automatic failover to a synchronous standby. Read replicas scale reads and are not for failover. Snapshot copy duplicates backups into another Region rather than keeping a synchronous standby, and Automated backup gives point-in-time restore, not automatic failover.",
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
    "sh": "ok",
    "dom": "services"

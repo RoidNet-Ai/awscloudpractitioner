@@ -11,7 +11,7 @@
     "On-Demand"
    ],
    "answer": 0,
-   "explanation": "Compute Savings Plans commit to $/hour usage for 1-3 years with instance-family flexibility, typically up to ~66-72% off On-Demand.",
+   "explanation": "Compute Savings Plans commit to $/hour usage for 1-3 years with instance-family flexibility, typically up to ~66-72% off On-Demand. Spot Instances give a deeper discount but can be interrupted and commit to nothing for a year, and Dedicated Hosts cost more because you pay for a whole physical server for licensing or compliance.",
    "source": "AWS pricing documentation; CLF-C02 Domain 4",
    "sh": "ok",
    "dom": "billing"

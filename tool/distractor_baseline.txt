@@ -5,6 +5,6 @@
 # --check until either the sentence or the baseline is dealt with.
 total=1247
 none=1168
-one=8
+one=0
 two=0
-three=71
+three=79

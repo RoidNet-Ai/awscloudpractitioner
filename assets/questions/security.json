@@ -26,7 +26,7 @@
     "The hypervisor vendor"
    ],
    "answer": 1,
-   "explanation": "EC2 is IaaS: AWS manages the physical host and hypervisor; the customer manages the guest OS, patches and applications.",
+   "explanation": "EC2 is IaaS: AWS manages the physical host and hypervisor; the customer manages the guest OS, patches and applications. Nobody would leave the guest OS unpatched, and The hypervisor vendor is not a separate party in the model, since AWS supplies the hypervisor and the customer owns everything above it.",
    "source": "AWS CLF-C02 guide, Domain 2",
    "sh": "ok",
    "dom": "security"
@@ -1073,7 +1073,7 @@
     "AWS inherits some controls and the customer owns the rest"
    ],
    "answer": 3,
-   "explanation": "The shared responsibility model means AWS certifies the infrastructure while the customer proves its own controls.",
+   "explanation": "The shared responsibility model means AWS certifies the infrastructure while the customer proves its own controls. Compliance is automatic once in the cloud ignores the customer's share of the controls, and Customers do not need evidence is false because the customer has to produce its own.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.1)",
    "sh": "ok",
    "dom": "security"
