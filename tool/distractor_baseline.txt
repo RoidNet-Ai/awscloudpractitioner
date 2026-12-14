@@ -1,0 +1,10 @@
+# Distractor coverage measured 2026-12-14. See tool/distractor_cover.py for the
+# rule: a wrong option counts only when its first three words appear as a
+# contiguous phrase in the explanation. Batches of fifteen lower none and raise
+# three; a new question without a distractor sentence raises none and fails
+# --check until either the sentence or the baseline is dealt with.
+total=1247
+none=1168
+one=44
+two=8
+three=27
