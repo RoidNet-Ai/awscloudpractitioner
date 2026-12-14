@@ -7,11 +7,16 @@ ACTIVE: ads-on
 ads off is therefore two edits in one commit: the flag, and this line plus the
 answers under it. A comment in a file is not a check; this is.
 
-This app is not in the same state as its sibling. securityplusprep ships with
-ads off and says the advertising ID is not collected. Here `adsEnabled` is true,
-the SDK is initialised in `main()` and a banner is live on Home and Practice,
-which the emulator run `49100860501` shows on a device. So the truthful answer
-set is the ads-on one, and it is the one in force below.
+`adsEnabled` is true here, the SDK is initialised in `main()` behind Google's
+UMP consent form, and a banner is live on Home and Practice, which the emulator
+run `49100860501` shows on a device. So the truthful answer set is the ads-on
+one, and it is the one in force below.
+
+securityplusprep is in the same state: its `adsEnabled` is true too, and its
+own `docs/store/data-safety.md` records the same ads-on answer set. An earlier
+version of this paragraph said securityplusprep shipped with ads off and did
+not collect the advertising ID; that was true before its ads were turned on and
+is not true now.
 
 ## Answers in force now (ads on)
 

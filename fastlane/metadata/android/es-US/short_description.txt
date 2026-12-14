@@ -1,0 +1,1 @@
+Tests de práctica AWS CLF-C02 con explicaciones.

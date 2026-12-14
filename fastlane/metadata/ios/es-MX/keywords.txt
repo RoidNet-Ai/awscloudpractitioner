@@ -1,0 +1,1 @@
+aws,cloud,clf-c02,certificacion,nube,practica,examen,iam,s3,ec2

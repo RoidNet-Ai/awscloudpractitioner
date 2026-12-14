@@ -1,0 +1,13 @@
+Preparación para el examen AWS Certified Cloud Practitioner (CLF-C02): 1.247 preguntas originales con explicaciones.
+
+- Practica por categoría: conceptos de nube, seguridad, servicios y facturación
+- Modo de examen cronometrado
+- Cola de repaso de preguntas falladas, marcadores, búsqueda y estadísticas por categoría
+- La interfaz está en español; las preguntas están en inglés
+- Funciona sin conexión
+
+Contiene anuncios (Google AdMob).
+
+Solo material de estudio.
+
+No está afiliada ni respaldada por Amazon Web Services.
