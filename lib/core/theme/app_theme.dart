@@ -44,6 +44,11 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      // The app draws with a face it carries. A system face that lacks a glyph
+      // the app's own copy emits draws the reader a box, and which face answers
+      // differs per device.
+      fontFamily: 'Almarai',
+      fontFamilyFallback: const ['Noto Sans'],
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,

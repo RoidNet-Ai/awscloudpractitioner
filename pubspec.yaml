@@ -39,6 +39,15 @@ flutter:
   assets:
     - assets/questions/
     - assets/questions/i18n/
+  fonts:
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/Almarai-Regular.ttf
+        - asset: assets/fonts/Almarai-Bold.ttf
+          weight: 700
+    - family: Noto Sans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
 
 flutter_launcher_icons:
   android: true

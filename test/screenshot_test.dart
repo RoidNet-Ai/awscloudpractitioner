@@ -27,17 +27,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _loadFonts() async {
+  // The faces the app itself carries, so the frame is what a phone shows: the
+  // theme names Almarai, and a capture that registered a different family would
+  // be a picture of an app nobody has. MaterialIcons comes from FLUTTER_ROOT,
+  // which `flutter test` sets.
   Future<ByteData> b(String path) =>
       Future.value(File(path).readAsBytesSync().buffer.asByteData());
-  final roboto = FontLoader('Roboto')
-    ..addFont(b('test/fonts/Roboto-Regular.ttf'))
-    ..addFont(b('test/fonts/Roboto-Medium.ttf'))
-    ..addFont(b('test/fonts/Roboto-Bold.ttf'));
-  await roboto.load();
-  final naskh = FontLoader('NotoNaskh')
-    ..addFont(b('test/fonts/NotoNaskhArabic-Regular.ttf'))
-    ..addFont(b('test/fonts/NotoNaskhArabic-Bold.ttf'));
-  await naskh.load();
+  final almarai = FontLoader('Almarai')
+    ..addFont(b('assets/fonts/Almarai-Regular.ttf'))
+    ..addFont(b('assets/fonts/Almarai-Bold.ttf'));
+  await almarai.load();
+  final noto = FontLoader('Noto Sans')
+    ..addFont(b('assets/fonts/NotoSans-Regular.ttf'));
+  await noto.load();
   final icons = File(
       '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
   if (icons.existsSync()) {
@@ -47,8 +49,9 @@ Future<void> _loadFonts() async {
   }
 }
 
-ThemeData _withArabic(ThemeData t) => t.copyWith(
-    textTheme: t.textTheme.apply(fontFamilyFallback: const ['NotoNaskh']));
+/// The theme already names Almarai and Noto Sans, so nothing has to be patched
+/// onto it for Arabic any more; the fallback chain is the app's own.
+ThemeData _withArabic(ThemeData t) => t;
 
 String _lang = 'en';
 Brightness _bright = Brightness.light;
