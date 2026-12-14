@@ -4877,6 +4877,126 @@
    "dom": "services"
   },
   {
+   "id": "aw-v-1232",
+   "q": "A security analyst needs an AWS CLI session from a locked-down laptop with nothing installed. Which option gives a browser shell already signed in with console credentials?",
+   "choices": [
+    "AWS CloudShell",
+    "AWS Systems Manager Session Manager",
+    "AWS Cloud9",
+    "AWS CodeBuild"
+   ],
+   "answer": 0,
+   "explanation": "CloudShell is a browser-based shell in the console with the AWS CLI and credentials already in place, so no local install or key is needed.",
+   "source": "AWS CloudShell documentation; CLF-C02 guide Task 3.1",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1233",
+   "q": "A team must build and host a web frontend from a Git repository, with CI/CD and sign-in, without managing servers. Which service is built for that?",
+   "choices": [
+    "AWS App Runner",
+    "AWS Amplify",
+    "AWS Elastic Beanstalk",
+    "Amazon ECS"
+   ],
+   "answer": 1,
+   "explanation": "Amplify covers the frontend web and mobile path: build, host, CI/CD from the repository and add authentication.",
+   "source": "AWS Amplify documentation; CLF-C02 guide Task 3.8",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1234",
+   "q": "Thousands of sensors must connect, authenticate and publish telemetry to AWS. Which service is designed for device connectivity at that scale?",
+   "choices": [
+    "Amazon SNS",
+    "AWS IoT Core",
+    "Amazon Kinesis Data Streams",
+    "AWS Direct Connect"
+   ],
+   "answer": 1,
+   "explanation": "IoT Core is the managed device gateway: it authenticates devices, accepts their messages and routes them to AWS services.",
+   "source": "AWS IoT Core documentation; CLF-C02 guide Task 3.8",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1235",
+   "q": "A migration moves an Oracle database to Aurora PostgreSQL. Which tool converts the schema and stored procedures?",
+   "choices": [
+    "AWS Database Migration Service (DMS)",
+    "AWS Schema Conversion Tool (SCT)",
+    "AWS DataSync",
+    "AWS Glue"
+   ],
+   "answer": 1,
+   "explanation": "SCT rewrites the schema and procedural code for the target engine; DMS then moves the data and keeps it in sync.",
+   "source": "AWS Schema Conversion Tool documentation; CLF-C02 guide Task 3.4",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1236",
+   "q": "A company must lift and shift hundreds of on-premises servers to EC2 with minimal cutover downtime. Which service does that?",
+   "choices": [
+    "AWS Elastic Disaster Recovery",
+    "AWS Application Migration Service",
+    "AWS Server Migration Service",
+    "AWS DataSync"
+   ],
+   "answer": 1,
+   "explanation": "Application Migration Service replicates live servers continuously and launches them on EC2, which is the lift-and-shift path.",
+   "source": "AWS Application Migration Service documentation; CLF-C02 guide Task 3.8",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1237",
+   "q": "A workload must be ready to fail over to AWS with continuous block-level replication and a recovery time of minutes. Which service fits?",
+   "choices": [
+    "AWS Backup",
+    "AWS Elastic Disaster Recovery",
+    "Amazon S3 Cross-Region Replication",
+    "AWS Storage Gateway"
+   ],
+   "answer": 1,
+   "explanation": "Elastic Disaster Recovery replicates servers continuously to a staging area and launches them in AWS on failover.",
+   "source": "AWS Elastic Disaster Recovery documentation; CLF-C02 guide Task 3.8",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1238",
+   "q": "A team needs a private repository for npm and Maven packages that its builds can pull from. Which service provides it?",
+   "choices": [
+    "AWS CodeCommit",
+    "AWS CodeArtifact",
+    "Amazon ECR",
+    "AWS CodeBuild"
+   ],
+   "answer": 1,
+   "explanation": "CodeArtifact stores and serves package artifacts for npm, Maven, PyPI and similar ecosystems; ECR is for container images.",
+   "source": "AWS CodeArtifact documentation; CLF-C02 guide Task 3.8",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1239",
+   "q": "A data lake in S3 must grant column-level access to different teams. Which service manages those permissions?",
+   "choices": [
+    "AWS Glue",
+    "AWS Lake Formation",
+    "Amazon Macie",
+    "AWS Identity and Access Management alone"
+   ],
+   "answer": 1,
+   "explanation": "Lake Formation adds table, column and row-level permissions on top of the S3 data lake, which IAM policies alone cannot express.",
+   "source": "AWS Lake Formation documentation; CLF-C02 guide Task 3.7",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
    "id": "aw-v-124",
    "q": "A workload is memory-bound: a large in-memory analytics job. Which EC2 instance family is built for this?",
    "choices": [
@@ -4888,6 +5008,66 @@
    "answer": 3,
    "explanation": "R-family instances carry high memory-to-CPU ratios for in-memory databases and analytics. C optimizes CPU, T is low-cost burstable baseline and M is balanced.",
    "source": "AWS Certified Cloud Practitioner CLF-C02 domain (EC2 instance families)",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1240",
+   "q": "A company wants to license third-party datasets and have them delivered into S3. Which service is that catalog for?",
+   "choices": [
+    "AWS Data Exchange",
+    "AWS Marketplace",
+    "AWS DataSync",
+    "AWS Glue DataBrew"
+   ],
+   "answer": 0,
+   "explanation": "Data Exchange is the catalog for subscribing to third-party data products and receiving them into AWS.",
+   "source": "AWS Data Exchange documentation; CLF-C02 guide Task 3.8",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1241",
+   "q": "A team must copy Salesforce records into S3 on a schedule without writing integration code. Which service does that?",
+   "choices": [
+    "AWS Glue",
+    "Amazon AppFlow",
+    "AWS DataSync",
+    "Amazon EventBridge"
+   ],
+   "answer": 1,
+   "explanation": "AppFlow moves data between SaaS applications and AWS services such as S3 on a schedule, with no code.",
+   "source": "Amazon AppFlow documentation; CLF-C02 guide Task 3.8",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1242",
+   "q": "Which database is built for time-series metrics with built-in retention tiers for recent and historical data?",
+   "choices": [
+    "Amazon DynamoDB",
+    "Amazon Timestream",
+    "Amazon Neptune",
+    "Amazon QLDB"
+   ],
+   "answer": 1,
+   "explanation": "Timestream is purpose-built for time-series data and applies memory and magnetic storage tiers by age.",
+   "source": "Amazon Timestream documentation; CLF-C02 guide Task 3.4",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-1243",
+   "q": "A disconnected site must run compute locally and ship the data it collects back to AWS. Which Snow device fits?",
+   "choices": [
+    "AWS Snowball Edge Storage Optimized",
+    "AWS Snowcone",
+    "AWS Snowmobile",
+    "AWS Storage Gateway"
+   ],
+   "answer": 1,
+   "explanation": "Snowcone is the small, portable device for edge sites with little space or connectivity; Snowball Edge and Snowmobile are for larger moves.",
+   "source": "AWS Snow Family documentation; CLF-C02 guide Task 3.6",
    "sh": "ok",
    "dom": "services"
   },

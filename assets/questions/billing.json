@@ -3147,6 +3147,21 @@
    "dom": "billing"
   },
   {
+   "id": "aw-b-1232",
+   "q": "Phishing pages are being hosted on an AWS account. Which AWS team handles the report of abuse?",
+   "choices": [
+    "AWS Support",
+    "AWS Trust & Safety",
+    "AWS Security Hub",
+    "AWS Professional Services"
+   ],
+   "answer": 1,
+   "explanation": "Trust & Safety investigates reports of abuse of AWS resources, such as phishing, malware hosting or spam, and can act on the account.",
+   "source": "AWS Trust & Safety documentation; CLF-C02 guide Task 4.3",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
    "id": "aw-b-124",
    "q": "Is data transfer between two EC2 instances in the same Availability Zone free?",
    "choices": [
