@@ -1,20 +1,29 @@
 // Every character the app ships has to be drawn by a face the app carries.
 //
-// The app names Almarai for Arabic with Noto Sans as the fallback (see
-// lib/core/theme/app_theme.dart), and both faces are bundled, so nothing falls
-// through to the device font. What was missing was the proof: a character in
-// neither face renders as a hollow box on the device and as nothing at all in a
-// capture, and no string test can see it, because the string is right.
+// The app names Almarai for Arabic and Noto Sans for the Latin locales
+// (lib/core/theme/app_theme.dart), both shipped in assets/fonts, so nothing
+// should reach a device font. What was missing was the proof: a character in
+// neither face is drawn by the platform's fallback font, or as a hollow box on
+// a device that has none, and no string test can see it because the string is
+// right. So this reads the cmap of every shipped face and fails on any
+// character the app can put on screen that no face carries.
 //
-// So this reads the cmap of every shipped face and fails on any character the
-// app can put on screen that no face carries, naming the source, the key and
-// the code point.
+// Four parts, and all four matter:
+//   1. the locale tables, every language the app ships, read through
+//      Strings.debugTable so it is the table the screens actually look up;
+//   2. every string literal under lib/, because a string typed into a widget
+//      never enters a table and is exactly how the missing hyphen was found in
+//      the app that started this guard;
+//   3. controls in both directions, so a parse that read nothing cannot look
+//      like a pass;
+//   4. count floors, so a scan that returned nothing fails instead of passing
+//      vacuously.
 //
-// The trap, learned on the photo lane's first version: a format-4 segment's
-// start..end range is not coverage. A code inside a range can still map to
-// glyph 0, which is exactly the empty box this exists to catch, so the glyph
-// index is resolved through idRangeOffset and idDelta the way the format says
-// and a code only counts when that index is not 0.
+// The parse trap, learned on the photo lane's first version: a format-4
+// segment's start..end range is not coverage. A code inside a range can still
+// map to glyph 0, which is the empty box this exists to catch, so the glyph
+// index is resolved through idRangeOffset and idDelta and a code only counts
+// when that index is not 0.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -22,6 +31,13 @@ import 'dart:typed_data';
 import 'package:awscloudpractitioner/core/l10n/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+const _faces = [
+  'assets/fonts/Almarai-Regular.ttf',
+  'assets/fonts/Almarai-Bold.ttf',
+  'assets/fonts/NotoSans-Regular.ttf',
+];
+
+/// Code points covered by one TrueType font file, read from its cmap table.
 class _Font {
   _Font(this.path) {
     _read(File(path).readAsBytesSync());
@@ -88,94 +104,181 @@ class _Font {
   }
 }
 
-/// One piece of shipped copy: where it lives, which key, and the text.
-class _Copy {
-  const _Copy(this.source, this.key, this.text);
-  final String source;
-  final String key;
-  final String text;
-}
-
-/// Every string the app can put on screen: the string table the UI reads, and
-/// the question bank with its explanations.
-List<_Copy> _shippedCopy() {
-  final out = <_Copy>[];
-  // The table itself, not the Dart source: reading it here means a key that is
-  // added tomorrow is checked without this file changing, and the key named in
-  // a failure is the key the app actually looks up.
-  Strings.debugTable.forEach((code, table) {
-    table.forEach((key, value) => out.add(_Copy('lib/core/l10n/strings.dart ($code)', key, value)));
-  });
-  final bank = Directory('assets/questions')
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.json'))
-      .toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
-  for (final f in bank) {
-    var n = 0;
-    void walk(Object? o, String path) {
-      if (o is String) {
-        out.add(_Copy(f.path, '$path[$n]', o));
-        n++;
-      } else if (o is List) {
-        for (var i = 0; i < o.length; i++) {
-          walk(o[i], '$path[$i]');
-        }
-      } else if (o is Map) {
-        o.forEach((k, v) => walk(v, '$path.$k'));
-      }
-    }
-
-    walk(jsonDecode(f.readAsStringSync()), r'$');
+Set<int> _allFaces() {
+  final covered = <int>{};
+  for (final face in _faces) {
+    expect(File(face).existsSync(), isTrue, reason: face);
+    covered.addAll(_Font(face).codePoints);
   }
-  return out;
+  expect(covered.length, greaterThan(500),
+      reason: 'the cmap parse returned almost nothing, so every check below '
+          'would pass over every character');
+  return covered;
 }
+
+/// Code points the app draws that no shipped face carries, and that are known
+/// and not yet fixed. Each entry names where it is drawn, so it cannot be a
+/// silent exclusion, and the test fails once the character becomes covered,
+/// which forces the entry to be deleted rather than left behind.
+///
+/// Nothing else belongs here. A new character that no face carries is a defect
+/// in whatever wrote it, not an entry to add.
+const _knownGaps = <int, String>{
+  0x2713: 'results page: the correct-answer mark, a literal "✓" in a Text',
+  0x2717: 'results page: the wrong-answer mark, a literal "✗" in a Text',
+};
 
 void main() {
-  test('every character the app ships is carried by a face the app carries', () {
-    const faces = [
-      'assets/fonts/Almarai-Regular.ttf',
-      'assets/fonts/Almarai-Bold.ttf',
-      'assets/fonts/NotoSans-Regular.ttf',
-    ];
-    final covered = <int>{};
-    for (final face in faces) {
-      expect(File(face).existsSync(), isTrue, reason: face);
-      covered.addAll(_Font(face).codePoints);
-    }
-    expect(covered.length, greaterThan(500),
-        reason: 'the cmap parse returned almost nothing, so this gate would '
-            'pass over every character');
-
-    final copy = _shippedCopy();
-    expect(copy.length, greaterThan(200),
-        reason: 'only ${copy.length} strings were read, which is too few to be '
-            'the shipped copy, so a pass here would mean nothing');
-
+  test('every character in the locale tables is carried by a shipped face', () {
+    final covered = _allFaces();
+    var strings = 0;
     var characters = 0;
     final missing = <String>[];
-    for (final c in copy) {
-      characters += c.text.length;
-      for (final rune in c.text.runes) {
-        // The Material icon range is drawn by MaterialIcons, not by the text
-        // faces, and the shipped faces do not attempt anything above U+FFFF.
-        if (rune < 0x20 || rune > 0xFFFF) continue;
-        if (rune >= 0xE000 && rune <= 0xF8FF) continue;
-        if (!covered.contains(rune)) {
-          missing.add('U+${rune.toRadixString(16).toUpperCase().padLeft(4, '0')} '
-              '(${String.fromCharCode(rune)}) in ${c.source} "${c.key}"');
+    Strings.debugTable.forEach((code, table) {
+      table.forEach((key, value) {
+        strings++;
+        characters += value.length;
+        for (final rune in value.runes) {
+          if (rune < 0x20 || rune > 0xFFFF) continue;
+          if (rune >= 0xE000 && rune <= 0xF8FF) continue; // MaterialIcons.
+          if (!covered.contains(rune)) {
+            missing.add('U+${rune.toRadixString(16).toUpperCase().padLeft(4, '0')} '
+                '(${String.fromCharCode(rune)}) in strings.dart ($code) "$key"');
+          }
+        }
+      });
+    });
+    expect(strings, greaterThan(100),
+        reason: 'only $strings strings were read, which is too few to be the '
+            'shipped table, so a pass here would mean nothing');
+    expect(missing.toSet(), isEmpty,
+        reason: 'these characters are in a shipped table and in no face the app '
+            'carries, so the reader sees a fallback glyph or a box:\n'
+            '${missing.toSet().join('\n')}');
+    expect(characters, greaterThan(1000),
+        reason: 'checked $strings strings and $characters characters');
+  });
+
+  test('every character in the question bank is carried by a shipped face', () {
+    final covered = _allFaces();
+    final files = Directory('assets/questions')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.json'))
+        .toList()
+      ..sort((a, b) => a.path.compareTo(b.path));
+    expect(files, isNotEmpty, reason: 'no bank files found, so nothing was checked');
+    var strings = 0;
+    var characters = 0;
+    final missing = <String>[];
+    for (final f in files) {
+      void walk(Object? o, String path) {
+        if (o is String) {
+          strings++;
+          characters += o.length;
+          for (final rune in o.runes) {
+            if (rune < 0x20 || rune > 0xFFFF) continue;
+            if (rune >= 0xE000 && rune <= 0xF8FF) continue;
+            if (!covered.contains(rune)) {
+              missing.add('U+${rune.toRadixString(16).toUpperCase().padLeft(4, '0')} '
+                  '(${String.fromCharCode(rune)}) in ${f.path} $path');
+            }
+          }
+        } else if (o is List) {
+          for (var i = 0; i < o.length; i++) {
+            walk(o[i], '$path[$i]');
+          }
+        } else if (o is Map) {
+          o.forEach((k, v) => walk(v, '$path.$k'));
+        }
+      }
+
+      walk(jsonDecode(f.readAsStringSync()), r'$');
+    }
+    expect(strings, greaterThan(2000),
+        reason: 'only $strings strings were read from the bank, which is too few');
+    expect(missing.toSet(), isEmpty,
+        reason: 'these characters are in the bank and in no face the app '
+            'carries:\n${missing.toSet().join('\n')}');
+    expect(characters, greaterThan(100000),
+        reason: 'checked $strings strings and $characters characters');
+  });
+
+  test('the check can fail: a face does not cover what it does not carry', () {
+    // Without these, a parser that read nothing and reported nothing would look
+    // exactly like a pass.
+    final noto = _Font('assets/fonts/NotoSans-Regular.ttf').codePoints;
+    final almarai = _Font('assets/fonts/Almarai-Regular.ttf').codePoints;
+    final bold = _Font('assets/fonts/Almarai-Bold.ttf').codePoints;
+    // Negative direction: a face that must lack a script, and a face that must
+    // lack a symbol. Noto Sans has no Arabic, so an Arabic string that fell back
+    // to that face alone would be a wall of boxes.
+    expect(noto.contains(0x627), isFalse,
+        reason: 'Noto Sans has no Arabic; if this ever holds, the parser is not '
+            'reading the cmap and the checks above prove nothing');
+    expect(almarai.contains(0x1F600), isFalse, reason: 'no emoji in Almarai');
+    expect(bold.contains(0x2713), isFalse,
+        reason: 'Almarai Bold does not carry the tick the results page writes');
+    // Positive direction: the separators the formatter actually writes, and two
+    // scripts that must be there. A parser that read nothing satisfies every
+    // isFalse above, so these are what prove it read the tables.
+    expect(almarai.contains(0x066B), isTrue,
+        reason: 'Almarai carries the Arabic decimal separator the app writes');
+    expect(almarai.contains(0x066C), isTrue,
+        reason: 'Almarai carries the Arabic thousands separator');
+    expect(almarai.contains(0x627), isTrue,
+        reason: 'Almarai draws Arabic; an empty read would fail here');
+    expect(noto.contains(0x41), isTrue,
+        reason: 'Noto Sans draws Latin; an empty read would fail here');
+  });
+
+  test('every character the code writes into the UI has a glyph', () {
+    final covered = _allFaces();
+    final missing = <String>[];
+    var literals = 0;
+    final patterns = [
+      RegExp(r"'([^'\\\n]|\\.)*'"),
+      RegExp(r'"([^"\\\n]|\\.)*"'),
+    ];
+    final files = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'))
+        .toList()
+      ..sort((a, b) => a.path.compareTo(b.path));
+    expect(files, isNotEmpty, reason: 'no source files found, so nothing was checked');
+    for (final file in files) {
+      final source = file.readAsStringSync();
+      final matches = <RegExpMatch>[
+        for (final p in patterns) ...p.allMatches(source),
+      ];
+      for (final match in matches) {
+        final text = match.group(0)!;
+        literals++;
+        for (final rune in text.runes) {
+          if (rune < 0x20 || rune > 0xFFFF) continue;
+          if (rune >= 0xE000 && rune <= 0xF8FF) continue;
+          if (covered.contains(rune)) continue;
+          if (_knownGaps.containsKey(rune)) continue;
+          missing.add('${file.path} U+${rune.toRadixString(16).toUpperCase()} '
+              '(${String.fromCharCode(rune)}) in $text');
         }
       }
     }
-
-    expect(
-      missing.toSet(),
-      isEmpty,
-      reason: 'these characters are in the shipped copy and in no face the app '
-          'carries, so a reader sees a hollow box:\n${missing.toSet().join('\n')}',
-    );
-    expect(characters, greaterThan(20000),
-        reason: 'checked ${copy.length} strings and $characters characters');
+    expect(literals, greaterThan(500),
+        reason: 'only $literals literals were read, which is too few to be the '
+            "app's own source, so a pass here would mean nothing");
+    expect(missing.toSet(), isEmpty,
+        reason: 'these characters are typed into the app and carried by no face '
+            'it ships:\n${missing.toSet().join('\n')}');
+    // The known gaps are recorded, not forgotten: an entry that stops being
+    // missing means the character was fixed and the entry must be deleted.
+    final stillMissing = <int>[
+      for (final cp in _knownGaps.keys)
+        if (!covered.contains(cp)) cp,
+    ];
+    expect(stillMissing, _knownGaps.keys.toList(),
+        reason: 'a recorded gap is no longer missing, so delete its entry from '
+            '_knownGaps: ${_knownGaps.keys.toSet().difference(stillMissing.toSet())}');
   });
 }
