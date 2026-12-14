@@ -5874,6 +5874,141 @@
    "source": "AWS Health User Guide: AWS Health events; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-420",
+   "q": "A team queries S3 data with SQL in Athena and wants to know which engine actually runs the query. What is it?",
+   "choices": [
+    "Trino, the distributed SQL engine Athena is built on",
+    "Apache Hive's MapReduce engine",
+    "Amazon Redshift's engine",
+    "A MySQL-compatible engine"
+   ],
+   "answer": 0,
+   "explanation": "Athena runs on Trino (formerly Presto), which is a distributed query engine over data where it lives. It is not a database with its own storage, which is why there is nothing to load before querying.",
+   "source": "Amazon Athena User Guide: Athena engine versions; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-421",
+   "q": "A team needs dashboards over its metrics and logs without running its own dashboard servers. Which AWS service is built for that?",
+   "choices": [
+    "Amazon Managed Grafana",
+    "Amazon QuickSight",
+    "CloudWatch dashboards only",
+    "Amazon OpenSearch Dashboards"
+   ],
+   "answer": 0,
+   "explanation": "Managed Grafana runs Grafana for you and connects to CloudWatch, Prometheus and other sources, which is the choice when the team already knows Grafana. QuickSight is for business intelligence over data, not operational dashboards.",
+   "source": "Amazon Managed Grafana User Guide: What is Amazon Managed Grafana; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-422",
+   "q": "Kubernetes workloads expose Prometheus metrics, and the team does not want to run Prometheus servers. Which service takes that role?",
+   "choices": [
+    "Amazon Managed Service for Prometheus",
+    "Amazon Managed Grafana",
+    "CloudWatch Container Insights",
+    "AWS X-Ray"
+   ],
+   "answer": 0,
+   "explanation": "Managed Service for Prometheus is a Prometheus-compatible endpoint that scrapes and stores the metrics, so existing PromQL queries and Grafana panels keep working without the servers.",
+   "source": "Amazon Managed Service for Prometheus User Guide: What is Amazon Managed Service for Prometheus; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-423",
+   "q": "A team searches logs in OpenSearch Service and wants the visualisation layer that ships with it. What is it called?",
+   "choices": [
+    "OpenSearch Dashboards",
+    "Kibana",
+    "Grafana",
+    "QuickSight"
+   ],
+   "answer": 0,
+   "explanation": "OpenSearch Dashboards is the visualisation front end for OpenSearch. Kibana is the equivalent for Elasticsearch, a different distribution, and the two names are often used interchangeably by mistake.",
+   "source": "Amazon OpenSearch Service Developer Guide: OpenSearch Dashboards; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-424",
+   "q": "A team must prove a checkout flow works from three Regions every five minutes, whether or not a user is on the site. Which CloudWatch feature does that?",
+   "choices": [
+    "Synthetics canaries",
+    "Real user monitoring",
+    "Metric alarms",
+    "Contributor Insights"
+   ],
+   "answer": 0,
+   "explanation": "A canary is a scripted journey that runs on a schedule from chosen locations and reports success and timing, which catches a broken flow before a customer meets it. RUM measures real sessions, so it only sees what users happen to do.",
+   "source": "Amazon CloudWatch User Guide: Using synthetic canaries; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-425",
+   "q": "A .NET application on a Windows server must be containerised without rewriting it. Which tool does that?",
+   "choices": [
+    "AWS App2Container",
+    "AWS Migration Hub",
+    "AWS Elastic Disaster Recovery",
+    "AWS SAM"
+   ],
+   "answer": 0,
+   "explanation": "App2Container inspects the running application, generates a container image and the deployment artefacts, and leaves the code alone, which is what a lift-and-shift to containers needs.",
+   "source": "AWS App2Container User Guide: What is AWS App2Container; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-426",
+   "q": "A company must move 40 TB from an on-premises NFS server to S3 over its existing link, with incremental syncs. What runs on premises to do that?",
+   "choices": [
+    "The AWS DataSync agent, deployed as a virtual appliance",
+    "An S3 File Gateway",
+    "AWS Transfer Family for SFTP",
+    "AWS Snowball Edge"
+   ],
+   "answer": 0,
+   "explanation": "The DataSync agent reads the source over NFS or SMB and transfers to AWS with verification and incremental transfers. A File Gateway presents S3 as a file share rather than migrating the data off the server.",
+   "source": "AWS DataSync User Guide: Working with AWS DataSync agents; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-427",
+   "q": "A high-performance computing job needs a scratch filesystem that reads its input from S3 at high throughput and is discarded afterwards. Which service fits?",
+   "choices": [
+    "Amazon FSx for Lustre",
+    "Amazon EFS in general purpose mode",
+    "Amazon FSx for Windows File Server",
+    "An instance store volume on each node"
+   ],
+   "answer": 0,
+   "explanation": "FSx for Lustre is built for parallel, high-throughput access and can present an S3 bucket as its data repository, which suits a scratch filesystem for a compute job. Instance store is local and lost with the instance, and not shared between nodes.",
+   "source": "Amazon FSx for Lustre User Guide: What is Amazon FSx for Lustre; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-428",
+   "q": "Recovery points must survive the loss of the primary Region and the compromise of the account that holds them. What does the design need?",
+   "choices": [
+    "Cross-Region copies into a separate account's vault",
+    "A longer retention in the same vault",
+    "A second backup plan in the same account",
+    "An S3 lifecycle rule on the vault's bucket"
+   ],
+   "answer": 0,
+   "explanation": "A cross-Region copy protects against losing the Region, and copying into another account protects against the source account being compromised, because the destination's access is governed separately.",
+   "source": "AWS Backup Developer Guide: Cross-Region and cross-account backup; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }

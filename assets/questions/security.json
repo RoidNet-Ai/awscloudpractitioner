@@ -4015,6 +4015,36 @@
    "source": "AWS Support User Guide: Support automation workflows; CLF-C02 Domain 2",
    "sh": "ok",
    "dom": "security"
+  },
+  {
+   "id": "aw-s-290",
+   "q": "An auditor must be shown that backup recovery points cannot be deleted, even by an administrator, for seven years. Which AWS Backup feature does that?",
+   "choices": [
+    "Vault Lock in compliance mode",
+    "A lifecycle rule that moves recovery points to cold storage",
+    "An S3 Object Lock legal hold on the vault",
+    "A resource access policy on the vault"
+   ],
+   "answer": 0,
+   "explanation": "Vault Lock in compliance mode enforces a write-once retention window that even the account root cannot shorten or remove, which is what makes the retention auditable. Lifecycle rules move data; they do not prevent deletion.",
+   "source": "AWS Backup Developer Guide: AWS Backup Vault Lock; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
+  },
+  {
+   "id": "aw-s-291",
+   "q": "A team believes its backups would restore the application, but has never tried. Which AWS Backup capability tests that on a schedule?",
+   "choices": [
+    "Restore testing plans",
+    "A backup plan with a shorter window",
+    "Cross-Region copy",
+    "A vault access policy"
+   ],
+   "answer": 0,
+   "explanation": "Restore testing plans restore chosen recovery points into a sandbox on a schedule and validate them, so a backup that cannot restore is found before an incident rather than during one.",
+   "source": "AWS Backup Developer Guide: Restore testing; CLF-C02 Domain 2",
+   "sh": "ok",
+   "dom": "security"
   }
  ]
 }
