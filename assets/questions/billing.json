@@ -3177,6 +3177,51 @@
    "dom": "billing"
   },
   {
+   "id": "aw-b-1245",
+   "q": "AWS names one Support plan as the minimum it recommends for production workloads. Which plan is that?",
+   "choices": [
+    "Basic Support",
+    "Business Support+",
+    "Enterprise Support",
+    "Unified Operations"
+   ],
+   "answer": 1,
+   "explanation": "The Support plan comparison page describes Business Support+ as the minimum recommended plan for production workloads, with Enterprise and Unified Operations aimed at business-critical and mission-critical workloads.",
+   "source": "AWS Support plan comparison (aws.amazon.com/premiumsupport/plans), fetched 2026-12-14; CLF-C02 guide Task 4.3",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-1246",
+   "q": "A business-critical system is down. Which Support plan commits to a response in under 5 minutes, from an Incident Management Engineer?",
+   "choices": [
+    "Business Support+",
+    "Enterprise Support",
+    "Unified Operations",
+    "Developer Support"
+   ],
+   "answer": 2,
+   "explanation": "Only Unified Operations commits to under 5 minutes for a business or mission-critical system down, delivered by an Incident Management Engineer. Business Support+ commits to under 30 minutes and Enterprise to under 15.",
+   "source": "AWS Support plan comparison (aws.amazon.com/premiumsupport/plans), fetched 2026-12-14; CLF-C02 guide Task 4.3",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
+   "id": "aw-b-1247",
+   "q": "Which Support plan does AWS recommend for mission-critical workloads that need enhanced resilience and application-specific expertise?",
+   "choices": [
+    "Business Support+",
+    "Enterprise Support",
+    "Unified Operations",
+    "Basic Support"
+   ],
+   "answer": 2,
+   "explanation": "Unified Operations is described that way and adds 24/7 workload monitoring, continuous architectural reviews with designated domain specialists, and a designated senior billing and account specialist.",
+   "source": "AWS Support plan comparison (aws.amazon.com/premiumsupport/plans), fetched 2026-12-14; CLF-C02 guide Task 4.3",
+   "sh": "ok",
+   "dom": "billing"
+  },
+  {
    "id": "aw-b-125",
    "q": "What is the minimum storage duration charge for S3 Glacier Deep Archive?",
    "choices": [
