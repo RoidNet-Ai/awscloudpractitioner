@@ -1,4 +1,4 @@
-# AWS Cloud Practitioner 2027
+# AWS Cloud Practitioner
 
 AWS Certified Cloud Practitioner (CLF-C02) exam prep: original questions with explanations across all four domains, service drills, timed mocks.
 
