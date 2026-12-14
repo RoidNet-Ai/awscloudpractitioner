@@ -16,6 +16,7 @@ import '../paywall/paywall_page.dart';
 import '../../core/state/app_state.dart';
 
 import '../../core/widgets/roidnet_settings_section.dart';
+import '../../core/l10n/digits.dart';
 
 /// The version string, or an empty one when the platform channel is not there.
 /// Reading it straight in build() left an unhandled async error whenever the
@@ -137,7 +138,12 @@ class SettingsPage extends ConsumerWidget {
                     underline: const SizedBox.shrink(),
                     items: [
                       for (final n in AppConfig.dailyGoalOptions)
-                        DropdownMenuItem(value: n, child: Text('$n')),
+                        DropdownMenuItem(
+                            value: n,
+                            child: Text(localizeDigits(
+                                '$n',
+                                Localizations.localeOf(context)
+                                    .languageCode))),
                     ],
                     onChanged: (v) {
                       if (v != null) {

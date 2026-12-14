@@ -8,6 +8,7 @@ import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../quiz/session.dart';
+import '../../core/l10n/digits.dart';
 
 /// Exam simulator: timed sessions with no feedback until the end.
 class ExamPage extends ConsumerWidget {
@@ -146,7 +147,8 @@ class _ExamTile extends StatelessWidget {
         leading:
             Icon(icon, color: Theme.of(context).colorScheme.primary),
         title: Text(title),
-        subtitle: Text('$countStr  ·  $minStr'),
+        subtitle: Text(localizeDigits('$countStr  ·  $minStr',
+            Localizations.localeOf(context).languageCode)),
         trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
       ),

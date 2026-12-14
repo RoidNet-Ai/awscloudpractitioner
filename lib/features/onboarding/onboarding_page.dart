@@ -7,6 +7,7 @@ import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
+import '../../core/l10n/digits.dart';
 
 /// Four short steps: welcome and language, license class, test date, daily
 /// goal with a plan preview. The paywall follows right after the disclaimer.
@@ -265,7 +266,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           children: [
             for (final n in AppConfig.dailyGoalOptions)
               ChoiceChip(
-                label: Text('$n'),
+                label: Text(localizeDigits('$n',
+                    Localizations.localeOf(context).languageCode)),
                 selected: _goal == n,
                 onSelected: (_) => setState(() => _goal = n),
               ),

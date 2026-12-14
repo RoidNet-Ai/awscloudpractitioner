@@ -9,6 +9,7 @@ import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../quiz/session.dart';
+import '../../core/l10n/digits.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -289,7 +290,7 @@ class _AccuracyBadge extends StatelessWidget {
       children: [
         Icon(icon, size: 18, color: color),
         const SizedBox(width: 4),
-        Text('$pct%',
+        Text(localizeDigits('$pct%', Localizations.localeOf(context).languageCode),
             style: TextStyle(fontWeight: FontWeight.bold, color: color)),
         const Icon(Icons.chevron_right),
       ],

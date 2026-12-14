@@ -99,10 +99,12 @@ class ResultsPage extends ConsumerWidget {
                           style: Theme.of(context).textTheme.titleSmall),
                       const SizedBox(height: 8),
                       Text(
+                        // no-digit-ok: question text, not a count.
                         '✗ ${outcome.config.questions[i].choices[outcome.answers[i] ?? 0]}',
                         style: TextStyle(color: AppColors.wrong(context)),
                       ),
                       Text(
+                        // no-digit-ok: question text, not a count.
                         '✓ ${outcome.config.questions[i].choices[outcome.config.questions[i].answerIndex]}',
                         style: TextStyle(color: AppColors.correct(context)),
                       ),

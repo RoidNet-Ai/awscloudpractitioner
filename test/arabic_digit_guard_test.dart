@@ -7,9 +7,32 @@
 // same shape. The ruling of 2026-12-13 is that the amount is ours to present and the
 // currency code is the store's, so the amount converts and the code does not. Both
 // cases are pinned here so the next person does not re-litigate it in a screenshot.
+// A number can reach the screen two ways: through context.tr(...), which
+// converts the whole finished string so any argument is already covered, or
+// through a raw interpolation in a Text, which is only covered when it is
+// wrapped in localizeDigits. This scan covers the second case; securityplusprep
+// has had it since its own Latin-zero bug, and awscloudpractitioner did not, so
+// QA could plant Text('${t('website')} 7') here and watch every gate stay green
+// while the same plant turned spp red.
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:awscloudpractitioner/core/l10n/digits.dart';
+
+/// The balanced text inside the parentheses that open at [start].
+String _inner(String text, int start) {
+  var depth = 0;
+  for (var i = start; i < text.length; i++) {
+    if (text[i] == '(') {
+      depth++;
+    } else if (text[i] == ')') {
+      depth--;
+      if (depth == 0) return text.substring(start + 1, i);
+    }
+  }
+  return text.substring(start + 1);
+}
 
 void main() {
   test('a numeral inside a Latin name stays Latin', () {
@@ -36,5 +59,40 @@ void main() {
     expect(localizeDigits('SHA-256', 'ar'), 'SHA-256');
     expect(localizeDigits('USD 1.15', 'en'), 'USD 1.15');
     expect(localizeDigits('USD 1.15', 'es'), 'USD 1.15');
+  });
+
+  test('every interpolated number in a visible string goes through a converter',
+      () {
+    final offenders = <String>[];
+    final files = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'));
+    expect(files, isNotEmpty,
+        reason: 'lib/ is the subject of this test; an empty listing would pass '
+            'every check below');
+
+    for (final f in files) {
+      final src = f.readAsStringSync();
+      final lines = src.split('\n');
+      for (final m in RegExp(r'\b(Text|Tab)\s*\(').allMatches(src)) {
+        final inner = _inner(src, m.end - 1);
+        if (!inner.contains(r'$')) continue;
+        if (inner.contains('localizeDigits')) continue;
+        if (inner.contains('.tr(')) continue;
+        final line = src.substring(0, m.start).split('\n').length;
+        final context = lines.sublist(line > 4 ? line - 4 : 0, line).join('\n');
+        if (context.contains('no-digit-ok') || inner.contains('no-digit-ok')) {
+          continue;
+        }
+        offenders.add('${f.path}:$line ${inner.replaceAll('\n', ' ').trim()}');
+      }
+    }
+    expect(
+        offenders,
+        isEmpty,
+        reason: 'a number interpolated into a visible string must go through '
+            'localizeDigits (or be marked no-digit-ok with a reason): '
+            '${offenders.take(5).join(' | ')}');
   });
 }
