@@ -1241,7 +1241,7 @@
     "It applies only to storage"
    ],
    "answer": 1,
-   "explanation": "Rightsizing follows monitoring data, so it works for any purchasing model.",
+   "explanation": "Rightsizing follows monitoring data, so it works for any purchasing model. A commitment describes Reserved Instances or Savings Plans, buying the biggest type is the opposite of rightsizing, and applying only to storage ignores compute and memory.",
    "source": "CLF-C02 domain 1: Cloud Concepts (task 1.4)",
    "sh": "ok",
    "dom": "concepts"

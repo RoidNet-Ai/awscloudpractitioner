@@ -236,7 +236,7 @@
     "A site closer to users that caches content to reduce latency"
    ],
    "answer": 3,
-   "explanation": "Edge locations are the CDN points of presence distinct from Regions/AZs.",
+   "explanation": "Edge locations are the CDN points of presence distinct from Regions/AZs. A warm second copy of the Region describes a disaster recovery strategy, an IAM boundary describes a permissions limit, and a government region describes a separate partition, not a cache point.",
    "source": "AWS CloudFront documentation; CLF-C02 guide",
    "sh": "ok",
    "dom": "services"
@@ -3064,7 +3064,7 @@
     "Redshift"
    ],
    "answer": 2,
-   "explanation": "Serving repeated reads from memory reduces database load and latency.",
+   "explanation": "Serving repeated reads from memory reduces database load and latency. Athena queries data where it already sits, Glue prepares and catalogs data, and Redshift is a warehouse on disk rather than an in-memory cache.",
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.3)",
    "sh": "ok",
    "dom": "services"
@@ -3349,7 +3349,7 @@
     "AWS Database Migration Service"
    ],
    "answer": 3,
-   "explanation": "DMS replicates continuously so cutover happens with a short outage.",
+   "explanation": "DMS replicates continuously so cutover happens with a short outage. DataSync copies files rather than database engines, Backup takes recovery points instead of replicating continuously, and Snowball ships data physically rather than replicating it.",
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
    "sh": "ok",
    "dom": "services"
@@ -3424,7 +3424,7 @@
     "AWS CodeBuild"
    ],
    "answer": 0,
-   "explanation": "CodeCommit hosts private Git repositories with IAM-based access control.",
+   "explanation": "CodeCommit hosts private Git repositories with IAM-based access control. CodeArtifact stores built packages, ECR stores container images, and CodeBuild runs builds rather than hosting the repository.",
    "source": "CLF-C02 domain 3: Cloud Technology and Services (task 3.1)",
    "sh": "ok",
    "dom": "services"
@@ -4704,7 +4704,7 @@
     "Amazon SNS topics only"
    ],
    "answer": 2,
-   "explanation": "EventBridge is the event bus routing resource state changes to targets.",
+   "explanation": "EventBridge is the event bus routing resource state changes to targets. CloudFormation deploys resources, CloudWatch Logs stores log output rather than routing state changes, and SNS topics only would make the event source publish to each topic instead of matching rules.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "services"
   },
@@ -4844,7 +4844,7 @@
     "Authenticating mobile app users against social identity providers with hosted sign-in pages without writing any custom backend code at all"
    ],
    "answer": 0,
-   "explanation": "API Gateway fronts and manages APIs; Cognito handles app user sign-in.",
+   "explanation": "API Gateway fronts and manages APIs; Cognito handles app user sign-in. Routing DNS queries to the healthiest regional endpoint describes Route 53, terminating TCP connections across containers describes a network load balancer, and authenticating app users against social identity providers describes Cognito.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "services"
   },
@@ -5351,7 +5351,7 @@
     "A container orchestrator that schedules tasks and manages the cluster nodes for your applications"
    ],
    "answer": 0,
-   "explanation": "ECR hosts Docker/OCI images that ECS, EKS and App Runner pull from.",
+   "explanation": "ECR hosts Docker/OCI images that ECS, EKS and App Runner pull from. A VM service describes EC2, a CDN describes CloudFront, and a container orchestrator that schedules tasks describes ECS or EKS rather than the registry those clusters pull images from.",
    "source": "AWS ECR documentation; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
@@ -5396,7 +5396,7 @@
     "Usage plans"
    ],
    "answer": 3,
-   "explanation": "Usage plans tie API keys to per-client throttling and quota limits.",
+   "explanation": "Usage plans tie API keys to per-client throttling and quota limits. Authorizers control who may call the API, models describe request and response shapes, and stages are deployment environments; none of them meters a client by key.",
    "source": "AWS API Gateway documentation; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"

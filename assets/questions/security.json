@@ -1688,7 +1688,7 @@
     "Inspector"
    ],
    "answer": 0,
-   "explanation": "Audit Manager maps evidence to controls and produces assessment reports.",
+   "explanation": "Audit Manager maps evidence to controls and produces assessment reports. Artifact hands over existing compliance reports rather than collecting evidence, Config records resource configuration against rules, and Inspector scans for vulnerabilities.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
    "sh": "ok",
    "dom": "security"
@@ -1808,7 +1808,7 @@
     "Secrets Manager"
    ],
    "answer": 1,
-   "explanation": "ACM handles issuance and renewal, which prevents expiry outages.",
+   "explanation": "ACM handles issuance and renewal, which prevents expiry outages. Artifact serves compliance reports rather than certificates, KMS manages encryption keys and not the certificate itself, and Secrets Manager stores secrets without issuing public certificates.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
    "sh": "ok",
    "dom": "security"
@@ -1973,7 +1973,7 @@
     "Security group"
    ],
    "answer": 0,
-   "explanation": "Region and replication choices determine where data physically resides.",
+   "explanation": "Region and replication choices determine where data physically resides. A bucket ACL grants access rather than choosing a location, an IAM group groups identities, and a security group filters traffic; none of them decides where data is stored.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.1)",
    "sh": "ok",
    "dom": "security"
@@ -2018,7 +2018,7 @@
     "Alert on access-denied spikes"
    ],
    "answer": 3,
-   "explanation": "Repeated denied calls indicate a principal probing for what it can do.",
+   "explanation": "Repeated denied calls indicate a principal probing for what it can do. Ignoring denials leaves the probing invisible, disabling CloudTrail removes the record it would appear in, and using root raises the blast radius instead of detecting anything.",
    "source": "CLF-C02 domain 2: Security and Compliance (task 2.2)",
    "sh": "ok",
    "dom": "security"
@@ -2895,7 +2895,7 @@
     "The Effect field, set to Allow or Deny"
    ],
    "answer": 3,
-   "explanation": "Effect is Allow or Deny; an explicit Deny always wins over any Allow.",
+   "explanation": "Effect is Allow or Deny; an explicit Deny always wins over any Allow. The Action field lists the permitted operations, the Principal field names who the statement covers, and the Condition field constrains when it applies; none of the three decides allow or deny.",
    "source": "AWS Cloud Practitioner CLF-C02 exam guide; AWS documentation and whitepapers",
    "dom": "security"
   },

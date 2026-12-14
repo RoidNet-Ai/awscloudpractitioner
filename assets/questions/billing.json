@@ -3396,7 +3396,7 @@
     "None"
    ],
    "answer": 2,
-   "explanation": "Full Trusted Advisor check access requires Business support or higher.",
+   "explanation": "Full Trusted Advisor check access requires Business support or higher. Only cost checks with the rest locked behind Business overstates the split, all checks needs Business or higher, and none ignores the limited subset that Basic and Developer do get.",
    "source": "AWS Trusted Advisor documentation; CLF-C02 Domain 4",
    "sh": "ok",
    "dom": "billing"
