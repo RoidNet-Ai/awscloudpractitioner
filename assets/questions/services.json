@@ -6009,6 +6009,156 @@
    "source": "AWS Backup Developer Guide: Cross-Region and cross-account backup; CLF-C02 Domain 3",
    "sh": "ok",
    "dom": "services"
+  },
+  {
+   "id": "aw-v-429",
+   "q": "A model must be checked for bias in its training data and its predictions explained to a regulator. Which SageMaker capability does that?",
+   "choices": [
+    "SageMaker Clarify",
+    "SageMaker Model Monitor",
+    "SageMaker Debugger",
+    "SageMaker Feature Store"
+   ],
+   "answer": 0,
+   "explanation": "Clarify measures bias in data and model predictions and produces feature attribution explanations. Model Monitor watches a deployed model for drift, and Debugger looks inside training runs.",
+   "source": "Amazon SageMaker Developer Guide: SageMaker Clarify; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-430",
+   "q": "A deployed model's input distribution is drifting away from what it was trained on, and nobody notices until accuracy falls. Which SageMaker feature catches that?",
+   "choices": [
+    "SageMaker Model Monitor",
+    "SageMaker Clarify",
+    "SageMaker Pipelines",
+    "SageMaker JumpStart"
+   ],
+   "answer": 0,
+   "explanation": "Model Monitor compares the data and predictions an endpoint receives against a baseline and raises an alarm when they drift, which is the early warning before accuracy is visibly wrong.",
+   "source": "Amazon SageMaker Developer Guide: Amazon SageMaker Model Monitor; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-431",
+   "q": "A data engineer wants to build a transformation job visually and have it produce the same script that will run on a schedule. Which service does that?",
+   "choices": [
+    "AWS Glue Studio",
+    "AWS Glue DataBrew",
+    "Amazon EMR Studio",
+    "AWS Lake Formation"
+   ],
+   "answer": 0,
+   "explanation": "Glue Studio is a visual editor that generates the Glue job script, so the job that runs is the one that was drawn. DataBrew is for preparing data with recipes rather than building the job.",
+   "source": "AWS Glue User Guide: AWS Glue Studio; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-432",
+   "q": "A streaming job written in Java or Scala must run against Kafka or Kinesis without managing a cluster. Which service is built for that?",
+   "choices": [
+    "Amazon Managed Service for Apache Flink",
+    "AWS Glue streaming jobs",
+    "Amazon EMR on EC2",
+    "Amazon MSK Connect"
+   ],
+   "answer": 0,
+   "explanation": "Managed Service for Apache Flink runs Flink applications against Kinesis or MSK with the cluster managed for you. MSK Connect runs Kafka Connect connectors, which move data rather than run arbitrary streaming logic.",
+   "source": "Amazon Managed Service for Apache Flink Developer Guide: What is Managed Service for Apache Flink; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-433",
+   "q": "Data must be copied from Kafka into S3 continuously, using an existing Kafka Connect plugin, with no servers to run. Which service hosts the connector?",
+   "choices": [
+    "Amazon MSK Connect",
+    "Amazon Managed Service for Apache Flink",
+    "AWS Glue crawlers",
+    "Amazon Data Firehose"
+   ],
+   "answer": 0,
+   "explanation": "MSK Connect runs Kafka Connect workers and plugins as a managed service, so an existing connector moves the data without you running the workers.",
+   "source": "Amazon MSK Developer Guide: MSK Connect; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-434",
+   "q": "A workflow must process two million objects in S3, running a child workflow for each one with a limit on concurrency. Which Step Functions feature does that?",
+   "choices": [
+    "A Distributed Map state",
+    "A Map state inside a Standard workflow",
+    "A parallel state",
+    "An Express workflow with a loop"
+   ],
+   "answer": 0,
+   "explanation": "Distributed Map reads a list from S3 and runs child workflows at scale with a concurrency limit, which a normal Map state cannot do because it runs in the parent's execution.",
+   "source": "AWS Step Functions Developer Guide: Distributed Map; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-435",
+   "q": "A Lambda function must return the first part of a large response immediately and keep generating the rest. Which feature does that?",
+   "choices": [
+    "Lambda response streaming",
+    "A larger function memory allocation",
+    "An asynchronous invocation with a destination",
+    "A Lambda function URL with a 29-second timeout"
+   ],
+   "answer": 0,
+   "explanation": "Response streaming lets the function send bytes to the client as it produces them, so time to first byte is short and the payload is not limited to the buffered response size.",
+   "source": "AWS Lambda Developer Guide: Response streaming; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-436",
+   "q": "A GraphQL API must push real-time updates to subscribers without managing WebSocket servers. Which AppSync feature does that?",
+   "choices": [
+    "AppSync Events",
+    "AppSync resolvers over DynamoDB",
+    "An API Gateway WebSocket API",
+    "An SNS topic per subscriber"
+   ],
+   "answer": 0,
+   "explanation": "AppSync Events provides managed WebSocket channels for publishing and subscribing to real-time data, so the client subscribes directly and no server holds the connections.",
+   "source": "AWS AppSync Developer Guide: AppSync Events; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-437",
+   "q": "A table's data must be taken out to S3 in a format that Athena can query, without consuming the table's read capacity. Which DynamoDB feature does that?",
+   "choices": [
+    "Export to S3",
+    "DynamoDB Streams",
+    "A scan with a projection expression",
+    "On-demand backup and restore"
+   ],
+   "answer": 0,
+   "explanation": "Export to S3 writes the table's data to S3 in DynamoDB JSON or Ion without reading through the table, so it does not consume capacity and can run while traffic continues.",
+   "source": "Amazon DynamoDB Developer Guide: Exporting DynamoDB table data to Amazon S3; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
+  },
+  {
+   "id": "aw-v-438",
+   "q": "A distribution's configuration change must be validated against a staging distribution before it reaches production traffic. Which feature does that?",
+   "choices": [
+    "CloudFront continuous deployment",
+    "A second distribution in another Region",
+    "A cache policy with a short TTL",
+    "Origin failover with two origins"
+   ],
+   "answer": 0,
+   "explanation": "Continuous deployment sends a chosen share of traffic to a staging distribution with the new configuration, so the change is measured before it is promoted or rolled back.",
+   "source": "Amazon CloudFront Developer Guide: Continuous deployment with staging distributions; CLF-C02 Domain 3",
+   "sh": "ok",
+   "dom": "services"
   }
  ]
 }

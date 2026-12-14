@@ -3490,6 +3490,21 @@
    "source": "AWS Cost Management User Guide: Reserved Instance reports; CLF-C02 Domain 4",
    "sh": "ok",
    "dom": "billing"
+  },
+  {
+   "id": "aw-b-248",
+   "q": "A company makes a one-year commitment on CloudFront usage and wants a lower price in exchange. Which purchase option is that?",
+   "choices": [
+    "A CloudFront Security Savings Bundle",
+    "A Compute Savings Plan",
+    "Reserved Instances for CloudFront",
+    "Spot pricing"
+   ],
+   "answer": 0,
+   "explanation": "The Security Savings Bundle commits to a monthly CloudFront spend for a year and adds a credit for AWS WAF usage, which is a discount on the service itself rather than a compute commitment.",
+   "source": "Amazon CloudFront Developer Guide: CloudFront Security Savings Bundle; CLF-C02 Domain 4",
+   "sh": "ok",
+   "dom": "billing"
   }
  ]
 }
