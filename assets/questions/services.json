@@ -643,7 +643,7 @@
    "id": "aw-c-152",
    "q": "What is a burstable (T-family) instance's CPU credit model?",
    "choices": [
-    "Unlimited CPU at all times at no extra charge for every instance in the family",
+    "Unlimited CPU at no extra charge for every instance in the family",
     "A baseline performance level with credits banked for bursts above it",
     "Spot pricing",
     "GPU sharing"

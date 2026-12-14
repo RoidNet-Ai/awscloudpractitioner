@@ -37,7 +37,7 @@
    "choices": [
     "High availability and fault tolerance",
     "Lower cost",
-    "Lower latency for every user worldwide at all times",
+    "Lower latency for every user worldwide",
     "Faster code"
    ],
    "answer": 0,

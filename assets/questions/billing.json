@@ -1955,7 +1955,7 @@
     "Savings Plans require hardware",
     "They are identical",
     "Savings Plans commit to a dollar-per-hour spend across compute usage; RIs reserve specific instance attributes",
-    "RIs are cheaper always"
+    "RIs are cheaper for every workload"
    ],
    "answer": 2,
    "explanation": "Savings Plans trade instance specificity for flexibility: a $/hour commitment applies across instance families, sizes, regions and even Lambda/Fargate (Compute SP).",
@@ -2095,10 +2095,10 @@
     "Free Tier usage that exceeds its limits is simply billed at the standard on-demand rates for the service",
     "The Free Tier requires an annual upfront commitment before any of the free allowances become active",
     "All services are free for the first 12 months regardless of how heavily they are used each month",
-    "All services are entirely free for the first 12 months regardless of how heavily they are used during that whole period"
+    "Every service stays free forever once the account passes 12 months"
    ],
    "answer": 0,
-   "explanation": "Free Tier has 12-month, Always Free, and trial offers; overage beyond an offer's limits bills at normal rates.",
+   "explanation": "Free Tier has 12-month, Always Free, and trial offers; overage beyond an offer's limits bills at normal rates. Every service stays free forever once the account passes 12 months confuses the Always Free offers with the 12-month ones, which end.",
    "source": "AWS Billing and Cost Management documentation; CLF-C02 domain 4",
    "dom": "billing"
   },
@@ -3690,7 +3690,7 @@
    "id": "aw-c-019",
    "q": "What does 'pay only for what you use' mean for an EC2 On-Demand instance?",
    "choices": [
-    "Free always",
+    "Free",
     "Pay per login",
     "A flat monthly rate per instance type, so stopping the instance does not change the bill",
     "Per-second/hour billing while the instance runs; stop it and compute billing stops"
