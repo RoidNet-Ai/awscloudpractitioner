@@ -1910,9 +1910,9 @@
    "id": "aw-b-036",
    "q": "Why might a company choose EC2 Dedicated Hosts?",
    "choices": [
-    "Automatic scaling",
-    "Free support",
-    "Cheapest compute",
+    "Automatic scaling that adds instances when demand rises and removes them when it falls, without any operator work at all",
+    "Free support included with every dedicated host, at no extra charge to the account",
+    "Cheapest compute per hour, because a dedicated host removes the per-instance billing model",
     "To use existing per-socket or per-core software licenses (BYOL) and meet compliance needs for physical isolation"
    ],
    "answer": 3,
@@ -1952,10 +1952,10 @@
    "id": "aw-b-039",
    "q": "What is the key difference between Savings Plans and Reserved Instances?",
    "choices": [
-    "Savings Plans require hardware",
-    "They are identical",
+    "Savings Plans require hardware, because the commitment is measured against physical hosts",
+    "They are identical, because both discount the same on-demand rate by the same percentage",
     "Savings Plans commit to a dollar-per-hour spend across compute usage; RIs reserve specific instance attributes",
-    "RIs are cheaper for every workload"
+    "RIs are cheaper for every workload, because the discount applies to any instance family the account launches"
    ],
    "answer": 2,
    "explanation": "Savings Plans trade instance specificity for flexibility: a $/hour commitment applies across instance families, sizes, regions and even Lambda/Fargate (Compute SP).",
@@ -1966,9 +1966,9 @@
    "id": "aw-b-040",
    "q": "Is data transfer between Availability Zones in the same Region free?",
    "choices": [
-    "Only at night",
-    "Only with a support plan",
-    "Always free",
+    "Only at night, when the provider's backbone has spare capacity between the zones",
+    "Only with a support plan, because metering of internal traffic is part of the support tier",
+    "Always free, because traffic never leaves the Region and the provider does not meter internal traffic",
     "No - cross-AZ data transfer is billed in each direction, which influences architecture design"
    ],
    "answer": 3,

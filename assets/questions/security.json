@@ -2596,9 +2596,9 @@
    "q": "What is an IAM permissions boundary?",
    "choices": [
     "A maximum-permissions ceiling that an identity-based policy cannot exceed, used to delegate safely",
-    "A VPC feature",
-    "A billing limit",
-    "A firewall rule"
+    "A VPC feature that controls which subnets can reach the internet through a gateway route table and its NAT rules",
+    "A billing limit that stops spend once the account passes a threshold the finance team sets",
+    "A firewall rule that inspects packets leaving the account and blocks the ones that match"
    ],
    "answer": 0,
    "explanation": "Boundaries cap what a user or role can ever do, letting teams create roles without risk of privilege escalation.",
@@ -2623,10 +2623,10 @@
    "id": "aw-s-055",
    "q": "What does an S3 presigned URL allow?",
    "choices": [
-    "Version rollback",
-    "Public buckets",
+    "Version rollback to an earlier object version without giving the caller write access",
+    "Public buckets, so anyone who knows the object path can read it without signing anything",
     "Time-limited access to a specific private object for someone without AWS credentials",
-    "Free storage"
+    "Free storage, because the request is served from the requester's own bandwidth budget"
    ],
    "answer": 2,
    "explanation": "A presigned URL carries a signature granting temporary GET/PUT access to one object - the standard way to share private objects.",
@@ -2665,10 +2665,10 @@
    "id": "aw-s-058",
    "q": "What does IAM Access Analyzer do?",
    "choices": [
-    "Analyzes costs",
+    "Analyzes costs across linked accounts and attributes each service to the team that owns it",
     "Finds resources shared with external entities and validates policies against best practices",
-    "Scans EC2 for malware",
-    "Rotates passwords"
+    "Scans EC2 for malware, using the same signature set as the endpoint agent on each host",
+    "Rotates passwords on a schedule for every IAM user in the account, without a vault"
    ],
    "answer": 1,
    "explanation": "Access Analyzer flags unintended public or cross-account access to S3 buckets, roles, KMS keys and more, and generates least-privilege policies.",
@@ -2679,10 +2679,10 @@
    "id": "aw-s-059",
    "q": "Why use AWS Systems Manager Session Manager instead of SSH with a bastion host?",
    "choices": [
-    "It works without an agent",
-    "It is faster",
+    "It works without an agent installed on the instance, because the service reaches the host through the platform itself",
+    "It is faster because the shell runs on the operator's own machine rather than on the instance over the network",
     "Browser/CLI shell access to instances without open inbound ports, SSH keys or bastion hosts, with full session logging",
-    "It is free"
+    "It is free at every scale, because session logging is included with no per-hour charge for the account"
    ],
    "answer": 2,
    "explanation": "Session Manager tunnels through the SSM agent: no port 22 exposure, no key management, and sessions are auditable in CloudTrail/S3.",

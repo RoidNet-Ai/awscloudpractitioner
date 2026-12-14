@@ -2251,9 +2251,9 @@
    "id": "aw-c-060",
    "q": "What do RPO and RTO define in disaster recovery planning?",
    "choices": [
-    "Region names",
-    "Support levels",
-    "Pricing tiers",
+    "Region names that identify where each workload runs and which support plan applies to it",
+    "Support levels, because the tier decides how fast the provider responds to an incident",
+    "Pricing tiers, because the commitment level sets the discount on each service used",
     "Maximum tolerable data loss (point in time) and maximum tolerable recovery time"
    ],
    "answer": 3,
@@ -2349,10 +2349,10 @@
    "id": "aw-c-070",
    "q": "Why do cloud architectures favor automation for recovery over manual intervention?",
    "choices": [
-    "It is fashionable",
+    "It is fashionable, because every reference architecture published this year shows automated recovery",
     "Automated detection and recovery cut mean time to repair and remove human error under pressure",
-    "Manual steps are cheaper",
-    "Automation is optional"
+    "Manual steps are cheaper, because an engineer costs less per hour than the tooling licence",
+    "Automation is optional, because the availability target is met by the multi-AZ design alone"
    ],
    "answer": 1,
    "explanation": "Reliability design principles include automatically recovering from failure: monitoring KPIs and triggering automated remediation.",

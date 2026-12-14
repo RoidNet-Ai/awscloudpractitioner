@@ -260,10 +260,10 @@
    "id": "aw-c-062",
    "q": "What is an AWS Local Zone?",
    "choices": [
-    "A new continent",
+    "A new continent with its own regulatory regime and a separate set of AWS accounts",
     "An extension of an AWS Region placing compute, storage and database services near large metro areas for single-digit-millisecond latency",
-    "A private data center",
-    "An edge cache"
+    "A private data center owned and operated by the customer rather than by AWS, sited next to a Region",
+    "An edge cache that stores copies of static content close to users and serves them without returning to the Region for each request the user makes"
    ],
    "answer": 1,
    "explanation": "Local Zones put core services close to population centers (e.g. for media or gaming) where no full Region exists.",
@@ -4139,9 +4139,9 @@
    "q": "How does Amazon SQS FIFO differ from SQS Standard?",
    "choices": [
     "FIFO guarantees exactly-once processing and message ordering within a group",
-    "Standard guarantees ordering",
-    "FIFO only works with Lambda",
-    "FIFO is cheaper"
+    "Standard guarantees ordering, because the queue keeps messages in the order they were sent",
+    "FIFO only works with Lambda, because the ordering guarantee needs the function runtime",
+    "FIFO is cheaper, because ordering lets the provider batch messages into fewer deliveries"
    ],
    "answer": 0,
    "explanation": "FIFO queues preserve order and deduplicate messages; standard queues offer higher throughput with at-least-once delivery and best-effort ordering.",
@@ -4307,9 +4307,9 @@
    "q": "What does AWS Global Accelerator improve?",
    "choices": [
     "Availability and performance by routing user traffic over AWS's global network to the nearest healthy endpoint",
-    "Billing consolidation",
-    "DNS registration",
-    "Storage durability"
+    "Billing consolidation across accounts, so one invoice covers every linked account in the organization and its resold services",
+    "DNS registration for the domain, so the accelerator also becomes the authoritative name server for the zone",
+    "Storage durability, because traffic is written to several Regions before the user sees a response"
    ],
    "answer": 0,
    "explanation": "Global Accelerator gives two static anycast IPs that route users onto AWS's backbone, cutting latency and failing over between regions/AZs.",
