@@ -294,7 +294,7 @@ class _CategoryTile extends ConsumerWidget {
               : context.tr('questionsCount', {'n': '${questions.length}'}) +
                     // Quiet counter: how much is open, not a wall of locks.
                     (lockedCount > 0
-                        ? '  ·  ${context.tr('questionsCount', {'n': '$openCount'})} ${context.tr('freeTag')}'
+                        ? '  ·  $openCount ${context.tr('freeTag')}'
                         : '') +
                     (answered > 0
                         ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
