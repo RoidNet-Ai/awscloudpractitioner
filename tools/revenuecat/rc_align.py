@@ -143,11 +143,13 @@ def apply(apps,products,entitlements,offering_packages):
     by_key={(p.get("app_id"),p.get("store_identifier")):p for p in products}
     wanted={}  # (app_id, suffix) -> rc product id
     for suf in SUFFIXES:
-        for app,store_id in ((ios,f"{BUNDLE}.{suf}"),(play,suf)):
+        base_plans={"pro_weekly":"weekly","pro_monthly":"monthly","pro_yearly":"yearly","pro_yrdisc":"yearly-discount"}
+        play_id=f"{suf}:{base_plans[suf]}" if suf in base_plans else f"{PACKAGE}.{suf}"
+        for app,store_id in ((ios,f"{BUNDLE}.{suf}"),(play,play_id)):
             if not app: continue
             existing=None
             for p in products:
-                if p.get("app_id")==app["id"] and suffix_of(p.get("store_identifier",""))==suf:
+                if p.get("app_id")==app["id"] and p.get("store_identifier")==store_id:
                     existing=p; break
             if existing:
                 wanted[(app["id"],suf)]=existing["id"]
