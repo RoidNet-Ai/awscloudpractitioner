@@ -28,9 +28,9 @@ class _NativeAdCardState extends ConsumerState<NativeAdCard> {
     final ad = NativeAd(
       adUnitId: AdConfig.nativeUnitId,
       request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
-      nativeTemplateStyle: NativeTemplateStyle(
-        templateType: TemplateType.small,
-      ),
+      // Own native layout (Android MediaView / iOS GADMediaView for the
+      // main image/video asset, AdMob validator requirement).
+      factoryId: 'listTile',
       listener: NativeAdListener(
         onAdLoaded: (_) {
           debugPrint('${AdsInit.logTag}: native loaded');
@@ -77,7 +77,7 @@ class _NativeAdCardState extends ConsumerState<NativeAdCard> {
                   style: Theme.of(context).textTheme.labelSmall,
                 ),
               ),
-              SizedBox(height: 90, child: AdWidget(ad: _ad!)),
+              SizedBox(height: 320, child: AdWidget(ad: _ad!)),
             ],
           ),
         );
