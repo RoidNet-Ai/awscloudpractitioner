@@ -31,11 +31,9 @@ void main() {
     expect(formatMoney(1.15, 'USD', 'en'), isNot(startsWith('\u2248')));
   });
 
-  test('Arabic writes the amount in Arabic-Indic digits', () {
+  test('Arabic writes the amount in Latin digits', () {
     final arabic = formatMoney(1.15, 'USD', 'ar');
-    expect(RegExp(r'[0-9]').hasMatch(arabic), isFalse,
-        reason: 'Latin digits on an Arabic screen: $arabic');
-    expect(arabic.contains('\u0661'), isTrue,
-        reason: 'the amount should use Arabic-Indic digits: $arabic');
+    expect(arabic, 'USD 1.15',
+        reason: 'Latin digits in every language (2026-12-15): $arabic');
   });
 }

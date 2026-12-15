@@ -174,5 +174,33 @@ void main() {
       expect(AdsInit.adsReady.value, isTrue);
       expect(AdsInit.logLine, 'AdsInit: ready');
     });
+
+    test('all five formats are actually shown, not only configured', () {
+      String src(String p) => File(p).readAsStringSync();
+      // Banner above the bottom bar.
+      expect(src('lib/app.dart'), contains('BannerAdBar()'));
+      // Interstitial at a natural break, rewarded opt-in entry.
+      expect(src('lib/features/quiz/results_page.dart'),
+          contains('maybeShowInterstitial'));
+      expect(src('lib/features/home/home_page.dart'),
+          contains('RewardedUnlockCard'));
+      // Native in a list, labelled as an ad.
+      expect(src('lib/features/home/home_page.dart'), contains('NativeAdCard'));
+      expect(src('lib/core/ads/native_ad_card.dart'), contains('NativeAd('));
+      expect(src('lib/core/ads/native_ad_card.dart'), contains('adLabel'));
+      // App-open on return from background, never cold start.
+      expect(src('lib/core/ads/fullscreen_ads.dart'), contains('AppOpenAd.load'));
+      expect(src('lib/app.dart'), contains('maybeShowAppOpen'));
+      expect(src('lib/app.dart'), contains('AppLifecycleState.resumed'));
+    });
+
+    test('the WhatsApp number is never displayed as text', () {
+      final section =
+          File('lib/core/widgets/roidnet_settings_section.dart')
+              .readAsStringSync();
+      expect(section, isNot(contains('Text(AppConfig.whatsappNumber')),
+          reason: 'WhatsApp button only, no written number (2026-12-15)');
+    });
+
   });
 }

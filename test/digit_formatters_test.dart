@@ -1,5 +1,6 @@
 // Every place the app turns a number into something a person reads, in one
-// list, each one asserted to come out in Arabic-Indic digits in Arabic.
+// list, each one asserted to come out in Latin digits (0-9) in Arabic too
+// (Muhammad, 2026-12-15: Latin digits in every language).
 //
 // This is the test that would have caught "1m 35s": that line was not a string
 // table entry, it was a formatter in the results page that never called the
@@ -20,7 +21,7 @@ final _ascii = RegExp(r'[0-9]');
 final _arabicIndic = RegExp(r'[\u0660-\u0669]');
 
 void main() {
-  test('every number formatter writes Arabic-Indic digits in Arabic', () {
+  test('every number formatter writes Latin digits in Arabic', () {
     final s = Strings('ar');
     final formatters = <String, String Function()>{
       'digit converter': () => localizeDigits('83', 'ar'),
@@ -46,13 +47,13 @@ void main() {
     for (final entry in formatters.entries) {
       final text = entry.value();
       expect(text.trim(), isNotEmpty, reason: '${entry.key} produced nothing');
-      expect(_arabicIndic.hasMatch(text), isTrue,
-          reason: '${entry.key} produced "$text", which holds no Arabic-Indic '
-              'digit, so the number in it was never converted');
-      if (_ascii.hasMatch(text)) offenders.add('${entry.key}: "$text"');
+      expect(_arabicIndic.hasMatch(text), isFalse,
+          reason: '${entry.key} produced "$text" with Arabic-Indic digits; '
+              'the 2026-12-15 rule is Latin digits in every language');
+      if (!_ascii.hasMatch(text)) offenders.add('${entry.key}: "$text"');
     }
     expect(offenders, isEmpty,
-        reason: 'these formatters write Latin digits into an Arabic screen:\n'
+        reason: 'these formatters lost their Latin digits:\n'
             '${offenders.join('\n')}');
   });
 

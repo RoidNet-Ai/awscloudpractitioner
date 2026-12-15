@@ -17,7 +17,7 @@ import 'package:awscloudpractitioner/core/l10n/strings.dart';
 const Map<String, List<String>> _freeWords = {
   'en': ['35%', '100'],
   'es': ['35 %', '100'],
-  'ar': ['٣٥٪', '١٠٠'],
+  'ar': ['35%', '100'],
 };
 
 void main() {

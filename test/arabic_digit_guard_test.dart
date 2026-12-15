@@ -42,19 +42,18 @@ void main() {
     expect(toArabicDigits('IPv4 and Base64'), 'IPv4 and Base64');
   });
 
-  test('prose numerals convert', () {
-    // Arabic letters break a Latin run, which is what keeps prose numerals out
-    // of the name rule. An English sentence is one run and stays Latin.
-    expect(toArabicDigits('المنفذ 443 مفتوح'), 'المنفذ ٤٤٣ مفتوح');
-    expect(toArabicDigits('النسبة 83%'), 'النسبة ٨٣٪');
+  test('prose numerals stay Latin', () {
+    // Latin digits in every language (Muhammad, 2026-12-15).
+    expect(toArabicDigits('المنفذ 443 مفتوح'), 'المنفذ 443 مفتوح');
+    expect(toArabicDigits('النسبة 83%'), 'النسبة 83%');
     expect(toArabicDigits('Port 443 is open'), 'Port 443 is open');
-    expect(localizeDigits('0/2172', 'ar'), '٠/٢١٧٢');
+    expect(localizeDigits('0/2172', 'ar'), '0/2172');
   });
 
-  test('a price keeps the store code and localises the amount', () {
-    expect(localizeDigits('USD 1.15', 'ar'), 'USD ١٫١٥');
-    expect(localizeDigits('59.99', 'ar'), '٥٩٫٩٩');
-    expect(localizeDigits('TRY 149.00', 'ar'), 'TRY ١٤٩٫٠٠');
+  test('a price keeps the store code and Latin amount', () {
+    expect(localizeDigits('USD 1.15', 'ar'), 'USD 1.15');
+    expect(localizeDigits('59.99', 'ar'), '59.99');
+    expect(localizeDigits('TRY 149.00', 'ar'), 'TRY 149.00');
     expect(localizeDigits('TLS 1.2', 'ar'), 'TLS 1.2');
     expect(localizeDigits('SHA-256', 'ar'), 'SHA-256');
     expect(localizeDigits('USD 1.15', 'en'), 'USD 1.15');

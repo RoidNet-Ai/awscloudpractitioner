@@ -144,7 +144,8 @@ class RoidnetSettingsSection extends StatelessWidget {
       tiles.add(ListTile(
         leading: const Icon(Icons.chat_outlined),
         title: Text(t('contact')),
-        subtitle: Text(AppConfig.whatsappNumber, textDirection: TextDirection.ltr),
+        // WhatsApp button only: the number itself is never shown as text
+        // (Muhammad, 2026-12-15).
         onTap: () => _roidnetLaunch(AppConfig.getWhatsappUrl(code)),
       ));
       tiles.add(ListTile(
