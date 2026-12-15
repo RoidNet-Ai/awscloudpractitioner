@@ -1,1 +1,1 @@
-aws,cloud,clf-c02,certificacion,nube,practica,examen,iam,s3,ec2,facturacion,seguridad
+certificacion,examen,simulacro,practica,nube,preparacion,seguridad,facturacion,iam,ec2,s3,lambda,vpc
