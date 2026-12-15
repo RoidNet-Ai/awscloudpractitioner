@@ -6,7 +6,7 @@ Sources: fastlane/metadata/ios/<locale>/* (name/subtitle/keywords/description/
 promotional/support/marketing/privacy). Copyright: live company template, kept as-is.
 Category: EDUCATION primary, no secondary (docs/store/store-forms.md).
 """
-import os,sys,time,json,glob,hashlib
+import os,sys,time,json,glob,hashlib,re
 import jwt,requests
 MODE=sys.argv[1] if len(sys.argv)>1 else 'inspect'
 API='https://api.appstoreconnect.apple.com'
@@ -98,7 +98,7 @@ def main():
     vlocs={l['attributes']['locale']:l for l in getall(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations",**{'limit':50})}
     print('VERSION_LOCALES',sorted(vlocs))
     for loc in LOCALES:
-        desc=meta(loc,'description.txt') or ''
+        desc=re.sub(r'[\u2600-\u27BF\uFE0F\U0001F000-\U0001FAFF] ?','',(meta(loc,'description.txt') or '').replace('\u2705','-'))
         want={'description':desc,'keywords':meta(loc,'keywords.txt'),'promotionalText':meta(loc,'promotional_text.txt'),'supportUrl':meta(loc,'support_url.txt'),'marketingUrl':meta(loc,'marketing_url.txt')}
         print(f'WANT {loc} desc_len={len(desc)} keywords_len={len(want["keywords"] or "")} keywords_bytes={len((want["keywords"] or "").encode())} promo_len={len(want["promotionalText"] or "")} terms_in_desc={"app-terms" in desc} privacy_in_desc={"app-privacy" in desc}')
         cur=vlocs.get(loc)

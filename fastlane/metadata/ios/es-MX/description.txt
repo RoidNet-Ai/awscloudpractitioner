@@ -1,32 +1,32 @@
 Preparación para el examen AWS Certified Cloud Practitioner (CLF-C02) con 1.247 preguntas originales y explicación de cada respuesta. Practica un dominio por separado, haz un simulacro cronometrado con la forma del examen real o repasa las preguntas que fallaste la última vez.
 
-☁️ Estudia los cuatro dominios por separado
-✅ Conceptos de la nube (24 % del examen): valor de la nube, Regiones y Zonas de disponibilidad, elasticidad, responsabilidad compartida y estrategias de migración.
-✅ Seguridad y cumplimiento (30 %): IAM, cifrado, servicios de detección como CloudTrail, Config y GuardDuty, y artefactos de cumplimiento.
-✅ Tecnología y servicios (34 %): elige el servicio de AWS que encaja con cada necesidad — cómputo, almacenamiento, bases de datos, redes, mensajería, analítica e IA/ML.
-✅ Facturación, precios y soporte (12 %): modelos de precios, herramientas de coste como Cost Explorer y Budgets, y planes de soporte.
+Estudia los cuatro dominios por separado
+- Conceptos de la nube (24 % del examen): valor de la nube, Regiones y Zonas de disponibilidad, elasticidad, responsabilidad compartida y estrategias de migración.
+- Seguridad y cumplimiento (30 %): IAM, cifrado, servicios de detección como CloudTrail, Config y GuardDuty, y artefactos de cumplimiento.
+- Tecnología y servicios (34 %): elige el servicio de AWS que encaja con cada necesidad — cómputo, almacenamiento, bases de datos, redes, mensajería, analítica e IA/ML.
+- Facturación, precios y soporte (12 %): modelos de precios, herramientas de coste como Cost Explorer y Budgets, y planes de soporte.
 
-📖 Convierte cada respuesta en algo que recuerdes
+Convierte cada respuesta en algo que recuerdes
 Lee la explicación después de practicar en lugar de quedarte con la nota. Cada pregunta lleva una referencia al dominio del examen o a la documentación de AWS con la que se alinea, para que puedas verificarla. Cuando dos opciones suenan parecidas, relee la pregunta y busca el detalle que cambia la respuesta correcta.
 
-✅ Un plan diario que empieza por tu área más débil.
-✅ Modos inteligentes: mezcla aleatoria, preguntas difíciles de tus errores, guardadas, reto cronometrado y prueba diagnóstica.
-✅ Marca una pregunta para pensarla luego, aunque la hayas acertado.
-✅ Busca un servicio o concepto sin empezar un conjunto entero.
-✅ Cola de preguntas falladas que se limpia tras dos aciertos seguidos.
-✅ Estadísticas por dominio y una guía breve de estudio para cada dominio. Describen tu trabajo en la app, no el resultado de un examen real.
-✅ Lectura en voz alta de cada pregunta (Pro).
+- Un plan diario que empieza por tu área más débil.
+- Modos inteligentes: mezcla aleatoria, preguntas difíciles de tus errores, guardadas, reto cronometrado y prueba diagnóstica.
+- Marca una pregunta para pensarla luego, aunque la hayas acertado.
+- Busca un servicio o concepto sin empezar un conjunto entero.
+- Cola de preguntas falladas que se limpia tras dos aciertos seguidos.
+- Estadísticas por dominio y una guía breve de estudio para cada dominio. Describen tu trabajo en la app, no el resultado de un examen real.
+- Lectura en voz alta de cada pregunta (Pro).
 
-⏱️ Practica con reloj
+⏱Practica con reloj
 El simulacro completo sigue la forma publicada del examen real: 65 preguntas en 90 minutos, repartidas entre los cuatro dominios como en el examen, con preguntas no puntuables que nunca se identifican, igual que en el real. Hay pruebas cronometradas más cortas para el día a día.
 
-🆓 Gratis y Pro
+Gratis y Pro
 Gratis abre el 35 % de cada dominio, hasta cien por dominio, y los simulacros gratis salen de esa parte gratuita. Ver un anuncio con recompensa abre diez más en el mismo dominio por ese día. Pro abre todo el banco, el simulacro completo desde todas las preguntas, los repasos de zonas débiles y la lectura en voz alta. Las suscripciones se renuevan automáticamente hasta que las canceles; gestiónalas o cancélalas cuando quieras en los ajustes de tu cuenta de la tienda. La app contiene anuncios.
 
-🌐 Banco en inglés, práctica sin conexión
+Banco en inglés, práctica sin conexión
 Las preguntas y sus explicaciones están escritas en inglés, como en el examen real. La interfaz está disponible en español, inglés y árabe. El contenido funciona sin conexión, útil para repasar unas preguntas en el transporte o donde la conexión es mala.
 
-ℹ️ Preparación independiente
+ℹPreparación independiente
 Son preguntas de práctica originales para el examen AWS Certified Cloud Practitioner, no preguntas reales del examen. Esta app no está afiliada, patrocinada ni respaldada por Amazon Web Services. AWS y CLF-C02 son marcas de Amazon.com, Inc. o sus filiales. Úsala junto a la guía oficial del examen, que es la fuente de los objetivos y requisitos actuales. Un resultado de práctica indica qué repasar, no predice tu resultado de certificación.
 
 Soporte: info@roidnet.com · +905510185488
