@@ -79,10 +79,23 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   }
 
   Future<void> _close() async {
-    final billing = ref.read(billingProvider);
+    var billing = ref.read(billingProvider);
     final progress = ref.read(progressProvider);
     final notifier = ref.read(progressProvider.notifier);
-    // One-time welcome offer when the first paywall is closed.
+    // One-time welcome offer when the first paywall is closed. If the
+    // welcome offering is still loading, wait briefly for it instead of
+    // burning the one-time offer on a load race.
+    if (!widget.args.welcome && !progress.welcomeShown) {
+      for (var i = 0;
+          i < 15 &&
+              (billing.welcome == null ||
+                  billing.welcome!.availablePackages.isEmpty);
+          i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        if (!mounted) return;
+        billing = ref.read(billingProvider);
+      }
+    }
     if (!widget.args.welcome &&
         !progress.welcomeShown &&
         billing.welcome != null &&
