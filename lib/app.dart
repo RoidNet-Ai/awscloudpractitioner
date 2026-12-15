@@ -86,9 +86,6 @@ class CdlPrepApp extends ConsumerWidget {
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
     };
-    // No ad on the way in: the banner waits until the first-run gate is done,
-    // and it sits above the routed subtree so a route change cannot dispose it.
-    final pastFirstRun = progress.onboarded && progress.disclaimerAccepted;
     return MaterialApp.router(
       routerConfig: _router,
       onGenerateTitle: (ctx) => ctx.tr('appName'),
@@ -101,12 +98,12 @@ class CdlPrepApp extends ConsumerWidget {
           : Locale(progress.localeCode),
       supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => Column(
-        children: [
-          Expanded(child: _FirstRunGate(child: child!)),
-          if (pastFirstRun) const BannerAdBar(),
-        ],
-      ),
+      // The banner is NOT here: in 1.0.1 it sat in a Column under the whole
+      // routed subtree, i.e. below/behind the bottom navigation bar. It now
+      // lives in the shell Scaffold's bottomNavigationBar, directly above
+      // the NavigationBar (see _ShellState.build), so it can never cover
+      // the tab buttons or a screen's own bottom actions.
+      builder: (context, child) => _FirstRunGate(child: child!),
     );
   }
 }
@@ -137,15 +134,15 @@ class _FirstRunGate extends ConsumerWidget {
   }
 }
 
-class _Shell extends StatefulWidget {
+class _Shell extends ConsumerStatefulWidget {
   const _Shell({required this.shell});
   final StatefulNavigationShell shell;
 
   @override
-  State<_Shell> createState() => _ShellState();
+  ConsumerState<_Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<_Shell> {
+class _ShellState extends ConsumerState<_Shell> {
   DateTime? _lastBack;
   StatefulNavigationShell get shell => widget.shell;
 
@@ -175,7 +172,19 @@ class _ShellState extends State<_Shell> {
       },
       child: Scaffold(
         body: shell,
-        bottomNavigationBar: NavigationBar(
+        // Banner directly ABOVE the navigation bar, inside the Scaffold's
+        // bottom area: the body shrinks for it, the tab buttons stay fully
+        // visible and tappable, and nothing overlaps. No ad on the way in:
+        // it waits until onboarding + disclaimer are done, and BannerAdBar
+        // itself collapses to nothing until an ad has actually loaded (and
+        // for Pro), so the Column adds no empty strip.
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (ref.watch(progressProvider).onboarded &&
+                ref.watch(progressProvider).disclaimerAccepted)
+              const BannerAdBar(),
+            NavigationBar(
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (i) =>
               shell.goBranch(i, initialLocation: i == shell.currentIndex),
@@ -204,6 +213,8 @@ class _ShellState extends State<_Shell> {
               icon: const Icon(Icons.settings_outlined),
               selectedIcon: const Icon(Icons.settings),
               label: context.tr('tabSettings'),
+            ),
+            ],
             ),
           ],
         ),

@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/ads/fullscreen_ads.dart';
+import '../../core/ads/rewarded_unlock_button.dart';
 import '../../core/billing/billing.dart';
 import '../../core/billing/free_tier.dart';
 import '../../core/data/question_repository.dart';
@@ -25,6 +25,10 @@ class PracticePage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // Rewarded entry at the top of Practice, visible before the free
+          // share runs out and without expanding a domain first.
+          const RewardedUnlockCard(),
+          const SizedBox(height: 8),
           const _SmartModes(),
           const SizedBox(height: 8),
           for (final c in cats) _PracticeTile(category: c),
@@ -164,32 +168,10 @@ class _PracticeTile extends ConsumerWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                if (progress.rewardedGrantsLeft(category.id) > 0 &&
-                    FreeTier.rewardedRoomFor(bank.length,
-                            progress.unlocksToday[category.id] ?? 0) >
-                        0)
-                  OutlinedButton.icon(
-                    icon: const Icon(Icons.ondemand_video_outlined),
-                    label: Text(context.tr('rewardedButton',
-                        {'n': '${AppConfig.rewardedUnlockCount}'})),
-                    onPressed: () async {
-                      final earned = await FullScreenAds.showRewarded();
-                      if (!context.mounted) return;
-                      if (!earned) {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                            content:
-                                Text(context.tr('rewardedUnavailable'))));
-                        return;
-                      }
-                      final granted = await ref
-                          .read(progressProvider.notifier)
-                          .grantRewarded(category.id, bank.length);
-                      if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          content: Text(context
-                              .tr('rewardedDone', {'n': '$granted'}))));
-                    },
-                  ),
+                RewardedUnlockButton(
+                  categoryId: category.id,
+                  domainTotal: bank.length,
+                ),
                 FilledButton.tonalIcon(
                   icon: const Icon(Icons.lock_open_outlined),
                   label: Text(context.tr('proUpgrade')),

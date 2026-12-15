@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/rewarded_unlock_button.dart';
 import '../../core/billing/billing.dart';
 import '../../core/billing/free_tier.dart';
 import '../../core/data/question_repository.dart';
@@ -35,7 +36,17 @@ class HomePage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('appName')),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.cloud,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(width: 8),
+            Flexible(child: Text(context.tr('appName'))),
+          ],
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
@@ -51,6 +62,10 @@ class HomePage extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
           const _TodayPlan(),
+          const SizedBox(height: 12),
+          // Rewarded entry on Home itself, visible while free questions
+          // remain - not only after they run out (1.0.1 feedback).
+          const RewardedUnlockCard(),
           const SizedBox(height: 20),
           Text(
             context.tr('homeCategories'),
@@ -136,6 +151,7 @@ class _TodayPlan extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Card(
+      color: theme.colorScheme.primaryContainer.withValues(alpha: 0.45),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -248,11 +264,17 @@ class _CategoryTile extends ConsumerWidget {
 
     return Card(
       child: ListTile(
-        leading: Icon(
-          icons[category.icon] ?? Icons.school,
-          color: empty
-              ? Theme.of(context).disabledColor
-              : Theme.of(context).colorScheme.primary,
+        leading: CircleAvatar(
+          backgroundColor: Theme.of(context)
+              .colorScheme
+              .primaryContainer
+              .withValues(alpha: empty ? 0.3 : 0.7),
+          child: Icon(
+            icons[category.icon] ?? Icons.cloud_outlined,
+            color: empty
+                ? Theme.of(context).disabledColor
+                : Theme.of(context).colorScheme.primary,
+          ),
         ),
         title: Row(
           children: [
@@ -270,11 +292,9 @@ class _CategoryTile extends ConsumerWidget {
           empty
               ? context.tr('comingSoon')
               : context.tr('questionsCount', {'n': '${questions.length}'}) +
+                    // Quiet counter: how much is open, not a wall of locks.
                     (lockedCount > 0
-                        ? '  ·  ${context.tr('freeLockedCount', {
-                                'free': '$openCount',
-                                'locked': '$lockedCount'
-                              })}'
+                        ? '  ·  $openCount ${context.tr('freeTag')}'
                         : '') +
                     (answered > 0
                         ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'

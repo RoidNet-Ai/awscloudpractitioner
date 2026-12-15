@@ -79,6 +79,22 @@ fi
 
 # ---- verify mode: full first-run walk on the release build ----
 fail=0
+step_icon() {
+  echo "== step: launcher icon inside the APK"
+  unzip -l "$APK" | grep -iE "ic_launcher" || echo "(no ic_launcher entry listed)"
+  rm -rf /tmp/apkicon && mkdir -p /tmp/apkicon
+  unzip -o -q "$APK" 'res/*ic_launcher*' -d /tmp/apkicon || true
+  find /tmp/apkicon -name '*ic_launcher*' -exec md5sum {} \; || true
+  echo "repo icon:"; md5sum android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png || true
+  # The xxxhdpi launcher png in the APK must be byte-identical to the repo's
+  # new orange-cloud icon (aapt keeps png resources as-is).
+  if find /tmp/apkicon -name '*ic_launcher*.png' -exec md5sum {} \; | grep -q "$(md5sum android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png | cut -d' ' -f1)"; then
+    echo "APK_ICON_MATCH=yes"
+  else
+    echo "APK_ICON_MATCH=no (inspect hashes above)"
+  fi
+}
+step_icon
 step() { echo "== step: $1"; }
 # The emulator's GMS process can die and take dependent apps with it
 # ("depends on provider ...FontsProvider in dying proc", no FATAL).
@@ -111,8 +127,43 @@ adb shell input keyevent 4
 sleep 3
 shot 04_home
 relaunch_if_dead || true
+step "home proofs: rewarded visible before free runs out, banner above nav"
+dump_ui
+if grep -qi "Watch a video" release-shots/ui.xml; then
+  echo "REWARDED_ON_HOME=yes"
+else
+  echo "REWARDED_ON_HOME=no"; fail=1
+fi
+grep -oE 'text="(Home|Practice|Exam|Review|Settings)"[^>]*bounds="[^"]*"' release-shots/ui.xml | head -5 || true
+if adb logcat -d | grep -q "AdsInit: banner loaded"; then
+  echo "BANNER_LOADED=yes (see 04_home: banner strip above the tab bar)"
+else
+  echo "BANNER_LOADED=no (no fill on emulator; layout still reserves via Column)"
+fi
+step "tap rewarded on home (test ad or clear unavailable state)"
+tap_text "Watch a video" || echo "rewarded tap not found"
+sleep 8
+shot 04b_rewarded_tapped
+adb shell input keyevent 4
+sleep 3
+# If a full-screen ad is still up, try its close corner, then back again.
+if ! adb shell dumpsys window | grep -m1 mCurrentFocus | grep -q "$PKG"; then
+  adb shell input tap 1000 80; sleep 3
+  adb shell input keyevent 4; sleep 3
+fi
+shot 04c_after_rewarded
+relaunch_if_dead || true
+step "practice: locked rows + rewarded entry"
+tap_text "Practice" || adb shell input tap 324 2295
+sleep 4
+shot 04d_practice
+dump_ui
+grep -qi "Watch a video" release-shots/ui.xml && echo "REWARDED_ON_PRACTICE=yes" || echo "REWARDED_ON_PRACTICE=no"
+tap_text "Home" || adb shell input tap 108 2295
+sleep 3
+shot 04e_home_again
 step "free question (today plan)"
-adb shell input tap 540 720
+tap_text "Start today" || adb shell input tap 540 720
 sleep 5
 shot 05_free_question
 relaunch_if_dead || true
@@ -123,9 +174,9 @@ adb shell input tap 705 1285
 sleep 3
 shot 05c_back_home
 step "settings"
-if adb logcat -d | grep -q "AdsInit: banner loaded"; then NAV_Y=2164; else NAV_Y=2295; fi
-echo "settings tab tap y=$NAV_Y"
-adb shell input tap 972 $NAV_Y
+# 1.0.2: the banner sits ABOVE the navigation bar, so the tab bar is always
+# at the very bottom of the screen whether an ad loaded or not.
+tap_text "Settings" || adb shell input tap 972 2295
 sleep 4
 shot 06_settings
 relaunch_if_dead || true

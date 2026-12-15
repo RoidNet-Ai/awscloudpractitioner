@@ -196,7 +196,8 @@ jobs:
             exit 1
           fi
           python .github/scripts/send_to_telegram.py "$APK_PATH" \
-            "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}"
+            "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}
+          ⚠️ افحص هذه النسخة فقط — النسخ السابقة (ومنها 1.0.1+3) لا تُفحص"
 
       # --- Notify on build FAILURE (short message, no logs) ---
       - name: Set up Python (on failure)
