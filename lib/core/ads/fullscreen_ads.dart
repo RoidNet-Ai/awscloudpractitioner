@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -148,5 +149,62 @@ class FullScreenAds {
     );
     await ad.show();
     await done.future.timeout(const Duration(minutes: 2), onTimeout: () {});
+  }
+
+  // ---------------- app open ----------------
+  // Shown only when the user returns from the background (never on cold
+  // start), at most once per 4 hours, never for Pro.
+  static AppOpenAd? _appOpen;
+  static bool _appOpenLoading = false;
+  static DateTime? _appOpenShownAt;
+
+  static void preloadAppOpen({required bool pro}) {
+    if (pro || !_ready || _appOpen != null || _appOpenLoading) return;
+    _appOpenLoading = true;
+    AppOpenAd.load(
+      adUnitId: AdConfig.appOpenUnitId,
+      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      adLoadCallback: AppOpenAdLoadCallback(
+        onAdLoaded: (ad) {
+          _appOpen = ad;
+          _appOpenLoading = false;
+          debugPrint('${AdsInit.logTag}: app-open loaded');
+        },
+        onAdFailedToLoad: (error) {
+          _appOpen = null;
+          _appOpenLoading = false;
+          debugPrint(
+              '${AdsInit.logTag}: app-open ${error.code} ${error.message}');
+        },
+      ),
+    );
+  }
+
+  static Future<void> maybeShowAppOpen({required bool pro}) async {
+    if (pro || !_ready) return;
+    final last = _appOpenShownAt;
+    if (last != null &&
+        DateTime.now().difference(last) < const Duration(hours: 4)) {
+      return;
+    }
+    final ad = _appOpen;
+    _appOpen = null;
+    if (ad == null) {
+      preloadAppOpen(pro: pro);
+      return;
+    }
+    _appOpenShownAt = DateTime.now();
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (a) {
+        a.dispose();
+        preloadAppOpen(pro: pro);
+      },
+      onAdFailedToShowFullScreenContent: (a, _) {
+        a.dispose();
+        preloadAppOpen(pro: pro);
+      },
+    );
+    debugPrint('${AdsInit.logTag}: app-open showing');
+    await ad.show();
   }
 }
