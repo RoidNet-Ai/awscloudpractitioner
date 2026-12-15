@@ -41,7 +41,7 @@ def play():
               json.dumps(d.json())[:600] if d.ok else d.text[:300])
         s.delete(f"{base}/edits/{eid}")
     for name in PRODUCTS:
-        pid = f"{PKG}.{name}"
+        pid = name if name in ("pro_weekly","pro_monthly","pro_yearly","pro_yrdisc") else f"{PKG}.{name}"
         r = s.get(f"{base}/subscriptions/{pid}")
         if r.ok:
             sub = r.json()
