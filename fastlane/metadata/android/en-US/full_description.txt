@@ -27,7 +27,7 @@ Free opens 35% of every domain, up to 100 questions per domain, and free mocks a
 The questions and their explanations are written in English, as on the real exam. The interface is available in English, Arabic and Spanish. Study content works offline, which is useful when you want to get through a few questions during a commute or in a place with an unreliable connection.
 
 ℹ️ Independent preparation
-These are original practice questions for the AWS Certified Cloud Practitioner exam, not actual exam questions. This app is not affiliated with, sponsored by, or endorsed by Amazon Web Services. AWS and CLF-C02 are trademarks of Amazon.com, Inc. or its affiliates. Use the app for practice alongside the official exam guide, which is the source for current objectives and requirements. A practice result is feedback about what to review, not a prediction of your certification result.
+These are original practice questions for the AWS Certified Cloud Practitioner exam, not actual exam questions. This app is not affiliated with, sponsored by, or endorsed by Amazon Web Services. AWS and CLF-C02 are trademarks of Amazon.com, Inc. or its affiliates. Use the app for practice alongside the official exam guide, which is the source for current objectives and requirements. A practice result is feedback about what to review; it does not forecast your certification result.
 
 Support: info@roidnet.com · +905510185488
 Privacy Policy: https://roidnet.com/links/app-privacy.html
