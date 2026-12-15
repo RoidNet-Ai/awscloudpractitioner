@@ -1,6 +1,6 @@
-/// Arabic-Indic numerals. The fleet rule: any numeral a user reads in the
-/// Arabic UI is written ٠١٢٣٤٥٦٧٨٩, with ٫ as the decimal separator.
-/// English and Spanish keep Latin digits.
+/// Latin digits everywhere (Muhammad, 2026-12-15): every numeral a user
+/// reads is written 0-9 in every language, including Arabic UI, screenshots
+/// and store assets. Never Arabic-Indic digits.
 ///
 /// The rule is about Arabic prose, not about names. A numeral inside a Latin
 /// name stays exactly as written: SHA-256, TLS 1.2, 802.1X, IPv4, Base64. A
@@ -76,20 +76,7 @@ final _currencyAmount = RegExp(r'\b([A-Z]{3})([ \t]+)(\d+(?:\.\d+)?)\b');
 /// True when the match is a currency code and an amount rather than a name.
 bool _isCurrencyAmount(RegExpMatch m) => _currencyCodes.contains(m.group(1));
 
-String toArabicDigits(String s) {
-  final buf = StringBuffer();
-  var last = 0;
-  for (final m in _currencyAmount.allMatches(s)) {
-    if (!_isCurrencyAmount(m)) continue;
-    buf.write(_convertRuns(s.substring(last, m.start)));
-    buf.write(m.group(1)!);
-    buf.write(m.group(2)!);
-    buf.write(_convertProse(m.group(3)!));
-    last = m.end;
-  }
-  buf.write(_convertRuns(s.substring(last)));
-  return buf.toString();
-}
+String toArabicDigits(String s) => s;
 
 /// The body of the conversion, before the currency-code rule has had its say.
 String _convertRuns(String s) {
@@ -112,10 +99,8 @@ String _convertRuns(String s) {
 String withoutLatinNames(String s) =>
     s.replaceAllMapped(_latinRun, (m) => _isProtected(m.group(0)!) ? '' : m.group(0)!);
 
-/// Digits for the current language: Arabic-Indic in Arabic, unchanged
-/// elsewhere.
-String localizeDigits(String s, String languageCode) =>
-    languageCode == 'ar' ? toArabicDigits(s) : s;
+/// Digits are Latin (0-9) in every language, Arabic included.
+String localizeDigits(String s, String languageCode) => s;
 
 /// A date a user reads, spelled out rather than numeric. A slash or ISO date in
 /// a right-to-left line is ambiguous: ١٣/١٢/٢٠٢٦ can be read as either day or
