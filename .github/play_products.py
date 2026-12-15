@@ -38,7 +38,7 @@ def convert(usd):
     r=s.post(B+'/pricing:convertRegionPrices',json={'price':money(usd)})
     print('CONVERT',usd,r.status_code, r.text[:500] if not r.ok else '')
     if not r.ok: return {},None
-    d=r.json(); return d.get('convertedRegionPrices',{}),d.get('convertedOtherRegionsPrice',{})
+    d=r.json(); conv={rc:(v.get('price') if isinstance(v,dict) else v) for rc,v in d.get('convertedRegionPrices',{}).items()}; return conv,d.get('convertedOtherRegionsPrice',{})
 def listings(suf,benefits=False):
     out=[]
     for lang,(title,desc) in TITLES[suf].items():
@@ -93,7 +93,7 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
         print(suf,'exists')
         for po in otps[pid].get('purchaseOptions',[]):
             if po.get('state')!='ACTIVE':
-                r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions/{po['purchaseOptionId']}:activate",json={})
+                r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':po['purchaseOptionId']}}]})
                 print(' ACTIVATE_OTP',po['purchaseOptionId'],r.status_code,r.text[:500]); ok=ok and r.ok
         continue
     conv,other=convert(TARGETS[suf])
@@ -101,10 +101,10 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
     if not any(x['regionCode']=='US' for x in regional):
         regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABILITY_AVAILABLE'})
     body={'productId':pid,'listings':listings(suf),'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABILITY_AVAILABLE'}}]}
-    r=s.post(B+'/oneTimeProducts',params={'productId':pid,'regionsVersion.version':'2026/01'},json=body)
+    r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':body,'updateMask':'listings,purchaseOptions','regionsVersion':{'version':'2026/01'},'allowMissing':True,'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
     print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
     if r.ok:
-        r=s.post(f'{B}/oneTimeProducts/{pid}/purchaseOptions/buy:activate',json={})
+        r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':'buy'}}]})
         print(' ACTIVATE_OTP buy',r.status_code,r.text[:500]); ok=ok and r.ok
 print('--- AFTER ---'); inspect()
 sys.exit(0 if ok else 1)
