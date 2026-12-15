@@ -5,7 +5,8 @@ import 'package:material_ui/material_ui.dart';
 /// [AppColors.wrong] or [AppColors.warning], which return a shade that
 /// meets WCAG AA (>= 4.5:1) against the current theme's surfaces.
 class AppColors {
-  static const Color seed = Color(0xFFE65100); // aws orange
+  static const Color seed = Color(0xFFFF6D00); // bright cloud orange: this
+  // app's identity, deliberately far from securityplusprep's purple shield
 
   // Light-theme shades: AA on surface (#F7F9FE) and cards.
   static const Color _correctLight = Color(0xFF1B7340); // 5.6:1 / 5.0:1
@@ -53,11 +54,24 @@ class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         color: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
       appBarTheme: const AppBarTheme(centerTitle: false),
       chipTheme: ChipThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      ),
+      // Orange pill behind the selected tab, matching the cloud icon.
+      navigationBarTheme: NavigationBarThemeData(
+        indicatorColor: scheme.primaryContainer,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(64, 52),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
       ),
     );
   }

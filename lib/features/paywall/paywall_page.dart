@@ -5,7 +5,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../core/ads/fullscreen_ads.dart';
+import '../../core/ads/rewarded_unlock_button.dart';
 import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/digits.dart';
@@ -317,33 +317,13 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   ),
                 ],
               ),
+              // Same rewarded entry as Home/Practice, with loading and
+              // failure states; not the only place it exists any more.
               if (widget.args.domainId.isNotEmpty &&
-                  widget.args.domainTotal > 0 &&
-                  ref.watch(progressProvider).rewardedGrantsLeft(
-                          widget.args.domainId) >
-                      0)
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.ondemand_video_outlined),
-                  label: Text(context.tr('rewardedButton',
-                      {'n': '${AppConfig.rewardedUnlockCount}'})),
-                  onPressed: () async {
-                    final earned = await FullScreenAds.showRewarded();
-                    if (!context.mounted) return;
-                    if (!earned) {
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          content: Text(context.tr('rewardedUnavailable'))));
-                      return;
-                    }
-                    final granted = await ref
-                        .read(progressProvider.notifier)
-                        .grantRewarded(
-                            widget.args.domainId, widget.args.domainTotal);
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                        content: Text(context
-                            .tr('rewardedDone', {'n': '$granted'}))));
-                    if (context.canPop()) context.pop();
-                  },
+                  widget.args.domainTotal > 0)
+                RewardedUnlockButton(
+                  categoryId: widget.args.domainId,
+                  domainTotal: widget.args.domainTotal,
                 ),
             ],
           ),
