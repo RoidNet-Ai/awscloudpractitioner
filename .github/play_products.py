@@ -54,7 +54,7 @@ def inspect():
             rc={c2['regionCode']:val(c2.get('price')) for c2 in bp.get('regionalConfigs',[]) if c2['regionCode']=='US'}
             print('SUB',pid,bp['basePlanId'],bp.get('state'),'US=',rc.get('US'),'regions=',len(bp.get('regionalConfigs',[])))
             ro=s.get(f"{B}/subscriptions/{pid}/basePlans/{bp['basePlanId']}/offers")
-            print(' OFFERS',ro.status_code,[o.get('offerId') for o in ro.json().get('subscriptionOffers',[])] if ro.ok else ro.text[:200])
+            print(' OFFERS',ro.status_code,[o.get('offerId') for o in (ro.json().get('subscriptionOffers',[]) if ro.text.strip() else [])] if ro.ok else ro.text[:200])
     r=s.get(B+'/oneTimeProducts'); print('OTPS',r.status_code, r.text[:500] if not r.ok else '')
     otps={x['productId']:x for x in r.json().get('oneTimeProducts',[])} if r.ok else {}
     for pid,x in otps.items():
