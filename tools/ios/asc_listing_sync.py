@@ -126,6 +126,8 @@ def main():
             if il:
                 live['name'] = il['attributes'].get('name') or ''
                 live['subtitle'] = il['attributes'].get('subtitle') or ''
+                print('LIVE_VALUE', locale, 'name', json.dumps(live['name'], ensure_ascii=False))
+                print('LIVE_VALUE', locale, 'subtitle', json.dumps(live['subtitle'], ensure_ascii=False))
             if vl:
                 live['description'] = vl['attributes'].get('description') or ''
                 live['keywords'] = vl['attributes'].get('keywords') or ''
