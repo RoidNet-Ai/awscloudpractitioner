@@ -174,9 +174,9 @@ def apply(apps,products,entitlements,offering_packages):
         for x in attached:
             pid=(x.get("product_id") or x.get("id") or (x.get("product") or {}).get("id"))
             if pid and pid not in wanted_ids:
-                stale.append({"product_id":pid,"eligibility_criteria":x.get("eligibility_criteria") or "all"})
+                stale.append(pid)
         if stale:
-            write(f"detach stale from pkg {pkg.get('lookup_key')}","POST",f"/projects/{PROJECT}/packages/{pkg['id']}/actions/detach_products",{"products":stale})
+            write(f"detach stale from pkg {pkg.get('lookup_key')}","POST",f"/projects/{PROJECT}/packages/{pkg['id']}/actions/detach_products",{"product_ids":stale})
     default=offering_packages.get("default")
     if not default:
         status,data=write("create offering default","POST",f"/projects/{PROJECT}/offerings",{"lookup_key":"default","display_name":"Default","is_current":True})
