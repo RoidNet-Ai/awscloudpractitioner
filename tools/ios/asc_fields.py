@@ -3,7 +3,7 @@
 Modes: inspect (read-only) | apply (patch/create missing, then read back).
 Never uploads a build, never submits for review.
 Sources: fastlane/metadata/ios/<locale>/* (name/subtitle/keywords/description/
-promotional/support/marketing/privacy). Copyright: (c) 2026 RoidNet.
+promotional/support/marketing/privacy). Copyright: live company template, kept as-is.
 Category: EDUCATION primary, no secondary (docs/store/store-forms.md).
 """
 import os,sys,time,json,glob,hashlib
@@ -12,7 +12,7 @@ MODE=sys.argv[1] if len(sys.argv)>1 else 'inspect'
 API='https://api.appstoreconnect.apple.com'
 BUNDLE=os.environ.get('BUNDLE_ID','com.roidnet.awscloudpractitioner')
 LOCALES=['en-US','ar-SA','es-MX']
-COPYRIGHT='\u00a9 2026 RoidNet'
+COPYRIGHT='2026 ROID GRUP E-TICARET LIMITED SIRKETI'  # live template on this app; keep, never downgrade
 PRIVACY='https://roidnet.com/links/app-privacy.html'
 def token():
     now=int(time.time())
