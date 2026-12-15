@@ -94,7 +94,7 @@ def inspect():
 
 
 def apply_sub(suffix, t):
-    pid = f'{pkg}.{suffix}'
+    pid = suffix  # bare subscription id
     r = s.get(f'{B}/subscriptions/{pid}')
     print(suffix, 'READ', r.status_code)
     if not r.ok:

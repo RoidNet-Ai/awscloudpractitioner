@@ -62,14 +62,13 @@ def inspect():
             rc={c2['regionCode']:val(c2.get('price')) for c2 in po.get('regionalPricingAndAvailabilityConfigs',[]) if c2['regionCode']=='US'}
             print('OTP',pid,po.get('purchaseOptionId'),po.get('state'),'US=',rc.get('US'),'regions=',len(po.get('regionalPricingAndAvailabilityConfigs',[])))
     for suf in TARGETS:
-        pid=f'{pkg}.{suf}'
-        if pid not in subs and pid not in otps: print('MISSING',pid)
+        if suf not in subs and f'{pkg}.{suf}' not in otps: print('MISSING',suf)
     return subs,otps
 subs,otps=inspect()
 if mode!='apply': sys.exit(0)
 ok=True
 for suf in ('pro_weekly','pro_monthly','pro_yearly','pro_yrdisc'):
-    pid=f'{pkg}.{suf}'
+    pid=suf  # Play subscription ids are bare (pro_weekly), OTP ids package-prefixed
     if pid in subs:
         print(suf,'exists')
         for bp in subs[pid].get('basePlans',[]):
@@ -97,10 +96,10 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
                 print(' ACTIVATE_OTP',po['purchaseOptionId'],r.status_code,r.text[:500]); ok=ok and r.ok
         continue
     conv,other=convert(TARGETS[suf])
-    regional=[{'regionCode':rc,'price':price,'availability':'AVAILABILITY_AVAILABLE'} for rc,price in conv.items()]
+    regional=[{'regionCode':rc,'price':price,'availability':'AVAILABLE'} for rc,price in conv.items()]
     if not any(x['regionCode']=='US' for x in regional):
-        regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABILITY_AVAILABLE'})
-    body={'productId':pid,'listings':listings(suf),'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABILITY_AVAILABLE'}}]}
+        regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABLE'})
+    body={'productId':pid,'listings':listings(suf),'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABLE'}}]}
     r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':body,'updateMask':'listings,purchaseOptions','regionsVersion':{'version':'2026/01'},'allowMissing':True,'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
     print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
     if r.ok:
