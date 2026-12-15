@@ -25,7 +25,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-final _isDigit = RegExp(r'[\u0660-\u0669]');
+final _isDigit = RegExp(r'[0-9]');
 // A mark between two digits is still one number: it is exactly how a figure run
 // gets pulled apart and drawn backwards, so the run is measured across it
 // rather than split at it.
