@@ -42,9 +42,9 @@ void main() {
     expect(ads, contains('onUserEarnedReward'));
   });
 
-  test('version is 1.0.2+4 and proguard keeps survive', () {
+  test('version is 1.0.3+5 and proguard keeps survive', () {
     expect(File('pubspec.yaml').readAsStringSync(),
-        contains('version: 1.0.2+4'));
+        contains('version: 1.0.3+5'));
     final proguard =
         File('android/app/proguard-rules.pro').readAsStringSync();
     expect(proguard, contains('androidx.work'));
