@@ -155,7 +155,7 @@ def apply(apps,products,entitlements,offering_packages):
                 wanted[(app["id"],suf)]=existing["id"]
                 print("product exists",app.get("type"),existing.get("store_identifier"),existing["id"])
             else:
-                status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf})
+                status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":(suf if app.get("type")=="app_store" else suf+" play")})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
     pro=next((e for e in entitlements if e.get("lookup_key")=="pro"),None)
     if not pro:
@@ -163,6 +163,20 @@ def apply(apps,products,entitlements,offering_packages):
         pro=data if status<300 else None
     if pro and wanted:
         write("attach products to entitlement pro","POST",f"/projects/{PROJECT}/entitlements/{pro['id']}/actions/attach_products",{"product_ids":sorted(set(wanted.values()))})
+        attached=list_all(f"/projects/{PROJECT}/entitlements/{pro['id']}/products")
+        stale=[x.get("id") or x.get("product_id") for x in attached]
+        stale=[i for i in stale if i and i not in set(wanted.values())]
+        if stale:
+            write("detach stale products from entitlement pro","POST",f"/projects/{PROJECT}/entitlements/{pro['id']}/actions/detach_products",{"product_ids":stale})
+    def detach_stale(pkg,wanted_ids):
+        attached=list_all(f"/projects/{PROJECT}/packages/{pkg['id']}/products")
+        stale=[]
+        for x in attached:
+            pid=(x.get("product_id") or x.get("id") or (x.get("product") or {}).get("id"))
+            if pid and pid not in wanted_ids:
+                stale.append({"product_id":pid,"eligibility_criteria":x.get("eligibility_criteria") or "all"})
+        if stale:
+            write(f"detach stale from pkg {pkg.get('lookup_key')}","POST",f"/projects/{PROJECT}/packages/{pkg['id']}/actions/detach_products",{"products":stale})
     default=offering_packages.get("default")
     if not default:
         status,data=write("create offering default","POST",f"/projects/{PROJECT}/offerings",{"lookup_key":"default","display_name":"Default","is_current":True})
@@ -174,11 +188,12 @@ def apply(apps,products,entitlements,offering_packages):
             pkg=by_lookup.get(lookup)
             if not pkg:
                 # Reuse a package whose attached products match this suffix.
-                status,data=write(f"create package {lookup}","POST",f"/projects/{PROJECT}/offerings/{offering['id']}/packages",{"lookup_key":lookup,"display_name":suf})
+                status,data=write(f"create package {lookup}","POST",f"/projects/{PROJECT}/offerings/{offering['id']}/packages",{"lookup_key":lookup,"display_name":(suf if app.get("type")=="app_store" else suf+" play")})
                 if status<300: pkg=data
             if not pkg: continue
             ids=[wanted[(a["id"],suf)] for a in (ios,play) if a and (a["id"],suf) in wanted]
             if ids:
+                detach_stale(pkg,set(ids))
                 write(f"attach {suf} to pkg {lookup}","POST",f"/projects/{PROJECT}/packages/{pkg['id']}/actions/attach_products",{"products":[{"product_id":i,"eligibility_criteria":"all"} for i in ids]})
     welcome=offering_packages.get("welcome")
     if not welcome:
@@ -190,11 +205,12 @@ def apply(apps,products,entitlements,offering_packages):
         for suf,lookup in WELCOME_PACKAGES.items():
             pkg=by_lookup.get(lookup)
             if not pkg:
-                status,data=write(f"create welcome package {lookup}","POST",f"/projects/{PROJECT}/offerings/{offering['id']}/packages",{"lookup_key":lookup,"display_name":suf})
+                status,data=write(f"create welcome package {lookup}","POST",f"/projects/{PROJECT}/offerings/{offering['id']}/packages",{"lookup_key":lookup,"display_name":(suf if app.get("type")=="app_store" else suf+" play")})
                 if status<300: pkg=data
             if not pkg: continue
             ids=[wanted[(a["id"],suf)] for a in (ios,play) if a and (a["id"],suf) in wanted]
             if ids:
+                detach_stale(pkg,set(ids))
                 write(f"attach {suf} to welcome pkg {lookup}","POST",f"/projects/{PROJECT}/packages/{pkg['id']}/actions/attach_products",{"products":[{"product_id":i,"eligibility_criteria":"all"} for i in ids]})
 def discover_project():
     """Find project containing bundle/package; apply creates it if absent."""
