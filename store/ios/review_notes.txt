@@ -2,7 +2,7 @@ Purpose and audience
 AWS Cloud Practitioner (CLF-C02) is an exam-preparation study app for
 candidates preparing for the AWS Certified Cloud Practitioner (CLF-C02)
 exam. It contains 1,247 original practice questions with explanations,
-organized in the four exam domains: Cloud Concepts (213 questions),
+organized in the four exam domains: Cloud Concepts (213 in this domain),
 Security and Compliance (293), Cloud Technology and Services (471), and
 Billing, Pricing, and Support (270). Features include domain practice,
 timed mock exams, answer review with explanations, search, statistics,
@@ -18,10 +18,11 @@ Practice, Exam, Stats, and Settings tabs.
 Free content, rewarded ads, and paid content
 The free tier is generous and visible without purchase: 35% of the
 questions in EACH domain are open for free, capped at 100 open questions
-per domain (Cloud Concepts, Security and Compliance, Cloud Technology
-and Services, and Billing, Pricing, and Support). Locked questions are
-marked with a lock. Watching one rewarded video ad unlocks 10 additional
-questions. A Pro purchase unlocks the complete question bank in all four
+per domain: 75 open in Cloud Concepts, 100 in Security and Compliance,
+100 in Cloud Technology and Services, and 95 in Billing, Pricing, and
+Support. The home and practice screens show the free and locked count of
+every domain. Watching one rewarded video ad unlocks 10 more in the same
+domain for that day. A Pro purchase unlocks the complete question bank in all four
 domains, all timed mock exams, and removes the free-tier limits.
 
 Languages
@@ -55,8 +56,8 @@ External services
 - RevenueCat: subscription/IAP entitlement management only (entitlement
   "pro", offerings "default" and "welcome"). Purchases are processed by
   Apple In-App Purchase.
-- Google AdMob: banner ads and rewarded video ads (the rewarded ad
-  unlocks 10 questions as described above), with Google UMP consent and
+- Google AdMob: banner, rewarded video and capped interstitial ads (the rewarded ad
+  unlocks 10 more as described above), with Google UMP consent and
   App Tracking Transparency prompts where applicable. Declining tracking
   still allows full use of the app.
 No other backend, analytics account, or user-data server is used; study
