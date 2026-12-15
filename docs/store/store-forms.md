@@ -9,14 +9,14 @@ Written 14 Dec 2026. This is the answer sheet for Play Console and App Store Con
 
 ## Links the listing carries
 
-- Privacy policy URL: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html
-- Terms of use URL: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html
-- Both are the RoidNet policy pages, English and Arabic on one page, written for these ten apps. The older pages on roidnet.com are no longer linked from anything here.
+- Privacy policy URL: https://roidnet.com/links/app-privacy.html
+- Terms of use URL: https://roidnet.com/links/app-terms.html
+- Both are the RoidNet policy pages on roidnet.com, linked from the app, the paywall and every store description footer.
 
 ## Ads and purchases
 
-- Contains ads: **yes**. The app id and banner unit are in `lib/core/ads/ad_config.dart`, and the SDK starts on launch behind Google's UMP consent form.
-- In-app purchases: **yes**. One subscription through RevenueCat with four products (`pro_weekly`, `pro_monthly`, `pro_yearly`, `pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing.
+- Contains ads: **yes**. Banner, rewarded and interstitial units (plus native and app-open ids) are in `lib/core/ads/ad_config.dart`; the SDK starts on launch behind Google's UMP consent form, and on iOS the ATT prompt decides personalised versus non-personalised.
+- In-app purchases: **yes**. RevenueCat entitlement `pro` with six products: current offering `pro_weekly` $4.99, `pro_monthly` $9.99, `pro_yearly` $39.99, `pro_lifetime` $49.99; welcome offering `pro_yrdisc` $24.99 and `pro_lifetime_discount` $29.99. Free tier: 35% of every domain capped at 100 per domain (concepts 75, security 100, services 100, billing 95). Fail-closed: a build without the RevenueCat key keeps the free share open and the paid share locked.
 - Every answer below about the advertising identifier is the ads-on set. This app has no ads-off state.
 
 ## Google Play content rating (IARC questionnaire)
@@ -73,7 +73,7 @@ Apple's App Privacy, same state:
 - Identifiers > Device ID: collected, used for **third-party advertising**.
 - Identifiers > User ID: collected, app functionality.
 - Purchases > Purchase history: collected, app functionality.
-- **Tracking: no.** No app in this fleet asks for tracking permission: `NSUserTrackingUsageDescription` may still sit in `Info.plist`, but nothing requests authorisation, so the advertising identifier is never used for tracking across apps. If a request is added later, this answer changes to yes.
+- **Tracking: yes, with ATT.** `PrivacyInfo.xcprivacy` declares NSPrivacyTracking true with the Google advertising domains, and the app requests App Tracking Transparency authorisation before the first ad request (`lib/core/ads/ads_init.dart`). Personalised ads only when authorised; denied or restricted means non-personalised requests. SKAdNetworkItems (49 ids from the flutter skill) are declared in `Info.plist`.
 
 ## What this document does not prove
 

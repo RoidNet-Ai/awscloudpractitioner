@@ -21,14 +21,33 @@ class AdConfig {
   static const String androidAppId = 'ca-app-pub-1953373847953177~8927798369';
   static const String iosAppId = 'ca-app-pub-1953373847953177~3483899991';
 
-  /// The Banner unit of each record. Only the Banner placement is used.
+  // Android units.
   static const String androidBannerUnitId =
       'ca-app-pub-1953373847953177/6301635023';
+  static const String androidInterstitialUnitId =
+      'ca-app-pub-1953373847953177/4116269477';
+  static const String androidRewardedUnitId =
+      'ca-app-pub-1953373847953177/6255347651';
+  static const String androidNativeUnitId =
+      'ca-app-pub-1953373847953177/2725672892';
+  static const String androidAppOpenUnitId =
+      'ca-app-pub-1953373847953177/3629184316';
+
+  // iOS units.
   static const String iosBannerUnitId = 'ca-app-pub-1953373847953177/5264206322';
+  static const String iosInterstitialUnitId =
+      'ca-app-pub-1953373847953177/7786427889';
+  static const String iosRewardedUnitId =
+      'ca-app-pub-1953373847953177/8544654980';
+  static const String iosNativeUnitId =
+      'ca-app-pub-1953373847953177/5918491641';
+  static const String iosAppOpenUnitId =
+      'ca-app-pub-1953373847953177/1979246630';
 
   /// True on iOS when tracking permission was not granted: request
-  /// non-personalised ads only.
-  static bool nonPersonalized = false;
+  /// non-personalised ads only. Set by AdsInit from the ATT answer; the
+  /// default before that answer is non-personalised, never the reverse.
+  static bool nonPersonalized = true;
 
   static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
@@ -37,12 +56,36 @@ class AdConfig {
   static String get bannerUnitId =>
       isIos ? iosBannerUnitId : androidBannerUnitId;
 
+  static String get interstitialUnitId =>
+      isIos ? iosInterstitialUnitId : androidInterstitialUnitId;
+
+  static String get rewardedUnitId =>
+      isIos ? iosRewardedUnitId : androidRewardedUnitId;
+
+  static String get nativeUnitId =>
+      isIos ? iosNativeUnitId : androidNativeUnitId;
+
+  static String get appOpenUnitId =>
+      isIos ? iosAppOpenUnitId : androidAppOpenUnitId;
+
+  /// Every identifier this app carries, for the wiring test.
+  static const List<String> allIds = [
+    androidAppId,
+    iosAppId,
+    androidBannerUnitId,
+    androidInterstitialUnitId,
+    androidRewardedUnitId,
+    androidNativeUnitId,
+    androidAppOpenUnitId,
+    iosBannerUnitId,
+    iosInterstitialUnitId,
+    iosRewardedUnitId,
+    iosNativeUnitId,
+    iosAppOpenUnitId,
+  ];
+
   /// True only when every identifier this app uses is a real one.
-  static bool get isConfigured =>
-      isReal(androidAppId) &&
-      isReal(iosAppId) &&
-      isReal(androidBannerUnitId) &&
-      isReal(iosBannerUnitId);
+  static bool get isConfigured => allIds.every(isReal);
 
   static final RegExp _shape = RegExp(r'^ca-app-pub-\d{16}[~/]\d+$');
 

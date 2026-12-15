@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
+import '../../core/billing/free_tier.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/direction.dart';
 import '../../core/l10n/strings.dart';
@@ -16,11 +18,21 @@ class ReviewPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
-    final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final bank = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final pro = ref.watch(billingProvider).pro;
+    final all = FreeTier.filterOpen(bank, bank, progress.unlocksToday, pro: pro);
     final missed =
         all.where((q) => progress.missed.contains(q.id)).toList();
     final bookmarked =
         all.where((q) => progress.bookmarks.contains(q.id)).toList();
+    final lockedSaved = pro
+        ? 0
+        : bank
+            .where((q) =>
+                (progress.missed.contains(q.id) ||
+                    progress.bookmarks.contains(q.id)) &&
+                !all.contains(q))
+            .length;
 
     return DefaultTabController(
       length: 2,
@@ -32,15 +44,27 @@ class ReviewPage extends ConsumerWidget {
             Tab(text: '${context.tr('reviewBookmarks')} (${bookmarked.length})'),
           ]),
         ),
-        body: TabBarView(children: [
+        body: Column(children: [
+          if (lockedSaved > 0)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: Text(
+                context.tr('reviewLockedNote', {'n': '$lockedSaved'}),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          Expanded(
+            child: TabBarView(children: [
           _QuestionList(
             questions: missed,
             emptyText: context.tr('reviewEmptyMissed'),
             footnote: context.tr('reviewCleared'),
           ),
-          _QuestionList(
-            questions: bookmarked,
-            emptyText: context.tr('reviewEmptyBookmarks'),
+              _QuestionList(
+                questions: bookmarked,
+                emptyText: context.tr('reviewEmptyBookmarks'),
+              ),
+            ]),
           ),
         ]),
       ),

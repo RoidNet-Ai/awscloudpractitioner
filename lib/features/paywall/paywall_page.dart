@@ -3,7 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/ads/fullscreen_ads.dart';
 import '../../core/billing/billing.dart';
+import '../../core/config/app_config.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/money.dart';
 import '../../core/l10n/strings.dart';
@@ -13,9 +17,19 @@ import '../../core/state/app_state.dart';
 enum PaywallSource { onboarding, result, limit, settings }
 
 class PaywallArgs {
-  const PaywallArgs({this.source = PaywallSource.settings, this.welcome = false});
+  const PaywallArgs({
+    this.source = PaywallSource.settings,
+    this.welcome = false,
+    this.domainId = '',
+    this.domainTotal = 0,
+  });
   final PaywallSource source;
   final bool welcome;
+
+  /// The domain the user hit the free limit in, when known: the paywall then
+  /// also offers the rewarded unlock for that domain.
+  final String domainId;
+  final int domainTotal;
 }
 
 class PaywallPage extends ConsumerStatefulWidget {
@@ -29,16 +43,14 @@ class PaywallPage extends ConsumerStatefulWidget {
 class _PaywallPageState extends ConsumerState<PaywallPage> {
   String? _selected;
 
-  static const _order = [
-    BillingConfig.weekly,
-    BillingConfig.monthly,
-    BillingConfig.yearly,
-    BillingConfig.lifetime,
-  ];
+  List<String> get _order => widget.args.welcome
+      ? BillingConfig.welcomeProducts
+      : BillingConfig.currentProducts;
 
   String? _kind(Package p) {
     final id = p.storeProduct.identifier;
-    for (final k in _order) {
+    // Longest id first: pro_lifetime is a substring of pro_lifetime_discount.
+    for (final k in BillingConfig.allProducts) {
       if (id.contains(k)) return k;
     }
     return null;
@@ -59,6 +71,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     if ((w == 'soon' || w == 'month') && pk.containsKey(BillingConfig.monthly)) {
       return BillingConfig.monthly;
     }
+    if (pk.containsKey(BillingConfig.yearlyDiscount)) {
+      return BillingConfig.yearlyDiscount;
+    }
     if (pk.containsKey(BillingConfig.yearly)) return BillingConfig.yearly;
     return pk.keys.isEmpty ? '' : pk.keys.first;
   }
@@ -75,7 +90,12 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       await notifier.markPaywall(welcome: true);
       if (!mounted) return;
       context.pushReplacement('/paywall',
-          extra: PaywallArgs(source: widget.args.source, welcome: true));
+          extra: PaywallArgs(
+            source: widget.args.source,
+            welcome: true,
+            domainId: widget.args.domainId,
+            domainTotal: widget.args.domainTotal,
+          ));
       return;
     }
     if (mounted) context.pop();
@@ -163,28 +183,53 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   ),
                 ),
               const SizedBox(height: 16),
-              if (pk.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 24),
-                  child: Center(
-                    child: billing.loading
-                        ? const CircularProgressIndicator()
-                        : Column(
-                            children: [
-                              Text(context.tr('plansUnavailable'),
-                                  textAlign: TextAlign.center),
-                              const SizedBox(height: 8),
-                              OutlinedButton(
-                                onPressed: () => ref
-                                    .read(billingProvider.notifier)
-                                    .refreshOfferings(),
-                                child: Text(context.tr('retry')),
-                              ),
-                            ],
-                          ),
+              if (pk.isEmpty) ...[
+                // The store has not answered (offline, or no RevenueCat key
+                // in this build). Show the study prices as a fallback so
+                // the offer is still readable; nothing here is purchasable
+                // until a real package loads.
+                for (final k in _order)
+                  _PlanCard(
+                    selected: false,
+                    onTap: () {},
+                    title: context.tr('plan_$k'),
+                    price: localizeDigits(
+                        BillingConfig.fallbackPrices[k] ?? '',
+                        Localizations.localeOf(context).languageCode),
+                    note: switch (k) {
+                      BillingConfig.lifetime ||
+                      BillingConfig.lifetimeDiscount =>
+                        context.tr('planLifetimeNote'),
+                      BillingConfig.weekly => context.tr('planRenewsWeekly'),
+                      BillingConfig.monthly => context.tr('planRenewsMonthly'),
+                      _ => context.tr('planRenewsYearly'),
+                    },
+                    badge: k == BillingConfig.yearly ||
+                            k == BillingConfig.yearlyDiscount
+                        ? context.tr('planRecommended')
+                        : null,
                   ),
-                )
-              else
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Column(
+                    children: [
+                      if (billing.loading)
+                        const CircularProgressIndicator()
+                      else ...[
+                        Text(context.tr('plansUnavailable'),
+                            textAlign: TextAlign.center),
+                        const SizedBox(height: 8),
+                        OutlinedButton(
+                          onPressed: () => ref
+                              .read(billingProvider.notifier)
+                              .refreshOfferings(),
+                          child: Text(context.tr('retry')),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ] else
                 for (final k in _order)
                   if (pk.containsKey(k))
                     _PlanCard(
@@ -197,13 +242,17 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           pk[k]!.storeProduct.priceString,
                           Localizations.localeOf(context).languageCode),
                       note: switch (k) {
-                        BillingConfig.yearly =>
+                        BillingConfig.yearly ||
+                        BillingConfig.yearlyDiscount =>
                           '${_perWeek(context, pk[k]!)}  ·  ${_perMonth(context, pk[k]!)}',
-                        BillingConfig.lifetime => context.tr('planLifetimeNote'),
+                        BillingConfig.lifetime ||
+                        BillingConfig.lifetimeDiscount =>
+                          context.tr('planLifetimeNote'),
                         BillingConfig.weekly => context.tr('planRenewsWeekly'),
                         _ => context.tr('planRenewsMonthly'),
                       },
-                      badge: k == BillingConfig.yearly
+                      badge: k == BillingConfig.yearly ||
+                              k == BillingConfig.yearlyDiscount
                           ? context.tr('planRecommended')
                           : null,
                     ),
@@ -240,12 +289,61 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
               // line belongs on the screen. It used to fall through to the
               // one-off wording, which told a user looking at an error message
               // that they were being charged once.
-              if (sel != null)
-                Text(
-                  _kind(sel) != BillingConfig.lifetime
-                      ? context.tr('legalSub')
-                      : context.tr('legalOneOff'),
-                  style: theme.textTheme.bodySmall,
+              Text(
+                sel != null &&
+                        (_kind(sel) == BillingConfig.lifetime ||
+                            _kind(sel) == BillingConfig.lifetimeDiscount)
+                    ? context.tr('legalOneOff')
+                    : context.tr('legalSub'),
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: () => launchUrl(
+                      Uri.parse(AppConfig.termsOfUseUrl),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                    child: Text(context.tr('termsOfUse')),
+                  ),
+                  TextButton(
+                    onPressed: () => launchUrl(
+                      Uri.parse(AppConfig.privacyPolicyUrl),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                    child: Text(context.tr('privacyPolicy')),
+                  ),
+                ],
+              ),
+              if (widget.args.domainId.isNotEmpty &&
+                  widget.args.domainTotal > 0 &&
+                  ref.watch(progressProvider).rewardedGrantsLeft(
+                          widget.args.domainId) >
+                      0)
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.ondemand_video_outlined),
+                  label: Text(context.tr('rewardedButton',
+                      {'n': '${AppConfig.rewardedUnlockCount}'})),
+                  onPressed: () async {
+                    final earned = await FullScreenAds.showRewarded();
+                    if (!context.mounted) return;
+                    if (!earned) {
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(context.tr('rewardedUnavailable'))));
+                      return;
+                    }
+                    final granted = await ref
+                        .read(progressProvider.notifier)
+                        .grantRewarded(
+                            widget.args.domainId, widget.args.domainTotal);
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                        content: Text(context
+                            .tr('rewardedDone', {'n': '$granted'}))));
+                    if (context.canPop()) context.pop();
+                  },
                 ),
             ],
           ),
@@ -349,8 +447,16 @@ class _FrtState extends ConsumerState<FirstResultPaywallTrigger> {
       if (!mounted) return;
       final billing = ref.read(billingProvider);
       final progress = ref.read(progressProvider);
-      if (!billing.gating || progress.resultPaywallShown) return;
-      await ref.read(progressProvider.notifier).markPaywall(result: true);
+      // One automatic paywall in total: if the post-onboarding one already
+      // showed, a result never shows another.
+      if (!billing.gating ||
+          progress.resultPaywallShown ||
+          progress.firstPaywallShown) {
+        return;
+      }
+      await ref
+          .read(progressProvider.notifier)
+          .markPaywall(result: true, first: true);
       if (!mounted) return;
       context.push('/paywall',
           extra: const PaywallArgs(source: PaywallSource.result));

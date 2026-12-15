@@ -19,6 +19,14 @@ void main() {
           reason: 'android banner unit: ${AdConfig.androidBannerUnitId}');
       expect(AdConfig.isReal(AdConfig.iosBannerUnitId), isTrue,
           reason: 'ios banner unit: ${AdConfig.iosBannerUnitId}');
+      for (final id in AdConfig.allIds) {
+        expect(AdConfig.isReal(id), isTrue, reason: 'ad id: $id');
+        expect(id, startsWith('ca-app-pub-1953373847953177'),
+            reason: 'every id belongs to this app record: $id');
+      }
+      expect(AdConfig.allIds.length, 12,
+          reason: 'app id + banner/interstitial/rewarded/native/app-open, '
+              'on both platforms');
       expect(AdConfig.isConfigured, isTrue);
     });
 
@@ -144,6 +152,16 @@ void main() {
       expect(initialised, isTrue);
       expect(AdsInit.adsReady.value, isTrue);
       expect(AdsInit.error, contains('consent 3'));
+    });
+
+    test('SKAdNetwork items are declared for iOS attribution', () {
+      final plist = File('ios/Runner/Info.plist').readAsStringSync();
+      expect(plist, contains('<key>SKAdNetworkItems</key>'));
+      expect(plist, contains('cstr6suwn9.skadnetwork'),
+          reason: "Google's own SKAdNetwork id is missing");
+      expect('SKAdNetworkIdentifier'.allMatches(plist).length,
+          greaterThanOrEqualTo(49));
+      expect(plist, contains('<key>NSUserTrackingUsageDescription</key>'));
     });
 
     test('consent then a successful initialize turns ads on', () async {

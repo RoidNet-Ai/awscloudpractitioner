@@ -1,1 +1,1 @@
-Tests de práctica AWS CLF-C02 con explicaciones.
+Preguntas CLF-C02 con explicaciones y simulacros cronometrados.

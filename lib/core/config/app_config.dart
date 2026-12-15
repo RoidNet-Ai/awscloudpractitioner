@@ -10,11 +10,21 @@ class AppConfig {
   static const String storeTitle = 'AWS Cloud Practitioner 2027';
   static const String developerName = 'RoidNet';
 
-  // Monetization: AdMob banner on Home and Practice.
-  /// Free tier: full mock exams per day. Applies only when billing is
-  /// configured (RevenueCat keys passed at build time).
-  static const int freeMocksPerDay = 1;
-  static const bool adsEnabled = true; // banner only; IDs in core/ads/ad_config.dart
+  // Monetization: AdMob banner, rewarded and interstitial; IDs in
+  // core/ads/ad_config.dart. Free tier is the fleet rule: 35% of every
+  // domain, capped at 100 open questions per domain (see
+  // core/billing/free_tier.dart). It applies whether or not billing is
+  // configured: without a RevenueCat key the free share stays open and the
+  // paid share stays locked (fail-closed).
+  static const int freePercent = 35;
+  static const int freeCapPerDomain = 100;
+
+  /// Questions one rewarded ad opens in the same domain, for that day.
+  static const int rewardedUnlockCount = 10;
+
+  /// Rewarded grants one domain may pay out in one day.
+  static const int rewardedGrantsPerDomainPerDay = 3;
+  static const bool adsEnabled = true;
   static const bool iapEnabled = true;
 
   // Links (all external links carry UTM tracking).
@@ -69,9 +79,9 @@ class AppConfig {
   static const bool isReligiousApp = false;
   static const String feedbackCollection = 'feedback';
   static String get privacyPolicyUrl =>
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html?utm_source=$packageSuffix';
+      'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
   static String get termsOfUseUrl =>
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html?utm_source=$packageSuffix';
+      'https://roidnet.com/links/app-terms.html?utm_source=$packageSuffix';
   static String get iqraUrl =>
       'https://roidnet.com/links/iqra.html?utm_source=$packageSuffix';
   static String get ourAppsUrl =>
@@ -80,8 +90,11 @@ class AppConfig {
       'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String supportEmail = 'info@roidnet.com';
+  /// WhatsApp for custom-app development inquiries, shown in Settings.
   static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
+
+  /// The store contact phone (Play / App Store listing contact).
+  static const String contactPhone = '+905510185488';
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
     final waName = appName;
