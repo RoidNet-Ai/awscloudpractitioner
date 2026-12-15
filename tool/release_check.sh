@@ -81,14 +81,12 @@ fi
 fail=0
 step_icon() {
   echo "== step: launcher icon inside the APK"
-  unzip -l "$APK" | grep -iE "ic_launcher" || echo "(no ic_launcher entry listed)"
+  # Resource shrinking renames res entries, so match by content: extract
+  # every png in the APK and look for the repo launcher icons' hashes.
   rm -rf /tmp/apkicon && mkdir -p /tmp/apkicon
-  unzip -o -q "$APK" 'res/*ic_launcher*' -d /tmp/apkicon || true
-  find /tmp/apkicon -name '*ic_launcher*' -exec md5sum {} \; || true
-  echo "repo icon:"; md5sum android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png || true
-  # The xxxhdpi launcher png in the APK must be byte-identical to the repo's
-  # new orange-cloud icon (aapt keeps png resources as-is).
-  if find /tmp/apkicon -name '*ic_launcher*.png' -exec md5sum {} \; | grep -q "$(md5sum android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png | cut -d' ' -f1)"; then
+  unzip -o -q "$APK" 'res/*.png' -d /tmp/apkicon || true
+  echo "repo icons:"; md5sum android/app/src/main/res/mipmap-*/ic_launcher.png || true
+  if find /tmp/apkicon -name '*.png' -exec md5sum {} \; | grep -qF -f <(md5sum android/app/src/main/res/mipmap-*/ic_launcher.png | cut -d' ' -f1); then
     echo "APK_ICON_MATCH=yes"
   else
     echo "APK_ICON_MATCH=no (inspect hashes above)"
@@ -111,14 +109,17 @@ relaunch_if_dead() {
   alive || { echo "DIED and relaunch failed"; fail=1; return 1; }
 }
 step "onboarding"
-for i in 1 2 3 4; do
-  adb shell input tap 897 2229
+relaunch_if_dead || true
+for i in 1 2 3 4 5 6; do
+  tap_text "Continue" || tap_text "Build my plan" || adb shell input tap 897 2229
   sleep 3
   shot "02_onboarding_$i"
   relaunch_if_dead || break
+  dump_ui
+  grep -qiE "disclaimer|I understand|Accept" release-shots/ui.xml && break || true
 done
 step "disclaimer"
-adb shell input tap 540 1820
+tap_text "I understand" || tap_text "Accept" || adb shell input tap 540 1820
 sleep 6
 shot 03_paywall_or_home
 relaunch_if_dead || true
