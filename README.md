@@ -16,6 +16,9 @@ STORE_SHOTS=1 flutter test test/screenshot_test.dart --update-goldens
 python3 store/make_frames.py
 ```
 
-AdMob / RevenueCat are keyless placeholders: real ids arrive via
-`--dart-define` at build time. Product ids: `com.roidnet.awscloudpractitioner.pro_weekly`,
-`.pro_monthly`, `.pro_yearly`, `.pro_lifetime`.
+AdMob ids are committed in `lib/core/ads/ad_config.dart` (banner, interstitial,
+rewarded, native, app-open, both platforms). RevenueCat keys arrive via
+`--dart-define` at build time; without a key the free tier (35% of every domain,
+capped at 100) stays open and the paid share stays locked. Product ids:
+`pro_weekly`, `pro_monthly`, `pro_yearly`, `pro_lifetime`, plus the welcome
+offer `pro_yrdisc` and `pro_lifetime_discount`, all granting entitlement `pro`.

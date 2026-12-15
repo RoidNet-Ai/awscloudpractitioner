@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../billing/free_tier.dart';
 import '../config/app_config.dart';
 
 final prefsProvider = Provider<SharedPreferences>(
@@ -105,6 +106,9 @@ class ProgressData {
     this.firstPaywallShown = false,
     this.resultPaywallShown = false,
     this.welcomeShown = false,
+    this.rewardedUnlocks = const {},
+    this.rewardedGrants = const {},
+    this.rewardedDay = '',
   });
 
   /// questionId -> attempts
@@ -139,6 +143,29 @@ class ProgressData {
   final bool firstPaywallShown;
   final bool resultPaywallShown;
   final bool welcomeShown;
+
+  /// domainId -> extra questions opened by rewarded ads on [rewardedDay].
+  /// They reset the next day: the gate returns to its base free share.
+  final Map<String, int> rewardedUnlocks;
+
+  /// domainId -> rewarded grants already paid out on [rewardedDay].
+  final Map<String, int> rewardedGrants;
+
+  /// 'yyyy-MM-dd' the rewarded maps belong to; '' before the first grant.
+  final String rewardedDay;
+
+  /// Today's rewarded unlocks; yesterday's are worth nothing today.
+  Map<String, int> get unlocksToday =>
+      rewardedDay == ProgressData._today() ? rewardedUnlocks : const {};
+
+  /// Rewarded grants still available today in [domainId].
+  int rewardedGrantsLeft(String domainId) {
+    final used = rewardedDay == ProgressData._today()
+        ? (rewardedGrants[domainId] ?? 0)
+        : 0;
+    final left = AppConfig.rewardedGrantsPerDomainPerDay - used;
+    return left > 0 ? left : 0;
+  }
 
   Set<String> get missed => missedStreak.keys.toSet();
 
@@ -217,6 +244,9 @@ class ProgressData {
     bool? firstPaywallShown,
     bool? resultPaywallShown,
     bool? welcomeShown,
+    Map<String, int>? rewardedUnlocks,
+    Map<String, int>? rewardedGrants,
+    String? rewardedDay,
   }) {
     return ProgressData(
       attempts: attempts ?? this.attempts,
@@ -237,6 +267,9 @@ class ProgressData {
       firstPaywallShown: firstPaywallShown ?? this.firstPaywallShown,
       resultPaywallShown: resultPaywallShown ?? this.resultPaywallShown,
       welcomeShown: welcomeShown ?? this.welcomeShown,
+      rewardedUnlocks: rewardedUnlocks ?? this.rewardedUnlocks,
+      rewardedGrants: rewardedGrants ?? this.rewardedGrants,
+      rewardedDay: rewardedDay ?? this.rewardedDay,
     );
   }
 }
@@ -278,6 +311,9 @@ class ProgressNotifier extends Notifier<ProgressData> {
         firstPaywallShown: j['firstPaywallShown'] as bool? ?? false,
         resultPaywallShown: j['resultPaywallShown'] as bool? ?? false,
         welcomeShown: j['welcomeShown'] as bool? ?? false,
+        rewardedUnlocks: mapOf('rewardedUnlocks'),
+        rewardedGrants: mapOf('rewardedGrants'),
+        rewardedDay: j['rewardedDay'] as String? ?? '',
       );
     } on Exception {
       return const ProgressData();
@@ -308,6 +344,9 @@ class ProgressNotifier extends Notifier<ProgressData> {
         'firstPaywallShown': s.firstPaywallShown,
         'resultPaywallShown': s.resultPaywallShown,
         'welcomeShown': s.welcomeShown,
+        'rewardedUnlocks': s.rewardedUnlocks,
+        'rewardedGrants': s.rewardedGrants,
+        'rewardedDay': s.rewardedDay,
       }),
     );
   }
@@ -403,6 +442,36 @@ class ProgressNotifier extends Notifier<ProgressData> {
   Future<void> setLastCategory(String id) async {
     state = state.copyWith(lastCategory: id);
     await _save();
+  }
+
+  /// Grants today's rewarded unlock in [domainId], a domain of [domainTotal]
+  /// questions. Returns how many questions actually opened: 0 when the
+  /// day's grant ceiling or the domain's rewarded room is already used up,
+  /// so no ad should be offered for zero questions.
+  Future<int> grantRewarded(String domainId, int domainTotal) async {
+    final s = state;
+    if (s.rewardedGrantsLeft(domainId) <= 0) return 0;
+    final today = ProgressData._today();
+    final unlocks = Map<String, int>.from(s.unlocksToday);
+    final grants = Map<String, int>.from(
+      s.rewardedDay == today ? s.rewardedGrants : const <String, int>{},
+    );
+    final room = FreeTier.rewardedRoomFor(domainTotal, unlocks[domainId] ?? 0);
+    final add = room <= 0
+        ? 0
+        : (AppConfig.rewardedUnlockCount < room
+            ? AppConfig.rewardedUnlockCount
+            : room);
+    if (add <= 0) return 0;
+    unlocks[domainId] = (unlocks[domainId] ?? 0) + add;
+    grants[domainId] = (grants[domainId] ?? 0) + 1;
+    state = s.copyWith(
+      rewardedUnlocks: unlocks,
+      rewardedGrants: grants,
+      rewardedDay: today,
+    );
+    await _save();
+    return add;
   }
 
   Future<void> resetAll() async {

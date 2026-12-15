@@ -1,10 +1,10 @@
-// The paywall tells the user what the free tier allows: "Free keeps core
-// practice and one mock exam a day." That "one" is a word in three languages,
-// while the limit the code enforces is AppConfig.freeMocksPerDay. Nothing joined
-// them, so raising the limit would leave the paywall promising the old one.
+// The paywall tells the user what the free tier allows: 35% of every domain,
+// up to 100 questions per domain. Those numbers live in AppConfig and are
+// enforced by FreeTier. Nothing joined them, so changing the rule would
+// leave the paywall promising the old one.
 //
-// This test fails when the constant stops matching the number the sentences name,
-// and when the limit stops being enforced from that constant.
+// This test fails when the constants stop matching the numbers the sentences
+// name, and when the gate stops being enforced from the free tier.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -13,32 +13,32 @@ import 'package:awscloudpractitioner/core/billing/billing.dart';
 import 'package:awscloudpractitioner/core/config/app_config.dart';
 import 'package:awscloudpractitioner/core/l10n/strings.dart';
 
-/// How each language writes the free-mock count in the paywall sentence. If the
-/// limit changes, this map and the three sentences change together, and the
-/// failure says so.
-const Map<int, Map<String, String>> _countWords = {
-  1: {'en': 'one mock exam a day', 'es': 'un examen de práctica al día', 'ar': 'واحد'},
+/// How each language writes the free share in the paywall sentence.
+const Map<String, List<String>> _freeWords = {
+  'en': ['35%', '100'],
+  'es': ['35 %', '100'],
+  'ar': ['35٪', '100'],
 };
 
 void main() {
-  test('the paywall names the free-mock limit the code enforces', () {
-    final words = _countWords[AppConfig.freeMocksPerDay];
-    expect(words, isNotNull,
-        reason: 'freeMocksPerDay is ${AppConfig.freeMocksPerDay} and no '
-            'language in this test writes that number: update the three '
-            'paywallSub sentences and _countWords together');
+  test('the paywall names the free share the code enforces', () {
+    expect(AppConfig.freePercent, 35);
+    expect(AppConfig.freeCapPerDomain, 100);
     for (final locale in ['en', 'es', 'ar']) {
       final text = Strings(locale).t('paywallSub');
-      expect(text, contains(words![locale]!),
-          reason: '$locale paywall does not state the free limit of '
-              '${AppConfig.freeMocksPerDay}: "$text"');
+      for (final word in _freeWords[locale]!) {
+        // Arabic digits are localised at render; the table holds the
+        // pre-localisation form for the percent and cap in ar too.
+        expect(text, contains(word),
+            reason: '$locale paywall does not state "$word": "$text"');
+      }
     }
   });
 
-  test('the free limit is enforced from the constant, not a literal', () {
+  test('the free limit is enforced from the free tier, not a literal', () {
     final src = File('lib/features/quiz/quiz_page.dart').readAsStringSync();
-    expect(src.contains('AppConfig.freeMocksPerDay'), isTrue,
-        reason: 'the quiz page no longer reads AppConfig.freeMocksPerDay, so the '
+    expect(src.contains('FreeTier.isLocked'), isTrue,
+        reason: 'the quiz page no longer gates through FreeTier, so the '
             'paywall sentence and the enforced limit can drift apart');
   });
 
@@ -51,9 +51,9 @@ void main() {
         reason: 'a configured store with no entitlement has to gate');
     expect(gating.copyWith(pro: true).gating, isFalse,
         reason: 'a pro user must not meet the paywall');
-    expect(const BillingState().gating, isFalse,
-        reason: 'a build with no store key gates nothing, so the bullet would be '
-            'selling a wall that is not there');
+    expect(const BillingState().gating, isTrue,
+        reason: 'fail-closed: a build with no store key still gates the paid '
+            'share, so the bullet sells a wall that is really there');
 
     final readAloud = File('lib/core/tts/read_aloud.dart').readAsStringSync();
     expect(readAloud.contains('billing.gating'), isTrue,

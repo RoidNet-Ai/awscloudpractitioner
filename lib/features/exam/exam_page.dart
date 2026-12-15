@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
+import '../../core/billing/free_tier.dart';
 import '../../core/config/app_config.dart';
+import '../../core/state/app_state.dart';
 import '../../core/exam/full_mock.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
@@ -25,7 +28,16 @@ class ExamPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final allAsync = ref.watch(allQuestionsProvider);
-    final all = allAsync.value ?? const <Question>[];
+    final bank = allAsync.value ?? const <Question>[];
+    final pro = ref.watch(billingProvider).pro;
+    // A free mock is drawn from the free pool only, in every domain; Pro
+    // draws from the whole bank.
+    final all = FreeTier.filterOpen(
+      bank,
+      bank,
+      ref.watch(progressProvider).unlocksToday,
+      pro: pro,
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('examTitle'))),
@@ -62,7 +74,8 @@ class ExamPage extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.only(left: 4, right: 4, bottom: 12),
               child: Text(
-                context.tr('examFullMockNote'),
+                context.tr('examFullMockNote') +
+                    (pro ? '' : '\n${context.tr('examFreePoolNote')}'),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -102,9 +115,15 @@ class _CategoryExamTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final questions =
+    final bank =
         ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
-    if (questions.isEmpty) return const SizedBox.shrink();
+    if (bank.isEmpty) return const SizedBox.shrink();
+    final pro = ref.watch(billingProvider).pro;
+    final openCount = pro
+        ? bank.length
+        : FreeTier.openCountFor(bank.length,
+            ref.watch(progressProvider).unlocksToday[category.id] ?? 0);
+    final questions = bank.take(openCount).toList();
     final n = questions.length < 20 ? questions.length : 20;
     return _ExamTile(
       title: context.cat(category.id, category.title),

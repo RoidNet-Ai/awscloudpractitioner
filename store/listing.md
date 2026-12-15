@@ -19,9 +19,9 @@ Default language on both stores: English (United States). Arabic is an additiona
 | Full description, es-US (limit 4,000) | `fastlane/metadata/android/es-US/full_description.txt` | 521 / 4,000 |
 | Category | Education |  |
 | Contains ads | yes. Every ad answer on both stores is the ads-on set (see `docs/store/store-forms.md`) |  |
-| In-app purchases | **yes**. One subscription through RevenueCat with four products (`pro_weekly`, `pro_monthly`, `pro_yearly`, `pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing. |  |
-| Privacy policy | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html |  |
-| Terms of use | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html |  |
+| In-app purchases | **yes**. RevenueCat entitlement `pro`, six products: `pro_weekly` $4.99, `pro_monthly` $9.99, `pro_yearly` $39.99, `pro_lifetime` $49.99, welcome `pro_yrdisc` $24.99 and `pro_lifetime_discount` $29.99. Free: 35% per domain capped at 100 (75/100/100/95). Fail-closed without a RevenueCat key. |  |
+| Privacy policy | https://roidnet.com/links/app-privacy.html |  |
+| Terms of use | https://roidnet.com/links/app-terms.html |  |
 | Support email | info@roidnet.com |  |
 
 ## App Store
@@ -37,17 +37,17 @@ Default language on both stores: English (United States). Arabic is an additiona
 | --- | --- |
 | Category | Education |
 | Age rating | 4+ |
-| Privacy policy URL | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html |
+| Privacy policy URL | https://roidnet.com/links/app-privacy.html |
 | Support URL | https://roidnet.com/ |
 | Default language | English (United States) |
 
 ## Contact in the listing
 
-- Privacy policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html (English and Arabic on one page, written for these ten apps).
-- Terms of use: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html (English and Arabic, same page pair).
+- Privacy policy: https://roidnet.com/links/app-privacy.html
+- Terms of use: https://roidnet.com/links/app-terms.html
 - Support email: info@roidnet.com, the address the app itself shows in Settings.
 - Support URL for the App Store record: https://roidnet.com/ (the company site, which carries the contact address).
-- No phone number goes in any listing field. The app shows +963 933 025 098 in Settings; the listing still does not print it, because the stores take a support email and not a number.
+- Store contact phone: +905510185488 (also in every description footer with the support email). The WhatsApp number in Settings (+963933025098) is for custom-app development inquiries and is not the store contact.
 
 ## Claims in this copy, and where each was checked
 
@@ -63,4 +63,4 @@ The UI is in English, Spanish and Arabic. The questions and explanations are in 
 
 ## Ads
 
-The app carries a live Google AdMob banner. The app id and the banner unit are in `lib/core/ads/ad_config.dart`, and the SDK starts on launch behind Google's UMP consent form. The Play "contains ads" answer and every data-safety and App Privacy answer about the advertising identifier are the ads-on set, recorded in `docs/store/store-forms.md`.
+The app carries live Google AdMob banner, rewarded and interstitial units (native and app-open ids also configured). All ids are in `lib/core/ads/ad_config.dart`; the SDK starts on launch behind Google's UMP consent form, with the iOS ATT prompt deciding personalised versus non-personalised. The Play "contains ads" answer and every data-safety and App Privacy answer about the advertising identifier are the ads-on set, recorded in `docs/store/store-forms.md`.

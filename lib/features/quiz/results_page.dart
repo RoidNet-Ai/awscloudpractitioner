@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/fullscreen_ads.dart';
+import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/l10n/duration.dart';
@@ -10,12 +12,30 @@ import '../../core/theme/app_theme.dart';
 import '../paywall/paywall_page.dart';
 import 'session.dart';
 
-class ResultsPage extends ConsumerWidget {
+class ResultsPage extends ConsumerStatefulWidget {
   const ResultsPage({super.key, required this.outcome});
   final QuizOutcome outcome;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ResultsPage> createState() => _ResultsPageState();
+}
+
+class _ResultsPageState extends ConsumerState<ResultsPage> {
+  QuizOutcome get outcome => widget.outcome;
+
+  @override
+  void initState() {
+    super.initState();
+    // Preload while the user reads the result; it may show, capped, when
+    // they leave. Never for Pro, never during the quiz itself.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FullScreenAds.preloadInterstitial(
+          pro: ref.read(billingProvider).pro);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final total = outcome.scoredTotal;
     final correct = outcome.correctCount;
     final unscoredCount = outcome.config.unscored.length;
@@ -83,7 +103,11 @@ class ResultsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           FilledButton(
-            onPressed: () => context.go('/home'),
+            onPressed: () async {
+              await FullScreenAds.maybeShowInterstitial(
+                  pro: ref.read(billingProvider).pro);
+              if (context.mounted) context.go('/home');
+            },
             child: Text(context.tr('resultsBackHome')),
           ),
           const SizedBox(height: 16),

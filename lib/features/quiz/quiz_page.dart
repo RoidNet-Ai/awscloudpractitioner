@@ -12,6 +12,8 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/exam_content.dart';
 import '../../core/billing/billing.dart';
+import '../../core/billing/free_tier.dart';
+import '../../core/data/question_repository.dart';
 import '../../core/l10n/explanation_text.dart';
 import '../../core/tts/read_aloud.dart';
 import '../paywall/paywall_page.dart';
@@ -37,11 +39,16 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _limitHit()) {
-        context.pushReplacement('/paywall',
-            extra: const PaywallArgs(source: PaywallSource.limit));
-      }
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final locked = await _lockedDomain();
+      if (!mounted || locked == null) return;
+      context.pushReplacement('/paywall',
+          extra: PaywallArgs(
+            source: PaywallSource.limit,
+            domainId: locked.$1,
+            domainTotal: locked.$2,
+          ));
     });
     _watch = Stopwatch()..start();
     final limit = widget.config.timeLimitSec;
@@ -83,12 +90,24 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         .recordAnswer(q.id, _picked == q.answerIndex);
   }
 
-  /// Free tier: weak-area drills are Pro, and one full mock exam per day.
-  bool _limitHit() {
-    if (!ref.read(billingProvider).gating) return false;
-    if (config.proOnly) return true;
-    return config.mode == QuizMode.exam &&
-        ref.read(progressProvider).examsToday >= AppConfig.freeMocksPerDay;
+  /// The gate at the quiz door, whichever entry point built this session:
+  /// weak-area drills are Pro, and any bank question outside the free share
+  /// (plus today's rewarded unlocks) is locked. Fail-closed: this holds
+  /// with no RevenueCat key and when RevenueCat fails, because gating is
+  /// simply "not Pro". Returns the locked question's domain and its size,
+  /// or null when the session may run.
+  Future<(String, int)?> _lockedDomain() async {
+    if (!ref.read(billingProvider).gating) return null;
+    if (config.proOnly) return (config.categoryId, 0);
+    final bank = await ref.read(questionRepositoryProvider).allQuestions();
+    final unlocks = ref.read(progressProvider).unlocksToday;
+    for (final q in config.questions) {
+      if (FreeTier.isLocked(q, bank, unlocks, pro: false)) {
+        final total = bank.where((x) => x.categoryId == q.categoryId).length;
+        return (q.categoryId, total);
+      }
+    }
+    return null;
   }
 
   void _next() {

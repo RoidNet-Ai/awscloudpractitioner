@@ -2,7 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/fullscreen_ads.dart';
+import '../../core/billing/billing.dart';
+import '../../core/billing/free_tier.dart';
 import '../../core/data/question_repository.dart';
+import '../paywall/paywall_page.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
@@ -61,10 +65,17 @@ class _PracticeTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final questions =
+    final bank =
         ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
     final progress = ref.watch(progressProvider);
-    if (questions.isEmpty) {
+    final pro = ref.watch(billingProvider).pro;
+    final openCount = pro
+        ? bank.length
+        : FreeTier.openCountFor(
+            bank.length, progress.unlocksToday[category.id] ?? 0);
+    final questions = bank.take(openCount).toList();
+    final lockedCount = bank.length - openCount;
+    if (bank.isEmpty) {
       return Card(
         child: ListTile(
           title: Text(context.cat(category.id, category.title)),
@@ -86,10 +97,16 @@ class _PracticeTile extends ConsumerWidget {
         title: Text(context.cat(category.id, category.title)),
         subtitle: Text(
           context.tr('practiceTileSub', {
-            'n': '${questions.length}',
-            'a': '$answered',
-            'm': '${missed.length}',
-          }),
+                'n': '${bank.length}',
+                'a': '$answered',
+                'm': '${missed.length}',
+              }) +
+              (lockedCount > 0
+                  ? '\n${context.tr('freeLockedCount', {
+                          'free': '$openCount',
+                          'locked': '$lockedCount'
+                        })}'
+                  : ''),
         ),
         childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
         children: [
@@ -141,6 +158,51 @@ class _PracticeTile extends ConsumerWidget {
               ),
             ],
           ),
+          if (lockedCount > 0) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (progress.rewardedGrantsLeft(category.id) > 0 &&
+                    FreeTier.rewardedRoomFor(bank.length,
+                            progress.unlocksToday[category.id] ?? 0) >
+                        0)
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.ondemand_video_outlined),
+                    label: Text(context.tr('rewardedButton',
+                        {'n': '${AppConfig.rewardedUnlockCount}'})),
+                    onPressed: () async {
+                      final earned = await FullScreenAds.showRewarded();
+                      if (!context.mounted) return;
+                      if (!earned) {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content:
+                                Text(context.tr('rewardedUnavailable'))));
+                        return;
+                      }
+                      final granted = await ref
+                          .read(progressProvider.notifier)
+                          .grantRewarded(category.id, bank.length);
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(context
+                              .tr('rewardedDone', {'n': '$granted'}))));
+                    },
+                  ),
+                FilledButton.tonalIcon(
+                  icon: const Icon(Icons.lock_open_outlined),
+                  label: Text(context.tr('proUpgrade')),
+                  onPressed: () => context.push('/paywall',
+                      extra: PaywallArgs(
+                        source: PaywallSource.limit,
+                        domainId: category.id,
+                        domainTotal: bank.length,
+                      )),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );
@@ -185,12 +247,14 @@ class _SmartModes extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final bank = ref.watch(allQuestionsProvider).value ?? const <Question>[];
     final progress = ref.watch(progressProvider);
+    final pro = ref.watch(billingProvider).pro;
+    final all = FreeTier.filterOpen(bank, bank, progress.unlocksToday, pro: pro);
 
     List<Question> hard() {
       final scored = <Question>[
-        for (final q in all)
+        for (final q in bank)
           if ((progress.attempts[q.id] ?? 0) > 0 &&
               (progress.correct[q.id] ?? 0) / progress.attempts[q.id]! < 0.7)
             q,

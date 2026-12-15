@@ -27,13 +27,35 @@ import os
 import re
 import sys
 
-GATE_VERSION = '1'
+GATE_VERSION = '2'
 
-# the number must stand on its own: "CLF-C02 practice questions" is an exam code, not a count
-CLAIM = re.compile(r'(?<![\w-])(\d[\d,]*)\+?\s+(?:original |practice |sourced )*questions', re.I)
-AR_CLAIM = re.compile(r'(?<![\w-])(\d[\d,]*)\+?\s*(?:سؤال|أسئلة)')
+# the number must stand on its own: "CLF-C02 practice questions" is an exam code, not a count.
+# Digits may be ASCII, Arabic-Indic (٠١٢٣) or Extended Arabic-Indic (۰۱۲۳), and the
+# thousands separator may be a comma, the Arabic separator ٬ (U+066C) or a dot
+# (Spanish writes 1.247). A gate that only reads ASCII walks straight past the
+# Arabic listing's ١٬٢٤٧ سؤالاً and calls it clean.
+_DIGITS = r'[0-9\u0660-\u0669\u06f0-\u06f9]'
+_NUMBER = _DIGITS + r'(?:' + _DIGITS + r'|[,\.\u066c](?=' + _DIGITS + r'{3}(?![0-9\u0660-\u0669\u06f0-\u06f9])))*'
+CLAIM = re.compile(r'(?<![\w-])(' + _NUMBER + r')\+?\s+(?:original |practice |sourced )*questions', re.I)
+AR_CLAIM = re.compile(r'(?<![\w-])(' + _NUMBER + r')\+?\s*(?:سؤالاً|سؤالا|سؤال|أسئلة)')
+ES_CLAIM = re.compile(r'(?<![\w-])(' + _NUMBER + r')\+?\s+(?:preguntas?)(?:\s+originales)?', re.I)
+
+
+def _value(raw):
+    """The integer a claim writes, in whichever digit system it writes it."""
+    out = []
+    for ch in raw:
+        o = ord(ch)
+        if 0x30 <= o <= 0x39:
+            out.append(ch)
+        elif 0x660 <= o <= 0x669:
+            out.append(str(o - 0x660))
+        elif 0x6F0 <= o <= 0x6F9:
+            out.append(str(o - 0x6F0))
+        # separators (comma, dot, ٬) carry no value
+    return int(''.join(out)) if out else 0
 THRESHOLD = re.compile(r'(?:under|fewer than|less than|at least|over|more than|up to)\s+$', re.I)
-DURATION = re.compile(r'\b\d+\s*(?:minutes?|mins?|hours?|seconds?|دقيقة|دقائق|ساعة)\b', re.I)
+DURATION = re.compile(r'\b' + _DIGITS + r'+\s*(?:minutes?|mins?|hours?|seconds?|minutos?|دقيقة|دقائق|ساعة)\b', re.I)
 MARKER = re.compile(r'count-claim-exempt')
 
 # store copy, fastlane metadata and the README are the files that become a listing. docs/ is left
@@ -74,9 +96,9 @@ def bank_rows(app):
 def claims_in(line):
     """Every numeric question-count claim on a line, in English or Arabic."""
     out = []
-    for rx in (CLAIM, AR_CLAIM):
+    for rx in (CLAIM, AR_CLAIM, ES_CLAIM):
         for m in rx.finditer(line):
-            out.append((m.start(), int(m.group(1).replace(',', '')), m.group(0).strip()))
+            out.append((m.start(), _value(m.group(1)), m.group(0).strip()))
     return out
 
 

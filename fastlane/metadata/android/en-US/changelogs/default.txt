@@ -1,1 +1,1 @@
-First release.
+First release: 1,247 original practice questions across the four CLF-C02 domains, timed mocks, weak-area drills and explanations for every answer.

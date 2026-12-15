@@ -1,7 +1,7 @@
 name: awscloudpractitioner
 description: "AWS Certified Cloud Practitioner (CLF-C02) exam prep: original questions with explanations across all four domains, service drills, timed mocks."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.14.0

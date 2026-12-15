@@ -7,7 +7,7 @@ change reads this before it edits a sentence.
 
 A count, a size, a limit or a percentage printed in user-facing text comes from
 the constant or data the app actually uses: `AppConfig.fullMockQuestionCount`,
-`AppConfig.domainWeights`, `AppConfig.freeMocksPerDay`. Never type the number into
+`AppConfig.domainWeights`, `AppConfig.freePercent`, `AppConfig.freeCapPerDomain`. Never type the number into
 the string table twice, once for English and again for Spanish and Arabic.
 
 ## 2. The test names the sentences in every language

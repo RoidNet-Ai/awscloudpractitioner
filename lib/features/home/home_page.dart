@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
+import '../../core/billing/free_tier.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -66,7 +68,13 @@ class HomePage extends ConsumerWidget {
             icon: Icons.wb_sunny_outlined,
             label: context.tr('homeQuickDaily'),
             onTap: () {
-              final all = allAsync.value ?? const <Question>[];
+              final bank = allAsync.value ?? const <Question>[];
+              final all = FreeTier.filterOpen(
+                bank,
+                bank,
+                ref.read(progressProvider).unlocksToday,
+                pro: ref.read(billingProvider).pro,
+              );
               if (all.isEmpty) return;
               // Same question all day: index from the calendar date.
               final now = DateTime.now();
@@ -103,7 +111,13 @@ class _TodayPlan extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
-    final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final bank = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final all = FreeTier.filterOpen(
+      bank,
+      bank,
+      progress.unlocksToday,
+      pro: ref.watch(billingProvider).pro,
+    );
     final byCat = {for (final q in all) q.id: q.categoryId};
     final weak = weakestCategoryId(progress.attempts, progress.correct, byCat);
     final pool = [
@@ -220,6 +234,12 @@ class _CategoryTile extends ConsumerWidget {
     final questions =
         ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
     final progress = ref.watch(progressProvider);
+    final pro = ref.watch(billingProvider).pro;
+    final openCount = pro
+        ? questions.length
+        : FreeTier.openCountFor(
+            questions.length, progress.unlocksToday[category.id] ?? 0);
+    final lockedCount = questions.length - openCount;
     final answered = questions
         .where((q) => progress.attempts.containsKey(q.id))
         .length;
@@ -250,6 +270,12 @@ class _CategoryTile extends ConsumerWidget {
           empty
               ? context.tr('comingSoon')
               : context.tr('questionsCount', {'n': '${questions.length}'}) +
+                    (lockedCount > 0
+                        ? '  ·  ${context.tr('freeLockedCount', {
+                                'free': '$openCount',
+                                'locked': '$lockedCount'
+                              })}'
+                        : '') +
                     (answered > 0
                         ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
                         : ''),
@@ -269,7 +295,7 @@ class _CategoryTile extends ConsumerWidget {
                   '/quiz',
                   extra: QuizConfig(
                     title: context.cat(category.id, category.title),
-                    questions: List.of(questions)..shuffle(),
+                    questions: List.of(questions.take(openCount))..shuffle(),
                     mode: QuizMode.practice,
                     categoryId: category.id,
                   ),

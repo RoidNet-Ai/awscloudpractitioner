@@ -7,8 +7,10 @@ import '../state/app_state.dart';
 
 /// RevenueCat public SDK keys are passed at build time, for example
 /// `--dart-define=RC_ANDROID_KEY=goog_xxx --dart-define=RC_IOS_KEY=appl_xxx`.
-/// Without a key for the current platform billing stays off: nothing is
-/// gated and no paywall is shown, so a build without keys never locks users.
+/// Without a key, or when RevenueCat fails, the gate fails closed: the free
+/// share of every domain stays open and the paid share stays locked, unless
+/// a cached entitlement from an earlier purchase says this user is Pro.
+/// A build without keys must never hand out the paid app for free.
 class BillingConfig {
   BillingConfig._();
 
@@ -31,7 +33,38 @@ class BillingConfig {
   static const String weekly = 'pro_weekly';
   static const String monthly = 'pro_monthly';
   static const String yearly = 'pro_yearly';
+  static const String yearlyDiscount = 'pro_yrdisc';
   static const String lifetime = 'pro_lifetime';
+  static const String lifetimeDiscount = 'pro_lifetime_discount';
+
+  /// The current offering, in display order.
+  static const List<String> currentProducts = [weekly, monthly, yearly, lifetime];
+
+  /// The one-time welcome offering, in display order.
+  static const List<String> welcomeProducts = [yearlyDiscount, lifetimeDiscount];
+
+  /// Every product, longest id first: matching is by "contains" (Google
+  /// appends the base plan), and pro_lifetime is a substring of
+  /// pro_lifetime_discount, so the discount ids must be tried first.
+  static const List<String> allProducts = [
+    lifetimeDiscount,
+    yearlyDiscount,
+    weekly,
+    monthly,
+    yearly,
+    lifetime,
+  ];
+
+  /// US fallback prices from the competitor study, shown only when the store
+  /// has not answered yet. The store's own price always wins when it loads.
+  static const Map<String, String> fallbackPrices = {
+    weekly: r'$4.99',
+    monthly: r'$9.99',
+    yearly: r'$39.99',
+    yearlyDiscount: r'$24.99',
+    lifetime: r'$49.99',
+    lifetimeDiscount: r'$29.99',
+  };
 }
 
 class BillingState {
@@ -51,8 +84,10 @@ class BillingState {
   final bool loading;
   final String? error;
 
-  /// True when free-tier limits and paywalls apply.
-  bool get gating => configured && !pro;
+  /// True when free-tier limits and paywalls apply. Fail-closed: an
+  /// unconfigured or failed billing setup still gates, because [pro] is
+  /// only ever true from a cached or freshly confirmed entitlement.
+  bool get gating => !pro;
 
   BillingState copyWith({
     bool? configured,

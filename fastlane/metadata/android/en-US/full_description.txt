@@ -1,34 +1,34 @@
-AWS Cloud Practitioner exam prep lets you study for CLF-C02 with 1,247 original questions and answer explanations. Practice a domain on its own, sit a timed test, or make a short review session out of the questions you missed last time.
+AWS Cloud Practitioner exam prep lets you study for CLF-C02 with 1,247 original questions and answer explanations. Practice a domain on its own, sit a timed mock in the shape of the real paper, or make a short review session out of the questions you missed last time.
 
 ☁️ Study the four domains separately
-✅ Cloud concepts: get familiar with the language of cloud computing before working through questions that compare services or approaches.
-✅ Security: review the roles, responsibilities and security concepts that appear in certification practice.
-✅ Cloud services: work through questions that ask you to recognize a service or identify which option fits the scenario given.
-✅ Billing and pricing: practice distinguishing billing, pricing and support concepts so similar wording is easier to tell apart.
+✅ Cloud Concepts (24% of the exam): cloud value, Regions and Availability Zones, elasticity, the shared responsibility model and migration strategies.
+✅ Security & Compliance (30%): IAM, encryption, detective services such as CloudTrail, Config and GuardDuty, and compliance artifacts.
+✅ Technology & Services (34%): match each need to the right AWS service — compute, storage, databases, networking, messaging, analytics and AI/ML.
+✅ Billing, Pricing & Support (12%): pricing models, cost tools such as Cost Explorer and Budgets, and support plans.
 
 📖 Turn an answer into something you can remember
-Read the explanation after practice instead of stopping at the score. When two choices sound similar, reread the question and look for the detail that changes which answer fits. This is useful when you already recognize several service names but still confuse what they do.
+Read the explanation after practice instead of stopping at the score. Every question carries a source reference to the exam domain or AWS documentation it aligns with, so you can verify it yourself. When two choices sound similar, reread the question and look for the detail that changes which answer fits.
 
-✅ Open a category when you have time for a focused review rather than a complete practice test.
+✅ A daily plan that starts with your weakest area.
+✅ Smart modes: random mix, hard questions from your mistakes, saved questions, a timed challenge and a diagnostic test.
 ✅ Bookmark a question you want to think through again later, even if you got it right.
 ✅ Search for a service or concept instead of starting a set just to find one question.
-✅ Use category statistics to see where to spend more time. They describe your work in the app, not the outcome of a real exam.
+✅ Missed-question queue that clears after two correct answers in a row.
+✅ Per-domain statistics and a short study guide for each domain. They describe your work in the app, not the outcome of a real exam.
+✅ Read aloud for every question (Pro).
 
 ⏱️ Practice with a clock
-Start a timed test when you want to practice working through a set within a session. Finish the test, then spend your next study block on mistakes rather than rushing straight into another set. If most of those questions came from a single category, open that category and read the explanations at your own pace.
+The full-length mock follows the published shape of the real paper: 65 questions in 90 minutes, split across the four domains the way the exam splits them, with unscored padding that is never identified — just like the real thing. Shorter timed tests are there for daily practice.
 
-🔖 Pick up your review without starting over
-The missed-question queue gives you a starting point when you return. You can switch between the queue, bookmarks and search depending on whether you want to revisit mistakes, work through a saved set or check a term. You do not need a new mock exam every time you study.
-
-If you are new to cloud computing, start with the concepts section and take your time reading the wording. If you are already familiar with cloud services, you can begin with billing or security and come back to that section later. The app leaves that choice to you.
-
-🗂️ Make a distinction you can use in a new question
-A correct guess and an answer you can explain are different kinds of practice. Save a question when you recognize the right option but cannot explain why the alternatives do not fit. On your next review, try to name the difference in your own words before you look at the explanation.
+🆓 Free and Pro
+Free opens 35% of every domain, up to 100 questions per domain, and free mocks are drawn from that free pool. Watching a rewarded ad opens 10 more questions in the same domain for that day. Pro opens the whole bank, the full mock from every question, weak-area drills and read aloud. Subscriptions renew automatically until cancelled; manage or cancel any time in your store account settings. The app contains advertising.
 
 🌐 English question bank, with offline practice
-The questions and their explanations are written in English. The interface is available in English, Arabic and Spanish. Study content works offline, which is useful when you want to get through a few questions between classes, during a commute or in a place with an unreliable connection. The app contains advertising.
+The questions and their explanations are written in English, as on the real exam. The interface is available in English, Arabic and Spanish. Study content works offline, which is useful when you want to get through a few questions during a commute or in a place with an unreliable connection.
 
 ℹ️ Independent preparation
-These are practice questions for the AWS Certified Cloud Practitioner exam, not actual exam questions. The app is not affiliated with or endorsed by Amazon Web Services. Use it for practice alongside the official exam guide, which is the source for current objectives and requirements. A practice result is feedback about what to review, not a prediction of your certification result.
+These are original practice questions for the AWS Certified Cloud Practitioner exam, not actual exam questions. This app is not affiliated with, sponsored by, or endorsed by Amazon Web Services. AWS and CLF-C02 are trademarks of Amazon.com, Inc. or its affiliates. Use the app for practice alongside the official exam guide, which is the source for current objectives and requirements. A practice result is feedback about what to review, not a prediction of your certification result.
 
-For support and inquiries: info@roidnet.com
+Support: info@roidnet.com · +905510185488
+Privacy Policy: https://roidnet.com/links/app-privacy.html
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
