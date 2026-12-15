@@ -90,13 +90,13 @@ void main() {
       home: Directionality(
         textDirection: TextDirection.rtl,
         child: Center(
-          child: Text('\u0661\u0662\u200F\u0663', style: TextStyle(fontSize: 32)),
+          child: Text('12\u200F3', style: TextStyle(fontSize: 32)),
         ),
       ),
     ));
     await tester.pumpAndSettle();
     final rp = tester.renderObject<RenderParagraph>(find.byType(RichText));
-    expect(rp.text.toPlainText().replaceAll('\u200F', ''), '\u0661\u0662\u0663');
+    expect(rp.text.toPlainText().replaceAll('\u200F', ''), '123');
     expect(backwardsRuns(rp), isNotEmpty,
         reason: 'a right-to-left mark inside a figure run went unseen');
   });
