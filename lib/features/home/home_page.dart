@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/native_ad_card.dart';
 import '../../core/ads/rewarded_unlock_button.dart';
 import '../../core/billing/billing.dart';
 import '../../core/billing/free_tier.dart';
@@ -73,6 +74,8 @@ class HomePage extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           for (final c in cats) _CategoryTile(category: c, icons: _icons),
+          // Native ad in the list, labelled, collapses when no fill / Pro.
+          const NativeAdCard(),
           const SizedBox(height: 20),
           // One thing after the categories, not three. The exam simulator and the
           // missed questions list are both destinations in the bottom navigation
