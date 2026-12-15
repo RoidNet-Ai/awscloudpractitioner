@@ -1,1 +1,1 @@
-certification,mock exam,iam,ec2,billing,security,certified,study,storage,computing,compliance
+cloud,certification,certified,exam,mock,prep,study,iam,ec2,s3,vpc,lambda,security,billing,compliance
