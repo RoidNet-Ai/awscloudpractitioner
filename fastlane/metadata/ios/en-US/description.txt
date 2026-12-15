@@ -30,5 +30,5 @@ Independent preparation
 These are original practice questions for the AWS Certified Cloud Practitioner exam, not actual exam questions. This app is not affiliated with, sponsored by, or endorsed by Amazon Web Services. AWS and CLF-C02 are trademarks of Amazon.com, Inc. or its affiliates. Use the app for practice alongside the official exam guide, which is the source for current objectives and requirements. A practice result is feedback about what to review; it does not forecast your certification result.
 
 Support: info@roidnet.com
-Privacy Policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html
-Terms of Use (EULA): https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html

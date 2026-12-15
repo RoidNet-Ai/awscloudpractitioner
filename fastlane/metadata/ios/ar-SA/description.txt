@@ -30,5 +30,5 @@
 هذه الأسئلة من إعداد التطبيق للتدرب على اختبار شهادة ممارس سحابة أمازون، وليست أسئلة الاختبار الفعلية. التطبيق غير تابع لخدمات أمازون السحابية ولا ترعاه أو تعتمده. AWS وCLF-C02 علامتان تجاريتان لشركة Amazon.com, Inc. أو فروعها. ارجع إلى الدليل الرسمي لمعرفة المتطلبات والأهداف الحالية، واستعمل نتائج التدريب لتحديد خطوات المراجعة.
 
 الدعم: info@roidnet.com
-سياسة الخصوصية (Privacy Policy): https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html
-شروط الاستخدام (Terms of Use (EULA)): https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html
+سياسة الخصوصية (Privacy Policy): https://roidnet.com/links/app-privacy.html
+شروط الاستخدام (Terms of Use (EULA)): https://roidnet.com/links/app-terms.html
