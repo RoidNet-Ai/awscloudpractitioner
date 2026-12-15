@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/ads/banner_ad_bar.dart';
+import 'core/ads/fullscreen_ads.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
@@ -142,9 +143,42 @@ class _Shell extends ConsumerStatefulWidget {
   ConsumerState<_Shell> createState() => _ShellState();
 }
 
-class _ShellState extends ConsumerState<_Shell> {
+class _ShellState extends ConsumerState<_Shell>
+    with WidgetsBindingObserver {
   DateTime? _lastBack;
+  bool _wasBackgrounded = false;
   StatefulNavigationShell get shell => widget.shell;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // Preload app-open so a return from background can show it; it is
+    // never shown on cold start.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FullScreenAds.preloadAppOpen(pro: ref.read(billingProvider).pro);
+    });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _wasBackgrounded = true;
+    } else if (state == AppLifecycleState.resumed && _wasBackgrounded) {
+      _wasBackgrounded = false;
+      final progress = ref.read(progressProvider);
+      if (progress.onboarded && progress.disclaimerAccepted) {
+        FullScreenAds.maybeShowAppOpen(pro: ref.read(billingProvider).pro);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
