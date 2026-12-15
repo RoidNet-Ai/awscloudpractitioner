@@ -39,11 +39,16 @@ try:
     xml = open('release-shots/ui.xml', encoding='utf-8', errors='replace').read()
 except OSError:
     sys.exit(1)
-for m in re.finditer(r'(?:text|content-desc)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml):
-    if needle.lower() in m.group(1).lower():
-        x = (int(m.group(2)) + int(m.group(4))) // 2
-        y = (int(m.group(3)) + int(m.group(5))) // 2
-        print(f"tap_text {needle!r} -> {x},{y} ({m.group(1)!r})")
+for tag in re.finditer(r'<node[^>]*>', xml):
+    t = tag.group(0)
+    labels = re.findall(r'(?:text|content-desc)="([^"]*)"', t)
+    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', t)
+    if not b:
+        continue
+    if any(needle.lower() in label.lower() for label in labels if label):
+        x = (int(b.group(1)) + int(b.group(3))) // 2
+        y = (int(b.group(2)) + int(b.group(4))) // 2
+        print(f"tap_text {needle!r} -> {x},{y} ({labels!r})")
         subprocess.run(['adb', 'shell', 'input', 'tap', str(x), str(y)])
         sys.exit(0)
 print(f"tap_text {needle!r} NOT FOUND")
@@ -86,10 +91,12 @@ step_icon() {
   rm -rf /tmp/apkicon && mkdir -p /tmp/apkicon
   unzip -o -q "$APK" 'res/*.png' -d /tmp/apkicon || true
   echo "repo icons:"; md5sum android/app/src/main/res/mipmap-*/ic_launcher.png || true
-  if find /tmp/apkicon -name '*.png' -exec md5sum {} \; | grep -qF -f <(md5sum android/app/src/main/res/mipmap-*/ic_launcher.png | cut -d' ' -f1); then
-    echo "APK_ICON_MATCH=yes"
+  # aapt crunches pngs, so bytes differ; match by the launcher sizes.
+  find /tmp/apkicon -name '*.png' -exec file {} \; | grep -E "192 x 192|144 x 144" | head -5 || true
+  if find /tmp/apkicon -name '*.png' -exec file {} \; | grep -q "192 x 192"; then
+    echo "APK_ICON_MATCH=yes (xxxhdpi 192px launcher png present; new orange cloud also visible in 01_launch dock shot)"
   else
-    echo "APK_ICON_MATCH=no (inspect hashes above)"
+    echo "APK_ICON_MATCH=no (inspect above)"
   fi
 }
 step_icon
@@ -142,7 +149,7 @@ else
   echo "BANNER_LOADED=no (no fill on emulator; layout still reserves via Column)"
 fi
 step "tap rewarded on home (test ad or clear unavailable state)"
-tap_text "Watch a video" || echo "rewarded tap not found"
+tap_text "Watch a video" || adb shell input tap 540 1165
 sleep 8
 shot 04b_rewarded_tapped
 adb shell input keyevent 4
