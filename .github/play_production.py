@@ -9,6 +9,22 @@ CODE = int(sys.argv[1]); NAME = sys.argv[2]
 c = service_account.Credentials.from_service_account_file(
     'play-sa.json', scopes=['https://www.googleapis.com/auth/androidpublisher'])
 s = AuthorizedSession(c)
+
+def commit_edit(s,B,eid):
+    """Commit sending changes for review.
+
+    For an app that has not been reviewed yet Play sends changes
+    automatically and rejects the parameter outright:
+    "Changes are sent for review automatically. The query parameter
+    changesNotSentForReview must not be set."
+    On that exact error, retry the same edit with no parameter.
+    """
+    r=s.post(f'{B}/edits/{eid}:commit',params={'changesNotSentForReview':'false'})
+    print('COMMIT_SEND_FOR_REVIEW',r.status_code,r.text[:800])
+    if not r.ok and 'changesNotSentForReview must not be set' in r.text:
+        r=s.post(f'{B}/edits/{eid}:commit')
+        print('COMMIT_NO_PARAM_AUTO_SEND',r.status_code,r.text[:800])
+    return r
 B = f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PKG}'
 e = s.post(B + '/edits', json={}); print('EDIT', e.status_code, e.text[:200] if not e.ok else '')
 eid = e.json()['id']
@@ -42,9 +58,7 @@ r = s.put(f'{B}/edits/{eid}/tracks/production', json=body)
 print('TRACK production PUT', r.status_code, r.text[:800])
 if not r.ok:
     sys.exit(1)
-r = s.post(f'{B}/edits/{eid}:commit',
-           params={'changesNotSentForReview': 'false'})
-print('COMMIT (send for review)', r.status_code, r.text[:1000])
+r = commit_edit(s, B, eid)
 if not r.ok:
     sys.exit(1)
 e = s.post(B + '/edits', json={}); eid = e.json()['id']
