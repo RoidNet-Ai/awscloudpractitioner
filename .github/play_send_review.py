@@ -28,6 +28,22 @@ creds = service_account.Credentials.from_service_account_file(
 s = AuthorizedSession(creds)
 B = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PKG}"
 
+def commit_edit(s,B,eid):
+    """Commit sending changes for review.
+
+    For an app that has not been reviewed yet Play sends changes
+    automatically and rejects the parameter outright:
+    "Changes are sent for review automatically. The query parameter
+    changesNotSentForReview must not be set."
+    On that exact error, retry the same edit with no parameter.
+    """
+    r=s.post(f'{B}/edits/{eid}:commit',params={'changesNotSentForReview':'false'})
+    print('COMMIT_SEND_FOR_REVIEW',r.status_code,r.text[:800])
+    if not r.ok and 'changesNotSentForReview must not be set' in r.text:
+        r=s.post(f'{B}/edits/{eid}:commit')
+        print('COMMIT_NO_PARAM_AUTO_SEND',r.status_code,r.text[:800])
+    return r
+
 
 def show(label, r, limit=1500):
     print(label, r.status_code, (r.text[:limit] if not r.ok else ""))
@@ -88,9 +104,7 @@ body = {"track": "production", "releases": [
 r = s.put(f"{B}/edits/{eid}/tracks/production", json=body)
 print("TRY_COMPLETED_PUT", r.status_code, r.text[:1500])
 if r.ok:
-    c = s.post(f"{B}/edits/{eid}:commit",
-               params={"changesNotSentForReview": "false"})
-    print("COMMIT_COMPLETED_SEND_FOR_REVIEW", c.status_code, c.text[:1500])
+    c = commit_edit(s, B, eid)
     if c.ok:
         read_state("AFTER")
         print("RESULT completed-committed")
@@ -127,19 +141,7 @@ r = s.put(f"{B}/edits/{eid}/tracks/production",
 print("REASSERT_DRAFT_PUT", r.status_code, r.text[:1000])
 v = s.post(f"{B}/edits/{eid}:validate")
 print("VALIDATE_BEFORE_COMMIT", v.status_code, v.text[:2000])
-c = s.post(f"{B}/edits/{eid}:commit",
-           params={"changesNotSentForReview": "false"})
-print("COMMIT_SEND_FOR_REVIEW", c.status_code, c.text[:2000])
-if not c.ok:
-    # One retry without the parameter (Play sometimes insists it must not
-    # be set when changes are already sent automatically).
-    eid2 = new_edit()
-    t2 = s.get(f"{B}/edits/{eid2}/tracks/production")
-    rel2 = (t2.json().get("releases") if t2.ok else None) or releases
-    s.put(f"{B}/edits/{eid2}/tracks/production",
-          json={"track": "production", "releases": rel2})
-    c2 = s.post(f"{B}/edits/{eid2}:commit")
-    print("COMMIT_NO_PARAM", c2.status_code, c2.text[:2000])
+c = commit_edit(s, B, eid)
 
 read_state("AFTER")
 print("RESULT done")
