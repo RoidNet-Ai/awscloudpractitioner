@@ -1,0 +1,166 @@
+{
+ "apps": [
+  {
+   "app": "awscloudpractitioner",
+   "bundleId": "com.roidnet.awscloudpractitioner",
+   "locales": {
+    "en-US": {
+     "name": "AWS Cloud Practitioner",
+     "subtitle": "CLF-C02 practice questions",
+     "keywords": "certification,mock exam,iam,ec2,billing,security,certified,study,storage,computing,compliance",
+     "description": "AWS Cloud Practitioner exam prep lets you study for CLF-C02 with 1,247 original practice questions and answer explanations. Practice a domain on its own, sit a timed mock in the shape of the real paper, or make a short review session out of the questions you missed last time.\n\nStudy the four domains separately\n- Cloud Concepts (24% of the exam): cloud value, Regions and Availability Zones, elasticity, the shared responsibility model and migration strategies.\n- Security & Compliance (30%): IAM, encryption, detective services such as CloudTrail, Config and GuardDuty, and compliance artifacts.\n- Technology & Services (34%): match each need to the right AWS service — compute, storage, databases, networking, messaging, analytics and AI/ML.\n- Billing, Pricing & Support (12%): pricing models, cost tools such as Cost Explorer and Budgets, and support plans.\n\nTurn an answer into something you can remember\nRead the explanation after practice instead of stopping at the score. Every question carries a source reference to the exam domain or AWS documentation it aligns with, so you can verify it yourself. When two choices sound similar, reread the question and look for the detail that changes which answer fits.\n\n- A daily plan that starts with your weakest area.\n- Smart modes: random mix, hard questions from your mistakes, saved questions, a timed challenge and a diagnostic test.\n- Bookmark a question you want to think through again later, even if you got it right.\n- Search for a service or concept instead of starting a set just to find one question.\n- Missed-question queue that clears after two correct answers in a row.\n- Per-domain statistics and a short study guide for each domain. They describe your work in the app, not the outcome of a real exam.\n- Read aloud for every question (Pro).\n\nPractice with a clock\nThe full-length mock follows the published shape of the real paper: 65 questions in 90 minutes, split across the four domains the way the exam splits them, with unscored padding that is never identified — just like the real thing. Shorter timed mock exams are available for daily practice. AWS reports the real exam result on a scaled score and sets its minimum passing score at 700.\n\nFree and Pro\nFree opens 35% of every domain, up to 100 questions per domain, and free mocks are drawn from that free pool. Watching a rewarded ad opens 10 more questions in the same domain for that day. Pro opens the whole bank, the full mock from every question, weak-area drills and read aloud. The app contains advertising.\n\nEnglish question bank, with offline practice\nThe questions and their explanations are written in English, as on the real exam. The interface is available in English, Arabic and Spanish. Study content works offline, which is useful when you want to get through a few questions during a commute or in a place with an unreliable connection.\n\nIndependent preparation\nThese are original practice questions for the AWS Certified Cloud Practitioner exam, not actual exam questions. This app is not affiliated with, sponsored by, or endorsed by Amazon Web Services. AWS and CLF-C02 are trademarks of Amazon.com, Inc. or its affiliates. Use the app for practice alongside the official exam guide, which is the source for current objectives and requirements. A practice result is feedback about what to review; it does not forecast your certification result.\n\nSupport: info@roidnet.com\nPrivacy Policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html\nTerms of Use (EULA): https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html"
+    },
+    "ar-SA": {
+     "name": "تحضير AWS Cloud Practitioner",
+     "subtitle": "اختبارات CLF-C02",
+     "keywords": "سحابة,حوسبة,أمازون,شهادة,أسئلة,امتحان,تدريب,محاكاة",
+     "description": "اختبار أساسيات سحابة أمازون يتيح لك التدرب لشهادة ممارس السحابة بأسئلة أصلية مكتوبة لهذا التطبيق. يضم البنك ١٬٢٤٧ سؤالاً تدريبياً أصلياً مع شروح، ويمكنك التدرب في مجال واحد أو إجراء محاكاة مؤقتة بشكل الورقة الحقيقية أو العودة إلى أسئلة أخطأت في حلها.\n\nراجع مجالات الشهادة واحداً واحداً\n- مفاهيم السحابة: قيمة السحابة والمناطق ومناطق التوفر والمرونة ونموذج المسؤولية المشتركة واستراتيجيات الترحيل.\n- الأمان والامتثال: الهوية والصلاحيات والتشفير وخدمات الكشف مثل CloudTrail وConfig وGuardDuty ومستندات الامتثال.\n- التقنية والخدمات: طابِق كل حاجة مع خدمة أمازون المناسبة — الحوسبة والتخزين وقواعد البيانات والشبكات والرسائل والتحليلات والذكاء الاصطناعي.\n- الفواتير والتسعير والدعم: نماذج التسعير وأدوات التكلفة مثل Cost Explorer وBudgets وخطط الدعم.\n\nاستخدم الشرح بعد الإجابة\nاقرأ سبب الإجابة الصحيحة بدلاً من الاكتفاء بالنتيجة. كل سؤال يحمل مرجعاً لمجال الاختبار أو لوثائق أمازون التي يتوافق معها لتتحقق بنفسك. عندما يبدو خياران مناسبين، عد إلى نص السؤال وحدد التفصيل الذي يجعل أحدهما أقرب إلى المطلوب.\n\n- خطة يومية تبدأ من أضعف مجالاتك.\n- أوضاع ذكية: خلط عشوائي وأسئلة صعبة من أخطائك وأسئلة محفوظة وتحدٍّ مؤقت واختبار تشخيصي.\n- ضع إشارة مرجعية على سؤال تريد التفكير فيه لاحقاً، حتى لو أجبت عنه إجابة صحيحة.\n- استخدم البحث للوصول إلى خدمة أو مفهوم دون المرور على مجموعة كاملة.\n- قائمة أسئلة خاطئة تُمحى بعد إجابتين صحيحتين متتاليتين.\n- إحصاءات لكل مجال ودليل دراسة قصير لكل مجال. تصف تدريبك داخل التطبيق ولا تتنبأ بنتيجتك في الاختبار الرسمي.\n- قراءة صوتية لكل سؤال (Pro).\n\nتدرب على الوقت\nالمحاكاة الكاملة تتبع الشكل المنشور للورقة الحقيقية من حيث الطول والوقت وتوزيع المجالات، مع أسئلة غير محسوبة لا تُعرَّف أبداً كما في الاختبار الحقيقي. وهناك اختبارات مؤقتة أقصر للتدريب اليومي.\n\nالمجاني وPro\nالمجاني يفتح 35٪ من كل مجال بحد أقصى مئة لكل مجال، والمحاكاة المجانية تُسحب من هذا الجزء المجاني. مشاهدة إعلان بمكافأة تفتح عشرة إضافية في المجال نفسه لليوم. وPro يفتح البنك كله والمحاكاة الكاملة من كل الأسئلة وتدريب نقاط الضعف والقراءة الصوتية. يحتوي التطبيق على إعلانات.\n\nلغة المحتوى والتدريب دون اتصال\nالأسئلة والشروح مكتوبة بالإنجليزية كما في الاختبار الحقيقي. الواجهة متاحة بالعربية والإنجليزية والإسبانية، وتغييرها لا يترجم بنك الأسئلة. تستطيع التدرب دون اتصال بالإنترنت في الطريق أو أثناء استراحة قصيرة.\n\nمادة تدريب مستقلة\nهذه الأسئلة من إعداد التطبيق للتدرب على اختبار شهادة ممارس سحابة أمازون، وليست أسئلة الاختبار الفعلية. التطبيق غير تابع لخدمات أمازون السحابية ولا ترعاه أو تعتمده. AWS وCLF-C02 علامتان تجاريتان لشركة Amazon.com, Inc. أو فروعها. ارجع إلى الدليل الرسمي لمعرفة المتطلبات والأهداف الحالية، واستعمل نتائج التدريب لتحديد خطوات المراجعة.\n\nالدعم: info@roidnet.com\nسياسة الخصوصية (Privacy Policy): https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html\nشروط الاستخدام (Terms of Use (EULA)): https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html"
+    }
+   }
+  },
+  {
+   "app": "budgetplanner",
+   "bundleId": "com.roidnet.budgetplanner",
+   "locales": {
+    "en-US": {
+     "name": "Budget Planner",
+     "subtitle": "50/30/20 budget split",
+     "keywords": "income,savings,money,monthly,finance,needs,wants,calculator,percentage,paycheck,salary",
+     "description": "Budget Planner splits one monthly income into three buckets.\n\nEnter a net monthly income and three percents for needs, wants and savings; the planner accepts any split summing to one hundred. The sample 3,000.00 at 50, 30 and 20 reads 1,500.00, 900.00 and 600.00, with a yearly reading of twelve sample months and the rounding artifact shown when the buckets sum a hundredth off the income.\n\nThe 50, 30, 20 split is a teaching heuristic, not advice. Budget from net income, not gross. Taxes and irregular income are outside the model. Spending, recurring bills and debt payoff are inside it, entered by hand, with no bank connection. Twelve original EN+AR worked lessons. Offline, no account.\n\nContains ads (Google AdMob)."
+    },
+    "ar-SA": {
+     "name": "مخطط الميزانية",
+     "subtitle": "حاجات ورغبات وادخار",
+     "keywords": "دخل,مصروف,مال,نسبة,راتب,حاسبة,تقسيم,شهري",
+     "description": "مخطط الميزانية يقسم دخلاً شهرياً واحداً إلى ثلاث حصص.\n\nأدخل صافي الدخل الشهري وثلاث نسب للحاجات والرغبات والادخار؛ يقبل المخطط أي تقسيم مجموعه مئة. المثال 3,000.00 بنسب 50 و30 و20 يقرأ 1,500.00 و900.00 و600.00 مع قراءة سنوية لاثني عشر شهراً نموذجياً وبيان أثر التقريب عندما يجمع الحصص بجزء من مئة مختلف عن الدخل.\n\nتقسيم 50 و30 و20 قاعدة تعليمية استرشادية لا نصيحة. وازن من صافي الدخل لا الإجمالي. الضرائب والدخل غير المنتظم خارج النموذج. أما المصروفات والفواتير المتكررة وتقدير سداد الديون فهي داخل التطبيق بإدخال يدوي، دون ربط بنكي. اثنا عشر درسًا أصليًا بالعربية والإنجليزية. يعمل دون اتصال وبلا حساب.\n\nيحتوي التطبيق على إعلانات (Google AdMob)."
+    }
+   }
+  },
+  {
+   "app": "mealplangrocerylist",
+   "bundleId": "com.roidnet.mealplan.grocerylist",
+   "locales": {
+    "en-US": {
+     "name": "Meal Planner & Grocery List",
+     "subtitle": "Weekly dinners, one list",
+     "keywords": "recipes,shopping,family,cooking,menu,pantry,portions,leftovers,ingredients,levantine,gulf",
+     "description": "Plan the week’s dinners and shop once.\n\nTell the app how many people you are cooking for and how many nights you need. Choose the pantry you actually cook from - Levantine, Gulf or a mix - and whether you want to cook once and eat twice. The library covers seven kitchens: Levantine, Gulf, Egyptian, Turkish, North African, Iraqi and Yemeni. You get the week's dinners and one shopping list, with every quantity scaled to your table. Tick off each item as you shop.\n\nWHAT YOU GET\n- over 100 original recipes written for this app, in English and Arabic: kabsa, maqluba, musakhan, machboos, mujadara, sayadieh, harees, thareed, salona, kafta, shish tawook, freekeh, mloukhiyeh, stuffed zucchini, baked kibbeh, koshari, ful medames, menemen, red lentil soup, white beans, chicken tagine, harira, tashreeb, dolma, saltah, aseed, beef reqaq, karniyarik, couscous with seven vegetables, fahsa, tmen bagilla, zurbian, shish barak, balaleet, muhammara, sfiha, fattoush, luqaimat, bessara, msemen, samke harra, tabbouleh, kisir, shish kebab, basbousa, grilled fish, knafeh, hummus, rice pudding, cheese manakish, qatayef, masgouf, freekeh soup and more.\n- Portion scaling built in. Change from four people to seven and every quantity follows.\n- Leftovers planned, not accidental. A pot that feeds two nights is cooked once and counted twice.\n- One grocery list, grouped by aisle, with ticks you keep while you shop, and copy or share as text.\n- Levantine and Gulf pantry packs: the twelve or ten things a working kitchen keeps, and why each one matters.\n- 18 substitution cards for when something is missing: no tahini, no sumac, no loomi, no ghee, no lamb, no fresh tomatoes, and ways to stretch a meat stew.\n- Works offline. No account, no sign-in, no bank connection.\n\nWHO IT IS FOR\nFamilies cooking the food they grew up with, from the Levant and the Gulf to Egypt, Turkey, North Africa, Iraq and Yemen, and anyone tired of deciding at 6pm. Recipes are written for beginners: temperatures, times, and what to do when it goes wrong.\n\nThis app is a cooking planner. It is not medical, nutritional or dietary advice and it does not check allergies for you. Always cook meat, poultry, eggs and fish to safe internal temperatures, and read labels if anyone at the table has an allergy.\n\nContains ads (Google AdMob)."
+    },
+    "ar-SA": {
+     "name": "خطة الوجبات وقائمة التسوق",
+     "subtitle": "عشاء الأسبوع وقائمة تسوق",
+     "keywords": "وصفات,طبخ,مقادير,مؤونة,أكلات,عائلة,مطبخ,حصص,بواقي",
+     "description": "خطّط عشاء الأسبوع واشترِ مرة واحدة.\n\nقل للتطبيق كم شخصًا تطبخ لهم وكم ليلة تحتاج. اختر المؤونة التي تطبخ منها فعلًا - شامي أو خليجي أو مزيج - وهل تريد أن تطبخ مرة وتأكل مرتين. تحصل على عشاء الأسبوع وقائمة تسوق واحدة، وكل كمية فيها مقاسة على عدد أهل البيت.\n\nما تحصل عليه\n- أكثر من ١٠٠ وصفة أصلية كُتبت لهذا التطبيق، بالعربية والإنجليزية: كبسة، مقلوبة، مسخّن، مجبوس، مجدرة، صيادية، هريس، ثريد، صالونة، كفتة، شيش طاووق، فريكة، ملوخية، كوسا محشي، كبة بالصينية، كشري، فول مدمس، منمن، شوربة عدس، فاصولياء بيضاء، طاجين دجاج، حريرة، تشريب، دولمة، سلتة، عصيد، رقاق باللحمة، كرنيا ريك، كسكس بالخضر، فحسة، تمن بقيلة، زربيان، شيش برك، بلاليط، محمرة، صفيحة، فتوش، لقيمات، بصارة، مسمن، سمكة حرة، تبولة، كسير، شيش كباب، بسبوسة، سمك مشوي، كنافة، حمص، رز بلبن، مناقيش جبنة، قطايف، مسگوف، شوربة فريكة وغيرها.\n- حساب المقادير مدمج. غيّر العدد من أربعة إلى سبعة وتتبع كل كمية.\n- البواقي مخططة لا صدفة. القدر الذي يكفي ليلتين يُطبخ مرة ويُحسب مرتين.\n- قائمة تسوق واحدة مرتبة حسب أقسام السوق، بعلامات تحفظها أثناء الشراء، ونسخ أو مشاركة كنص.\n- مؤونة المطبخ الشامي والخليجي: الاثنا عشر أو العشرة أشياء التي يحتفظ بها مطبخ عامل، ولماذا يهم كل منها.\n- ١٨ بطاقة بديل لما ينقصك: بلا طحينة، بلا سماق، بلا لومي، بلا سمنة، بلا لحم غنم، بلا بندورة طازجة، وأفكار لزيادة كمية يخنة اللحم.\n- يعمل بلا إنترنت. بلا حساب، بلا تسجيل، بلا ربط بنك.\n\nلمن هذا التطبيق\nللعائلات التي تطبخ طعام بيتها، من الشام والخليج إلى مصر وتركيا والمغرب والعراق واليمن، ولكل من تعب من قرار السادسة مساءً. الوصفات مكتوبة للمبتدئ: حرارة، ووقت، وماذا تفعل إذا لم تنجح.\n\nهذا التطبيق منظّم طبخ. ليس نصيحة طبية أو غذائية ولا يفحص الحساسية عنك. اطهُ اللحم والدجاج والبيض والسمك دائمًا حتى حرارة آمنة، واقرأ المكونات إذا كان لدى أحد على الطاولة حساسية.\n\nيحتوي التطبيق على إعلانات (Google AdMob)."
+    }
+   }
+  },
+  {
+   "app": "travel.packinglist",
+   "bundleId": "com.roidnet.travel.packinglist",
+   "locales": {
+    "en-US": {
+     "name": "Packing List for Every Trip",
+     "subtitle": "8 trip templates, offline",
+     "keywords": "travel,checklist,luggage,umrah,holiday,beach,carry on,vacation,camping,winter,suitcase",
+     "description": "Packing lists for a family trip, made before anyone starts packing.\n\nPick the kind of trip, say how many adults and children are travelling, and answer the conditions that apply. The app builds one list, split by bag and by traveller, and you check things off as they go in.\n\nWHAT IS INSIDE\n- Eight trip templates, written for this app in English and Arabic: short city break, beach, winter trip, family visit in Syria, family visit in Turkey, Umrah, camping, work trip.\n- A list split by bag and by person, so two people packing at once do not both pack the same charger.\n- Outgoing and return lists with separate checkmarks. The return list adds a room sweep, so nothing is left behind.\n- Anything you missed is noted, and shows up on your next trip.\n- Three conditions you can switch on: rain, heat, laundry.\n- Works offline. No account, no analytics.\n\nWHAT THIS APP DOES NOT DO\nNo weather feed and no destination lookup, so it never guesses what the forecast will be. It does not book anything, and it asks for nothing beyond the counts and conditions you type in.\n\nLists and notes stay on the device.\n\nArabic and English are both included.\n\nContains ads (Google AdMob)."
+    },
+    "ar-SA": {
+     "name": "قائمة التجهيز لكل رحلة",
+     "subtitle": "قوالب رحلات وقوائم حقائب",
+     "keywords": "سفر,حقيبة,عمرة,تخييم,شاطئ,شتاء,عائلة,حزم,أمتعة",
+     "description": "قوائم تجهيز لرحلة العائلة، تُكتب قبل أن يبدأ أحد بالتجهيز.\n\nاختر نوع الرحلة، وأدخل عدد الكبار والأطفال المسافرين، وأجب عن الأحوال التي تنطبق. يبني التطبيق قائمة واحدة، مقسّمة على الحقائب وعلى المسافرين، وتشطب ما يوضع في الحقيبة.\n\nما في التطبيق\n- ثمانية قوالب رحلات، مكتوبة لهذا التطبيق بالعربية والإنجليزية: رحلة قصيرة إلى مدينة، شاطئ، رحلة شتوية، زيارة أهل في سوريا، زيارة أهل في تركيا، عمرة، تخييم، رحلة عمل.\n- قائمة مقسّمة على الحقائب وعلى الأشخاص، حتى لا يحزم شخصان الشاحن نفسه في الوقت ذاته.\n- قائمة ذهاب وقائمة عودة لكل منهما شطب مستقل. قائمة العودة تضيف مرورًا على الغرف، حتى لا يبقى شيء خلفك.\n- كل ما نسيته يُسجَّل ويظهر في رحلتك التالية.\n- ثلاثة أحوال يمكن تشغيلها: مطر، حر، غسيل.\n- يعمل بلا إنترنت. بلا حساب، بلا تحليلات.\n\nما لا يفعله التطبيق\nلا يقرأ حالة الطقس ولا يبحث عن الوجهة، فلا يخمّن ما سيكون عليه الجو. لا يحجز شيئًا، ولا يطلب منك أكثر من الأعداد والأحوال التي تدخلها.\n\nالقوائم والملاحظات تبقى على الجهاز.\n\nالعربية والإنجليزية مضمّنتان.\n\nيحتوي التطبيق على إعلانات (Google AdMob)."
+    }
+   }
+  },
+  {
+   "app": "photo.pdf.scan",
+   "bundleId": "com.roidnet.photo.pdf.scan",
+   "locales": {
+    "en-US": {
+     "name": "Photo to PDF & Compress",
+     "subtitle": "Photos to PDF, size capped",
+     "keywords": "scan,image,documents,merge,convert,jpg,png,reduce,crop,pages,preview,share",
+     "description": "Turn photos of paperwork into one tidy PDF.\n\nTake a photo or pick images you already have, put the pages in the order you want, set a size limit, then save the file or share it. Create and export PDFs offline, on your device, with no account and no uploads.\n\nWHAT YOU CAN DO\n- Choose up to 30 pages from the camera or your gallery, then reorder them.\n- Six editing tools before export: brighten a dim photo, rotate a quarter turn, crop to the sheet, straighten a tilted page, make a black-and-white copy, and undo.\n- Cover a line you do not want to share: tap it and the whole row under your finger is covered. Dragging paints white over any shape.\n- Set a file size from 0.1 to 25 MB. The app tries to compress the PDF to fit, measures the finished file before export and tells you if it cannot meet the limit.\n- My documents keeps every export with its page count, size and date. Open one to read it page by page, rename it, share it again, or delete the app's own copy.\n\nGUIDES FOR SAUDI PAPERWORK\nSix guides show how to prepare your own copies for an Iqama renewal, school registration, a visa application, an employer file, an expense claim and a rental contract: 21 preparation steps and 15 sample pages. The guides are examples for organising your copies, not a list of attachments anyone requires. Confirm the requirements with the authority that asks for them: Absher, the Ministry of Education or the Visa Platform.\n\nIMAGE-TO-PDF CONVERSION\nThe app turns photos into PDF pages. It does not recognize text (OCR) or automatically correct perspective. Zoom in and check the preview before you send the file: a low size limit can make fine print hard to read.\n\nArabic and English are both included.\n\nContains ads (Google AdMob)."
+    },
+    "ar-SA": {
+     "name": "تحويل الصور إلى بي دي إف",
+     "subtitle": "صور إلى ملف بي دي إف واحد",
+     "keywords": "مسح,ضغط,مستندات,تصوير,حجم,دمج,صفحات,اقتصاص,معاينة,حفظ",
+     "description": "حوّل صور الأوراق إلى ملف بي دي إف واحد مرتّب.\n\nالتقط صورة أو اختر صورًا من معرضك، رتّب الصفحات كما تريد، حدّد حدًّا لحجم الملف، ثم احفظه أو شاركه. كل شيء يحدث على هاتفك: بلا حساب، وبلا رفع، وبلا خادم.\n\nما يمكنك فعله\n- اختر حتى ٣٠ صفحة من الكاميرا أو المعرض، ثم أعد ترتيبها.\n- ست أدوات تحرير قبل التصدير: تفتيح صورة معتمة، تدوير ربع دورة، قصّ إلى الورقة، تعديل ميل الصفحة، نسخة أبيض وأسود، وتراجع.\n- تغطية سطر لا تريد مشاركته: اضغط عليه فيُغطّى الصندوق كاملًا تحت إصبعك، ويمكنك السحب لتغطية أي شكل باللون الأبيض.\n- حدّد حجم الملف من ٠٫١ إلى ٢٥ ميغابايت. يقيس التطبيق الملف النهائي قبل التصدير ويخبرك إذا تعذّر الوصول إلى هذا الحدّ.\n- مستنداتي يحفظ كل تصدير مع عدد صفحاته وحجمه وتاريخه. افتح المستند لتقرأه صفحة بصفحة، أو أعد تسميته، أو شاركه مرة أخرى، أو احذف نسخة التطبيق.\n\nأدلة للأوراق الرسمية\nستة أدلة تشرح تجهيز نسخك لتجديد الإقامة، وتسجيل المدرسة، وطلب التأشيرة، وملف جهة العمل، ومطالبة مصاريف، وعقد إيجار: ٢١ خطوة تجهيز و١٥ صفحة نموذجية. الأدلة أمثلة لتنظيم نسخك، وليست قائمة مرفقات تطلبها جهة. تحقّق من المتطلبات لدى الجهة التي تطلبها: أبشر أو وزارة التعليم أو منصة التأشيرات.\n\nتحويل الصور إلى بي دي إف\nيحوّل التطبيق الصور إلى صفحات في ملف بي دي إف، لكنه لا يتعرّف على النصوص ولا يصحّح منظور الصورة تلقائيًا. كبّر المعاينة وتحقق منها قبل إرسال الملف: الحدّ المنخفض للحجم قد يجعل الخط الصغير غير مقروء.\n\nالعربية والإنجليزية مضمّنتان.\n\nيحتوي التطبيق على إعلانات (Google AdMob)."
+    }
+   }
+  },
+  {
+   "app": "home.cleaning.rotation",
+   "bundleId": "com.roidnet.home.cleaning.rotation",
+   "locales": {
+    "en-US": {
+     "name": "Room-by-Room Cleaning",
+     "subtitle": "10, 20 or 40 minute resets",
+     "keywords": "chore list,housework,rotation,home,checklist,weekly,kitchen,bathroom,schedule,tidy",
+     "description": "A cleaning schedule that tells you what to clean next, and stops when the time is up.\n\nPick 10, 20 or 40 minutes and the app gives you the next due tasks in one room. Check off what you finished and those tasks leave the rotation until they are due again. What you skip stays due.\n\nWHAT IS INSIDE\n- 142 original tasks in Arabic and English: 103 across ten household rooms and zones, plus 39 in six guest-arrival and move-out checklists.\n- Each room says when it was last touched and what is still due in it, so the first screen answers \"what now\", not only \"how long do I have\".\n- ليس اليوم (not today) puts a room off: it leaves today's rotation and comes back tomorrow with every task it still owed. A deferral is not a completion and the history does not pretend it was.\n- Switch off the rooms you do not have.\n- The week's finished count sits under the list.\n- Works offline. Everything stays on your device.\n\nA NOTE\nTask times are planning guides, not a standard. Follow product labels, and the lease or landlord's written instructions for a move-out clean.\n\nArabic and English are both included.\n\nContains ads (Google AdMob)."
+    },
+    "ar-SA": {
+     "name": "جدول تنظيف البيت",
+     "subtitle": "١٠ أو ٢٠ أو ٤٠ دقيقة",
+     "keywords": "مهام,المنزل,ترتيب,غرف,مطبخ,حمام,أسبوعي,قائمة,ضيوف",
+     "description": "اعرف ما تنظّفه الآن، وتوقّف عند انتهاء الوقت.\n\nاختر ١٠ أو ٢٠ أو ٤٠ دقيقة، ويعطيك التطبيق المهام المستحقة التالية في غرفة واحدة. علّم ما أنجزته فتخرج تلك المهام من الدورة حتى يحين موعدها مرة أخرى، وما تركته يبقى مستحقًا.\n\nما في الداخل\n- ١٤٢ مهمة أصلية بالعربية والإنجليزية: ١٠٣ موزّعة على عشر غرف ومناطق في البيت، و٣٩ في ست قوائم لاستقبال الضيوف وللخروج من المنزل.\n- كل غرفة تخبرك متى لمستها آخر مرة وما بقي فيها، فأول شاشة تجيب عن \"ماذا الآن\" لا عن \"كم بقي لي\" فقط.\n- \"ليس اليوم\" تؤجّل الغرفة: تخرج من دورة اليوم وتعود غدًا بكل ما كان مستحقًا فيها. التأجيل ليس إنجازًا، والسجل لا يدّعي غير ذلك.\n- أوقف الغرف التي لا توجد عندك.\n- عدد ما أنجزته هذا الأسبوع تحت القائمة.\n- يعمل دون إنترنت، وكل شيء يبقى على جهازك.\n\nملاحظة\nأزمنة المهام أدلة تخطيط، وليست معيارًا. اتّبع تعليمات المنتجات، وتعليمات عقد الإيجار أو المالك المكتوبة عند تنظيف الخروج.\n\nالعربية والإنجليزية مضمّنتان.\n\nيحتوي التطبيق على إعلانات (Google AdMob)."
+    }
+   }
+  },
+  {
+   "app": "walkingplan",
+   "bundleId": "com.roidnet.walkingplan",
+   "locales": {
+    "en-US": {
+     "name": "Walking Plan: Start From Zero",
+     "subtitle": "3 plans, 66 walks, a timer",
+     "keywords": "fitness,habit,beginner,outdoors,indoors,pace,routine,no equipment,workout",
+     "description": "A walking plan for beginners and anyone starting from zero.\n\nOpen the app and it tells you one thing: today's walk, and how long it takes. Start the timer, walk, and it tells you when to stop. That is the whole app.\n\nWHAT IS INSIDE\n- Three plans, written for this app: Starting from zero (8 weeks, 3 walks a week, 5 to 25 minutes), I walk a little (6 weeks, 4 walks a week, 10 to 35 minutes), and I walk most days (4 weeks, 4 walks a week, 20 to 45 minutes).\n- 66 walks in total. Every walk has a pace, an outdoor route note, an indoor alternative for rainy days, and one line that explains why the plan is shaped that way.\n- A missed week does not restart you. If it has been a while, the app offers to pick up where you stopped, or to step back one week for an easier return.\n- Works offline. No account.\n\nWHAT THIS APP DOES NOT DO\nNo calorie counting. No weight promises. No numbers about your body. It gives you a walk, and that is all.\n\nHEALTH NOTE\nThis is a plan, not medical advice. It does not diagnose or treat anything. If you have a heart condition, high blood pressure, diabetes, joint or back problems, you are pregnant, or you have not been active for a long time, check with a doctor before you start. Stop and rest if you feel chest pain, dizziness, or unusual shortness of breath, and seek medical help.\n\nArabic and English are both included.\n\nContains ads (Google AdMob)."
+    },
+    "ar-SA": {
+     "name": "خطة المشي: ابدأ من الصفر",
+     "subtitle": "ثلاث خطط و٦٦ مشية",
+     "keywords": "مبتدئين,رياضة,مؤقت,صحة,لياقة,يومي,وتيرة,مطر,نشاط,دقائق",
+     "description": "خطة مشي لمن يبدأ من الصفر.\n\nتفتح التطبيق فيخبرك بشيء واحد: مشية اليوم، وكم تستغرق. تبدأ المؤقت، تمشي، ويخبرك متى تتوقف. هذا هو التطبيق كله.\n\nما في الداخل\n- ثلاث خطط مكتوبة لهذا التطبيق: أبدأ من الصفر (٨ أسابيع، ٣ مشيات أسبوعيًا، من ٥ إلى ٢٥ دقيقة)، أمشي قليلًا (٦ أسابيع، ٤ مشيات أسبوعيًا، من ١٠ إلى ٣٥ دقيقة)، وأمشي معظم الأيام (٤ أسابيع، ٤ مشيات أسبوعيًا، من ٢٠ إلى ٤٥ دقيقة).\n- ٦٦ مشية في المجموع. لكل مشية سرعة، وملاحظة طريق في الخارج، وبديل داخلي لأيام المطر، وسطر واحد يشرح لماذا بُنيت الخطة بهذا الشكل.\n- إذا فوّت أسبوعًا لا تعود من الصفر: يعرض عليك التطبيق أن تكمل من حيث توقفت، أو أن ترجع أسبوعًا واحدًا لعودة أسهل.\n- يعمل دون إنترنت. بلا حساب.\n\nما لا يفعله التطبيق\nلا يحسب السعرات. لا يَعِد بالوزن. لا يعطيك أرقامًا عن جسمك. يعطيك مشية، وهذا كل شيء.\n\nملاحظة صحية\nهذه خطة، وليست نصيحة طبية. لا تشخّص ولا تعالج شيئًا. إن كان لديك مرض في القلب أو ضغط مرتفع أو سكري أو مشاكل في المفاصل أو الظهر، أو كنت حاملًا، أو لم تكن نشيطًا منذ مدة طويلة، فاستشر طبيبًا قبل أن تبدأ. توقف واسترح إن شعرت بألم في الصدر أو دوخة أو ضيق نفس غير معتاد، واطلب المساعدة الطبية.\n\nالتطبيق بالعربية والإنجليزية.\n\nيحتوي التطبيق على إعلانات (Google AdMob)."
+    }
+   }
+  },
+  {
+   "app": "bedtimestories",
+   "bundleId": "com.roidnet.bedtimestories",
+   "locales": {
+    "en-US": {
+     "name": "Bedtime Stories in Arabic",
+     "subtitle": "70 Arabic stories, read aloud",
+     "keywords": "kids,narration,children,audio,toddler,story time,picture book,offline,family,illustrated",
+     "description": "Bedtime stories for a calm end to the day, in Arabic.\n\nOpen the app and pick a story from the shelf. Read it aloud to your child, or let the narration read it. Each story is short enough for bedtime, and each ends with a question or two that start a conversation rather than test anything.\n\nWHAT IS INSIDE\n- 70 stories, all written for this app. No story here comes from a published book, and no character belongs to anyone else.\n- 13 of them are free, with their narration: enough to find out whether your child takes to the app before you pay anything.\n- One payment opens the other 57, and every story added after that. One payment in all: nothing renews.\n- Every story has its own art, and every one can be read on screen or listened to.\n- Questions at the end of each story, written to start a talk with your child, not to check on them.\n- A favourite mark, so the story your child asks for again is one tap away.\n- Works offline. No account. No ads.\n\nWHAT THIS APP DOES NOT DO\nNo ads of any kind, no third-party analytics, and nothing collected about you or your child. No external link opens without a parental gate in front of it.\n\nADS\nThere is no advertising SDK in this app. No advertising identifier is collected, used or shared, and the app contacts no ad network. The only time it uses the network is the purchase, and the stories added after you installed it.\n\nLANGUAGE\nThe stories are in Arabic. This listing is in English so you know what you are installing.\n\nA note on the stories: they are calm by design. If your child is frightened by something in one, skip it and choose another. Children differ, and nothing in the app insists."
+    },
+    "ar-SA": {
+     "name": "حكايات قبل النوم",
+     "subtitle": "حكايات عربية للقراءة بصوت عالٍ",
+     "keywords": "قصص,أطفال,استماع,حكاية,سرد,تسجيل,رسوم,قارئ,عائلة,فصحى",
+     "description": "حكاية واحدة، كل ليلة.\n\nاختر حكاية بحسب الوقت الذي لديك: من ثلاث دقائق إلى ثمان. تفتح لك حكاية واحدة بخط كبير تقرأها لطفلك بصوت عالٍ. تقلّب الصفحة، تصل إلى النهاية، ثم تجد أسئلة قصيرة تتحدثان عنها معًا. لا شيء آخر في التطبيق.\n\nما في الداخل\n- ٧٠ حكاية عربية أصلية كُتبت لهذا التطبيق: لا قصص منشورة أُعيدت صياغتها، ولا شخصيات لأحد آخر.\n- ١٣ منها مجانية بصوتها: تكفي لتعرف هل يألف طفلك التطبيق قبل أن تدفع شيئًا.\n- دفعة واحدة تفتح الحكايات السبع والخمسين الباقية، وكل حكاية تُضاف بعدها. دفعة واحدة في المجموع، ولا يتجدد شيء.\n- كل حكاية مقسّمة إلى صفحات قصيرة بحجم شاشة واحدة عند الخط الكبير، وفي نهاية كل حكاية أسئلة للحوار، لا اختبار.\n- حجم خط قابل للتكبير من الإعدادات، لقراءة مريحة في ضوء خفيف.\n- كل حكاية مسجّلة بصوت واحد هادئ، بالعربية الفصحى كما كُتبت. اضغط التشغيل واسمعها، أو اقرأها بنفسك: طول كل حكاية مكتوب على بطاقتها.\n- يعمل دون إنترنت. بلا حساب. بلا إعلانات.\n\nللأطفال، بعناية\nالتطبيق أداة قراءة للوالدين: الوالد يقرأ، والطفل يسمع. لا يجمع التطبيق أي بيانات، ولا يحتوي إعلانات، ولا يفتح أي رابط خارجي إلا بعد سؤال حسابي بسيط يمنع الأطفال من الضغط عليه. وإن كان طفلك يخاف من شيء في حكاية، تخطَّ تلك الحكاية واختر غيرها.\n\nالإعلانات\nلا يوجد أي SDK إعلانات في التطبيق. ولا يُجمع معرّف الإعلان ولا يُستخدم ولا يُشارك، ولا يتصل التطبيق بأي شبكة إعلانات. ولا يستخدم التطبيق الشبكة إلا للشراء، وللحكايات التي تُضاف بعد تثبيته.\n\nالتطبيق بالعربية، وواجهته متاحة بالعربية والإنجليزية."
+    }
+   }
+  },
+  {
+   "app": "islamicquiz",
+   "bundleId": "com.roidnet.islamicquiz",
+   "locales": {
+    "en-US": {
+     "name": "Islamic Quiz: Daily Challenge",
+     "subtitle": "6 categories, daily quiz",
+     "keywords": "religion,prophets,quran,fiqh,trivia,questions,seerah,aqidah,sunnah,islam,hadith",
+     "description": "Islamic Quiz: Daily Challenge\n\nTest your Islamic knowledge with questions written for this app, each with a clear explanation.\n\nFeatures:\n• Six categories: Prophets, Quran, Sira (the Prophet's biography), Fiqh, Aqida and Manners\n• Every question comes with an explanation so you learn as you play\n• Every question shows the source it is checked against\n• Daily challenge: ten new questions every day from all categories\n• Duel mode: pass-and-play with a friend on the same device\n• Works fully offline\n• Arabic and English interface\n\nEvery question is checked against its cited source before it ships.\n\nContains ads (Google AdMob)."
+    },
+    "ar-SA": {
+     "name": "أسئلة دينية: مسابقة إسلامية",
+     "subtitle": "ست فئات وتحدٍّ يومي",
+     "keywords": "قرآن,أنبياء,فقه,سيرة,عقيدة,أخلاق,صحابة,حديث,مصادر",
+     "description": "أسئلة دينية: مسابقة إسلامية\n\nاختبر معلوماتك الدينية بأسئلة مكتوبة لهذا التطبيق، مع شرح لكل إجابة.\n\nالمميزات:\n• ست فئات: الأنبياء، القرآن الكريم، السيرة النبوية، الفقه، العقيدة، الأخلاق\n• شرح مرفق بكل سؤال لتتعلم وأنت تلعب\n• مصدر مذكور مع كل سؤال\n• تحدي اليوم: عشرة أسئلة جديدة كل يوم من جميع الفئات\n• تحدي ثنائي: العب مع صديق على نفس الجهاز\n• يعمل دون اتصال بالإنترنت\n• واجهة عربية وإنجليزية\n\nتُراجع كل الأسئلة مقابل مصادرها المذكورة قبل النشر.\n\nيحتوي التطبيق على إعلانات (Google AdMob)."
+    }
+   }
+  }
+ ]
+}
