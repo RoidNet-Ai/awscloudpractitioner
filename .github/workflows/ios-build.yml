@@ -12,10 +12,10 @@ name: iOS build
 #   * AdMob ids are committed in lib/core/ads/ad_config.dart and
 #     ios/Flutter/AdMob.xcconfig (real ids, no test fallback), so no AdMob
 #     dart-defines / xcconfig injection are needed here.
-#   * Marketing version is 1.0.0 (the App Store Connect version; the open
-#     1.0 version is renamed to 1.0.0 by asc_publish), build 2, matching
-#     pubspec 1.0.0+2; --build-name/--build-number pin
-#     CFBundleShortVersionString=1.0.0 and CFBundleVersion=2 in the IPA.
+#   * Marketing version is 1.0.1, build 3, matching pubspec 1.0.1+3
+#     (crash fix); --build-name/--build-number pin
+#     CFBundleShortVersionString=1.0.1 and CFBundleVersion=3 in the IPA.
+#     asc_publish renames the open ASC version to 1.0.1.
 
 on:
   workflow_dispatch:
@@ -23,11 +23,11 @@ on:
       build_name:
         description: 'CFBundleShortVersionString (App Store version)'
         required: false
-        default: '1.0.0'
+        default: '1.0.1'
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false
-        default: '2'
+        default: '3'
 
 permissions:
   contents: read
