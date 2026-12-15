@@ -1,81 +1,67 @@
 Purpose and audience
 AWS Cloud Practitioner (CLF-C02) is an exam-preparation study app for
 candidates preparing for the AWS Certified Cloud Practitioner (CLF-C02)
-exam. It contains 1,247 original practice questions with explanations,
-organized in the four exam domains: Cloud Concepts (213 in this domain),
-Security and Compliance (293), Cloud Technology and Services (471), and
-Billing, Pricing, and Support (270). Features include domain practice,
-timed mock exams, answer review with explanations, search, statistics,
-and daily practice. All question content is bundled in the app and works
-offline; no backend account is used.
+exam. It contains 1,247 original practice questions with explanations in
+the four exam domains: Cloud Concepts (213), Security and Compliance
+(293), Cloud Technology and Services (471), and Billing, Pricing, and
+Support (270). Features: domain practice, timed mock exams, answer
+review with explanations, search, statistics, daily practice. All
+content is bundled and works offline; no backend account is used.
 
 No account / demo account
-There is no sign-in, registration, or demo account. Every feature is
-reachable immediately after launch; demoAccountRequired is false. To
-review: open the app, finish the short onboarding, then use the Home,
-Practice, Exam, Stats, and Settings tabs.
+No sign-in or registration; demoAccountRequired is false. Every feature
+is reachable after launch: finish the short onboarding, then use the
+Home, Practice, Exam, Stats, and Settings tabs.
 
 Free content, rewarded ads, and paid content
-The free tier is generous and visible without purchase: 35% of the
-questions in EACH domain are open for free, capped at 100 open questions
-per domain: 75 open in Cloud Concepts, 100 in Security and Compliance,
-100 in Cloud Technology and Services, and 95 in Billing, Pricing, and
-Support. The home and practice screens show the free and locked count of
-every domain. Watching one rewarded video ad unlocks 10 more in the same
-domain for that day. A Pro purchase unlocks the complete question bank in all four
-domains, all timed mock exams, and removes the free-tier limits.
+Free tier, visible without purchase: 35% of the questions in EACH domain
+are open, capped at 100 open questions per domain. Locked questions show
+a lock. Watching one rewarded video ad unlocks 10 more questions. A Pro
+purchase unlocks the complete bank in all four domains and all timed
+mock exams, with no free-tier limits.
 
 Languages
 Questions and explanations are in English, matching the exam language.
-The app interface is available in English, Spanish, and Arabic
-(en / es / ar), switchable in Settings. This is stated in the store
-descriptions for the Spanish and Arabic localizations.
+The interface is in English, Spanish, and Arabic (en/es/ar), switchable
+in Settings; the Spanish and Arabic store descriptions state this.
 
-In-app purchases (all unlock the same Pro entitlement: the full question
-bank in all four domains and all mock exams)
-- com.roidnet.awscloudpractitioner.pro_weekly - Pro Weekly,
-  auto-renewable subscription, USD 4.99/week.
-- com.roidnet.awscloudpractitioner.pro_monthly - Pro Monthly,
-  auto-renewable subscription, USD 9.99/month.
-- com.roidnet.awscloudpractitioner.pro_yearly - Pro Yearly,
-  auto-renewable subscription, USD 39.99/year.
-- com.roidnet.awscloudpractitioner.pro_yrdisc - Pro Yearly (Welcome),
-  auto-renewable subscription at the welcome price, USD 24.99/year,
-  offered in the welcome offering.
-- com.roidnet.awscloudpractitioner.pro_lifetime - Pro Lifetime,
+In-app purchases (each unlocks the same Pro entitlement: full bank in
+all four domains + all mock exams)
+- com.roidnet.awscloudpractitioner.pro_weekly: Pro Weekly,
+  auto-renewable, USD 4.99/week.
+- com.roidnet.awscloudpractitioner.pro_monthly: Pro Monthly,
+  auto-renewable, USD 9.99/month.
+- com.roidnet.awscloudpractitioner.pro_yearly: Pro Yearly,
+  auto-renewable, USD 39.99/year.
+- com.roidnet.awscloudpractitioner.pro_yrdisc: Pro Yearly (Welcome),
+  auto-renewable welcome price, USD 24.99/year (welcome offering).
+- com.roidnet.awscloudpractitioner.pro_lifetime: Pro Lifetime,
   non-consumable, USD 49.99 one-time.
-- com.roidnet.awscloudpractitioner.pro_lifetime_discount - Pro Lifetime
-  (Welcome), non-consumable at the welcome price, USD 29.99 one-time,
-  offered in the welcome offering.
-Prices in other territories are Apple's equalized equivalents of these
-USD base prices. Subscriptions auto-renew until cancelled in the user's
-App Store account settings; a Restore Purchases button is in the paywall
-and Settings.
+- com.roidnet.awscloudpractitioner.pro_lifetime_discount: Pro Lifetime
+  (Welcome), non-consumable welcome price, USD 29.99 (welcome offering).
+Other territories use Apple's equalized equivalents of these USD base
+prices. Subscriptions auto-renew until cancelled in App Store account
+settings; Restore Purchases is in the paywall and Settings.
 
 External services
-- RevenueCat: subscription/IAP entitlement management only (entitlement
-  "pro", offerings "default" and "welcome"). Purchases are processed by
-  Apple In-App Purchase.
-- Google AdMob: banner, rewarded video and capped interstitial ads (the rewarded ad
-  unlocks 10 more as described above), with Google UMP consent and
-  App Tracking Transparency prompts where applicable. Declining tracking
-  still allows full use of the app.
-No other backend, analytics account, or user-data server is used; study
-progress is stored on the device.
+- RevenueCat: entitlement management only (entitlement "pro", offerings
+  "default" and "welcome"). Purchases use Apple In-App Purchase.
+- Google AdMob: banner and rewarded video ads (rewarded unlocks 10
+  questions), with Google UMP consent and App Tracking Transparency
+  where applicable; declining tracking still allows full app use.
+No other backend or user-data server; progress is stored on device.
 
 Regional differences
-None. The same content, free tier, and products are offered in every
-territory; only store-localized prices and the interface language
-(English/Spanish/Arabic) differ.
+None: same content, free tier, and products in every territory; only
+store-localized prices and interface language differ.
 
-Trademark / affiliation statement
-This app is an independent study aid. It is not affiliated with,
-endorsed by, or sponsored by Amazon Web Services, Inc. (AWS). AWS,
-Amazon Web Services, and CLF-C02 / AWS Certified Cloud Practitioner are
-trademarks or certification names of Amazon.com, Inc. or its affiliates,
-used here only descriptively to identify the exam this app helps users
-prepare for. All practice questions and explanations are original
-content written for this app; no official exam questions are reproduced.
+Trademark / affiliation
+Independent study aid, not affiliated with, endorsed by, or sponsored by
+Amazon Web Services, Inc. (AWS). AWS, Amazon Web Services, and CLF-C02 /
+AWS Certified Cloud Practitioner are trademarks or certification names
+of Amazon.com, Inc. or its affiliates, used descriptively only to
+identify the exam. All questions and explanations are original; no
+official exam questions are reproduced.
 
 Contact: info@roidnet.com
 Privacy Policy: https://roidnet.com/links/app-privacy.html
