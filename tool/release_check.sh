@@ -118,7 +118,10 @@ shot 05_free_question
 relaunch_if_dead || true
 adb shell input tap 72 200
 sleep 3
-shot 05b_back_home
+shot 05b_quit_dialog
+adb shell input tap 705 1285
+sleep 3
+shot 05c_back_home
 step "settings"
 if adb logcat -d | grep -q "AdsInit: banner loaded"; then NAV_Y=2164; else NAV_Y=2295; fi
 echo "settings tab tap y=$NAV_Y"
