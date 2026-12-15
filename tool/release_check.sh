@@ -80,34 +80,55 @@ fi
 # ---- verify mode: full first-run walk on the release build ----
 fail=0
 step() { echo "== step: $1"; }
+# The emulator's GMS process can die and take dependent apps with it
+# ("depends on provider ...FontsProvider in dying proc", no FATAL).
+# That is an emulator flake, not an app crash: relaunch and continue.
+# A real FATAL still fails the run.
+relaunch_if_dead() {
+  if alive; then return 0; fi
+  if adb logcat -d | grep -q "FATAL EXCEPTION"; then
+    echo "DIED with FATAL EXCEPTION"; fail=1; return 1
+  fi
+  echo "process gone without FATAL (emulator/GMS flake) - relaunching"
+  adb shell am start -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
+  sleep 8
+  alive || { echo "DIED and relaunch failed"; fail=1; return 1; }
+}
 step "onboarding"
 for i in 1 2 3 4; do
-  tap_text "Continue" || adb shell input tap 897 2229
+  adb shell input tap 897 2229
   sleep 3
   shot "02_onboarding_$i"
-  alive || { echo "DIED during onboarding step $i"; fail=1; break; }
+  relaunch_if_dead || break
 done
 step "disclaimer"
-tap_text "I understand" || adb shell input tap 540 1819
-sleep 5
+adb shell input tap 540 1820
+sleep 6
 shot 03_paywall_or_home
-alive || { echo "DIED after disclaimer"; fail=1; }
+relaunch_if_dead || true
 step "close paywall if shown, go home"
 adb shell input keyevent 4
 sleep 3
 shot 04_home
+relaunch_if_dead || true
 step "free question (today plan)"
-tap_text "Start today" || tap_text "today's plan" || true
+adb shell input tap 540 720
 sleep 5
 shot 05_free_question
-alive || { echo "DIED in free question"; fail=1; }
-adb shell input keyevent 4
+relaunch_if_dead || true
+adb shell input tap 72 200
 sleep 3
+shot 05b_quit_dialog
+adb shell input tap 705 1285
+sleep 3
+shot 05c_back_home
 step "settings"
-tap_text "Settings" || true
+if adb logcat -d | grep -q "AdsInit: banner loaded"; then NAV_Y=2164; else NAV_Y=2295; fi
+echo "settings tab tap y=$NAV_Y"
+adb shell input tap 972 $NAV_Y
 sleep 4
 shot 06_settings
-alive || { echo "DIED in settings"; fail=1; }
+relaunch_if_dead || true
 foreground
 adb logcat -d > release-shots/logcat_full.txt || true
 echo "== crash lines (full run):"

@@ -14,7 +14,21 @@ import 'core/reminders/reminders.dart';
 import 'core/state/app_state.dart';
 
 Future<void> main() async {
+  // Nothing before runApp may take the app down: every optional init
+  // (prefs counter, review prompt, reminders, ads, billing) is best-effort
+  // and guarded, and uncaught async errors are logged, not fatal. Paid
+  // content stays fail-closed in billing regardless of init failures.
+  runZonedGuarded(_bootstrap, (error, stack) {
+    debugPrint('uncaught async error (non-fatal): $error');
+  });
+}
+
+Future<void> _bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    debugPrint('FlutterError (non-fatal): ${details.exception}');
+  };
   final prefs = await SharedPreferences.getInstance();
   // Debug-only exam clock: an emulator run can shorten the clock through the
   // seeded preferences, so the countdown and the auto-submit are provable on a
@@ -25,8 +39,11 @@ Future<void> main() async {
   }
 
   // Smart review prompt: on the 2nd open, 3 seconds after launch.
-  final opens = (prefs.getInt('open_count') ?? 0) + 1;
-  await prefs.setInt('open_count', opens);
+  var opens = 0;
+  try {
+    opens = (prefs.getInt('open_count') ?? 0) + 1;
+    await prefs.setInt('open_count', opens);
+  } catch (_) {}
   if (opens == 2) {
     Future.delayed(const Duration(seconds: 3), () async {
       try {
@@ -49,7 +66,13 @@ Future<void> main() async {
   // The SDK is named here and nowhere else: one place starts it, behind the
   // flag, and AdsInit owns the consent, the await and the failure states.
   if (AppConfig.adsEnabled) {
-    unawaited(AdsInit.start(initialize: () => MobileAds.instance.initialize()));
+    unawaited(
+      AdsInit.start(initialize: () => MobileAds.instance.initialize())
+          .catchError((Object e) {
+        debugPrint('AdsInit failed (non-fatal): $e');
+        return AdsState.initFailed;
+      }),
+    );
   }
 
   runApp(ProviderScope(
