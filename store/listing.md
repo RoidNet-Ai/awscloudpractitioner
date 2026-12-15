@@ -28,10 +28,10 @@ Default language on both stores: English (United States). Arabic is an additiona
 
 | Field | en-US | ar-SA | es-MX |
 | --- | --- | --- | --- |
-| Name | `AWS Cloud Practitioner` (22 / 30) | `تحضير AWS Cloud Practitioner` (28 / 30) | `AWS Cloud Practitioner` (22 / 30) |
+| Name | `AWS CLF-C02 Practice Tests` (26 / 30) | `تحضير AWS Cloud Practitioner` (28 / 30) | `AWS Cloud Practitioner` (22 / 30) |
 | Subtitle | `CLF-C02 practice questions` (26 / 30) | `اختبارات CLF-C02` (16 / 30) | `Preguntas CLF-C02` (17 / 30) |
 | Keywords | `certification,mock exam,iam,ec2,billing,security,certified,study,storage,computing,compliance` (93 / 100 bytes) | `سحابة,حوسبة,أمازون,شهادة,أسئلة,امتحان,تدريب,محاكاة` (93 / 100 bytes) | `aws,cloud,clf-c02,certificacion,nube,practica,examen,iam,s3,ec2,facturacion,seguridad` (85 / 100 bytes) |
-| Description | `description.txt` (3593 / 4,000) | `description.txt` (2787 / 4,000) | `description.txt` (3659 / 4,000) |
+| Description | `description.txt` (3539 / 4,000) | `description.txt` (2733 / 4,000) | `description.txt` (3659 / 4,000) |
 
 | App Store record | Value |
 | --- | --- |
