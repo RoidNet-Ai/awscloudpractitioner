@@ -22,6 +22,12 @@ on:
         type: boolean
         required: false
         default: false
+      short_version:
+        description: 'CFBundleShortVersionString of the IPA (blank: pubspec)'
+        required: false
+      build_number:
+        description: 'CFBundleVersion of the IPA (blank: pubspec)'
+        required: false
       dry_run:
         description: 'Read App Store Connect only and report what would change; writes nothing'
         type: boolean
@@ -92,5 +98,5 @@ jobs:
             # saw two arguments.
             IPA=$(ls build/ios/ipa/*.ipa | head -1)
             test -n "$IPA" || { echo "no .ipa in build/ios/ipa"; exit 1; }
-            python3 tools/ios/asc_publish.py --ipa "$IPA"
+            python3 tools/ios/asc_publish.py --ipa "$IPA" ${{ inputs.short_version && format('--short-version {0}', inputs.short_version) || '' }} ${{ inputs.build_number && format('--build-number {0}', inputs.build_number) || '' }}
           fi
