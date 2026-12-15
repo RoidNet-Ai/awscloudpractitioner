@@ -1,4 +1,4 @@
-AWS Cloud Practitioner exam prep lets you study for CLF-C02 with 1,247 original questions and answer explanations. Practice a domain on its own, sit a timed mock in the shape of the real paper, or make a short review session out of the questions you missed last time.
+AWS Cloud Practitioner exam prep lets you study for CLF-C02 with 1,247 original practice questions and answer explanations. Practice a domain on its own, sit a timed mock in the shape of the real paper, or make a short review session out of the questions you missed last time.
 
 ☁️ Study the four domains separately
 ✅ Cloud Concepts (24% of the exam): cloud value, Regions and Availability Zones, elasticity, the shared responsibility model and migration strategies.
@@ -18,7 +18,7 @@ Read the explanation after practice instead of stopping at the score. Every ques
 ✅ Read aloud for every question (Pro).
 
 ⏱️ Practice with a clock
-The full-length mock follows the published shape of the real paper: 65 questions in 90 minutes, split across the four domains the way the exam splits them, with unscored padding that is never identified — just like the real thing. Shorter timed tests are there for daily practice.
+The full-length mock follows the published shape of the real paper: 65 questions in 90 minutes, split across the four domains the way the exam splits them, with unscored padding that is never identified — just like the real thing. Shorter timed mock exams are available for daily practice. AWS reports the real exam result on a scaled score and sets its minimum passing score at 700.
 
 🆓 Free and Pro
 Free opens 35% of every domain, up to 100 questions per domain, and free mocks are drawn from that free pool. Watching a rewarded ad opens 10 more questions in the same domain for that day. Pro opens the whole bank, the full mock from every question, weak-area drills and read aloud. Subscriptions renew automatically until cancelled; manage or cancel any time in your store account settings. The app contains advertising.
@@ -30,5 +30,5 @@ The questions and their explanations are written in English, as on the real exam
 These are original practice questions for the AWS Certified Cloud Practitioner exam, not actual exam questions. This app is not affiliated with, sponsored by, or endorsed by Amazon Web Services. AWS and CLF-C02 are trademarks of Amazon.com, Inc. or its affiliates. Use the app for practice alongside the official exam guide, which is the source for current objectives and requirements. A practice result is feedback about what to review; it does not forecast your certification result.
 
 Support: info@roidnet.com · +905510185488
-Privacy Policy: https://roidnet.com/links/app-privacy.html
-Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html
+Terms of Use (EULA): https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html

@@ -10,10 +10,10 @@ Default language on both stores: English (United States). Arabic is an additiona
 | --- | --- | --- |
 | App name, en-US (limit 30) | `AWS Cloud Practitioner CLF-C02` | 30 / 30 |
 | Short description, en-US (limit 80) | `AWS Cloud Practitioner: practice questions, timed tests and answer review.` | 74 / 80 |
-| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 3585 / 4,000 |
+| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 3733 / 4,000 |
 | App name, ar (limit 30) | `اختبار أساسيات سحابة أمازون` | 27 / 30 |
 | Short description, ar (limit 80) | `اختبار أساسيات سحابة أمازون: تدرب على الأسئلة وراجع الشروح بعد الحل.` | 68 / 80 |
-| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2786 / 4,000 |
+| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2920 / 4,000 |
 | App name, es-US (limit 30) | `AWS Cloud Practitioner` | 22 / 30 |
 | Short description, es-US (limit 80) | `Tests de práctica AWS CLF-C02 con explicaciones.` | 48 / 80 |
 | Full description, es-US (limit 4,000) | `fastlane/metadata/android/es-US/full_description.txt` | 521 / 4,000 |
@@ -30,8 +30,8 @@ Default language on both stores: English (United States). Arabic is an additiona
 | --- | --- | --- | --- |
 | Name | `AWS Cloud Practitioner` (22 / 30) | `تحضير AWS Cloud Practitioner` (28 / 30) | `AWS Cloud Practitioner` (22 / 30) |
 | Subtitle | `CLF-C02 practice questions` (26 / 30) | `اختبارات CLF-C02` (16 / 30) | `Preguntas CLF-C02` (17 / 30) |
-| Keywords | `aws,cloud,clf-c02,certification,practice test,exam,iam,s3,ec2,billing,security,mock exam` (88 / 100) | `aws,سحابة,اختبار,شهادة,تدريب,clf` (32 / 100) | `aws,cloud,clf-c02,certificacion,nube,practica,examen,iam,s3,ec2` (63 / 100) |
-| Description | `description.txt` (394 / 4,000) | `description.txt` (433 / 4,000) | `description.txt` (521 / 4,000) |
+| Keywords | `certification,mock exam,iam,ec2,billing,security,certified,study,storage,computing,compliance` (93 / 100 bytes) | `سحابة,حوسبة,أمازون,شهادة,أسئلة,امتحان,تدريب,محاكاة` (93 / 100 bytes) | `aws,cloud,clf-c02,certificacion,nube,practica,examen,iam,s3,ec2,facturacion,seguridad` (85 / 100 bytes) |
+| Description | `description.txt` (3593 / 4,000) | `description.txt` (2787 / 4,000) | `description.txt` (3659 / 4,000) |
 
 | App Store record | Value |
 | --- | --- |

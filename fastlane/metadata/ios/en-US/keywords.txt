@@ -1,1 +1,1 @@
-aws,cloud,clf-c02,certification,practice test,exam,iam,s3,ec2,billing,security,mock exam
+certification,mock exam,iam,ec2,billing,security,certified,study,storage,computing,compliance
