@@ -212,7 +212,7 @@ void main() {
               'MainActivity.kt'),
           contains('registerNativeAdFactory'));
       final ios = src('ios/Runner/AppDelegate.swift');
-      expect(ios, contains('GADMediaView'));
+      expect(ios, contains('MediaView()'));
       expect(ios, contains('adView.mediaView = mediaView'));
       expect(ios, contains('registerNativeAdFactory'));
     });

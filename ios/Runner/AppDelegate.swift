@@ -19,7 +19,7 @@ import UserNotifications
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-    // Native ads use our own layout with a GADMediaView for the main
+    // Native ads use our own layout with a MediaView for the main
     // image/video asset (AdMob validator requirement).
     FLTGoogleMobileAdsPlugin.registerNativeAdFactory(
       engineBridge.pluginRegistry,
@@ -28,20 +28,20 @@ import UserNotifications
   }
 }
 
-// Native ad factory. The main image/video asset renders in a GADMediaView
+// Native ad factory. The main image/video asset renders in a MediaView
 // (AdMob validator requirement; an image view for the main asset fails
 // validation), with headline/body/icon/CTA/ad badge bound as asset views.
 import google_mobile_ads
 
 class ListTileNativeAdFactory: NSObject, FLTNativeAdFactory {
   func createNativeAd(
-    _ nativeAd: GADNativeAd,
+    _ nativeAd: NativeAd,
     customOptions: [AnyHashable: Any]? = nil
-  ) -> GADNativeAdView? {
-    let adView = GADNativeAdView()
+  ) -> NativeAdView? {
+    let adView = NativeAdView()
     adView.backgroundColor = .clear
 
-    let mediaView = GADMediaView()
+    let mediaView = MediaView()
     mediaView.mediaContent = nativeAd.mediaContent
     mediaView.contentMode = .scaleAspectFill
     mediaView.clipsToBounds = true
