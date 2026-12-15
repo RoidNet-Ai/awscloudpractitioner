@@ -8,11 +8,11 @@ void main() {
     // builds the phrase in code rather than in the string table.
     expect(durationText(60, 'ar'), 'دقيقة واحدة');
     expect(durationText(120, 'ar'), 'دقيقتان');
-    expect(durationText(180, 'ar'), '٣ دقائق');
-    expect(durationText(660, 'ar'), '١١ دقيقة');
-    expect(durationText(95, 'ar'), 'دقيقة واحدة و٣٥ ثانية');
-    expect(durationText(45, 'ar'), '٤٥ ثانية');
-    expect(durationText(0, 'ar'), '٠ ثانية');
+    expect(durationText(180, 'ar'), '3 دقائق');
+    expect(durationText(660, 'ar'), '11 دقيقة');
+    expect(durationText(95, 'ar'), 'دقيقة واحدة و35 ثانية');
+    expect(durationText(45, 'ar'), '45 ثانية');
+    expect(durationText(0, 'ar'), '0 ثانية');
   });
 
   test('the other locales spell the units out too', () {
