@@ -1,1 +1,1 @@
-AWS Cloud Practitioner CLF-C02 practice tests with explanations.
+AWS Cloud Practitioner: practice questions, timed tests and answer review.

@@ -8,12 +8,12 @@ Default language on both stores: English (United States). Arabic is an additiona
 
 | Field | Value | Characters |
 | --- | --- | --- |
-| App name, en-US (limit 30) | `AWS Cloud Practitioner` | 22 / 30 |
-| Short description, en-US (limit 80) | `AWS Cloud Practitioner CLF-C02 practice tests with explanations.` | 64 / 80 |
-| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 394 / 4,000 |
-| App name, ar (limit 30) | `تحضير AWS Cloud Practitioner` | 28 / 30 |
-| Short description, ar (limit 80) | `اختبارات تدريبية CLF-C02 لشهادة AWS Cloud Practitioner مع شروح.` | 63 / 80 |
-| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 433 / 4,000 |
+| App name, en-US (limit 30) | `AWS Cloud Practitioner CLF-C02` | 30 / 30 |
+| Short description, en-US (limit 80) | `AWS Cloud Practitioner: practice questions, timed tests and answer review.` | 74 / 80 |
+| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 3585 / 4,000 |
+| App name, ar (limit 30) | `اختبار أساسيات سحابة أمازون` | 27 / 30 |
+| Short description, ar (limit 80) | `اختبار أساسيات سحابة أمازون: تدرب على الأسئلة وراجع الشروح بعد الحل.` | 68 / 80 |
+| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2786 / 4,000 |
 | App name, es-US (limit 30) | `AWS Cloud Practitioner` | 22 / 30 |
 | Short description, es-US (limit 80) | `Tests de práctica AWS CLF-C02 con explicaciones.` | 48 / 80 |
 | Full description, es-US (limit 4,000) | `fastlane/metadata/android/es-US/full_description.txt` | 521 / 4,000 |
