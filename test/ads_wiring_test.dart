@@ -194,6 +194,29 @@ void main() {
       expect(src('lib/app.dart'), contains('AppLifecycleState.resumed'));
     });
 
+    test('native main asset renders in MediaView, not ImageView', () {
+      String src(String p) => File(p).readAsStringSync();
+      // AdMob validator: "MediaView not used for main image or video asset".
+      expect(src('lib/core/ads/native_ad_card.dart'),
+          contains("factoryId: 'listTile'"));
+      expect(
+          src('android/app/src/main/res/layout/native_ad_layout.xml'),
+          contains('com.google.android.gms.ads.nativead.MediaView'));
+      final factory = src(
+          'android/app/src/main/kotlin/com/roidnet/awscloudpractitioner/'
+          'ListTileNativeAdFactory.kt');
+      expect(factory, contains('adView.mediaView = mediaView'));
+      expect(factory, contains('mediaView.mediaContent'));
+      expect(
+          src('android/app/src/main/kotlin/com/roidnet/awscloudpractitioner/'
+              'MainActivity.kt'),
+          contains('registerNativeAdFactory'));
+      final ios = src('ios/Runner/AppDelegate.swift');
+      expect(ios, contains('GADMediaView'));
+      expect(ios, contains('adView.mediaView = mediaView'));
+      expect(ios, contains('registerNativeAdFactory'));
+    });
+
     test('the WhatsApp number is never displayed as text', () {
       final section =
           File('lib/core/widgets/roidnet_settings_section.dart')
