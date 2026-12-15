@@ -1,0 +1,81 @@
+Purpose and audience
+AWS Cloud Practitioner (CLF-C02) is an exam-preparation study app for
+candidates preparing for the AWS Certified Cloud Practitioner (CLF-C02)
+exam. It contains 1,247 original practice questions with explanations,
+organized in the four exam domains: Cloud Concepts (213 questions),
+Security and Compliance (293), Cloud Technology and Services (471), and
+Billing, Pricing, and Support (270). Features include domain practice,
+timed mock exams, answer review with explanations, search, statistics,
+and daily practice. All question content is bundled in the app and works
+offline; no backend account is used.
+
+No account / demo account
+There is no sign-in, registration, or demo account. Every feature is
+reachable immediately after launch; demoAccountRequired is false. To
+review: open the app, finish the short onboarding, then use the Home,
+Practice, Exam, Stats, and Settings tabs.
+
+Free content, rewarded ads, and paid content
+The free tier is generous and visible without purchase: 35% of the
+questions in EACH domain are open for free, capped at 100 open questions
+per domain (Cloud Concepts, Security and Compliance, Cloud Technology
+and Services, and Billing, Pricing, and Support). Locked questions are
+marked with a lock. Watching one rewarded video ad unlocks 10 additional
+questions. A Pro purchase unlocks the complete question bank in all four
+domains, all timed mock exams, and removes the free-tier limits.
+
+Languages
+Questions and explanations are in English, matching the exam language.
+The app interface is available in English, Spanish, and Arabic
+(en / es / ar), switchable in Settings. This is stated in the store
+descriptions for the Spanish and Arabic localizations.
+
+In-app purchases (all unlock the same Pro entitlement: the full question
+bank in all four domains and all mock exams)
+- com.roidnet.awscloudpractitioner.pro_weekly - Pro Weekly,
+  auto-renewable subscription, USD 4.99/week.
+- com.roidnet.awscloudpractitioner.pro_monthly - Pro Monthly,
+  auto-renewable subscription, USD 9.99/month.
+- com.roidnet.awscloudpractitioner.pro_yearly - Pro Yearly,
+  auto-renewable subscription, USD 39.99/year.
+- com.roidnet.awscloudpractitioner.pro_yrdisc - Pro Yearly (Welcome),
+  auto-renewable subscription at the welcome price, USD 24.99/year,
+  offered in the welcome offering.
+- com.roidnet.awscloudpractitioner.pro_lifetime - Pro Lifetime,
+  non-consumable, USD 49.99 one-time.
+- com.roidnet.awscloudpractitioner.pro_lifetime_discount - Pro Lifetime
+  (Welcome), non-consumable at the welcome price, USD 29.99 one-time,
+  offered in the welcome offering.
+Prices in other territories are Apple's equalized equivalents of these
+USD base prices. Subscriptions auto-renew until cancelled in the user's
+App Store account settings; a Restore Purchases button is in the paywall
+and Settings.
+
+External services
+- RevenueCat: subscription/IAP entitlement management only (entitlement
+  "pro", offerings "default" and "welcome"). Purchases are processed by
+  Apple In-App Purchase.
+- Google AdMob: banner ads and rewarded video ads (the rewarded ad
+  unlocks 10 questions as described above), with Google UMP consent and
+  App Tracking Transparency prompts where applicable. Declining tracking
+  still allows full use of the app.
+No other backend, analytics account, or user-data server is used; study
+progress is stored on the device.
+
+Regional differences
+None. The same content, free tier, and products are offered in every
+territory; only store-localized prices and the interface language
+(English/Spanish/Arabic) differ.
+
+Trademark / affiliation statement
+This app is an independent study aid. It is not affiliated with,
+endorsed by, or sponsored by Amazon Web Services, Inc. (AWS). AWS,
+Amazon Web Services, and CLF-C02 / AWS Certified Cloud Practitioner are
+trademarks or certification names of Amazon.com, Inc. or its affiliates,
+used here only descriptively to identify the exam this app helps users
+prepare for. All practice questions and explanations are original
+content written for this app; no official exam questions are reproduced.
+
+Contact: info@roidnet.com
+Privacy Policy: https://roidnet.com/links/app-privacy.html
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
