@@ -24,7 +24,7 @@ import 'package:awscloudpractitioner/features/quiz/quiz_page.dart';
 import 'package:awscloudpractitioner/features/quiz/session.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-final _ascii = RegExp(r'[0-9]');
+final _ascii = RegExp(r'[\u0660-\u0669]');
 
 Future<void> _loadFonts() async {
   Future<ByteData> b(String path) =>
@@ -47,7 +47,7 @@ Future<void> _loadFonts() async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('the Arabic quiz chrome carries no Latin digit', (tester) async {
+  testWidgets('the Arabic quiz chrome carries no Arabic-Indic digit', (tester) async {
     await _loadFonts();
     SharedPreferences.setMockInitialValues({'progress_v1': '{}'});
     final prefs = await SharedPreferences.getInstance();
@@ -101,8 +101,8 @@ void main() {
         reason: 'only $skipped content texts were skipped, so the marker is not '
             'wrapping the stem, the options and the explanation');
     expect(offenders, isEmpty,
-        reason: 'these chrome strings carry Latin digits on an Arabic screen, so '
-            'a number reached the screen without the converter:\n'
+        reason: 'these chrome strings carry Arabic-Indic digits; the rule is '
+            'Latin digits in every language:\n'
             '${offenders.join('\n')}');
   });
 }
