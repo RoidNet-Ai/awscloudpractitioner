@@ -29,6 +29,6 @@ Las preguntas y sus explicaciones están escritas en inglés, como en el examen 
 ℹPreparación independiente
 Son preguntas de práctica originales para el examen AWS Certified Cloud Practitioner, no preguntas reales del examen. Esta app no está afiliada, patrocinada ni respaldada por Amazon Web Services. AWS y CLF-C02 son marcas de Amazon.com, Inc. o sus filiales. Úsala junto a la guía oficial del examen, que es la fuente de los objetivos y requisitos actuales. Un resultado de práctica indica qué repasar, no predice tu resultado de certificación.
 
-Soporte: info@roidnet.com · +905510185488
+Soporte: info@roidnet.com
 Política de privacidad (Privacy Policy): https://roidnet.com/links/app-privacy.html
 Términos de uso (Terms of Use (EULA)): https://roidnet.com/links/app-terms.html
