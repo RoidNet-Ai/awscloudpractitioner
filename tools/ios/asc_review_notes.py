@@ -54,7 +54,9 @@ def getall(path, **params):
     return out
 
 
-notes = open('docs/store/review_notes.txt', encoding='utf-8').read().strip()
+import os as _os
+_notes_path = 'store/ios/review_notes.txt' if _os.path.exists('store/ios/review_notes.txt') else 'docs/store/review_notes.txt'
+notes = open(_notes_path, encoding='utf-8').read().strip()
 print('NOTES_CHARS', len(notes))
 
 app = getall('/v1/apps', **{'filter[bundleId]': BUNDLE})[0]['id']
