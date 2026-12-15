@@ -14,9 +14,9 @@ Default language on both stores: English (United States). Arabic is an additiona
 | App name, ar (limit 30) | `اختبار أساسيات سحابة أمازون` | 27 / 30 |
 | Short description, ar (limit 80) | `اختبار أساسيات سحابة أمازون: تدرب على الأسئلة وراجع الشروح بعد الحل.` | 68 / 80 |
 | Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2920 / 4,000 |
-| App name, es-US (limit 30) | `AWS Cloud Practitioner` | 22 / 30 |
-| Short description, es-US (limit 80) | `Tests de práctica AWS CLF-C02 con explicaciones.` | 48 / 80 |
-| Full description, es-US (limit 4,000) | `fastlane/metadata/android/es-US/full_description.txt` | 521 / 4,000 |
+| App name, es-US (limit 30) | `AWS Cloud Practitioner CLF` | 26 / 30 |
+| Short description, es-US (limit 80) | `Preguntas CLF-C02 con explicaciones y simulacros cronometrados.` | 63 / 80 |
+| Full description, es-US (limit 4,000) | `fastlane/metadata/android/es-US/full_description.txt` | 3659 / 4,000 |
 | Category | Education |  |
 | Contains ads | yes. Every ad answer on both stores is the ads-on set (see `docs/store/store-forms.md`) |  |
 | In-app purchases | **yes**. RevenueCat entitlement `pro`, six products: `pro_weekly` $4.99, `pro_monthly` $9.99, `pro_yearly` $39.99, `pro_lifetime` $49.99, welcome `pro_yrdisc` $24.99 and `pro_lifetime_discount` $29.99. Free: 35% per domain capped at 100 (75/100/100/95). Fail-closed without a RevenueCat key. |  |
