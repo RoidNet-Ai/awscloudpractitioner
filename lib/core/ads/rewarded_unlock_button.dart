@@ -12,7 +12,7 @@ import 'fullscreen_ads.dart';
 /// The rewarded entry point, visible BEFORE the free share runs out.
 ///
 /// Muhammad's 1.0.1 feedback: the rewarded option only appeared inside an
-/// expanded practice tile and on the paywall, so a user who still had free
+/// expanded practice tile and on the paywall, so a user with free questions left
 /// questions never saw it. This button therefore sits on Home, at the top of
 /// Practice, and next to every locked row. It shows a loading state while
 /// the ad loads, a clear message when no ad is available, and grants the
