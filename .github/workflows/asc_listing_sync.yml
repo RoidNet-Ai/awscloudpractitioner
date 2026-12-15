@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --quiet pyjwt requests
+      - run: pip install --quiet pyjwt cryptography requests
       - name: Sync listing text
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
