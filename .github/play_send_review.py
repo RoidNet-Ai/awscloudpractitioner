@@ -97,10 +97,26 @@ v = s.post(f"{B}/edits/{eid}:validate")
 print("VALIDATE", v.status_code, v.text[:2000])
 s.delete(f"{B}/edits/{eid}")
 
-# Try 'completed' production status in a throwaway edit (not committed).
+# Release notes per RoidNet listing skill, from repo changelogs.
+import os
+notes = []
+for lang, folder in (("en-US","en-US"), ("ar","ar"), ("es-ES","es-US")):
+    path = f"fastlane/metadata/android/{folder}/changelogs/{CODE}.txt"
+    if not os.path.exists(path):
+        path = f"fastlane/metadata/android/{folder}/changelogs/default.txt"
+    if not os.path.exists(path):
+        path = "fastlane/metadata/android/en-US/changelogs/default.txt"
+    text = open(path).read().strip()
+    assert 0 < len(text) <= 500, (lang, len(text))
+    notes.append({"language": lang, "text": text})
+    print("NOTE_TO_SET", lang, len(text), repr(text))
+
+# Try 'completed' production status (with the release notes, so a
+# completed production release keeps the new notes instead of losing them).
 eid = new_edit()
 body = {"track": "production", "releases": [
-    {"name": NAME, "versionCodes": [CODE], "status": "completed"}]}
+    {"name": NAME, "versionCodes": [CODE], "status": "completed",
+     "releaseNotes": notes}]}
 r = s.put(f"{B}/edits/{eid}/tracks/production", json=body)
 print("TRY_COMPLETED_PUT", r.status_code, r.text[:1500])
 if r.ok:
@@ -120,19 +136,6 @@ prod = t.json() if t.ok else {}
 print("PROD_TRACK_BEFORE_SEND", t.status_code, json.dumps(prod)[:1000])
 releases = prod.get("releases") or [
     {"name": NAME, "versionCodes": [CODE], "status": "draft"}]
-# Release notes per RoidNet listing skill, from repo changelogs (22.txt).
-import os
-notes = []
-for lang, folder in (("en-US","en-US"), ("ar","ar"), ("es-ES","es-US")):
-    path = f"fastlane/metadata/android/{folder}/changelogs/{CODE}.txt"
-    if not os.path.exists(path):
-        path = f"fastlane/metadata/android/{folder}/changelogs/default.txt"
-    if not os.path.exists(path):
-        path = "fastlane/metadata/android/en-US/changelogs/default.txt"
-    text = open(path).read().strip()
-    assert 0 < len(text) <= 500, (lang, len(text))
-    notes.append({"language": lang, "text": text})
-    print("NOTE_TO_SET", lang, len(text), repr(text))
 for rel in releases:
     if CODE in (rel.get("versionCodes") or []):
         rel["releaseNotes"] = notes
