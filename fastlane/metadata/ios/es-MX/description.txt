@@ -17,7 +17,7 @@ Lee la explicación después de practicar en lugar de quedarte con la nota. Cada
 - Estadísticas por dominio y una guía breve de estudio para cada dominio. Describen tu trabajo en la app, no el resultado de un examen real.
 - Lectura en voz alta de cada pregunta (Pro).
 
-⏱Practica con reloj
+Practica con reloj
 El simulacro completo sigue la forma publicada del examen real: 65 preguntas en 90 minutos, repartidas entre los cuatro dominios como en el examen, con preguntas no puntuables que nunca se identifican, igual que en el real. Hay pruebas cronometradas más cortas para el día a día.
 
 Gratis y Pro
@@ -26,7 +26,7 @@ Gratis abre el 35 % de cada dominio, hasta cien por dominio, y los simulacros gr
 Banco en inglés, práctica sin conexión
 Las preguntas y sus explicaciones están escritas en inglés, como en el examen real. La interfaz está disponible en español, inglés y árabe. El contenido funciona sin conexión, útil para repasar unas preguntas en el transporte o donde la conexión es mala.
 
-ℹPreparación independiente
+Preparación independiente
 Son preguntas de práctica originales para el examen AWS Certified Cloud Practitioner, no preguntas reales del examen. Esta app no está afiliada, patrocinada ni respaldada por Amazon Web Services. AWS y CLF-C02 son marcas de Amazon.com, Inc. o sus filiales. Úsala junto a la guía oficial del examen, que es la fuente de los objetivos y requisitos actuales. Un resultado de práctica indica qué repasar, no predice tu resultado de certificación.
 
 Soporte: info@roidnet.com

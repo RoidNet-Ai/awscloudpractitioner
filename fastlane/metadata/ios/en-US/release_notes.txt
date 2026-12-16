@@ -1,1 +1,6 @@
-First release: 1,247 original practice questions across the four CLF-C02 domains, timed full-length mocks, weak-area drills, bookmarks, search and per-domain statistics. Free opens 35% of every domain; Pro opens the whole bank.
+What's New in Version 1.0.4
+
+- 1,247 original CLF-C02 practice questions across the four exam domains
+- Timed full-length mock exams and weak-area drills
+- Bookmarks, search, per-domain statistics and an explanation for every answer
+- Free opens 35% of every domain; Pro opens the whole bank
