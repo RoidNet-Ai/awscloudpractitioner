@@ -1,7 +1,8 @@
-🚀 Novedades
+🎉 Nuestro primer lanzamiento
 
-✅ 1.247 preguntas originales de práctica CLF-C02 con explicación de cada respuesta
-✅ Simulacros cronometrados con la forma del examen real
-✅ Repasos de zonas débiles, marcadores, búsqueda y estadísticas por dominio
-✅ Gratis abre el 35 % de cada dominio; Pro abre todo el banco
+✅ 1,247 preguntas originales AWS Cloud Practitioner CLF-C02
+⚡ Simulacros cronometrados con la forma del examen
+✨ Explicación clara y referencia en cada respuesta
+🎯 Repaso de zonas débiles, marcadores, búsqueda y errores
+📊 Estadísticas por dominio y práctica sin conexión en 4 dominios
 ⭐ ¿Te gusta la app? ¡Tu valoración nos ayuda a crecer!
