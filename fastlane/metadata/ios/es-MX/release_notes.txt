@@ -1,1 +1,6 @@
-Primera versión: 1.247 preguntas originales de práctica en los cuatro dominios CLF-C02, simulacros completos cronometrados, repasos de zonas débiles, marcadores, búsqueda y estadísticas por dominio. Gratis abre el 35 % de cada dominio; Pro abre todo el banco.
+Novedades de la versión 1.0.4
+
+- 1.247 preguntas originales de práctica CLF-C02 en los cuatro dominios del examen
+- Simulacros completos cronometrados y repasos de zonas débiles
+- Marcadores, búsqueda, estadísticas por dominio y explicación de cada respuesta
+- Gratis abre el 35 % de cada dominio; Pro abre todo el banco
