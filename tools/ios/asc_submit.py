@@ -201,23 +201,29 @@ for rel, typ, rid, label in items:
     if rid in existing:
         print('ADD ITEM (already)', rel, label)
         continue
-    st, _ = call('POST', '/v1/reviewSubmissionItems', {'data': {
+    st, resp = call('POST', '/v1/reviewSubmissionItems', {'data': {
         'type': 'reviewSubmissionItems',
         'relationships': {
             'reviewSubmission': {'data': {'type': 'reviewSubmissions', 'id': rs_id}},
             rel: {'data': {'type': typ, 'id': rid}}}}})
-    print('ADD ITEM', rel, label, st)
-    failed += 1 if st >= 300 else 0
+    already = st == 409 and 'already added to this reviewSubmission' in json.dumps(resp)
+    print('ADD ITEM', rel, label, st, 'already-present' if already else '')
+    failed += 1 if st >= 300 and not already else 0
+submission_items = getall(
+    f'/v1/reviewSubmissions/{rs_id}/items',
+    **{'limit': 50,
+       'include': 'appStoreVersion,inAppPurchaseVersion,'
+                  'subscriptionVersion,subscriptionGroupVersion'})
 present = set()
-for it in getall(f'/v1/reviewSubmissions/{rs_id}/items', **{'limit': 50}):
+for it in submission_items:
     for rel, rv in (it.get('relationships') or {}).items():
         dd = rv.get('data') or {}
         if dd.get('id'):
             present.add(dd['id'])
-print('ITEMS_PRESENT', sorted(present))
-absent = [(i[0], i[3]) for i in items if i[2] not in present]
+print('ITEMS_COUNT', len(submission_items), 'ITEMS_PRESENT', sorted(present))
+absent = [(i[0], i[3]) for i in items if i[2] not in present] if present else []
 print('ITEMS_ABSENT', absent if absent else 'none')
-if failed or absent:
+if failed or absent or len(submission_items) < len(items):
     print('BLOCKER not submitting: failed adds or absent items')
     sys.exit(1)
 st, d = call('PATCH', f'/v1/reviewSubmissions/{rs_id}', {'data': {
