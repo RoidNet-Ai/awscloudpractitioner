@@ -8,6 +8,9 @@ on:
       force:
         type: boolean
         default: false
+      locale:
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -31,5 +34,6 @@ jobs:
           ARGS=""
           if [ "${{ inputs.probe }}" = "true" ]; then ARGS="$ARGS --probe"; fi
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          if [ -n "${{ inputs.locale }}" ]; then ARGS="$ARGS --locale ${{ inputs.locale }}"; fi
           python3 tools/ios/asc_creative_assets.py $ARGS
 
