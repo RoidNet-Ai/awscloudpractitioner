@@ -103,7 +103,7 @@ def app_and_version(c):
     v = editable[0] if editable else versions[0]
     say("selected", "%s %s" % (v["attributes"]["versionString"],
                                 v["attributes"].get("appStoreState")))
-    return app, v["id"]
+    return app, v["id"], v["attributes"].get("appStoreState")
 
 
 def localizations(c, version):
@@ -179,9 +179,11 @@ def main():
                     help="read only: library, ref data, placements")
     ap.add_argument("--force", action="store_true",
                     help="replace existing placements")
+    ap.add_argument("--locale", default=None,
+                    help="only this locale (e.g. es-MX)")
     args = ap.parse_args()
     c = Client()
-    app, version = app_and_version(c)
+    app, version, version_state = app_and_version(c)
     locs = localizations(c, version)
     say("locales", ", ".join(sorted(locs)))
 
@@ -217,9 +219,12 @@ def main():
         a = im["attributes"]
         if a.get("fileName") and a.get("state") not in (
                 "UPLOAD_FAILED", "REJECTED", "INVALID"):
-            library_by_name[a["fileName"]] = (im["id"], a.get("state"))
+            library_by_name.setdefault(a["fileName"], []).append(
+                (im["id"], a.get("state"), a.get("fileSize")))
     uploaded = {}
     for locale, lang in LOCALES.items():
+        if args.locale and locale != args.locale:
+            continue
         if locale not in locs:
             say("skip", "%s: no localization on version" % locale)
             continue
@@ -227,7 +232,7 @@ def main():
                     for p in placements(c, locs[locale])}
         for placement_type, pattern in SLOTS.items():
             path = pattern % lang
-            if placement_type in existing and not args.force:
+            if placement_type in existing and not args.force and not args.locale:
                 say("exists", "%s %s placement %s" %
                     (locale, placement_type, existing[placement_type]["id"]))
                 continue
@@ -237,13 +242,25 @@ def main():
             name = path.replace("/", "_")
             if name in uploaded:
                 image_id, state = uploaded[name]
-            elif name in library_by_name and not args.force:
-                image_id, state = library_by_name[name]
-                say("reuse", "%s image=%s state=%s" % (name, image_id, state))
+            elif name in library_by_name and any(
+                    sz == os.path.getsize(path)
+                    for _, _, sz in library_by_name[name]):
+                image_id, state, _ = next(
+                    t for t in library_by_name[name]
+                    if t[2] == os.path.getsize(path))
+                say("reuse", "%s image=%s state=%s (same size already in "
+                    "library)" % (name, image_id, state))
                 uploaded[name] = (image_id, state)
             else:
                 image_id, state = upload_image(c, library_id, path)
                 uploaded[name] = (image_id, state)
+            if version_state not in EDITABLE:
+                say("queued", "%s %s image=%s state=%s uploaded to library; "
+                    "version %s is not editable, place at first editable "
+                    "moment (never withdraw for assets)"
+                    % (locale, placement_type, image_id, state,
+                       version_state))
+                continue
             if placement_type in existing and args.force:
                 try:
                     c.call("DELETE", "/v1/appAssetLibraryPlacements/%s"
