@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_config.dart';
@@ -123,12 +122,7 @@ class AdsInit {
   /// prompt needs the app active, so it waits a beat first; a status already
   /// decided is read, not re-asked.
   static Future<bool> _askTracking() async {
-    var status = await AppTrackingTransparency.trackingAuthorizationStatus;
-    if (status == TrackingStatus.notDetermined) {
-      await Future<void>.delayed(const Duration(milliseconds: 1200));
-      status = await AppTrackingTransparency.requestTrackingAuthorization();
-    }
-    return status == TrackingStatus.authorized;
+    // App Tracking Transparency is not requested: this app never tracks.
   }
 
   /// Consent where it is required (EEA/UK), awaited, and whether the SDK may

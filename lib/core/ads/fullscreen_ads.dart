@@ -42,7 +42,7 @@ class FullScreenAds {
     final loaded = Completer<RewardedAd?>();
     RewardedAd.load(
       adUnitId: AdConfig.rewardedUnitId,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: AdRequest(nonPersonalizedAds: true),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           if (!loaded.isCompleted) loaded.complete(ad);
@@ -111,7 +111,7 @@ class FullScreenAds {
     _interLoading = true;
     InterstitialAd.load(
       adUnitId: AdConfig.interstitialUnitId,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: AdRequest(nonPersonalizedAds: true),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
           _interstitial = ad;
@@ -163,7 +163,7 @@ class FullScreenAds {
     _appOpenLoading = true;
     AppOpenAd.load(
       adUnitId: AdConfig.appOpenUnitId,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: AdRequest(nonPersonalizedAds: true),
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
           _appOpen = ad;

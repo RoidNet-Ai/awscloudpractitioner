@@ -27,7 +27,7 @@ class _NativeAdCardState extends ConsumerState<NativeAdCard> {
     _requested = true;
     final ad = NativeAd(
       adUnitId: AdConfig.nativeUnitId,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: AdRequest(nonPersonalizedAds: true),
       // Own native layout (Android MediaView / iOS GADMediaView for the
       // main image/video asset, AdMob validator requirement).
       factoryId: 'listTile',

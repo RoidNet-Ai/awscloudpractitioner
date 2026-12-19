@@ -24,7 +24,7 @@ class AppConfig {
 
   /// Rewarded grants one domain may pay out in one day.
   static const int rewardedGrantsPerDomainPerDay = 3;
-  static const bool adsEnabled = true;
+  static bool get adsEnabled => AdConfig.isConfigured;
   static const bool iapEnabled = true;
 
   // Links (all external links carry UTM tracking).
