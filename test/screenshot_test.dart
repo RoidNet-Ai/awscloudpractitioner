@@ -25,6 +25,7 @@ import 'package:awscloudpractitioner/core/state/app_state.dart';
 import 'package:awscloudpractitioner/core/theme/app_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -61,6 +62,11 @@ Future<void> _loadFonts() async {
 /// The theme already names Almarai and Noto Sans, so nothing has to be patched
 /// onto it for Arabic any more; the fallback chain is the app's own.
 ThemeData _withArabic(ThemeData t) => t;
+
+/// The instant every frame is shot at. The app reads the clock through
+/// package:clock, so a fixed clock makes every date in every frame
+/// time-invariant: nothing to pin in the seed, nothing to re-shoot at midnight.
+final kShotAt = DateTime(2026, 12, 15, 9);
 
 String _lang = 'en';
 Brightness _bright = Brightness.light;
@@ -105,17 +111,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('generate store screenshots', (tester) async {
+    await withClock(Clock.fixed(kShotAt), () async {
     await _loadFonts();
     // Seed realistic progress from real bank ids so the home screenshot
     // shows a live app, including the weakest-area card.
-    // Two dates, on purpose. The exam date is pinned, because the stats frame
-    // prints it and a frame that prints today's date is a different picture
-    // every day. The daily-goal key stays the real today, because the app keys
-    // today's progress by that date and a pinned key would show nothing studied.
-    //
-    // Stopgap: a fixed clock in the capture supersedes this.
-    const examDate = '2026-12-15';
-    final today = DateTime.now().toIso8601String().substring(0, 10);
+    final today = clock.now().toIso8601String().substring(0, 10);
     final bank = _repo;
     final all = await tester.runAsync(() => bank.allQuestions()) ?? [];
     final catIds = <String>[];
@@ -148,7 +148,7 @@ void main() {
             'total': 65,
             'passed': true,
             'secondsUsed': 2400,
-            'dateIso': examDate,
+            'dateIso': today,
           },
         ],
         'daily': {today: 14},
@@ -281,5 +281,6 @@ void main() {
       await answered(dq, 'daily', true);
       await shot('11_daily');
     }
+    });
   });
 }
