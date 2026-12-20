@@ -27,6 +27,15 @@ class FullScreenAds {
 
   static bool get _ready => AdsInit.adsReady.value && AdConfig.isConfigured;
 
+  /// Whether the session has run long enough for an interstitial.
+  ///
+  /// Pure and public so a test can prove the threshold: the SDK is needed to
+  /// load an ad and to make [_ready] true, so a test that waits for the whole
+  /// path never reaches this line. A fixed clock makes every difference zero,
+  /// which would leave the gate closed forever with nothing failing.
+  static bool pastFirstGate(DateTime now, DateTime startedAt) =>
+      now.difference(startedAt).inSeconds >= _interFirstSec;
+
   static String _today() {
     final n = clock.now();
     return '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
@@ -130,7 +139,7 @@ class FullScreenAds {
   /// skipped by a cap, so navigation can simply await it.
   static Future<void> maybeShowInterstitial({required bool pro}) async {
     if (pro || !_ready) return;
-    if (clock.now().difference(_startedAt).inSeconds < _interFirstSec) return;
+    if (!pastFirstGate(clock.now(), _startedAt)) return;
     if (!await _underCap()) return;
     final ad = _interstitial;
     _interstitial = null;
