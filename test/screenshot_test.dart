@@ -108,6 +108,13 @@ void main() {
     await _loadFonts();
     // Seed realistic progress from real bank ids so the home screenshot
     // shows a live app, including the weakest-area card.
+    // Two dates, on purpose. The exam date is pinned, because the stats frame
+    // prints it and a frame that prints today's date is a different picture
+    // every day. The daily-goal key stays the real today, because the app keys
+    // today's progress by that date and a pinned key would show nothing studied.
+    //
+    // Stopgap: a fixed clock in the capture supersedes this.
+    const examDate = '2026-12-15';
     final today = DateTime.now().toIso8601String().substring(0, 10);
     final bank = _repo;
     final all = await tester.runAsync(() => bank.allQuestions()) ?? [];
@@ -141,7 +148,7 @@ void main() {
             'total': 65,
             'passed': true,
             'secondsUsed': 2400,
-            'dateIso': today,
+            'dateIso': examDate,
           },
         ],
         'daily': {today: 14},
