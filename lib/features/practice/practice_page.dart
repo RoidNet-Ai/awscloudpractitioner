@@ -100,11 +100,14 @@ class _PracticeTile extends ConsumerWidget {
       child: ExpansionTile(
         title: Text(context.cat(category.id, category.title)),
         subtitle: Text(
-          context.tr('practiceTileSub', {
-                'n': '${bank.length}',
-                'a': '$answered',
-                'm': '${missed.length}',
-              }) +
+          (answered == 0
+                  ? context.tr('questionsCount', {'n': '${bank.length}'})
+                  : context.tr('practiceTileSub', {
+                      'n': '${bank.length}',
+                      'a': '$answered',
+                      'm': '${missed.length}',
+                    })) +
+
               (lockedCount > 0
                   ? '\n${context.tr('freeLockedCount', {
                           'free': '$openCount',
