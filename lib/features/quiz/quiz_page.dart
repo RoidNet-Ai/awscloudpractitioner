@@ -18,6 +18,7 @@ import '../../core/l10n/explanation_text.dart';
 import '../../core/tts/read_aloud.dart';
 import '../paywall/paywall_page.dart';
 import 'session.dart';
+import 'package:clock/clock.dart';
 
 class QuizPage extends ConsumerStatefulWidget {
   const QuizPage({super.key, required this.config});
@@ -143,7 +144,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         passed: outcome.correctCount >=
             (outcome.scoredTotal * AppConfig.passScore).ceil(),
         secondsUsed: outcome.secondsUsed,
-        dateIso: DateTime.now().toIso8601String(),
+        dateIso: clock.now().toIso8601String(),
       ));
     }
     if (!mounted) return;

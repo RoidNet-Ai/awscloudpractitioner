@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ad_config.dart';
 import 'ads_init.dart';
+import 'package:clock/clock.dart';
 
 /// Full-screen ads: rewarded (opt-in only, the reward is granted exclusively
 /// from the SDK's onUserEarnedReward callback) and interstitial (a natural
@@ -15,7 +16,7 @@ import 'ads_init.dart';
 class FullScreenAds {
   FullScreenAds._();
 
-  static final DateTime _startedAt = DateTime.now();
+  static final DateTime _startedAt = clock.now();
 
   static const _interLastKey = 'ad_inter_last';
   static const _interDayKey = 'ad_inter_day';
@@ -27,7 +28,7 @@ class FullScreenAds {
   static bool get _ready => AdsInit.adsReady.value && AdConfig.isConfigured;
 
   static String _today() {
-    final n = DateTime.now();
+    final n = clock.now();
     return '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
   }
 
@@ -86,7 +87,7 @@ class FullScreenAds {
   static Future<bool> _underCap() async {
     final prefs = await SharedPreferences.getInstance();
     final last = prefs.getInt(_interLastKey) ?? 0;
-    final now = DateTime.now().millisecondsSinceEpoch;
+    final now = clock.now().millisecondsSinceEpoch;
     if (now - last < _interMinGapSec * 1000) return false;
     final count =
         prefs.getString(_interDayKey) == _today() ? (prefs.getInt(_interCountKey) ?? 0) : 0;
@@ -95,7 +96,7 @@ class FullScreenAds {
 
   static Future<void> _stamp() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_interLastKey, DateTime.now().millisecondsSinceEpoch);
+    await prefs.setInt(_interLastKey, clock.now().millisecondsSinceEpoch);
     final count =
         prefs.getString(_interDayKey) == _today() ? (prefs.getInt(_interCountKey) ?? 0) : 0;
     await prefs.setString(_interDayKey, _today());
@@ -129,7 +130,7 @@ class FullScreenAds {
   /// skipped by a cap, so navigation can simply await it.
   static Future<void> maybeShowInterstitial({required bool pro}) async {
     if (pro || !_ready) return;
-    if (DateTime.now().difference(_startedAt).inSeconds < _interFirstSec) return;
+    if (clock.now().difference(_startedAt).inSeconds < _interFirstSec) return;
     if (!await _underCap()) return;
     final ad = _interstitial;
     _interstitial = null;
@@ -183,7 +184,7 @@ class FullScreenAds {
     if (pro || !_ready) return;
     final last = _appOpenShownAt;
     if (last != null &&
-        DateTime.now().difference(last) < const Duration(hours: 4)) {
+        clock.now().difference(last) < const Duration(hours: 4)) {
       return;
     }
     final ad = _appOpen;
@@ -192,7 +193,7 @@ class FullScreenAds {
       preloadAppOpen(pro: pro);
       return;
     }
-    _appOpenShownAt = DateTime.now();
+    _appOpenShownAt = clock.now();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (a) {
         a.dispose();

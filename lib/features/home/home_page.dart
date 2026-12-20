@@ -13,6 +13,7 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../quiz/session.dart';
 import '../../core/l10n/digits.dart';
+import 'package:clock/clock.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -95,7 +96,7 @@ class HomePage extends ConsumerWidget {
               );
               if (all.isEmpty) return;
               // Same question all day: index from the calendar date.
-              final now = DateTime.now();
+              final now = clock.now();
               final day =
                   DateTime(
                     now.year,

@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:clock/clock.dart';
 
 /// Opt-in daily study reminder. Off by default; the user turns it on in
 /// Settings. Scheduled on device only, no server involved.
@@ -97,7 +98,7 @@ class Reminders {
   static Future<void> _schedule(int minutes, String title, String body) async {
     // Next local HH:mm, expressed as the same instant in UTC. The daily
     // repeat then keeps that instant; refresh() on each launch corrects it.
-    final now = DateTime.now();
+    final now = clock.now();
     var at = DateTime(now.year, now.month, now.day, minutes ~/ 60, minutes % 60);
     if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
     final when = tz.TZDateTime.from(at.toUtc(), tz.UTC);

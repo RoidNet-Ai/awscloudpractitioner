@@ -23,6 +23,7 @@ import 'features/review/review_page.dart';
 import 'features/search/search_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/stats/stats_page.dart';
+import 'package:clock/clock.dart';
 
 final _router = GoRouter(
   initialLocation: '/home',
@@ -190,7 +191,7 @@ class _ShellState extends ConsumerState<_Shell>
           shell.goBranch(0);
           return;
         }
-        final now = DateTime.now();
+        final now = clock.now();
         if (_lastBack != null &&
             now.difference(_lastBack!) < const Duration(seconds: 2)) {
           SystemNavigator.pop();
