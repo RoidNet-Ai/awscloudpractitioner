@@ -161,7 +161,13 @@ void main() {
           reason: "Google's own SKAdNetwork id is missing");
       expect('SKAdNetworkIdentifier'.allMatches(plist).length,
           greaterThanOrEqualTo(49));
-      expect(plist, contains('<key>NSUserTrackingUsageDescription</key>'));
+      // No App Tracking Transparency in this fleet: the SDK asks for
+      // non-personalised ads only, so the prompt's usage description must not
+      // come back. This line used to require it; the 19 Dec sweep removed the
+      // prompt, and the compliance scan fails the build if either returns.
+      expect(plist, isNot(contains('<key>NSUserTrackingUsageDescription</key>')),
+          reason: 'an ATT usage description here would be a tracking prompt the '
+              'fleet standard forbids');
     });
 
     test('consent then a successful initialize turns ads on', () async {

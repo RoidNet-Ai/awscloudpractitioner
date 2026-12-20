@@ -9,12 +9,15 @@
 // in one commit, and the lane notices if only one was made.
 import 'dart:io';
 
+import 'package:awscloudpractitioner/core/config/app_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('the store answers match the ads flag', () {
-    final cfg = File('lib/core/config/app_config.dart').readAsStringSync();
-    final on = RegExp(r'adsEnabled\s*=\s*true').hasMatch(cfg);
+    // Read the flag the app reads. adsEnabled is a getter over AdConfig now -
+    // true only when every placement carries a real unit id - so a regex over
+    // the source text would be reading a declaration that no longer exists.
+    final on = AppConfig.adsEnabled;
     final doc = File('docs/store/data-safety.md').readAsStringSync();
 
     final m = RegExp(r'^ACTIVE: ads-(on|off)$', multiLine: true).firstMatch(doc);
