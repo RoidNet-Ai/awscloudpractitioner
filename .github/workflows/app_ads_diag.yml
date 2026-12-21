@@ -1,0 +1,37 @@
+name: app-ads.txt diag (read-only)
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: HTTP checks
+        run: |
+          for u in https://roidnet.com/app-ads.txt http://roidnet.com/app-ads.txt https://www.roidnet.com/app-ads.txt; do
+            echo "== $u"
+            curl -sI -A "Mozilla/5.0 (compatible; Google-AdMob-AdsTxt-Crawler)" "$u" | head -8
+          done
+          echo "== first lines"
+          curl -s -A "Mozilla/5.0 (compatible; Google-AdMob-AdsTxt-Crawler)" https://roidnet.com/app-ads.txt | head -3
+          echo "== robots"
+          curl -s https://roidnet.com/robots.txt | head -20
+      - name: AdMob iOS app record
+        env:
+          ADMOB_CLIENT_ID: ${{ secrets.ADMOB_CLIENT_ID }}
+          ADMOB_CLIENT_SECRET: ${{ secrets.ADMOB_CLIENT_SECRET }}
+          ADMOB_REFRESH_TOKEN: ${{ secrets.ADMOB_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json,os,urllib.parse,urllib.request
+          data=urllib.parse.urlencode({"client_id":os.environ["ADMOB_CLIENT_ID"].strip(),"client_secret":os.environ["ADMOB_CLIENT_SECRET"].strip(),"refresh_token":os.environ["ADMOB_REFRESH_TOKEN"].strip(),"grant_type":"refresh_token"}).encode()
+          tok=json.loads(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token",data=data,method="POST"),timeout=60).read())
+          auth={"Authorization":"Bearer "+tok["access_token"]}
+          for appid in ["3483899991","8927798369"]:
+              url=f"https://admob.googleapis.com/v1/accounts/pub-1953373847953177/apps/{appid}"
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(url,headers=auth),timeout=60)
+                  print("ADMOB_APP",appid,r.status,json.dumps(json.loads(r.read()))[:800])
+              except Exception as e:
+                  print("ADMOB_APP",appid,"ERR",e)
+          PYEOF
