@@ -122,8 +122,11 @@ class _ResultsPageState extends ConsumerState<ResultsPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(outcome.config.questions[i].question,
-                          style: Theme.of(context).textTheme.titleSmall),
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(outcome.config.questions[i].question,
+                            style: Theme.of(context).textTheme.titleSmall),
+                      ),
                       const SizedBox(height: 8),
                       // The marks are icons, not characters. A tick written as
                       // text came from no face the app ships, so it drew in
