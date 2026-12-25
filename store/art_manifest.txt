@@ -4,4 +4,4 @@
 # count is not the bank floored to the nearest hundred.
 fastlane/metadata/android/en-US/images/featureGraphic.png	fd644b330e3d5560eb9dee8d2af3c58e2680b30e4aed7135d02c4236316f0d5e	1200
 fastlane/metadata/android/ar/images/featureGraphic.png	5666e067f20a54a176a15f1667f55308fe1f63cd9dbfc4fed1c28dd59bd5bc47	1200
-fastlane/metadata/android/es-US/images/featureGraphic.png	427bc428597a947c90ec7d2580ff04a8d7d3687531c4cd35eb91bbb8308e0abb	1200
+fastlane/metadata/android/es-ES/images/featureGraphic.png	427bc428597a947c90ec7d2580ff04a8d7d3687531c4cd35eb91bbb8308e0abb	1200

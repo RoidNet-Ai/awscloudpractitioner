@@ -240,7 +240,10 @@ def feature(lang):
 # of the generator, and store/art_manifest.txt records the sha256 and the painted
 # count of every shipping path so test/art_manifest_test.dart can catch a stale
 # copy, a skipped copy step, or a bank move that the art did not follow.
-PLAY_LOCALE = {"en": "en-US", "ar": "ar", "es": "es-US"}
+# es-ES, not es-US: the store folders were renamed to the tags Play actually
+# accepts, and this map kept the old value, so a run wrote a new es-US/ folder
+# beside the shipping es-ES/ one and left the shipped graphic alone.
+PLAY_LOCALE = {"en": "en-US", "ar": "ar", "es": "es-ES"}
 SHIP = "fastlane/metadata/android/{locale}/images/featureGraphic.png"
 MANIFEST = "store/art_manifest.txt"
 
