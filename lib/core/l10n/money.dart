@@ -12,6 +12,7 @@
 import 'package:intl/intl.dart';
 
 import 'digits.dart';
+import '../format.dart';
 
 /// [amount] in [currencyCode], written for [locale], with the number of decimals
 /// the currency actually has.
@@ -24,16 +25,13 @@ String formatMoney(
   String locale, {
   bool approximate = false,
 }) {
-  final format = NumberFormat.currency(
-    // Latin digits in every language (2026-12-15 rule): an 'ar' locale
-    // would make intl write Arabic-Indic digits.
-    locale: 'en_US',
-    name: currencyCode,
-    // The code is the store's, and a space keeps it apart from the amount the way
-    // the store writes it: USD 1.15, not USD1.15.
-    symbol: '$currencyCode ',
-  );
-  // intl gives the right decimals for the currency; digits stay Latin.
-  final text = localizeDigits(format.format(amount), locale.split('_').first);
+  // Latin digits in every language (2026-12-15 rule), and the code is the store's:
+  // a space keeps it apart from the amount the way the store writes it - USD 1.15,
+  // not USD1.15. intl gives the right decimals for the currency; the formatter is
+  // made in lib/core/format.dart.
+  final text = localizeDigits(
+      formatCurrency(amount, 'en_US',
+          name: currencyCode, symbol: '$currencyCode '),
+      locale.split('_').first);
   return approximate ? '\u2248 $text' : text;
 }
