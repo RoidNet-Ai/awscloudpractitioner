@@ -27,7 +27,7 @@ if ! adb install "$APK"; then
 fi
 adb shell dumpsys package "$PKG" | grep -E "versionCode|versionName|primaryCpuAbi" | head -5 || true
 
-shot() { adb exec-out screencap -p > "release-shots/$1.png" || true; echo "shot $1"; }
+shot() { local f="release-shots/$1.png"; for i in 1 2; do adb exec-out screencap -p > "$f" 2>/dev/null; [ -s "$f" ] && break; sleep 2; done; [ -s "$f" ] || { echo "::error::screencap wrote nothing for $1 after two attempts; this lane's evidence would be missing that frame"; exit 1; }; echo "captured $1"; }
 dump_ui() { adb shell uiautomator dump /sdcard/w.xml >/dev/null 2>&1; adb exec-out cat /sdcard/w.xml > release-shots/ui.xml 2>/dev/null || true; }
 # Tap the centre of the first node whose text/content-desc contains $1.
 tap_text() {
